@@ -502,7 +502,7 @@ function construire(plan) {
           }
         }
       },
-      lumiere: function (type, u, v, z) { var p2 = cd.at(u, v); lumieres.push({ type: type, x: p2[0], y: p2[1], z: b0 + z }); },
+      lumiere: function (type, u, v, z) { var p2 = cd.at(u, v); lumieres.push({ type: type, x: p2[0], y: p2[1], z: b0 + z, nom: o.nom || '' }); },
       vapeur: function (u, v, z) { var p2 = cd.at(u, v); vapeur = { x: p2[0], y: p2[1], z: b0 + z }; },
       acte: function (nom, u, v, op) {
         if (actes[nom]) { return; }

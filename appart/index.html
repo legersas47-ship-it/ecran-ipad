@@ -14,6 +14,8 @@
   #hud { position: absolute; left: 12px; bottom: 10px; font: 12px -apple-system, Helvetica, Arial, sans-serif; color: rgba(255,255,255,0.5); letter-spacing: 0.5px; }
   #zoom { position: absolute; right: 70px; bottom: 8px; }
   #zoom button { -webkit-appearance: none; background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; width: 30px; padding: 4px 0; margin-left: 6px; font: 13px -apple-system, Helvetica, Arial, sans-serif; }
+  #lampe { position: absolute; right: 12px; top: 28px; -webkit-appearance: none; background: rgba(22,20,27,0.7); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.25); border-radius: 18px; padding: 8px 14px; font: 13px -apple-system, Helvetica, Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  #lampe.on { color: #2a1c06; background: #ffc45e; border-color: #ffc45e; }
   #vit { position: absolute; right: 12px; bottom: 8px; -webkit-appearance: none; background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; padding: 4px 12px; font: 12px -apple-system, Helvetica, Arial, sans-serif; }
 </style>
 </head>
@@ -22,7 +24,9 @@
 <div id="hud"></div>
 <button id="vit" type="button">x1</button>
 <div id="zoom"><button id="zm" type="button">−</button><button id="zp" type="button">+</button><button id="rec" type="button">◎</button></div>
+<button id="lampe" type="button">Entrée</button>
 <script src="moteur.js"></script>
+<script src="prise.js"></script>
 <script>
 /* Mon appart en pixel art — v0.2 (ES5 pour iPad mini 2 / iOS 12).
    Le decor vient de plan.json (modifiable avec editeur.html) et du moteur (moteur.js). */
@@ -360,6 +364,10 @@ function lueur(x, y, z, r, col, a) {
   cx.fillStyle = g; cx.fillRect(p[0] - r, p[1] - r, r * 2, r * 2);
 }
 
+/* lampadaire de l'entree : lie a la vraie lampe (prise.js) */
+function estLampeEntree(L) { return L.type === 'lampadaire' && /entr/i.test(L.nom || ''); }
+Prise.demarrer(document.getElementById('lampe'));
+
 /* ================= BOUCLE ================= */
 var dernier = Date.now(), tvScene = 0, tvChange = 0;
 var TV_PAL = [[[60, 110, 200], [230, 120, 80], [40, 60, 120], [240, 220, 180]], [[30, 140, 90], [200, 230, 120], [20, 60, 40], [250, 250, 250]], [[180, 40, 60], [250, 180, 60], [60, 20, 40], [230, 230, 240]]];
@@ -435,7 +443,9 @@ function tick() {
   for (jl = 0; jl < M.lumieres.length; jl++) {
     L = M.lumieres[jl];
     if (L.type === 'tv') { if (tvOn) { lueur(L.x, L.y, L.z, 46, '110,150,255', 0.16 + Math.random() * 0.08); } continue; }
-    if (!lampes) { continue; }
+    // etat reel connu : il remplace la simulation, de jour comme de nuit
+    var reel = Prise.etat.allumee !== null && estLampeEntree(L);
+    if (reel ? !Prise.etat.allumee : !lampes) { continue; }
     if (L.type === 'lampadaire') { lueur(L.x, L.y, L.z, 62, '255,184,100', 0.46 * fli); lueur(L.x, L.y, L.z - 14, 38, '255,200,130', 0.2 * fli); }
     else if (L.type === 'lampe_orange') { lueur(L.x, L.y, L.z, 58, '255,140,60', 0.44 * fli); }
     else if (L.type === 'lampe') { lueur(L.x, L.y, L.z, 38, '255,210,140', 0.3 * fli); }
