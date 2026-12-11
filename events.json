@@ -17,16 +17,34 @@
    "adresse": "Place Camille-Jullian, Bordeaux"
   },
   {
-   "date": "2026-12-02",
-   "heure": "18:30",
-   "titre": "Exemple : récupérer l'iPad mini",
-   "lieu": "Bordeaux centre"
+   "date": "2026-12-14",
+   "heure": "19:30",
+   "titre": "Psy"
   },
   {
-   "date": "2026-12-05",
-   "heure": "10:00",
-   "titre": "Exemple : sortie running",
-   "lieu": "Quais"
+   "date": "2026-12-16",
+   "heure": "19:00",
+   "titre": "Maraude NA"
+  },
+  {
+   "date": "2026-12-25",
+   "heure": "",
+   "titre": "Noël"
+  },
+  {
+   "date": "2026-12-31",
+   "heure": "",
+   "titre": "Saint-Sylvestre"
+  },
+  {
+   "date": "2027-01-01",
+   "heure": "",
+   "titre": "Jour de l'An"
+  },
+  {
+   "date": "2027-01-06",
+   "heure": "",
+   "titre": "Épiphanie"
   }
  ]
 }
