@@ -61,9 +61,6 @@
   }
   .carte:last-child { margin-right: 0; }
   .carte.match { flex: 1.15; }
-  .carte.prono { flex: 1.4; background: #14181f; }
-  .carte.prono .vide { position: absolute; left: 0; right: 0; top: 40%; text-align: center; font-size: 14px; }
-  .carte.prono iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; background: transparent; }
   .voile { position: absolute; left: 0; right: 0; bottom: 0; top: 0; background: -webkit-linear-gradient(top, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.88) 100%); background: linear-gradient(to bottom, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.88) 100%); }
   .corps { position: absolute; left: 22px; right: 22px; bottom: 20px; }
   .etiquette { position: absolute; left: 22px; top: 18px; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
@@ -100,13 +97,18 @@
   .btn.off { opacity: 0.25; }
   #piste { margin-left: 12px; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
   .petits .btn { width: 34px; height: 34px; line-height: 32px; font-size: 13px; margin-left: 10px; border-color: transparent; opacity: 0.5; }
+  #radio { margin-left: 10px; font-size: 17px; }
+  #radio.actif { border-color: var(--acc); opacity: 1; }
+  .radios { position: absolute; left: 30px; right: 30px; bottom: 76px; display: none; -webkit-flex-wrap: wrap; flex-wrap: wrap; padding: 12px; border-radius: 18px; background: rgba(14,17,23,0.94); z-index: 10; }
+  .radios.ouvert { display: -webkit-flex; display: flex; }
+  .radios button { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 9px 15px; margin: 5px; font-size: 15px; }
+  .radios button.actif { background: var(--acc); color: #17120a; border-color: transparent; font-weight: 600; }
   .point { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); vertical-align: middle; }
 
   @media (orientation: portrait) {
     .blocs { flex-direction: column; }
     .carte { margin-right: 0; margin-bottom: 14px; flex: 1; }
     .carte.match { flex: 1; }
-    .carte.prono { flex: 1.5; }
     .carte:last-child { margin-bottom: 0; }
   }
 
@@ -129,7 +131,9 @@
     .e-lieu { font-size: 14px; margin-top: 8px; }
     .e-depart { font-size: 13px; margin-top: 8px; padding: 4px 10px; }
     .bas { height: 50px; padding-top: 6px; }
-    #piste { max-width: 160px; }
+    #piste { max-width: 130px; }
+    .radios { left: 12px; right: 12px; bottom: 64px; padding: 8px; }
+    .radios button { padding: 8px 11px; margin: 4px; font-size: 13px; }
   }
 </style>
 </head>
@@ -141,12 +145,12 @@
   </header>
   <div class="blocs">
     <section class="carte match" id="match"><div class="vide">Chargement…</div></section>
-    <section class="carte prono" id="prono"><div class="vide">Prono Fictif<br>(connectez Claude sur l'iPad si rien ne s'affiche)</div><iframe src="https://claude.ai/artifact/Q15kBMbDAuGagscgrHMpdj" title="Prono Fictif"></iframe></section>
     <section class="carte" id="event"><div class="vide">Chargement…</div></section>
   </div>
   <div class="bas">
     <div class="lecteur">
       <button class="btn off" id="play" type="button">&#9654;</button>
+      <button class="btn" id="radio" type="button">&#128251;</button>
       <div id="piste"></div>
     </div>
     <div class="petits">
@@ -155,6 +159,7 @@
   </div>
 </div>
 
+<div class="radios" id="radios"></div>
 <script>
 /* ============ RÉGLAGES (tu peux modifier cette partie) ============ */
 var EQUIPES = [            // abréviations ESPN : bos, sa, lal, gs, ny, mia...
@@ -166,6 +171,20 @@ var JOUEUR_EQUIPE = 'SA';                      // équipe de ce joueur (abrévia
 var EVENTS_URL = 'events.json';               // fichier des rendez-vous
 var MUSIQUE_URL = 'musique.json';             // liste des morceaux
 var NTFY_URL = 'https://ntfy.sh/ecran-simon-21ff5db4fc00163d';
+var RADIOS = [                                // flux en direct (MP3, compatibles iOS 12)
+  { nom: 'Radio Nova',     url: 'https://novazz.ice.infomaniak.ch/novazz-128.mp3' },
+  { nom: 'Radio Meuh',     url: 'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3' },
+  { nom: 'FIP',            url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
+  { nom: 'TSF Jazz',       url: 'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3' },
+  { nom: 'France Inter',   url: 'https://icecast.radiofrance.fr/franceinter-midfi.mp3' },
+  { nom: 'franceinfo',     url: 'https://icecast.radiofrance.fr/franceinfo-midfi.mp3' },
+  { nom: 'France Culture', url: 'https://icecast.radiofrance.fr/franceculture-midfi.mp3' },
+  { nom: 'France Musique', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
+  { nom: 'ici Gironde',    url: 'https://icecast.radiofrance.fr/fbgironde-midfi.mp3' },
+  { nom: 'RTL',            url: 'https://icecast.rtl.fr/rtl-1-44-128' },
+  { nom: 'Europe 1',       url: 'https://stream.europe1.fr/europe1.mp3' },
+  { nom: 'RMC',            url: 'https://audio.bfmtv.com/rmcradio_128.mp3' }
+];
 var NB_THEMES = 9;
 var NUIT_DEBUT = 1, NUIT_FIN = 7;             // écran assombri la nuit
 var EVEIL_MINUTES = 5;                        // un tap éclaircit l'écran pendant ce temps
@@ -433,40 +452,94 @@ function chargerAgenda() {
   }, function (err) { alerte('event', err === 'format' ? 'events.json mal écrit (virgule ou guillemet ?)' : 'Agenda indisponible'); });
 }
 
-/* ---------------- Lecteur de musique (play / pause) ---------------- */
-var pistes = [], numPiste = 0, audio = null, enLecture = false;
+/* ---------------- Lecteur : ma musique ou une radio en direct ---------------- */
+var pistes = [], numPiste = 0, enLecture = false;
+var source = 'musique', numRadio = 0;      // source = 'musique' ou 'radio'
+var audio = new Audio();
 var btnPlay = document.getElementById('play'), txtPiste = document.getElementById('piste');
-
+var btnRadio = document.getElementById('radio'), panneau = document.getElementById('radios');
+try { if (localStorage.getItem('source') === 'radio') { source = 'radio'; numRadio = parseInt(localStorage.getItem('radio'), 10) || 0; } } catch (e3) {}
+if (numRadio >= RADIOS.length) { numRadio = 0; }
 function majPlay() {
   btnPlay.innerHTML = enLecture ? '&#10074;&#10074;' : '&#9654;';
+  btnPlay.className = (source === 'radio' || pistes.length) ? 'btn' : 'btn off';
+  btnRadio.className = source === 'radio' ? 'btn actif' : 'btn';
+  if (source === 'radio') { txtPiste.textContent = RADIOS[numRadio].nom + ' · en direct'; return; }
   var p = pistes[numPiste];
   txtPiste.textContent = p ? (p.titre || '') + (p.credit ? ' — ' + p.credit : '') : '';
 }
 function chargerPiste() {
   var p = pistes[numPiste];
-  if (!p) { return; }
-  audio.src = p.fichier;
+  if (p) { audio.src = p.fichier; }
 }
+function lancer() {
+  if (source === 'radio') { audio.src = RADIOS[numRadio].url; }   // toujours repartir du direct
+  else if (!audio.src || audio.src.indexOf('musique/') < 0) { chargerPiste(); }
+  var pr = audio.play();
+  if (pr && pr.catch) { pr.catch(function () {}); }
+  enLecture = true;
+  majPlay();
+}
+function arreter() {
+  audio.pause();
+  if (source === 'radio') { audio.removeAttribute('src'); audio.load(); }   // coupe le flux
+  enLecture = false;
+  majPlay();
+}
+audio.onended = function () { if (source === 'musique') { suivantePiste(); } };
+audio.onerror = function () {
+  if (!enLecture) { return; }
+  if (source === 'musique') { setTimeout(suivantePiste, 1500); }
+  else { txtPiste.textContent = RADIOS[numRadio].nom + ' · indisponible'; enLecture = false; btnPlay.innerHTML = '&#9654;'; }
+};
 function chargerMusique() {
   getJSON(antiCache(MUSIQUE_URL), function (d) {
     pistes = (d && d.pistes) || [];
-    if (pistes.length) { btnPlay.className = 'btn'; audio = new Audio(); audio.onended = suivantePiste; audio.onerror = function () { setTimeout(suivantePiste, 1500); }; chargerPiste(); majPlay(); }
-    else { txtPiste.textContent = ''; }
-  }, function () {});
+    if (source === 'musique') { chargerPiste(); }
+    majPlay();
+  }, function () { majPlay(); });
 }
 function suivantePiste() {
+  if (!pistes.length) { return; }
   numPiste = (numPiste + 1) % pistes.length;
   chargerPiste();
-  if (enLecture) { audio.play(); }
+  if (enLecture) { var pr = audio.play(); if (pr && pr.catch) { pr.catch(function () {}); } }
   majPlay();
 }
-btnPlay.onclick = function () {
-  if (!audio) { return; }
-  if (enLecture) { audio.pause(); enLecture = false; }
-  else { audio.play(); enLecture = true; }
-  majPlay();
+function memoriser() {
+  try { localStorage.setItem('source', source); localStorage.setItem('radio', String(numRadio)); } catch (e4) {}
+}
+function choisir(src, n) {
+  audio.pause();
+  source = src;
+  if (src === 'radio') { numRadio = n; } else { audio.removeAttribute('src'); }
+  memoriser();
+  panneau.className = 'radios';
+  dessinerPanneau();
+  lancer();
+}
+function dessinerPanneau() {
+  vider(panneau);
+  var b0 = el('button', source === 'musique' ? 'actif' : '', '♫ Ma musique');
+  b0.type = 'button';
+  b0.onclick = function () { choisir('musique', 0); };
+  panneau.appendChild(b0);
+  for (var i = 0; i < RADIOS.length; i++) {
+    var b = el('button', (source === 'radio' && i === numRadio) ? 'actif' : '', RADIOS[i].nom);
+    b.type = 'button';
+    b.onclick = (function (k) { return function () { choisir('radio', k); }; })(i);
+    panneau.appendChild(b);
+  }
+}
+btnRadio.onclick = function () {
+  dessinerPanneau();
+  panneau.className = panneau.className === 'radios ouvert' ? 'radios' : 'radios ouvert';
 };
-
+btnPlay.onclick = function () {
+  if (source === 'musique' && !pistes.length) { return; }
+  if (enLecture) { arreter(); } else { lancer(); }
+};
+majPlay();
 /* ---------------- Thèmes de couleur (appuyer plusieurs fois) ---------------- */
 var numTheme = 0;
 try { numTheme = parseInt(localStorage.getItem('theme'), 10) || 0; } catch (e1) {}
