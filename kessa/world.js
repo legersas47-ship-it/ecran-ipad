@@ -436,7 +436,7 @@
   // ───── les Voiliers : raies du ciel ─────
   var flock = [];
   for (var v = 0; v < 6; v++) {
-    flock.push({ ox: v * 46 + rand(-12, 12), oy: rand(-34, 34), s: rand(0.55, 1.05), p: rand(0, 6), x: 0, y: 0, px: 0, py: 0, flash: 0, roll: 0 });
+    flock.push({ ox: v * 46 + rand(-12, 12), oy: rand(-34, 34), s: rand(0.55, 1.05), p: rand(0, 6), x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, flash: 0, roll: 0 });
   }
   var flockT = 9;
 
@@ -445,8 +445,10 @@
     flock.forEach(function (f) {
       var d = dist(x, y, f.x, f.y);
       if (d < 110) {
-        var n = d || 1;
-        f.px += (f.x - x) / n * 130; f.py += (f.y - y) / n * 90 - 20; f.flash = 2.4; f.roll = TAU; any = true;
+        // une impulsion, pas un saut : ils accélèrent vers l'avant, puis reprennent leur place
+        f.vx = Math.min(f.vx + 220, 230);
+        f.vy = clamp(f.vy + (f.y >= y ? 300 : -300), -340, 340);
+        f.flash = 2.4; f.roll = TAU; any = true;
       }
     });
     if (any) { note(880, 0.5, 'sine', 0.09, 1.5); note(1320, 0.6, 'sine', 0.06, 1.3, 0.1); }
@@ -457,7 +459,8 @@
     flockT += dt;
     var bx = ((flockT * 34) % (W + 560)) - 280;
     flock.forEach(function (f, i) {
-      f.px = ease(f.px, 0, 0.5, dt); f.py = ease(f.py, 0, 0.5, dt);
+      f.vx += (-2.25 * f.px - 3 * f.vx) * dt; f.vy += (-2.25 * f.py - 3 * f.vy) * dt; // ressort amorti
+      f.px += f.vx * dt; f.py += f.vy * dt;
       f.flash = Math.max(0, f.flash - dt); f.roll = Math.max(0, f.roll - dt * 6);
       f.x = bx - f.ox + 140 + f.px;
       f.y = 245 + f.oy + Math.sin(flockT * 0.5 + i * 0.7) * 30 + f.py;
