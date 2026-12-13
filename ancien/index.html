@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mon écran">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../apple-touch-icon.png">
+<title>Mon écran</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+
+  /* Thèmes : fonds très différents (--fond = couleur, dégradé ou motif) */
+  html { --fond: #0b0d11; --fg: #eef0f4; --mute: #7f8897; --acc: #e0a040; --line: rgba(255,255,255,0.14); --taille: auto; }
+  /* 1 Crème */
+  html.th1 { --fond: #f4ecd8; --fg: #2b2418; --mute: #8a7d63; --acc: #b4571f; --line: rgba(60,40,10,0.22); }
+  /* 2 Aurore : dégradé vert-violet */
+  html.th2 { --fond: linear-gradient(160deg, #0b3b3a 0%, #1d2a6b 55%, #4b1f6f 100%); --mute: #a9c3d6; --acc: #7ff0c4; }
+  /* 3 Coucher de soleil */
+  html.th3 { --fond: linear-gradient(180deg, #2a1a4a 0%, #8a2f5b 45%, #f0814a 100%); --mute: #f2c9b5; --acc: #ffd27a; }
+  /* 4 Papier quadrillé */
+  html.th4 { --fond: linear-gradient(rgba(60,90,140,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(60,90,140,0.18) 1px, transparent 1px), #fbf8ef; --taille: 26px 26px; --fg: #1f2a44; --mute: #6c7790; --acc: #c2410c; --line: rgba(31,42,68,0.25); }
+  /* 5 Océan */
+  html.th5 { --fond: linear-gradient(180deg, #8fd3f4 0%, #3a8dde 55%, #12356b 100%); --fg: #ffffff; --mute: #d9ecff; --acc: #fff3a8; }
+  /* 6 Menthe claire */
+  html.th6 { --fond: linear-gradient(135deg, #e6f7ee 0%, #cfeede 100%); --fg: #123524; --mute: #4f7d68; --acc: #0f8a5f; --line: rgba(18,53,36,0.22); }
+  /* 7 Rose poudré */
+  html.th7 { --fond: linear-gradient(135deg, #fde7ef 0%, #f6cfe0 100%); --fg: #4a1d33; --mute: #9a5f7a; --acc: #c0265f; --line: rgba(74,29,51,0.22); }
+  /* 8 Noir profond avec halo */
+  html.th8 { --fond: radial-gradient(circle at 20% 15%, #243056 0%, #0a0c14 60%); --mute: #8a93b8; --acc: #8fa8ff; }
+
+  body {
+    background: var(--fond);
+    background-size: var(--taille);
+    background-attachment: fixed;
+    color: var(--fg);
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-text-size-adjust: 100%;
+    overflow: hidden;
+    transition: opacity 3s;
+  }
+  body.nuit { opacity: 0.35; }
+
+  .page { display: flex; flex-direction: column; height: 100%; padding: 22px 30px 14px; padding-top: calc(22px + constant(safe-area-inset-top)); padding-top: calc(22px + env(safe-area-inset-top)); padding-bottom: calc(14px + constant(safe-area-inset-bottom)); padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+  #heure { font-size: 64px; font-weight: 200; letter-spacing: -1px; line-height: 1; }
+  #date { font-size: 20px; color: var(--mute); font-weight: 300; }
+
+  .blocs { display: flex; flex: 1; min-height: 0; }
+  .carte {
+    position: relative; flex: 1; min-width: 0; border-radius: 20px; overflow: hidden;
+    background-color: #1a1f29; background-size: cover; background-position: center;
+    margin-right: 18px; color: #fff;
+    transition: opacity 0.45s;
+  }
+  .carte:last-child { margin-right: 0; }
+  .carte.match { flex: 1.15; }
+  .voile { position: absolute; left: 0; right: 0; bottom: 0; top: 0; background: -webkit-linear-gradient(top, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.88) 100%); background: linear-gradient(to bottom, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.88) 100%); }
+  .corps { position: absolute; left: 22px; right: 22px; bottom: 20px; }
+  .etiquette { position: absolute; left: 22px; top: 18px; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
+  .etiquette .live { background: #c62828; color: #fff; padding: 1px 6px; border-radius: 5px; margin-right: 6px; letter-spacing: 1px; }
+  .logos { position: absolute; left: 0; right: 0; top: 18%; text-align: center; }
+  .logos img { width: 86px; height: 86px; margin: 0 16px; opacity: 0.9; }
+
+  .score { font-size: 30px; font-weight: 600; line-height: 1.15; }
+  .score .tiret { font-weight: 200; margin: 0 8px; }
+  .stats { margin-top: 8px; font-size: 12px; line-height: 1.55; color: rgba(255,255,255,0.8); }
+  .credit { margin-top: 6px; font-size: 9px; color: rgba(255,255,255,0.45); }
+
+  /* Évènement */
+  .e-heure { font-size: 60px; font-weight: 200; line-height: 1; letter-spacing: -1px; }
+  .e-jour { font-size: 16px; margin-top: 4px; color: rgba(255,255,255,0.85); text-transform: capitalize; }
+  .e-titre { font-size: 25px; font-weight: 600; line-height: 1.2; margin-top: 14px; }
+  .e-sous { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 3px; }
+  .e-lieu { font-size: 16px; margin-top: 12px; }
+  .e-adresse { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 1px; }
+  .e-depart { display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 14px; font-size: 14px; font-weight: 600; background: var(--acc); color: #17120a; }
+  .e-depart.urgent { background: #ff5a4a; color: #fff; }
+  .e-ensuite { margin-top: 10px; font-size: 12px; color: var(--mute); }
+  .vide { color: rgba(255,255,255,0.65); font-size: 16px; padding: 22px; }
+  .alerte { font-size: 11px; color: #e0a040; padding: 0 22px; }
+
+  /* Barre du bas : lecteur + petits boutons */
+  .bas { display: flex; align-items: center; justify-content: space-between; height: 54px; padding-top: 10px; }
+  .lecteur { display: flex; align-items: center; min-width: 0; }
+  .btn {
+    -webkit-appearance: none; appearance: none; background: transparent; color: var(--fg);
+    border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; font-size: 14px; line-height: 38px; text-align: center; opacity: 0.7; padding: 0;
+  }
+  .btn:active { opacity: 1; }
+  .btn.off { opacity: 0.25; }
+  #piste { margin-left: 12px; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+  .petits .btn { width: 34px; height: 34px; line-height: 32px; font-size: 13px; margin-left: 10px; border-color: transparent; opacity: 0.5; }
+  #radio { margin-left: 10px; font-size: 17px; }
+  #radio.actif { border-color: var(--acc); opacity: 1; }
+  .radios { position: absolute; left: 30px; right: 30px; bottom: 76px; display: none; -webkit-flex-wrap: wrap; flex-wrap: wrap; padding: 12px; border-radius: 18px; background: rgba(14,17,23,0.94); z-index: 10; }
+  .radios.ouvert { display: -webkit-flex; display: flex; }
+  .radios button { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 9px 15px; margin: 5px; font-size: 15px; }
+  .radios button.actif { background: var(--acc); color: #17120a; border-color: transparent; font-weight: 600; }
+  .point { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); vertical-align: middle; }
+
+  @media (orientation: portrait) {
+    .blocs { flex-direction: column; }
+    .carte { margin-right: 0; margin-bottom: 14px; flex: 1; }
+    .carte.match { flex: 1; }
+    .carte:last-child { margin-bottom: 0; }
+  }
+
+  /* iPhone et petits écrans */
+  @media (max-width: 600px) {
+    .page { padding-left: 16px; padding-right: 16px; padding-top: 14px; padding-top: calc(10px + env(safe-area-inset-top)); }
+    header { margin-bottom: 10px; }
+    #heure { font-size: 46px; }
+    #date { font-size: 15px; }
+    .carte { border-radius: 16px; margin-bottom: 10px; }
+    .corps { left: 16px; right: 16px; bottom: 14px; }
+    .etiquette { left: 16px; top: 13px; font-size: 11px; }
+    .logos { top: 14%; } .logos img { width: 60px; height: 60px; margin: 0 10px; }
+    .score { font-size: 23px; }
+    .stats { font-size: 11px; margin-top: 6px; line-height: 1.45; }
+    .e-heure { font-size: 42px; }
+    .e-jour { font-size: 14px; }
+    .e-titre { font-size: 20px; margin-top: 8px; }
+    .e-sous, .e-adresse, .e-ensuite { display: none; }
+    .e-lieu { font-size: 14px; margin-top: 8px; }
+    .e-depart { font-size: 13px; margin-top: 8px; padding: 4px 10px; }
+    .bas { height: 50px; padding-top: 6px; }
+    #piste { max-width: 130px; }
+    .radios { left: 12px; right: 12px; bottom: 64px; padding: 8px; }
+    .radios button { padding: 8px 11px; margin: 4px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div id="heure">--:--</div>
+    <div id="date"></div>
+  </header>
+  <div class="blocs">
+    <section class="carte match" id="match"><div class="vide">Chargement…</div></section>
+    <section class="carte" id="event"><div class="vide">Chargement…</div></section>
+  </div>
+  <div class="bas">
+    <div class="lecteur">
+      <button class="btn off" id="play" type="button">&#9654;</button>
+      <button class="btn" id="radio" type="button">&#128251;</button>
+      <div id="piste"></div>
+    </div>
+    <div class="petits">
+      <button class="btn" id="notif" type="button">&#128276;</button><button class="btn" id="theme" type="button"><span class="point"></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="radios" id="radios"></div>
+<script>
+/* ============ RÉGLAGES (tu peux modifier cette partie) ============ */
+var EQUIPES = [            // abréviations ESPN : bos, sa, lal, gs, ny, mia...
+  { code: 'bos', nom: 'Celtics' },
+  { code: 'sa',  nom: 'Spurs' }
+];
+var JOUEUR_VEDETTE = 'Wembanyama';
+var JOUEUR_EQUIPE = 'SA';                      // équipe de ce joueur (abréviation ESPN)            // toujours affiché si son équipe joue
+var EVENTS_URL = "../events.json";               // fichier des rendez-vous
+var MUSIQUE_URL = "../musique.json";             // liste des morceaux
+var NTFY_URL = 'https://ntfy.sh/ecran-simon-21ff5db4fc00163d';
+var RADIOS = [                                // flux en direct (MP3, compatibles iOS 12)
+  { nom: 'Radio Nova',     url: 'https://novazz.ice.infomaniak.ch/novazz-128.mp3' },
+  { nom: 'Radio Meuh',     url: 'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3' },
+  { nom: 'FIP',            url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
+  { nom: 'TSF Jazz',       url: 'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3' },
+  { nom: 'France Inter',   url: 'https://icecast.radiofrance.fr/franceinter-midfi.mp3' },
+  { nom: 'franceinfo',     url: 'https://icecast.radiofrance.fr/franceinfo-midfi.mp3' },
+  { nom: 'France Culture', url: 'https://icecast.radiofrance.fr/franceculture-midfi.mp3' },
+  { nom: 'France Musique', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
+  { nom: 'ici Gironde',    url: 'https://icecast.radiofrance.fr/fbgironde-midfi.mp3' },
+  { nom: 'RTL',            url: 'https://icecast.rtl.fr/rtl-1-44-128' },
+  { nom: 'Europe 1',       url: 'https://stream.europe1.fr/europe1.mp3' },
+  { nom: 'RMC',            url: 'https://audio.bfmtv.com/rmcradio_128.mp3' }
+];
+var NB_THEMES = 9;
+var NUIT_DEBUT = 1, NUIT_FIN = 7;             // écran assombri la nuit
+var EVEIL_MINUTES = 5;                        // un tap éclaircit l'écran pendant ce temps
+var CHANGE_MATCH_SECONDES = 40;               // alternance Spurs / Celtics
+var RAFRAICHIR = { nba: 5, agenda: 2 };       // en minutes
+/* ================================================================== */
+
+var JOURS_COURTS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function hhmm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function jourCourt(d) { return JOURS_COURTS[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1); }
+function memeJour(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+
+function el(tag, cls, texte) {
+  var e = document.createElement(tag);
+  if (cls) { e.className = cls; }
+  if (texte !== undefined && texte !== null) { e.appendChild(document.createTextNode(texte)); }
+  return e;
+}
+function vider(e) { while (e.firstChild) { e.removeChild(e.firstChild); } }
+function fond(e, url) { e.style.backgroundImage = 'url("' + url + '")'; }
+
+function getJSON(url, ok, ko) {
+  var x = new XMLHttpRequest();
+  x.open('GET', url, true);
+  x.timeout = 20000;
+  x.onreadystatechange = function () {
+    if (x.readyState !== 4) { return; }
+    if (x.status >= 200 && x.status < 300) {
+      var data;
+      try { data = JSON.parse(x.responseText); } catch (e) { ko('format'); return; }
+      ok(data);
+    } else { ko('http ' + x.status); }
+  };
+  x.ontimeout = function () { ko('délai dépassé'); };
+  x.send();
+}
+function antiCache(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + new Date().getTime(); }
+
+function lireDateUTC(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec(s || '');
+  if (!m) { return null; }
+  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
+}
+function lireDateLocale(jour, heure) {
+  var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(jour || '');
+  if (!d) { return null; }
+  var h = /^(\d{1,2}):(\d{2})$/.exec(heure || '');
+  return new Date(+d[1], +d[2] - 1, +d[3], h ? +h[1] : 0, h ? +h[2] : 0);
+}
+function alerte(id, msg) {
+  var zone = document.getElementById(id);
+  var a = zone.querySelector('.alerte');
+  if (!a) { a = el('div', 'alerte'); zone.appendChild(a); }
+  a.textContent = '⚠ ' + msg;
+}
+
+/* ---------------- Horloge ---------------- */
+var eveilJusqua = 0;
+function reveiller() { eveilJusqua = new Date().getTime() + EVEIL_MINUTES * 60000; horloge(); }
+function horloge() {
+  var d = new Date();
+  document.getElementById('heure').textContent = hhmm(d);
+  document.getElementById('date').textContent = JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
+  var h = d.getHours();
+  var nuit = NUIT_DEBUT > NUIT_FIN ? (h >= NUIT_DEBUT || h < NUIT_FIN) : (h >= NUIT_DEBUT && h < NUIT_FIN);
+  document.body.className = (nuit && new Date().getTime() > eveilJusqua) ? 'nuit' : '';
+}
+
+/* ---------------- Match NBA : une photo + stats (données ESPN) ---------------- */
+var URL_ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/';
+var matchs = [];        // un par équipe suivie
+var courant = 0;
+
+function score(c) {
+  var s = c && c.score;
+  if (s === undefined || s === null) { return ''; }
+  if (typeof s === 'object') { return s.displayValue || String(s.value); }
+  return String(s);
+}
+function etat(ev) {
+  var t = ev.competitions[0].status.type;
+  if (t.state) { return t.state; }
+  return t.completed ? 'post' : 'pre';
+}
+function nomEquipe(t) { return (t && (t.shortDisplayName || t.nickname || t.abbreviation)) || ''; }
+function logoEquipe(t) { return (t && (t.logo || (t.logos && t.logos[0] && t.logos[0].href))) || ''; }
+function nomCourt(n) { var i = (n || '').indexOf(' '); return i < 0 ? n : n.substring(i + 1); }
+
+/* Lit les joueurs du boxscore ESPN */
+function lireBox(m) {
+  var res = [], ps = (m.boxscore && m.boxscore.players) || [];
+  for (var i = 0; i < ps.length; i++) {
+    var st = ps[i].statistics && ps[i].statistics[0];
+    if (!st) { continue; }
+    var L = st.labels || [], ix = { pts: L.indexOf('PTS'), reb: L.indexOf('REB'), ast: L.indexOf('AST'), blk: L.indexOf('BLK') };
+    var joueurs = [], ath = st.athletes || [];
+    for (var j = 0; j < ath.length; j++) {
+      var s = ath[j].stats || [], nom = (ath[j].athlete && ath[j].athlete.displayName) || '';
+      joueurs.push({ nom: nom, joue: s.length > 0 && !ath[j].didNotPlay,
+        pts: +s[ix.pts] || 0, reb: +s[ix.reb] || 0, ast: +s[ix.ast] || 0, blk: +s[ix.blk] || 0 });
+    }
+    res.push({ abbr: ps[i].team && ps[i].team.abbreviation, joueurs: joueurs });
+  }
+  return res;
+}
+function resume(j) {
+  var t = [j.pts + ' pts'];
+  if (j.reb) { t.push(j.reb + ' reb'); }
+  if (j.ast) { t.push(j.ast + ' pds'); }
+  return t.join(' · ');
+}
+function lignesStats(box, noms, abbrNous) {
+  var lignes = [], i, j, trouve = false, equipeJoue = false;
+  for (i = 0; i < box.length; i++) {
+    for (j = 0; j < box[i].joueurs.length; j++) {
+      var p = box[i].joueurs[j];
+      if (p.nom.indexOf(JOUEUR_VEDETTE) >= 0) {
+        trouve = true;
+        lignes.push(p.joue ? nomCourt(p.nom) + ' : ' + resume(p) + (p.blk ? ' · ' + p.blk + ' ctr' : '') : nomCourt(p.nom) + " : n'a pas joué");
+      }
+    }
+  }
+  for (i = 0; i < box.length; i++) { if (box[i].abbr === JOUEUR_EQUIPE) { equipeJoue = true; } }
+  if (!trouve && equipeJoue) { lignes.push(JOUEUR_VEDETTE + " : absent du match"); }
+  var ordre = box.slice().sort(function (a, b) { return (a.abbr === abbrNous ? 0 : 1) - (b.abbr === abbrNous ? 0 : 1); });
+  for (i = 0; i < ordre.length; i++) {
+    var best = null;
+    for (j = 0; j < ordre[i].joueurs.length; j++) {
+      var q = ordre[i].joueurs[j];
+      if (q.joue && (!best || q.pts > best.pts)) { best = q; }
+    }
+    if (best) { lignes.push('Meilleur ' + (noms[ordre[i].abbr] || ordre[i].abbr) + ' : ' + nomCourt(best.nom) + ' · ' + resume(best)); }
+  }
+  return lignes;
+}
+
+function chargerMatch(idx) {
+  var eq = EQUIPES[idx];
+  getJSON(URL_ESPN + 'teams/' + eq.code + '/schedule', function (data) {
+    var team = data.team || {}, abbr = team.abbreviation, evs = data.events || [], cible = null, i;
+    for (i = 0; i < evs.length; i++) {
+      var e = etat(evs[i]);
+      if (e === 'in') { cible = evs[i]; break; }
+      if (e === 'post' && evs[i].competitions[0].status.type.completed) { cible = evs[i]; }
+    }
+    if (!cible) { matchs[idx] = { nom: eq.nom, vide: true }; afficherMatch(false); return; }
+
+    var noms = {}, nous = null, eux = null, comps = cible.competitions[0].competitors;
+    for (i = 0; i < comps.length; i++) {
+      noms[comps[i].team.abbreviation] = nomEquipe(comps[i].team);
+      if (comps[i].team.abbreviation === abbr) { nous = comps[i]; } else { eux = comps[i]; }
+    }
+    var sn = +score(nous), se = +score(eux), live = etat(cible) === 'in', st = cible.competitions[0].status;
+    var mod = {
+      nom: eq.nom, nousNom: eq.nom, euxNom: nomEquipe(eux.team), sn: sn, se: se,
+      live: live, quand: live ? (st.period ? 'Q' + st.period + ' ' + (st.displayClock || '') : '') : '',
+      gagne: sn > se, date: lireDateUTC(cible.date), logos: [logoEquipe(nous.team), logoEquipe(eux.team)], img: '', credit: '', lignes: []
+    };
+    matchs[idx] = mod; afficherMatch(false);
+
+    getJSON(URL_ESPN + 'summary?event=' + cible.id, function (m) {
+      var im = m.article && m.article.images && m.article.images[0];
+      if (im && im.url) { mod.img = im.url; mod.credit = im.credit || 'ESPN'; }
+      mod.lignes = lignesStats(lireBox(m), noms, abbr);
+      afficherMatch(false);
+    }, function () {});
+  }, function () { alerte('match', 'NBA indisponible'); });
+}
+function chargerNBA() { for (var i = 0; i < EQUIPES.length; i++) { chargerMatch(i); } }
+
+function afficherMatch(avecFondu) {
+  var liste = [], k;
+  for (k = 0; k < EQUIPES.length; k++) { if (matchs[k]) { liste.push(matchs[k]); } }
+  var zone = document.getElementById('match');
+  if (!liste.length) { return; }
+  var mod = liste[courant % liste.length];
+  var dessiner = function () {
+    vider(zone);
+    zone.style.backgroundImage = 'none';
+    if (mod.vide) { zone.appendChild(el('div', 'vide', mod.nom + ' : pas de match trouvé')); zone.style.opacity = 1; return; }
+    if (mod.img) { fond(zone, mod.img); }
+    else {
+      var lg = el('div', 'logos');
+      for (var n = 0; n < mod.logos.length; n++) { if (mod.logos[n]) { var im = el('img'); im.alt = ''; im.onerror = function () { this.style.display = 'none'; }; im.src = mod.logos[n]; lg.appendChild(im); } }
+      zone.appendChild(lg);
+    }
+    zone.appendChild(el('div', 'voile'));
+    var et = el('div', 'etiquette');
+    if (mod.live) { et.appendChild(el('span', 'live', 'LIVE')); }
+    et.appendChild(document.createTextNode(mod.nom + ' · ' + (mod.live ? mod.quand : (mod.gagne ? 'victoire' : 'défaite') + (mod.date ? ' · ' + jourCourt(mod.date) : ''))));
+    zone.appendChild(et);
+    var corps = el('div', 'corps');
+    var sc = el('div', 'score');
+    sc.appendChild(document.createTextNode(mod.nousNom + ' ' + mod.sn));
+    sc.appendChild(el('span', 'tiret', '–'));
+    sc.appendChild(document.createTextNode(mod.se + ' ' + mod.euxNom));
+    corps.appendChild(sc);
+    if (mod.lignes.length) {
+      var s = el('div', 'stats');
+      for (var q = 0; q < mod.lignes.length; q++) { s.appendChild(el('div', null, mod.lignes[q])); }
+      corps.appendChild(s);
+    }
+    if (mod.img) { corps.appendChild(el('div', 'credit', 'Photo : ' + mod.credit)); }
+    zone.appendChild(corps);
+    zone.style.opacity = 1;
+  };
+  if (avecFondu) { zone.style.opacity = 0; setTimeout(dessiner, 450); } else { dessiner(); }
+}
+function matchSuivant() { courant++; afficherMatch(true); }
+
+/* ---------------- Prochain évènement (fichier events.json) ---------------- */
+function chargerAgenda() {
+  getJSON(antiCache(EVENTS_URL), function (d) {
+    var liste = (d && d.evenements) || [], maintenant = new Date(), aVenir = [];
+    for (var i = 0; i < liste.length; i++) {
+      var e = liste[i], quand = lireDateLocale(e.date, e.heure);
+      if (!quand) { continue; }
+      var finJour = new Date(quand.getFullYear(), quand.getMonth(), quand.getDate(), 23, 59);
+      var limite = e.heure ? new Date(quand.getTime() + 60 * 60000) : finJour;
+      if (limite >= maintenant) { aVenir.push({ quand: quand, e: e }); }
+    }
+    aVenir.sort(function (a, b) { return a.quand - b.quand; });
+    var zone = document.getElementById('event');
+    vider(zone);
+    zone.style.backgroundImage = 'none';
+    zone.style.backgroundPosition = 'center';
+    if (!aVenir.length) { zone.appendChild(el('div', 'vide', 'Rien de prévu 🎉')); return; }
+
+    var it = aVenir[0], e0 = it.e, q = it.quand;
+    var demain = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1);
+    if (e0.image) { fond(zone, e0.image); zone.style.backgroundPosition = e0.imagePosition || 'center 25%'; }
+    zone.appendChild(el('div', 'voile'));
+    zone.appendChild(el('div', 'etiquette', e0.categorie || 'À venir'));
+
+    var corps = el('div', 'corps');
+    corps.appendChild(el('div', 'e-heure', e0.heure || 'Journée'));
+    var jour = memeJour(q, maintenant) ? "Aujourd'hui" : (memeJour(q, demain) ? 'Demain' : '');
+    var pleine = JOURS[q.getDay()] + ' ' + q.getDate() + ' ' + MOIS[q.getMonth()];
+    corps.appendChild(el('div', 'e-jour', jour ? jour + ' · ' + pleine : pleine));
+    corps.appendChild(el('div', 'e-titre', e0.titre || '(sans titre)'));
+    if (e0.sousTitre) { corps.appendChild(el('div', 'e-sous', e0.sousTitre)); }
+    if (e0.lieu) {
+      corps.appendChild(el('div', 'e-lieu', '📍 ' + e0.lieu));
+      if (e0.adresse) { corps.appendChild(el('div', 'e-adresse', e0.adresse)); }
+    }
+    if (e0.depart) {
+      var dep = lireDateLocale(e0.date, e0.depart), txt = (e0.departTexte || 'Partir à') + ' ' + e0.depart, cls = 'e-depart';
+      if (dep) {
+        var min = Math.round((dep - maintenant) / 60000);
+        if (min <= 0 && q > maintenant) { txt = 'Pars maintenant !'; cls += ' urgent'; }
+        else if (min > 0 && min <= 90) { txt += ' · dans ' + (min >= 60 ? Math.floor(min / 60) + ' h ' + pad(min % 60) : min + ' min'); if (min <= 15) { cls += ' urgent'; } }
+      }
+      corps.appendChild(el('div', cls, '🚋 ' + txt));
+    }
+    if (aVenir.length > 1) {
+      var s = aVenir[1], sj = memeJour(s.quand, demain) ? 'demain' : jourCourt(s.quand);
+      corps.appendChild(el('div', 'e-ensuite', 'Ensuite : ' + sj + (s.e.heure ? ' ' + s.e.heure : '') + ' · ' + (s.e.titre || '')));
+    }
+    if (e0.credit) { corps.appendChild(el('div', 'credit', 'Photo : ' + e0.credit)); }
+    zone.appendChild(corps);
+  }, function (err) { alerte('event', err === 'format' ? 'events.json mal écrit (virgule ou guillemet ?)' : 'Agenda indisponible'); });
+}
+
+/* ---------------- Lecteur : ma musique ou une radio en direct ---------------- */
+var pistes = [], numPiste = 0, enLecture = false;
+var source = 'musique', numRadio = 0;      // source = 'musique' ou 'radio'
+var audio = new Audio();
+var btnPlay = document.getElementById('play'), txtPiste = document.getElementById('piste');
+var btnRadio = document.getElementById('radio'), panneau = document.getElementById('radios');
+try { if (localStorage.getItem('source') === 'radio') { source = 'radio'; numRadio = parseInt(localStorage.getItem('radio'), 10) || 0; } } catch (e3) {}
+if (numRadio >= RADIOS.length) { numRadio = 0; }
+function majPlay() {
+  btnPlay.innerHTML = enLecture ? '&#10074;&#10074;' : '&#9654;';
+  btnPlay.className = (source === 'radio' || pistes.length) ? 'btn' : 'btn off';
+  btnRadio.className = source === 'radio' ? 'btn actif' : 'btn';
+  if (source === 'radio') { txtPiste.textContent = RADIOS[numRadio].nom + ' · en direct'; return; }
+  var p = pistes[numPiste];
+  txtPiste.textContent = p ? (p.titre || '') + (p.credit ? ' — ' + p.credit : '') : '';
+}
+function chargerPiste() {
+  var p = pistes[numPiste];
+  if (p) { audio.src = p.fichier; }
+}
+function lancer() {
+  if (source === 'radio') { audio.src = RADIOS[numRadio].url; }   // toujours repartir du direct
+  else if (!audio.src || audio.src.indexOf('musique/') < 0) { chargerPiste(); }
+  var pr = audio.play();
+  if (pr && pr.catch) { pr.catch(function () {}); }
+  enLecture = true;
+  majPlay();
+}
+function arreter() {
+  audio.pause();
+  if (source === 'radio') { audio.removeAttribute('src'); audio.load(); }   // coupe le flux
+  enLecture = false;
+  majPlay();
+}
+audio.onended = function () { if (source === 'musique') { suivantePiste(); } };
+audio.onerror = function () {
+  if (!enLecture) { return; }
+  if (source === 'musique') { setTimeout(suivantePiste, 1500); }
+  else { txtPiste.textContent = RADIOS[numRadio].nom + ' · indisponible'; enLecture = false; btnPlay.innerHTML = '&#9654;'; }
+};
+function chargerMusique() {
+  getJSON(antiCache(MUSIQUE_URL), function (d) {
+    pistes = (d && d.pistes) || [];
+    if (source === 'musique') { chargerPiste(); }
+    majPlay();
+  }, function () { majPlay(); });
+}
+function suivantePiste() {
+  if (!pistes.length) { return; }
+  numPiste = (numPiste + 1) % pistes.length;
+  chargerPiste();
+  if (enLecture) { var pr = audio.play(); if (pr && pr.catch) { pr.catch(function () {}); } }
+  majPlay();
+}
+function memoriser() {
+  try { localStorage.setItem('source', source); localStorage.setItem('radio', String(numRadio)); } catch (e4) {}
+}
+function choisir(src, n) {
+  audio.pause();
+  source = src;
+  if (src === 'radio') { numRadio = n; } else { audio.removeAttribute('src'); }
+  memoriser();
+  panneau.className = 'radios';
+  dessinerPanneau();
+  lancer();
+}
+function dessinerPanneau() {
+  vider(panneau);
+  var b0 = el('button', source === 'musique' ? 'actif' : '', '♫ Ma musique');
+  b0.type = 'button';
+  b0.onclick = function () { choisir('musique', 0); };
+  panneau.appendChild(b0);
+  for (var i = 0; i < RADIOS.length; i++) {
+    var b = el('button', (source === 'radio' && i === numRadio) ? 'actif' : '', RADIOS[i].nom);
+    b.type = 'button';
+    b.onclick = (function (k) { return function () { choisir('radio', k); }; })(i);
+    panneau.appendChild(b);
+  }
+}
+btnRadio.onclick = function () {
+  dessinerPanneau();
+  panneau.className = panneau.className === 'radios ouvert' ? 'radios' : 'radios ouvert';
+};
+btnPlay.onclick = function () {
+  if (source === 'musique' && !pistes.length) { return; }
+  if (enLecture) { arreter(); } else { lancer(); }
+};
+majPlay();
+/* ---------------- Thèmes de couleur (appuyer plusieurs fois) ---------------- */
+var numTheme = 0;
+try { numTheme = parseInt(localStorage.getItem('theme'), 10) || 0; } catch (e1) {}
+function appliquerTheme() {
+  document.documentElement.className = numTheme ? 'th' + numTheme : '';
+  try { localStorage.setItem('theme', String(numTheme)); } catch (e2) {}
+}
+document.getElementById('theme').onclick = function () { numTheme = (numTheme + 1) % NB_THEMES; appliquerTheme(); };
+appliquerTheme();
+
+/* ---------------- Bouton : m'envoyer une notification (ntfy) ---------------- */
+var btnNotif = document.getElementById('notif');
+btnNotif.onclick = function () {
+  var x = new XMLHttpRequest();
+  btnNotif.innerHTML = '…';
+  x.open('POST', NTFY_URL, true);
+  x.onload = function () { btnNotif.innerHTML = x.status < 300 ? '&#10003;' : '!'; };
+  x.onerror = function () { btnNotif.innerHTML = '!'; };
+  x.send('Message depuis l’écran iPad');
+  setTimeout(function () { btnNotif.innerHTML = '&#128276;'; }, 2500);
+};
+
+/* ---------------- Démarrage et rafraîchissements ---------------- */
+function rechargerChaqueNuit() {
+  var d = new Date(), cible = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 4, 0, 0);
+  if (cible <= d) { cible = new Date(cible.getTime() + 24 * 3600000); }
+  setTimeout(function () { window.location.reload(); }, cible - d);
+}
+
+document.getElementById('match').onclick = matchSuivant;
+document.addEventListener('touchstart', reveiller, false);
+document.addEventListener('click', reveiller, false);
+horloge();
+chargerNBA();
+chargerAgenda();
+chargerMusique();
+setInterval(horloge, 10000);
+setInterval(chargerNBA, RAFRAICHIR.nba * 60000);
+setInterval(chargerAgenda, RAFRAICHIR.agenda * 60000);
+setInterval(matchSuivant, CHANGE_MATCH_SECONDES * 1000);
+rechargerChaqueNuit();
+</script>
+</body>
+</html>

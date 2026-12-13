@@ -10,576 +10,945 @@
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <title>Mon écran</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
+/* Maison — tableau de bord chaleureux (ES5 / iOS 12, iPad mini 2) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: #140b06;
+  background-image: radial-gradient(circle at 18% 12%, rgba(160,72,24,0.35) 0%, rgba(20,11,6,0) 45%), radial-gradient(circle at 85% 90%, rgba(130,52,14,0.32) 0%, rgba(20,11,6,0) 50%);
+  color: #f4e7da; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  overflow: hidden; transition: opacity 3s;
+}
+body.nuit { opacity: 0.32; }
+button { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; background: none; border: 0; }
+.app { display: -webkit-flex; display: flex; height: 100%;
+  padding: 14px 16px 10px 10px; padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 
-  /* Thèmes : fonds très différents (--fond = couleur, dégradé ou motif) */
-  html { --fond: #0b0d11; --fg: #eef0f4; --mute: #7f8897; --acc: #e0a040; --line: rgba(255,255,255,0.14); --taille: auto; }
-  /* 1 Crème */
-  html.th1 { --fond: #f4ecd8; --fg: #2b2418; --mute: #8a7d63; --acc: #b4571f; --line: rgba(60,40,10,0.22); }
-  /* 2 Aurore : dégradé vert-violet */
-  html.th2 { --fond: linear-gradient(160deg, #0b3b3a 0%, #1d2a6b 55%, #4b1f6f 100%); --mute: #a9c3d6; --acc: #7ff0c4; }
-  /* 3 Coucher de soleil */
-  html.th3 { --fond: linear-gradient(180deg, #2a1a4a 0%, #8a2f5b 45%, #f0814a 100%); --mute: #f2c9b5; --acc: #ffd27a; }
-  /* 4 Papier quadrillé */
-  html.th4 { --fond: linear-gradient(rgba(60,90,140,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(60,90,140,0.18) 1px, transparent 1px), #fbf8ef; --taille: 26px 26px; --fg: #1f2a44; --mute: #6c7790; --acc: #c2410c; --line: rgba(31,42,68,0.25); }
-  /* 5 Océan */
-  html.th5 { --fond: linear-gradient(180deg, #8fd3f4 0%, #3a8dde 55%, #12356b 100%); --fg: #ffffff; --mute: #d9ecff; --acc: #fff3a8; }
-  /* 6 Menthe claire */
-  html.th6 { --fond: linear-gradient(135deg, #e6f7ee 0%, #cfeede 100%); --fg: #123524; --mute: #4f7d68; --acc: #0f8a5f; --line: rgba(18,53,36,0.22); }
-  /* 7 Rose poudré */
-  html.th7 { --fond: linear-gradient(135deg, #fde7ef 0%, #f6cfe0 100%); --fg: #4a1d33; --mute: #9a5f7a; --acc: #c0265f; --line: rgba(74,29,51,0.22); }
-  /* 8 Noir profond avec halo */
-  html.th8 { --fond: radial-gradient(circle at 20% 15%, #243056 0%, #0a0c14 60%); --mute: #8a93b8; --acc: #8fa8ff; }
+/* Barre latérale */
+.nav { width: 58px; -webkit-flex: none; flex: none; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; padding-top: 4px; }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #ff9a3c, #d9531a); color: #1d0f06; font-weight: 800; font-size: 20px; line-height: 34px; text-align: center; margin-bottom: 26px; }
+.nav button { position: relative; width: 46px; height: 46px; border-radius: 50%; margin-bottom: 12px; color: #a98f7b; }
+.nav button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+.nav button.actif { background: linear-gradient(135deg, #ff9440, #e2581c); color: #fff; box-shadow: 0 6px 18px rgba(240,110,40,0.45); }
+.nav .badge { position: absolute; right: -6px; top: -2px; background: #f07a2a; color: #1d0f06; font-size: 9px; font-weight: 700; border-radius: 8px; padding: 1px 4px; }
+.nav .espace { -webkit-flex: 1; flex: 1; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255,160,90,0.5); background-size: cover; }
 
-  body {
-    background: var(--fond);
-    background-size: var(--taille);
-    background-attachment: fixed;
-    color: var(--fg);
-    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-text-size-adjust: 100%;
-    overflow: hidden;
-    transition: opacity 3s;
-  }
-  body.nuit { opacity: 0.35; }
+/* Zone principale */
+.main { -webkit-flex: 1; flex: 1; min-width: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.vue { -webkit-flex: 1; flex: 1; min-height: 0; }
+.cache { display: none !important; }
+.grille { display: grid; grid-template-columns: 1.3fr 1.05fr 0.85fr; grid-template-rows: 1.12fr 1fr; grid-gap: 14px; height: 100%; }
+.tuile { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 22px;
+  background: linear-gradient(160deg, rgba(58,34,20,0.92) 0%, rgba(33,19,11,0.94) 100%);
+  border: 1px solid rgba(255,168,100,0.13); box-shadow: inset 0 1px 0 rgba(255,200,150,0.06), 0 10px 26px rgba(0,0,0,0.35); }
+.t-tete { position: absolute; left: 16px; right: 14px; top: 13px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; z-index: 3; font-size: 15px; font-weight: 500; }
+.t-tete .ico { color: #ff8a3c; margin-right: 8px; font-size: 16px; }
+.t-tete .droite { margin-left: auto; font-size: 12px; color: #c9ad97; }
+.pastille { display: inline-block; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 4px 10px; font-size: 12px; color: #f2e2d2; }
+.pastille .pt { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #48d07a; margin-right: 6px; vertical-align: 1px; }
+.mute { color: #b79b86; }
+.acc { color: #ff8a3c; }
 
-  .page { display: flex; flex-direction: column; height: 100%; padding: 22px 30px 14px; padding-top: calc(22px + constant(safe-area-inset-top)); padding-top: calc(22px + env(safe-area-inset-top)); padding-bottom: calc(14px + constant(safe-area-inset-bottom)); padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+/* Appart */
+.t-appart iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+.t-appart .bas-g { position: absolute; left: 14px; bottom: 12px; z-index: 3; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+.t-appart .bas-g b { display: block; font-size: 15px; font-weight: 500; }
+.t-appart .bas-g span { font-size: 12px; color: #d9c2ae; }
+.rond { position: absolute; z-index: 3; width: 38px; height: 38px; border-radius: 50%; background: rgba(20,12,8,0.6); border: 1px solid rgba(255,255,255,0.12); color: #f2e2d2; font-size: 16px; line-height: 36px; text-align: center; }
 
-  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
-  #heure { font-size: 64px; font-weight: 200; letter-spacing: -1px; line-height: 1; }
-  #date { font-size: 20px; color: var(--mute); font-weight: 300; }
+/* Météo */
+.t-meteo { background: transparent; border: 0; box-shadow: none; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; overflow: visible; }
+.t-meteo .graph { position: relative; -webkit-flex: 1.35; flex: 1.35; margin-bottom: 12px; }
+.t-meteo .petites { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; }
+.t-meteo .petites .tuile { -webkit-flex: 1; flex: 1; margin-right: 12px; }
+.t-meteo .petites .tuile:last-child { margin-right: 0; }
+.barres { position: absolute; left: 18px; right: 14px; top: 78px; bottom: 30px; display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; }
+.barre { -webkit-flex: 1; flex: 1; position: relative; height: 100%; }
+.barre i { position: absolute; left: 50%; bottom: 0; width: 16px; margin-left: -8px; border-radius: 9px; background: linear-gradient(180deg, #ff9a46, #b8461a); opacity: 0.75; }
+.barre.auj i { opacity: 1; box-shadow: 0 0 14px rgba(255,140,60,0.7); }
+.barre em { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; font-style: normal; font-size: 11px; color: #b79b86; }
+.barre.auj em { color: #ffb37a; }
+.barre .bulle { position: absolute; left: 50%; width: 56px; margin-left: -28px; text-align: center; background: #c9561d; color: #fff; font-size: 12px; font-weight: 600; border-radius: 12px; padding: 3px 0; }
+.barre .ic { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; }
+.grand { position: absolute; left: 16px; bottom: 28px; font-size: 32px; font-weight: 300; letter-spacing: -0.5px; }
+.grand small { font-size: 13px; margin-left: 6px; }
+.sous { position: absolute; left: 16px; right: 10px; bottom: 9px; font-size: 12px; color: #c9ad97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .blocs { display: flex; flex: 1; min-height: 0; }
-  .carte {
-    position: relative; flex: 1; min-width: 0; border-radius: 20px; overflow: hidden;
-    background-color: #1a1f29; background-size: cover; background-position: center;
-    margin-right: 18px; color: #fff;
-    transition: opacity 0.45s;
-  }
-  .carte:last-child { margin-right: 0; }
-  .carte.match { flex: 1.15; }
-  .voile { position: absolute; left: 0; right: 0; bottom: 0; top: 0; background: -webkit-linear-gradient(top, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.88) 100%); background: linear-gradient(to bottom, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.88) 100%); }
-  .corps { position: absolute; left: 22px; right: 22px; bottom: 20px; }
-  .etiquette { position: absolute; left: 22px; top: 18px; font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.6); }
-  .etiquette .live { background: #c62828; color: #fff; padding: 1px 6px; border-radius: 5px; margin-right: 6px; letter-spacing: 1px; }
-  .logos { position: absolute; left: 0; right: 0; top: 18%; text-align: center; }
-  .logos img { width: 86px; height: 86px; margin: 0 16px; opacity: 0.9; }
+/* Radios */
+.liste { position: absolute; left: 8px; right: 8px; top: 48px; bottom: 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.station { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; width: 100%; text-align: left; padding: 7px 10px; border-radius: 14px; margin-bottom: 2px; font-size: 13px; }
+.station .lg { width: 30px; height: 30px; border-radius: 9px; margin-right: 10px; -webkit-flex: none; flex: none; text-align: center; line-height: 30px; font-size: 11px; font-weight: 800; color: #fff; }
+.station .nm { -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.station .et { font-size: 12px; opacity: 0.9; }
+.station.actif { background: linear-gradient(135deg, #ff9440, #de5a1e); color: #fff; box-shadow: 0 6px 16px rgba(230,100,40,0.35); }
+.station.actif .lg { background: rgba(255,255,255,0.22) !important; }
 
-  .score { font-size: 30px; font-weight: 600; line-height: 1.15; }
-  .score .tiret { font-weight: 200; margin: 0 8px; }
-  .stats { margin-top: 8px; font-size: 12px; line-height: 1.55; color: rgba(255,255,255,0.8); }
-  .credit { margin-top: 6px; font-size: 9px; color: rgba(255,255,255,0.45); }
+/* Évènement */
+.t-event { background-size: cover; background-position: center 25%; }
+.voile { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(to bottom, rgba(30,16,8,0.15) 20%, rgba(22,12,6,0.92) 100%); }
+.corps { position: absolute; left: 18px; right: 16px; bottom: 16px; z-index: 2; }
+.e-heure { font-size: 46px; font-weight: 200; line-height: 1; letter-spacing: -1px; }
+.e-jour { font-size: 14px; margin-top: 4px; color: #e7cdb7; }
+.e-titre { font-size: 22px; font-weight: 600; line-height: 1.2; margin-top: 10px; }
+.e-lieu { font-size: 14px; margin-top: 8px; color: #e7cdb7; }
+.e-depart { display: inline-block; margin-top: 10px; padding: 5px 12px; border-radius: 14px; font-size: 13px; font-weight: 600; background: #ff8a3c; color: #1d0f06; }
+.e-depart.urgent { background: #ff5a4a; color: #fff; }
+.e-ensuite { margin-top: 8px; font-size: 12px; color: #b79b86; }
+.vide { position: absolute; left: 18px; right: 18px; top: 46%; text-align: center; color: #c9ad97; font-size: 15px; }
+.credit { margin-top: 6px; font-size: 9px; color: rgba(255,255,255,0.4); }
 
-  /* Évènement */
-  .e-heure { font-size: 60px; font-weight: 200; line-height: 1; letter-spacing: -1px; }
-  .e-jour { font-size: 16px; margin-top: 4px; color: rgba(255,255,255,0.85); text-transform: capitalize; }
-  .e-titre { font-size: 25px; font-weight: 600; line-height: 1.2; margin-top: 14px; }
-  .e-sous { font-size: 14px; color: rgba(255,255,255,0.7); margin-top: 3px; }
-  .e-lieu { font-size: 16px; margin-top: 12px; }
-  .e-adresse { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 1px; }
-  .e-depart { display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 14px; font-size: 14px; font-weight: 600; background: var(--acc); color: #17120a; }
-  .e-depart.urgent { background: #ff5a4a; color: #fff; }
-  .e-ensuite { margin-top: 10px; font-size: 12px; color: var(--mute); }
-  .vide { color: rgba(255,255,255,0.65); font-size: 16px; padding: 22px; }
-  .alerte { font-size: 11px; color: #e0a040; padding: 0 22px; }
+/* Sport */
+.res { position: absolute; left: 16px; right: 14px; top: 46px; }
+.res .ligne { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.res img { width: 34px; height: 34px; margin-right: 8px; }
+.res .sc { font-size: 26px; font-weight: 600; margin: 0 10px; white-space: nowrap; }
+.res .eq { font-size: 13px; color: #e7cdb7; -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res .st { font-size: 12px; color: #c9ad97; margin-top: 6px; line-height: 1.45; }
+.res .etat { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #ffb37a; margin-bottom: 6px; }
+.res .live { background: #d33; color: #fff; border-radius: 5px; padding: 0 5px; margin-right: 6px; }
+.prochain { position: absolute; left: 12px; right: 12px; bottom: 12px; border-radius: 16px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,168,100,0.1); padding: 10px 12px; }
+.prochain .q { font-size: 11px; color: #c9ad97; margin-bottom: 4px; }
+.prochain .m { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 8px; }
+.cotes { display: -webkit-flex; display: flex; }
+.cote { -webkit-flex: 1; flex: 1; margin-right: 6px; border-radius: 11px; border: 1px solid rgba(255,168,100,0.22); padding: 5px 2px; text-align: center; }
+.cote:last-child { margin-right: 0; }
+.cote small { display: block; font-size: 10px; color: #c9ad97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cote b { font-size: 16px; }
+.cote.choisi { background: #ff8a3c; border-color: #ff8a3c; color: #1d0f06; }
+.cote.choisi small { color: #3a1a06; }
+.cote:disabled { opacity: 0.4; }
 
-  /* Barre du bas : lecteur + petits boutons */
-  .bas { display: flex; align-items: center; justify-content: space-between; height: 54px; padding-top: 10px; }
-  .lecteur { display: flex; align-items: center; min-width: 0; }
-  .btn {
-    -webkit-appearance: none; appearance: none; background: transparent; color: var(--fg);
-    border: 1px solid var(--line); border-radius: 50%; width: 40px; height: 40px; font-size: 14px; line-height: 38px; text-align: center; opacity: 0.7; padding: 0;
-  }
-  .btn:active { opacity: 1; }
-  .btn.off { opacity: 0.25; }
-  #piste { margin-left: 12px; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
-  .petits .btn { width: 34px; height: 34px; line-height: 32px; font-size: 13px; margin-left: 10px; border-color: transparent; opacity: 0.5; }
-  #radio { margin-left: 10px; font-size: 17px; }
-  #radio.actif { border-color: var(--acc); opacity: 1; }
-  .radios { position: absolute; left: 30px; right: 30px; bottom: 76px; display: none; -webkit-flex-wrap: wrap; flex-wrap: wrap; padding: 12px; border-radius: 18px; background: rgba(14,17,23,0.94); z-index: 10; }
-  .radios.ouvert { display: -webkit-flex; display: flex; }
-  .radios button { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; padding: 9px 15px; margin: 5px; font-size: 15px; }
-  .radios button.actif { background: var(--acc); color: #17120a; border-color: transparent; font-weight: 600; }
-  .point { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); vertical-align: middle; }
+/* Ambiance */
+.t-amb canvas { position: absolute; left: 10px; top: 44px; width: calc(100% - 20px); height: calc(100% - 96px); border-radius: 14px; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
+.amb-bas { position: absolute; left: 14px; right: 12px; bottom: 10px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.amb-bas .nm { -webkit-flex: 1; flex: 1; font-size: 14px; }
+.amb-bas .nm .ondes { color: #ff8a3c; margin-right: 6px; }
 
-  @media (orientation: portrait) {
-    .blocs { flex-direction: column; }
-    .carte { margin-right: 0; margin-bottom: 14px; flex: 1; }
-    .carte.match { flex: 1; }
-    .carte:last-child { margin-bottom: 0; }
-  }
+/* Pied de page */
+.pied { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; padding: 12px 6px 0 8px; height: 50px; }
+#heure { font-size: 30px; font-weight: 300; color: #cdb5a2; }
+#date { font-size: 18px; font-weight: 300; color: #a98f7b; margin-left: 10px; }
+#citation { margin-left: auto; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14px; color: #c9ad97; text-align: right; max-width: 62%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#citation span { font-style: normal; font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; color: #8f7663; margin-left: 6px; }
 
-  /* iPhone et petits écrans */
-  @media (max-width: 600px) {
-    .page { padding-left: 16px; padding-right: 16px; padding-top: 14px; padding-top: calc(10px + env(safe-area-inset-top)); }
-    header { margin-bottom: 10px; }
-    #heure { font-size: 46px; }
-    #date { font-size: 15px; }
-    .carte { border-radius: 16px; margin-bottom: 10px; }
-    .corps { left: 16px; right: 16px; bottom: 14px; }
-    .etiquette { left: 16px; top: 13px; font-size: 11px; }
-    .logos { top: 14%; } .logos img { width: 60px; height: 60px; margin: 0 10px; }
-    .score { font-size: 23px; }
-    .stats { font-size: 11px; margin-top: 6px; line-height: 1.45; }
-    .e-heure { font-size: 42px; }
-    .e-jour { font-size: 14px; }
-    .e-titre { font-size: 20px; margin-top: 8px; }
-    .e-sous, .e-adresse, .e-ensuite { display: none; }
-    .e-lieu { font-size: 14px; margin-top: 8px; }
-    .e-depart { font-size: 13px; margin-top: 8px; padding: 4px 10px; }
-    .bas { height: 50px; padding-top: 6px; }
-    #piste { max-width: 130px; }
-    .radios { left: 12px; right: 12px; bottom: 64px; padding: 8px; }
-    .radios button { padding: 8px 11px; margin: 4px; font-size: 13px; }
-  }
+/* Vue Paris */
+.paris { position: relative; height: 100%; border-radius: 22px; overflow: hidden; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+  background: linear-gradient(160deg, rgba(58,34,20,0.95), rgba(28,16,9,0.97)); border: 1px solid rgba(255,168,100,0.13); }
+.p-tete { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 16px 20px 6px; }
+.p-tete h1 { font-size: 26px; font-weight: 600; }
+.p-tete .fict { font-size: 12px; color: #b79b86; margin-left: 10px; }
+.solde { margin-left: auto; text-align: right; }
+.solde b { display: block; font-size: 30px; font-weight: 600; color: #ff8a3c; line-height: 1; }
+.solde small { font-size: 11px; color: #b79b86; }
+.onglets { display: -webkit-flex; display: flex; padding: 4px 16px 0; border-bottom: 1px solid rgba(255,168,100,0.12); }
+.onglets button, .puces button { padding: 9px 14px; font-size: 15px; color: #b79b86; border-bottom: 3px solid transparent; }
+.onglets button.actif { color: #fff; border-bottom-color: #ff8a3c; }
+.puces { padding: 10px 14px 0; white-space: nowrap; overflow-x: auto; }
+.puces button { border: 1px solid rgba(255,168,100,0.2); border-radius: 18px; padding: 6px 14px; margin-right: 6px; font-size: 13px; }
+.puces button.actif { background: #f4e7da; color: #241309; border-color: #f4e7da; }
+.pv { -webkit-flex: 1; flex: 1; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.p-liste { -webkit-flex: 1; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 14px 14px; }
+.p-note { font-size: 12px; color: #a98f7b; padding: 6px 4px; }
+.match { border-radius: 16px; background: rgba(0,0,0,0.22); border: 1px solid rgba(255,168,100,0.1); padding: 10px 12px; margin-bottom: 9px; }
+.match .mh { display: -webkit-flex; display: flex; font-size: 12px; color: #b79b86; margin-bottom: 6px; }
+.match .mh .lig { font-weight: 600; color: #e7cdb7; }
+.match .mh .lig i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: #ff8a3c; }
+.match .mh .lig.ucl i { background: #5b8cff; }
+.match .mh .choc { margin-left: 8px; background: #c9561d; color: #fff; border-radius: 6px; padding: 0 6px; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; }
+.match .mh .h { margin-left: auto; }
+.match .eqs { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.match .eqs img { width: 24px; height: 24px; margin-right: 6px; }
+.match .eqs .vs { font-weight: 300; color: #a98f7b; margin: 0 10px; font-size: 13px; }
+.match .cote { padding: 8px 2px; }
+.match .cote b { font-size: 18px; }
+.ticket { border-top: 1px solid rgba(255,168,100,0.2); background: rgba(14,8,4,0.9); padding: 10px 16px 12px; }
+.tk-sel { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 13px; padding: 3px 0; }
+.tk-sel .x { margin-left: 8px; color: #b79b86; font-size: 18px; width: 30px; }
+.tk-sel .c { margin-left: auto; font-weight: 600; }
+.tk-ligne { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 8px; }
+.tk-ligne .mode button, .tk-ligne .mises button { border: 1px solid rgba(255,168,100,0.25); border-radius: 10px; padding: 7px 11px; margin-right: 6px; font-size: 13px; }
+.tk-ligne .mode button.actif, .tk-ligne .mises button.actif { background: #f4e7da; color: #241309; }
+.tk-gain { margin-left: auto; text-align: right; font-size: 12px; color: #b79b86; }
+.tk-gain b { display: block; font-size: 18px; color: #fff; }
+.valider { margin-left: 12px; background: linear-gradient(135deg, #ff9440, #de5a1e); color: #fff; font-weight: 700; border-radius: 12px; padding: 11px 18px; font-size: 15px; }
+.valider:disabled { opacity: 0.4; }
+.tk-err { font-size: 12px; color: #ffb4ab; margin-top: 4px; min-height: 14px; }
+.stats { display: -webkit-flex; display: flex; margin: 4px 0 10px; }
+.stat { -webkit-flex: 1; flex: 1; text-align: center; border-radius: 14px; background: rgba(0,0,0,0.22); padding: 10px 4px; margin-right: 8px; }
+.stat:last-child { margin-right: 0; }
+.stat b { display: block; font-size: 22px; }
+.stat small { font-size: 11px; color: #b79b86; }
+.pari { border-radius: 14px; background: rgba(0,0,0,0.22); padding: 10px 12px; margin-bottom: 8px; border-left: 5px solid #ff8a3c; font-size: 13px; }
+.pari.gagne { border-left-color: #48d07a; }
+.pari.perdu { border-left-color: #ff6b5e; }
+.pari .ph { display: -webkit-flex; display: flex; font-weight: 600; margin-bottom: 4px; }
+.pari .ph span:last-child { margin-left: auto; }
+.pari .leg { display: -webkit-flex; display: flex; color: #d9c2ae; padding: 2px 0; }
+.pari .leg span:last-child { margin-left: auto; padding-left: 8px; white-space: nowrap; }
+.ok { color: #48d07a; } .ko { color: #ff6b5e; }
+.lien { color: #b79b86; text-decoration: underline; font-size: 12px; padding: 10px; }
+#toast { position: fixed; left: 50%; top: 24px; width: 260px; margin-left: -130px; text-align: center; background: #f4e7da; color: #241309; font-weight: 600; border-radius: 14px; padding: 10px; z-index: 50; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+
+/* Portrait et iPhone : une colonne qui défile */
+@media (orientation: portrait), (max-width: 760px) {
+  body { overflow: auto; -webkit-overflow-scrolling: touch; }
+  .app { height: auto; min-height: 100%; -webkit-flex-direction: column; flex-direction: column; padding-left: 12px; padding-right: 12px; }
+  .nav { width: auto; -webkit-flex-direction: row; flex-direction: row; padding: 0 0 10px; }
+  .logo { margin: 0 14px 0 0; }
+  .nav button { margin: 0 6px 0 0; width: 42px; height: 42px; }
+  .nav .espace { display: none; }
+  .avatar { margin-left: auto; }
+  .grille { display: block; height: auto; }
+  .grille > .tuile, .t-meteo { height: 300px; margin-bottom: 12px; }
+  .t-appart { height: 340px !important; }
+  .t-meteo { height: 360px; }
+  .paris { height: calc(100vh - 140px); min-height: 520px; }
+  .pied { -webkit-flex-wrap: wrap; flex-wrap: wrap; height: auto; padding-bottom: 14px; }
+  #citation { margin-left: 0; max-width: 100%; white-space: normal; text-align: left; margin-top: 6px; }
+}
+@media (max-width: 480px) {
+  .grille > .tuile { height: 270px; }
+  .e-heure { font-size: 38px; }
+  .p-tete h1 { font-size: 22px; }
+  .tk-ligne { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+  .tk-gain { margin-top: 8px; }
+}
 </style>
 </head>
 <body>
-<div class="page">
-  <header>
-    <div id="heure">--:--</div>
-    <div id="date"></div>
-  </header>
-  <div class="blocs">
-    <section class="carte match" id="match"><div class="vide">Chargement…</div></section>
-    <section class="carte" id="event"><div class="vide">Chargement…</div></section>
-  </div>
-  <div class="bas">
-    <div class="lecteur">
-      <button class="btn off" id="play" type="button">&#9654;</button>
-      <button class="btn" id="radio" type="button">&#128251;</button>
-      <div id="piste"></div>
+<div class="app">
+  <nav class="nav">
+    <div class="logo">S</div>
+    <button id="n-accueil" class="actif" type="button" title="Accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+    <button id="n-paris" type="button" title="Paris"><svg viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span class="badge cache" id="n-badge"></span></button>
+    <button id="n-musique" type="button" title="Musique / radio"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+    <button id="n-appart" type="button" title="Appart en grand"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="n-notif" type="button" title="M'envoyer une notification"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button>
+    <div class="espace"></div>
+    <div class="avatar" style="background-image:url(apple-touch-icon.png)"></div>
+  </nav>
+
+  <div class="main">
+    <!-- ACCUEIL -->
+    <div class="vue" id="v-accueil">
+      <div class="grille">
+        <section class="tuile t-appart" id="t-appart">
+          <iframe src="appart/?embed=1" title="Mon appart" scrolling="no"></iframe>
+          <div class="t-tete"><span class="pastille"><span class="pt"></span>En direct</span></div>
+          <button class="rond" id="appart-grand" type="button" style="right:12px;top:10px">&#x2922;</button>
+          <div class="bas-g"><b>Appartement</b><span id="appart-meteo">Bordeaux</span></div>
+        </section>
+
+        <section class="t-meteo">
+          <div class="tuile graph">
+            <div class="t-tete"><span class="ico">&#9728;</span>Météo · Bordeaux<span class="droite" id="soleil"></span></div>
+            <div class="barres" id="barres"></div>
+          </div>
+          <div class="petites">
+            <div class="tuile">
+              <div class="t-tete"><span class="ico">&#127777;</span>Dehors</div>
+              <div class="grand" id="temp">--°</div>
+              <div class="sous" id="temp-sous"></div>
+            </div>
+            <div class="tuile">
+              <div class="t-tete"><span class="ico" style="color:#5fd38a">&#10047;</span><span id="air-titre">Air</span></div>
+              <div class="grand" id="air">--</div>
+              <div class="sous" id="air-sous"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tuile t-radio">
+          <div class="t-tete"><span class="ico">&#128251;</span>Radios<span class="droite" id="radio-etat"></span></div>
+          <div class="liste" id="stations"></div>
+        </section>
+
+        <section class="tuile t-event" id="event"><div class="vide">Chargement…</div></section>
+
+        <section class="tuile t-sport" id="sport">
+          <div class="t-tete"><span class="ico">&#127936;</span><span id="sport-titre">Sport</span><span class="droite" id="sport-solde"></span></div>
+          <div class="res" id="resultat"><div class="st">Chargement…</div></div>
+          <div class="prochain cache" id="prochain"></div>
+        </section>
+
+        <section class="tuile t-amb">
+          <div class="t-tete"><span class="ico">&#127794;</span>Ambiance</div>
+          <canvas id="amb" width="120" height="90"></canvas>
+          <div class="amb-bas"><div class="nm" id="amb-nom"><span class="ondes">&#9835;</span>Pluie sur la forêt</div><button class="rond" id="amb-play" type="button" style="position:static">&#9654;</button></div>
+        </section>
+      </div>
     </div>
-    <div class="petits">
-      <button class="btn" id="notif" type="button">&#128276;</button><button class="btn" id="theme" type="button"><span class="point"></span></button>
+
+    <!-- PARIS -->
+    <div class="vue cache" id="v-paris">
+      <div class="paris">
+        <div class="p-tete"><h1>Paris</h1><span class="fict">argent fictif · NBA &amp; Ligue des champions</span>
+          <div class="solde"><b id="p-solde">100,00 €</b><small>solde</small></div></div>
+        <div class="onglets"><button id="o-matchs" class="actif" type="button">Matchs</button><button id="o-mes" type="button">Mes paris</button></div>
+        <div id="p-v-matchs" class="pv">
+          <div class="puces" id="puces"></div>
+          <div class="p-liste" id="p-liste"><div class="p-note">Chargement des matchs…</div></div>
+          <div class="ticket cache" id="ticket"></div>
+        </div>
+        <div id="p-v-mes" class="p-liste cache"></div>
+      </div>
     </div>
+
+    <div class="pied"><div id="heure">--:--</div><div id="date"></div><div id="citation"></div></div>
   </div>
 </div>
+<div id="toast"></div>
 
-<div class="radios" id="radios"></div>
 <script>
 /* ============ RÉGLAGES (tu peux modifier cette partie) ============ */
-var EQUIPES = [            // abréviations ESPN : bos, sa, lal, gs, ny, mia...
-  { code: 'bos', nom: 'Celtics' },
-  { code: 'sa',  nom: 'Spurs' }
-];
+var VILLE = { nom: 'Bordeaux', lat: 44.84, lon: -0.58 };
+var EQUIPES = [ { code: 'sa', nom: 'Spurs' }, { code: 'bos', nom: 'Celtics' } ];   // abréviations ESPN
 var JOUEUR_VEDETTE = 'Wembanyama';
-var JOUEUR_EQUIPE = 'SA';                      // équipe de ce joueur (abréviation ESPN)            // toujours affiché si son équipe joue
-var EVENTS_URL = 'events.json';               // fichier des rendez-vous
-var MUSIQUE_URL = 'musique.json';             // liste des morceaux
+var EVENTS_URL = 'events.json';
+var MUSIQUE_URL = 'musique.json';
 var NTFY_URL = 'https://ntfy.sh/ecran-simon-21ff5db4fc00163d';
-var RADIOS = [                                // flux en direct (MP3, compatibles iOS 12)
-  { nom: 'Radio Nova',     url: 'https://novazz.ice.infomaniak.ch/novazz-128.mp3' },
-  { nom: 'Radio Meuh',     url: 'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3' },
-  { nom: 'FIP',            url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
-  { nom: 'TSF Jazz',       url: 'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3' },
-  { nom: 'France Inter',   url: 'https://icecast.radiofrance.fr/franceinter-midfi.mp3' },
-  { nom: 'franceinfo',     url: 'https://icecast.radiofrance.fr/franceinfo-midfi.mp3' },
-  { nom: 'France Culture', url: 'https://icecast.radiofrance.fr/franceculture-midfi.mp3' },
-  { nom: 'France Musique', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
-  { nom: 'ici Gironde',    url: 'https://icecast.radiofrance.fr/fbgironde-midfi.mp3' },
-  { nom: 'RTL',            url: 'https://icecast.rtl.fr/rtl-1-44-128' },
-  { nom: 'Europe 1',       url: 'https://stream.europe1.fr/europe1.mp3' },
-  { nom: 'RMC',            url: 'https://audio.bfmtv.com/rmcradio_128.mp3' }
+var NUIT_DEBUT = 1, NUIT_FIN = 7, EVEIL_MINUTES = 5;
+var SOLDE_DEPART = 100;
+var RADIOS = [
+  { nom: 'Radio Nova',     c: '#7a3cc9', url: 'https://novazz.ice.infomaniak.ch/novazz-128.mp3' },
+  { nom: 'Radio Meuh',     c: '#2e8b57', url: 'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3' },
+  { nom: 'FIP',            c: '#d6336c', url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
+  { nom: 'TSF Jazz',       c: '#b8860b', url: 'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3' },
+  { nom: 'France Inter',   c: '#c0392b', url: 'https://icecast.radiofrance.fr/franceinter-midfi.mp3' },
+  { nom: 'franceinfo',     c: '#e67e22', url: 'https://icecast.radiofrance.fr/franceinfo-midfi.mp3' },
+  { nom: 'France Culture', c: '#6c3483', url: 'https://icecast.radiofrance.fr/franceculture-midfi.mp3' },
+  { nom: 'France Musique', c: '#a93226', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
+  { nom: 'ici Gironde',    c: '#1f6f8b', url: 'https://icecast.radiofrance.fr/fbgironde-midfi.mp3' },
+  { nom: 'RTL',            c: '#cc2222', url: 'https://icecast.rtl.fr/rtl-1-44-128' },
+  { nom: 'Europe 1',       c: '#3355aa', url: 'https://stream.europe1.fr/europe1.mp3' },
+  { nom: 'RMC',            c: '#1d4f91', url: 'https://audio.bfmtv.com/rmcradio_128.mp3' }
 ];
-var NB_THEMES = 9;
-var NUIT_DEBUT = 1, NUIT_FIN = 7;             // écran assombri la nuit
-var EVEIL_MINUTES = 5;                        // un tap éclaircit l'écran pendant ce temps
-var CHANGE_MATCH_SECONDES = 40;               // alternance Spurs / Celtics
-var RAFRAICHIR = { nba: 5, agenda: 2 };       // en minutes
+/* Ligue des champions : clubs dont les matchs sont proposés */
+var TOP = ['Real Madrid', 'Barcelona', 'Bayern Munich', 'Paris Saint-Germain', 'Manchester City', 'Liverpool', 'Arsenal', 'Internazionale'];
+var GROS = TOP.concat(['Atletico Madrid', 'Atlético Madrid', 'Borussia Dortmund', 'Bayer Leverkusen', 'Chelsea', 'Manchester United', 'AC Milan', 'Juventus', 'Napoli', 'Tottenham Hotspur', 'Benfica', 'FC Porto', 'Marseille']);
+/* Citations : philosophie de la nature */
+var CITATIONS = [
+  ['On ne se baigne jamais deux fois dans le même fleuve.', 'Héraclite'],
+  ['La nature aime à se cacher.', 'Héraclite'],
+  ['Rien ne naît de rien.', 'Lucrèce'],
+  ['Rien ne se perd, rien ne se crée, tout se transforme.', 'Lavoisier'],
+  ['La nature ne fait rien en vain.', 'Aristote'],
+  ['Dieu, c\'est-à-dire la Nature.', 'Spinoza'],
+  ['La nature ne fait pas de sauts.', 'Leibniz'],
+  ['On ne commande à la nature qu\'en lui obéissant.', 'Francis Bacon'],
+  ['Le livre de la nature est écrit en langue mathématique.', 'Galilée'],
+  ['Tout est dans tout.', 'Anaxagore'],
+  ['L\'homme n\'est qu\'un roseau, le plus faible de la nature, mais c\'est un roseau pensant.', 'Pascal'],
+  ['Dans l\'état sauvage se trouve la préservation du monde.', 'Thoreau'],
+  ['La nature n\'a ni noyau ni écorce, elle est tout à la fois.', 'Goethe'],
+  ['Vivre en accord avec la nature.', 'Zénon de Kition'],
+  ['Le monde est un changement, la vie une opinion.', 'Marc Aurèle'],
+  ['Tout coule.', 'Héraclite'],
+  ['La nature se plaît à la simplicité.', 'Newton'],
+  ['Il y a de la grandeur dans cette manière de voir la vie.', 'Darwin'],
+  ['Le silence éternel de ces espaces infinis m\'effraie.', 'Pascal'],
+  ['Tout est interaction.', 'Humboldt']
+];
 /* ================================================================== */
 
-var JOURS_COURTS = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
 var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+var JC = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
 var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
-
+var MC = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+function $(id) { return document.getElementById(id); }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function hhmm(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-function jourCourt(d) { return JOURS_COURTS[d.getDay()] + ' ' + pad(d.getDate()) + '/' + pad(d.getMonth() + 1); }
 function memeJour(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
-
-function el(tag, cls, texte) {
-  var e = document.createElement(tag);
-  if (cls) { e.className = cls; }
-  if (texte !== undefined && texte !== null) { e.appendChild(document.createTextNode(texte)); }
-  return e;
-}
+function el(tag, cls, texte) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (texte !== undefined && texte !== null) { e.appendChild(document.createTextNode(texte)); } return e; }
 function vider(e) { while (e.firstChild) { e.removeChild(e.firstChild); } }
-function fond(e, url) { e.style.backgroundImage = 'url("' + url + '")'; }
-
+function eur(n) { var s = (Math.round(n * 100) / 100).toFixed(2).replace('.', ','); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+function f2(n) { return n.toFixed(2).replace('.', ','); }
 function getJSON(url, ok, ko) {
   var x = new XMLHttpRequest();
-  x.open('GET', url, true);
-  x.timeout = 20000;
+  x.open('GET', url, true); x.timeout = 20000;
   x.onreadystatechange = function () {
     if (x.readyState !== 4) { return; }
-    if (x.status >= 200 && x.status < 300) {
-      var data;
-      try { data = JSON.parse(x.responseText); } catch (e) { ko('format'); return; }
-      ok(data);
-    } else { ko('http ' + x.status); }
+    if (x.status >= 200 && x.status < 300) { var d; try { d = JSON.parse(x.responseText); } catch (e) { if (ko) { ko('format'); } return; } ok(d); }
+    else if (ko) { ko('http ' + x.status); }
   };
-  x.ontimeout = function () { ko('délai dépassé'); };
+  x.ontimeout = function () { if (ko) { ko('délai'); } };
   x.send();
 }
 function antiCache(u) { return u + (u.indexOf('?') < 0 ? '?' : '&') + 't=' + new Date().getTime(); }
+function lireISO(s) { var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?Z?/.exec(s || ''); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0))) : null; }
+function lireLocal(s) { var m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : null; }
+function lireDateLocale(jour, heure) { var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(jour || ''); if (!d) { return null; } var h = /^(\d{1,2}):(\d{2})$/.exec(heure || ''); return new Date(+d[1], +d[2] - 1, +d[3], h ? +h[1] : 0, h ? +h[2] : 0); }
+function toast(t) { var e = $('toast'); e.textContent = t; e.style.opacity = 1; clearTimeout(toast.h); toast.h = setTimeout(function () { e.style.opacity = 0; }, 2500); }
+function lsGet(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function jourCourt(d) { return JC[d.getDay()] + '. ' + d.getDate() + ' ' + MC[d.getMonth()]; }
 
-function lireDateUTC(s) {
-  var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/.exec(s || '');
-  if (!m) { return null; }
-  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] || 0)));
-}
-function lireDateLocale(jour, heure) {
-  var d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(jour || '');
-  if (!d) { return null; }
-  var h = /^(\d{1,2}):(\d{2})$/.exec(heure || '');
-  return new Date(+d[1], +d[2] - 1, +d[3], h ? +h[1] : 0, h ? +h[2] : 0);
-}
-function alerte(id, msg) {
-  var zone = document.getElementById(id);
-  var a = zone.querySelector('.alerte');
-  if (!a) { a = el('div', 'alerte'); zone.appendChild(a); }
-  a.textContent = '⚠ ' + msg;
-}
-
-/* ---------------- Horloge ---------------- */
+/* ---------------- Horloge, nuit, citation ---------------- */
 var eveilJusqua = 0;
 function reveiller() { eveilJusqua = new Date().getTime() + EVEIL_MINUTES * 60000; horloge(); }
 function horloge() {
   var d = new Date();
-  document.getElementById('heure').textContent = hhmm(d);
-  document.getElementById('date').textContent = JOURS[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
-  var h = d.getHours();
-  var nuit = NUIT_DEBUT > NUIT_FIN ? (h >= NUIT_DEBUT || h < NUIT_FIN) : (h >= NUIT_DEBUT && h < NUIT_FIN);
+  $('heure').textContent = hhmm(d);
+  $('date').textContent = '· ' + jourCourt(d);
+  var h = d.getHours(), nuit = NUIT_DEBUT > NUIT_FIN ? (h >= NUIT_DEBUT || h < NUIT_FIN) : (h >= NUIT_DEBUT && h < NUIT_FIN);
   document.body.className = (nuit && new Date().getTime() > eveilJusqua) ? 'nuit' : '';
 }
-
-/* ---------------- Match NBA : une photo + stats (données ESPN) ---------------- */
-var URL_ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/';
-var matchs = [];        // un par équipe suivie
-var courant = 0;
-
-function score(c) {
-  var s = c && c.score;
-  if (s === undefined || s === null) { return ''; }
-  if (typeof s === 'object') { return s.displayValue || String(s.value); }
-  return String(s);
+var numCit = Math.floor(new Date().getTime() / 3600000) % CITATIONS.length;
+function citation() {
+  var c = CITATIONS[numCit % CITATIONS.length], z = $('citation');
+  vider(z); z.appendChild(document.createTextNode('« ' + c[0] + ' »')); z.appendChild(el('span', null, '— ' + c[1]));
 }
-function etat(ev) {
-  var t = ev.competitions[0].status.type;
-  if (t.state) { return t.state; }
-  return t.completed ? 'post' : 'pre';
-}
-function nomEquipe(t) { return (t && (t.shortDisplayName || t.nickname || t.abbreviation)) || ''; }
-function logoEquipe(t) { return (t && (t.logo || (t.logos && t.logos[0] && t.logos[0].href))) || ''; }
-function nomCourt(n) { var i = (n || '').indexOf(' '); return i < 0 ? n : n.substring(i + 1); }
+$('citation').onclick = function () { numCit++; citation(); };
 
-/* Lit les joueurs du boxscore ESPN */
-function lireBox(m) {
-  var res = [], ps = (m.boxscore && m.boxscore.players) || [];
-  for (var i = 0; i < ps.length; i++) {
-    var st = ps[i].statistics && ps[i].statistics[0];
-    if (!st) { continue; }
-    var L = st.labels || [], ix = { pts: L.indexOf('PTS'), reb: L.indexOf('REB'), ast: L.indexOf('AST'), blk: L.indexOf('BLK') };
-    var joueurs = [], ath = st.athletes || [];
-    for (var j = 0; j < ath.length; j++) {
-      var s = ath[j].stats || [], nom = (ath[j].athlete && ath[j].athlete.displayName) || '';
-      joueurs.push({ nom: nom, joue: s.length > 0 && !ath[j].didNotPlay,
-        pts: +s[ix.pts] || 0, reb: +s[ix.reb] || 0, ast: +s[ix.ast] || 0, blk: +s[ix.blk] || 0 });
+/* ---------------- Navigation ---------------- */
+function montrer(vue) {
+  $('v-accueil').className = vue === 'accueil' ? 'vue' : 'vue cache';
+  $('v-paris').className = vue === 'paris' ? 'vue' : 'vue cache';
+  $('n-accueil').className = vue === 'accueil' ? 'actif' : '';
+  $('n-paris').className = vue === 'paris' ? 'actif' : '';
+  if (vue === 'paris') { afficherParis(); }
+}
+$('n-accueil').onclick = function () { montrer('accueil'); };
+$('n-paris').onclick = function () { montrer('paris'); };
+function ouvrirAppart() { window.location.href = 'appart/?retour=1'; }
+$('n-appart').onclick = ouvrirAppart;
+$('appart-grand').onclick = ouvrirAppart;
+$('n-notif').onclick = function () {
+  var x = new XMLHttpRequest(); x.open('POST', NTFY_URL, true);
+  x.onload = function () { toast(x.status < 300 ? 'Notification envoyée' : 'Échec de l\'envoi'); };
+  x.onerror = function () { toast('Échec de l\'envoi'); };
+  x.send('Message depuis l’écran iPad');
+};
+
+/* ---------------- Météo (Open-Meteo) ---------------- */
+var METEO_CODES = { 0: ['Ciel clair', '☀'], 1: ['Plutôt clair', '🌤'], 2: ['Éclaircies', '⛅'], 3: ['Couvert', '☁'], 45: ['Brouillard', '🌫'], 48: ['Brouillard', '🌫'],
+  51: ['Bruine', '🌦'], 53: ['Bruine', '🌦'], 55: ['Bruine', '🌦'], 61: ['Pluie', '🌧'], 63: ['Pluie', '🌧'], 65: ['Forte pluie', '🌧'], 66: ['Pluie verglaçante', '🌧'], 67: ['Pluie verglaçante', '🌧'],
+  71: ['Neige', '🌨'], 73: ['Neige', '🌨'], 75: ['Neige', '🌨'], 77: ['Neige', '🌨'], 80: ['Averses', '🌦'], 81: ['Averses', '🌦'], 82: ['Fortes averses', '⛈'], 85: ['Neige', '🌨'], 86: ['Neige', '🌨'], 95: ['Orage', '⛈'], 96: ['Orage', '⛈'], 99: ['Orage', '⛈'] };
+function codeMeteo(c) { return METEO_CODES[c] || ['', '']; }
+var meteoActuelle = { pluie: false, nuit: false, code: 0 };
+function chargerMeteo() {
+  getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + VILLE.lat + '&longitude=' + VILLE.lon +
+    '&current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Europe%2FParis&forecast_days=7',
+  function (m) {
+    var c = m.current || {}, d = m.daily || {}, cm = codeMeteo(c.weather_code);
+    meteoActuelle = { pluie: (c.weather_code >= 51 && c.weather_code <= 67) || (c.weather_code >= 80 && c.weather_code <= 99), nuit: c.is_day === 0, code: c.weather_code };
+    $('temp').innerHTML = Math.round(c.temperature_2m) + '°<small>' + cm[1] + '</small>';
+    $('temp-sous').textContent = cm[0] + ' · ressenti ' + Math.round(c.apparent_temperature) + '°';
+    $('appart-meteo').textContent = VILLE.nom + ' · ' + Math.round(c.temperature_2m) + '°C ' + cm[1];
+    if (d.sunrise && d.sunrise[0]) { $('soleil').textContent = '☀ ' + d.sunrise[0].substr(11, 5) + '  ·  🌙 ' + d.sunset[0].substr(11, 5); }
+    humid = { h: c.relative_humidity_2m, v: c.wind_speed_10m };
+    if (!airOk) { afficherHumidite(); }
+    var zone = $('barres'); vider(zone);
+    var mx = d.temperature_2m_max || [], mn = d.temperature_2m_min || [], haut = -99, bas = 99, i;
+    for (i = 0; i < mx.length; i++) { if (mx[i] > haut) { haut = mx[i]; } if (mn[i] < bas) { bas = mn[i]; } }
+    var plage = Math.max(1, haut - Math.min(bas, haut - 6));
+    for (i = 0; i < mx.length; i++) {
+      var b = el('div', 'barre' + (i === 0 ? ' auj' : '')), pc = 25 + 60 * (mx[i] - Math.min(bas, haut - 6)) / plage;
+      var bar = el('i'); bar.style.height = pc + '%'; b.appendChild(bar);
+      var jd = lireLocal(d.time[i]);
+      b.appendChild(el('em', null, i === 0 ? 'Auj.' : JC[jd.getDay()]));
+      var ic = el('div', 'ic', codeMeteo(d.weather_code[i])[1]); ic.style.bottom = (pc + 2) + '%'; b.appendChild(ic);
+      if (i === 0) { var bl = el('div', 'bulle', Math.round(mx[i]) + '° / ' + Math.round(mn[i]) + '°'); bl.style.bottom = (pc + 13) + '%'; b.appendChild(bl); }
+      else { var t = el('div', 'ic', Math.round(mx[i]) + '°'); t.style.bottom = (pc + 13) + '%'; t.style.fontSize = '11px'; t.style.color = '#c9ad97'; b.appendChild(t); }
+      zone.appendChild(b);
     }
-    res.push({ abbr: ps[i].team && ps[i].team.abbreviation, joueurs: joueurs });
+  }, function () { $('temp-sous').textContent = 'Météo indisponible'; });
+}
+var airOk = false, humid = null;
+function afficherHumidite() {
+  if (!humid) { return; }
+  $('air-titre').textContent = 'Humidité';
+  $('air').innerHTML = Math.round(humid.h) + '<small>%</small>';
+  $('air-sous').textContent = 'Vent ' + Math.round(humid.v) + ' km/h';
+}
+function chargerAir() {
+  getJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + VILLE.lat + '&longitude=' + VILLE.lon + '&current=european_aqi',
+  function (a) {
+    var v = a.current && a.current.european_aqi;
+    if (v === undefined || v === null) { afficherHumidite(); return; }
+    airOk = true;
+    var q = v <= 20 ? ['Très bonne', '#48d07a'] : v <= 40 ? ['Bonne', '#8fd34a'] : v <= 60 ? ['Moyenne', '#e0c040'] : v <= 80 ? ['Médiocre', '#ff8a3c'] : ['Mauvaise', '#ff5a4a'];
+    $('air-titre').textContent = 'Air';
+    $('air').innerHTML = Math.round(v) + ' <small style="color:' + q[1] + '">●</small>';
+    $('air-sous').textContent = 'Qualité ' + q[0].toLowerCase();
+  }, function () { airOk = false; afficherHumidite(); });
+}
+
+/* ---------------- Radios et musique ---------------- */
+var pistes = [], numPiste = 0, enLecture = false, source = lsGet('source', 'radio'), numRadio = lsGet('radio', 0);
+if (numRadio >= RADIOS.length) { numRadio = 0; }
+var audio = new Audio();
+function lancer() {
+  if (source === 'radio') { audio.src = RADIOS[numRadio].url; }
+  else if (pistes[numPiste]) { audio.src = pistes[numPiste].fichier; }
+  else { return; }
+  var pr = audio.play(); if (pr && pr.catch) { pr.catch(function () {}); }
+  enLecture = true; dessinerStations();
+}
+function arreter() { audio.pause(); if (source === 'radio') { audio.removeAttribute('src'); audio.load(); } enLecture = false; dessinerStations(); }
+audio.onended = function () { if (source === 'musique' && pistes.length) { numPiste = (numPiste + 1) % pistes.length; lancer(); } };
+audio.onerror = function () { if (enLecture && source === 'radio') { enLecture = false; dessinerStations(); toast(RADIOS[numRadio].nom + ' indisponible'); } };
+function choisirSource(src, n) {
+  var meme = src === source && (src === 'musique' || n === numRadio);
+  if (meme && enLecture) { arreter(); return; }
+  audio.pause(); source = src; if (src === 'radio') { numRadio = n; }
+  lsSet('source', source); lsSet('radio', numRadio);
+  lancer();
+}
+function initiales(n) { var p = n.split(' '); return (p.length > 1 ? p[0].charAt(0) + p[1].charAt(0) : n.substr(0, 2)).toUpperCase(); }
+function ligneStation(nom, couleur, actif, fn, lettres) {
+  var b = el('button', 'station' + (actif ? ' actif' : '')); b.type = 'button';
+  var lg = el('span', 'lg', lettres); lg.style.background = couleur; b.appendChild(lg);
+  b.appendChild(el('span', 'nm', nom));
+  if (actif) { b.appendChild(el('span', 'et', enLecture ? '❚❚' : '▶')); }
+  b.onclick = fn; return b;
+}
+function dessinerStations() {
+  var z = $('stations'), top = z.scrollTop; vider(z);
+  if (pistes.length) { z.appendChild(ligneStation('Ma musique', '#5a3a26', source === 'musique', function () { choisirSource('musique', 0); }, '♫')); }
+  for (var i = 0; i < RADIOS.length; i++) {
+    z.appendChild(ligneStation(RADIOS[i].nom, RADIOS[i].c, source === 'radio' && i === numRadio, (function (k) { return function () { choisirSource('radio', k); }; })(i), initiales(RADIOS[i].nom)));
   }
-  return res;
+  z.scrollTop = top;
+  $('radio-etat').textContent = enLecture ? '● en lecture' : '';
+  $('n-musique').className = enLecture ? 'actif' : '';
 }
-function resume(j) {
-  var t = [j.pts + ' pts'];
-  if (j.reb) { t.push(j.reb + ' reb'); }
-  if (j.ast) { t.push(j.ast + ' pds'); }
-  return t.join(' · ');
-}
-function lignesStats(box, noms, abbrNous) {
-  var lignes = [], i, j, trouve = false, equipeJoue = false;
-  for (i = 0; i < box.length; i++) {
-    for (j = 0; j < box[i].joueurs.length; j++) {
-      var p = box[i].joueurs[j];
-      if (p.nom.indexOf(JOUEUR_VEDETTE) >= 0) {
-        trouve = true;
-        lignes.push(p.joue ? nomCourt(p.nom) + ' : ' + resume(p) + (p.blk ? ' · ' + p.blk + ' ctr' : '') : nomCourt(p.nom) + " : n'a pas joué");
-      }
-    }
-  }
-  for (i = 0; i < box.length; i++) { if (box[i].abbr === JOUEUR_EQUIPE) { equipeJoue = true; } }
-  if (!trouve && equipeJoue) { lignes.push(JOUEUR_VEDETTE + " : absent du match"); }
-  var ordre = box.slice().sort(function (a, b) { return (a.abbr === abbrNous ? 0 : 1) - (b.abbr === abbrNous ? 0 : 1); });
-  for (i = 0; i < ordre.length; i++) {
-    var best = null;
-    for (j = 0; j < ordre[i].joueurs.length; j++) {
-      var q = ordre[i].joueurs[j];
-      if (q.joue && (!best || q.pts > best.pts)) { best = q; }
-    }
-    if (best) { lignes.push('Meilleur ' + (noms[ordre[i].abbr] || ordre[i].abbr) + ' : ' + nomCourt(best.nom) + ' · ' + resume(best)); }
-  }
-  return lignes;
+$('n-musique').onclick = function () { if (enLecture) { arreter(); } else { lancer(); } };
+function chargerMusique() {
+  getJSON(antiCache(MUSIQUE_URL), function (d) { pistes = (d && d.pistes) || []; if (source === 'musique' && !pistes.length) { source = 'radio'; } dessinerStations(); }, function () { dessinerStations(); });
 }
 
-function chargerMatch(idx) {
-  var eq = EQUIPES[idx];
-  getJSON(URL_ESPN + 'teams/' + eq.code + '/schedule', function (data) {
-    var team = data.team || {}, abbr = team.abbreviation, evs = data.events || [], cible = null, i;
-    for (i = 0; i < evs.length; i++) {
-      var e = etat(evs[i]);
-      if (e === 'in') { cible = evs[i]; break; }
-      if (e === 'post' && evs[i].competitions[0].status.type.completed) { cible = evs[i]; }
-    }
-    if (!cible) { matchs[idx] = { nom: eq.nom, vide: true }; afficherMatch(false); return; }
-
-    var noms = {}, nous = null, eux = null, comps = cible.competitions[0].competitors;
-    for (i = 0; i < comps.length; i++) {
-      noms[comps[i].team.abbreviation] = nomEquipe(comps[i].team);
-      if (comps[i].team.abbreviation === abbr) { nous = comps[i]; } else { eux = comps[i]; }
-    }
-    var sn = +score(nous), se = +score(eux), live = etat(cible) === 'in', st = cible.competitions[0].status;
-    var mod = {
-      nom: eq.nom, nousNom: eq.nom, euxNom: nomEquipe(eux.team), sn: sn, se: se,
-      live: live, quand: live ? (st.period ? 'Q' + st.period + ' ' + (st.displayClock || '') : '') : '',
-      gagne: sn > se, date: lireDateUTC(cible.date), logos: [logoEquipe(nous.team), logoEquipe(eux.team)], img: '', credit: '', lignes: []
-    };
-    matchs[idx] = mod; afficherMatch(false);
-
-    getJSON(URL_ESPN + 'summary?event=' + cible.id, function (m) {
-      var im = m.article && m.article.images && m.article.images[0];
-      if (im && im.url) { mod.img = im.url; mod.credit = im.credit || 'ESPN'; }
-      mod.lignes = lignesStats(lireBox(m), noms, abbr);
-      afficherMatch(false);
-    }, function () {});
-  }, function () { alerte('match', 'NBA indisponible'); });
-}
-function chargerNBA() { for (var i = 0; i < EQUIPES.length; i++) { chargerMatch(i); } }
-
-function afficherMatch(avecFondu) {
-  var liste = [], k;
-  for (k = 0; k < EQUIPES.length; k++) { if (matchs[k]) { liste.push(matchs[k]); } }
-  var zone = document.getElementById('match');
-  if (!liste.length) { return; }
-  var mod = liste[courant % liste.length];
-  var dessiner = function () {
-    vider(zone);
-    zone.style.backgroundImage = 'none';
-    if (mod.vide) { zone.appendChild(el('div', 'vide', mod.nom + ' : pas de match trouvé')); zone.style.opacity = 1; return; }
-    if (mod.img) { fond(zone, mod.img); }
-    else {
-      var lg = el('div', 'logos');
-      for (var n = 0; n < mod.logos.length; n++) { if (mod.logos[n]) { var im = el('img'); im.alt = ''; im.onerror = function () { this.style.display = 'none'; }; im.src = mod.logos[n]; lg.appendChild(im); } }
-      zone.appendChild(lg);
-    }
-    zone.appendChild(el('div', 'voile'));
-    var et = el('div', 'etiquette');
-    if (mod.live) { et.appendChild(el('span', 'live', 'LIVE')); }
-    et.appendChild(document.createTextNode(mod.nom + ' · ' + (mod.live ? mod.quand : (mod.gagne ? 'victoire' : 'défaite') + (mod.date ? ' · ' + jourCourt(mod.date) : ''))));
-    zone.appendChild(et);
-    var corps = el('div', 'corps');
-    var sc = el('div', 'score');
-    sc.appendChild(document.createTextNode(mod.nousNom + ' ' + mod.sn));
-    sc.appendChild(el('span', 'tiret', '–'));
-    sc.appendChild(document.createTextNode(mod.se + ' ' + mod.euxNom));
-    corps.appendChild(sc);
-    if (mod.lignes.length) {
-      var s = el('div', 'stats');
-      for (var q = 0; q < mod.lignes.length; q++) { s.appendChild(el('div', null, mod.lignes[q])); }
-      corps.appendChild(s);
-    }
-    if (mod.img) { corps.appendChild(el('div', 'credit', 'Photo : ' + mod.credit)); }
-    zone.appendChild(corps);
-    zone.style.opacity = 1;
-  };
-  if (avecFondu) { zone.style.opacity = 0; setTimeout(dessiner, 450); } else { dessiner(); }
-}
-function matchSuivant() { courant++; afficherMatch(true); }
-
-/* ---------------- Prochain évènement (fichier events.json) ---------------- */
+/* ---------------- Prochain évènement (events.json) ---------------- */
 function chargerAgenda() {
   getJSON(antiCache(EVENTS_URL), function (d) {
-    var liste = (d && d.evenements) || [], maintenant = new Date(), aVenir = [];
-    for (var i = 0; i < liste.length; i++) {
+    var liste = (d && d.evenements) || [], maintenant = new Date(), aVenir = [], i;
+    for (i = 0; i < liste.length; i++) {
       var e = liste[i], quand = lireDateLocale(e.date, e.heure);
       if (!quand) { continue; }
-      var finJour = new Date(quand.getFullYear(), quand.getMonth(), quand.getDate(), 23, 59);
-      var limite = e.heure ? new Date(quand.getTime() + 60 * 60000) : finJour;
+      var limite = e.heure ? new Date(quand.getTime() + 3600000) : new Date(quand.getFullYear(), quand.getMonth(), quand.getDate(), 23, 59);
       if (limite >= maintenant) { aVenir.push({ quand: quand, e: e }); }
     }
     aVenir.sort(function (a, b) { return a.quand - b.quand; });
-    var zone = document.getElementById('event');
-    vider(zone);
-    zone.style.backgroundImage = 'none';
-    zone.style.backgroundPosition = 'center';
-    if (!aVenir.length) { zone.appendChild(el('div', 'vide', 'Rien de prévu 🎉')); return; }
-
-    var it = aVenir[0], e0 = it.e, q = it.quand;
-    var demain = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1);
-    if (e0.image) { fond(zone, e0.image); zone.style.backgroundPosition = e0.imagePosition || 'center 25%'; }
-    zone.appendChild(el('div', 'voile'));
-    zone.appendChild(el('div', 'etiquette', e0.categorie || 'À venir'));
-
-    var corps = el('div', 'corps');
-    corps.appendChild(el('div', 'e-heure', e0.heure || 'Journée'));
+    var z = $('event'); vider(z); z.style.backgroundImage = 'none';
+    var tete = el('div', 't-tete'); tete.appendChild(el('span', 'ico', '📅'));
+    if (!aVenir.length) { tete.appendChild(document.createTextNode('À venir')); z.appendChild(tete); z.appendChild(el('div', 'vide', 'Rien de prévu 🎉')); return; }
+    var it = aVenir[0], e0 = it.e, q = it.quand, demain = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1);
+    tete.appendChild(document.createTextNode(e0.categorie || 'Prochain évènement'));
+    if (e0.image) { z.style.backgroundImage = 'url("' + e0.image + '")'; z.style.backgroundPosition = e0.imagePosition || 'center 25%'; }
+    z.appendChild(el('div', 'voile')); z.appendChild(tete);
+    var c = el('div', 'corps');
+    c.appendChild(el('div', 'e-heure', e0.heure || 'Journée'));
     var jour = memeJour(q, maintenant) ? "Aujourd'hui" : (memeJour(q, demain) ? 'Demain' : '');
     var pleine = JOURS[q.getDay()] + ' ' + q.getDate() + ' ' + MOIS[q.getMonth()];
-    corps.appendChild(el('div', 'e-jour', jour ? jour + ' · ' + pleine : pleine));
-    corps.appendChild(el('div', 'e-titre', e0.titre || '(sans titre)'));
-    if (e0.sousTitre) { corps.appendChild(el('div', 'e-sous', e0.sousTitre)); }
-    if (e0.lieu) {
-      corps.appendChild(el('div', 'e-lieu', '📍 ' + e0.lieu));
-      if (e0.adresse) { corps.appendChild(el('div', 'e-adresse', e0.adresse)); }
-    }
+    c.appendChild(el('div', 'e-jour', jour ? jour + ' · ' + pleine : pleine));
+    c.appendChild(el('div', 'e-titre', e0.titre || '(sans titre)'));
+    if (e0.lieu) { c.appendChild(el('div', 'e-lieu', '📍 ' + e0.lieu)); }
     if (e0.depart) {
       var dep = lireDateLocale(e0.date, e0.depart), txt = (e0.departTexte || 'Partir à') + ' ' + e0.depart, cls = 'e-depart';
-      if (dep) {
-        var min = Math.round((dep - maintenant) / 60000);
+      if (dep) { var min = Math.round((dep - maintenant) / 60000);
         if (min <= 0 && q > maintenant) { txt = 'Pars maintenant !'; cls += ' urgent'; }
-        else if (min > 0 && min <= 90) { txt += ' · dans ' + (min >= 60 ? Math.floor(min / 60) + ' h ' + pad(min % 60) : min + ' min'); if (min <= 15) { cls += ' urgent'; } }
-      }
-      corps.appendChild(el('div', cls, '🚋 ' + txt));
+        else if (min > 0 && min <= 90) { txt += ' · dans ' + min + ' min'; if (min <= 15) { cls += ' urgent'; } } }
+      c.appendChild(el('div', cls, '🚋 ' + txt));
     }
-    if (aVenir.length > 1) {
-      var s = aVenir[1], sj = memeJour(s.quand, demain) ? 'demain' : jourCourt(s.quand);
-      corps.appendChild(el('div', 'e-ensuite', 'Ensuite : ' + sj + (s.e.heure ? ' ' + s.e.heure : '') + ' · ' + (s.e.titre || '')));
-    }
-    if (e0.credit) { corps.appendChild(el('div', 'credit', 'Photo : ' + e0.credit)); }
-    zone.appendChild(corps);
-  }, function (err) { alerte('event', err === 'format' ? 'events.json mal écrit (virgule ou guillemet ?)' : 'Agenda indisponible'); });
+    if (aVenir.length > 1) { var s = aVenir[1]; c.appendChild(el('div', 'e-ensuite', 'Ensuite : ' + (memeJour(s.quand, demain) ? 'demain' : jourCourt(s.quand)) + (s.e.heure ? ' ' + s.e.heure : '') + ' · ' + (s.e.titre || ''))); }
+    if (e0.credit) { c.appendChild(el('div', 'credit', 'Photo : ' + e0.credit)); }
+    z.appendChild(c);
+  }, function () { $('event').innerHTML = '<div class="vide">Agenda indisponible</div>'; });
 }
 
-/* ---------------- Lecteur : ma musique ou une radio en direct ---------------- */
-var pistes = [], numPiste = 0, enLecture = false;
-var source = 'musique', numRadio = 0;      // source = 'musique' ou 'radio'
-var audio = new Audio();
-var btnPlay = document.getElementById('play'), txtPiste = document.getElementById('piste');
-var btnRadio = document.getElementById('radio'), panneau = document.getElementById('radios');
-try { if (localStorage.getItem('source') === 'radio') { source = 'radio'; numRadio = parseInt(localStorage.getItem('radio'), 10) || 0; } } catch (e3) {}
-if (numRadio >= RADIOS.length) { numRadio = 0; }
-function majPlay() {
-  btnPlay.innerHTML = enLecture ? '&#10074;&#10074;' : '&#9654;';
-  btnPlay.className = (source === 'radio' || pistes.length) ? 'btn' : 'btn off';
-  btnRadio.className = source === 'radio' ? 'btn actif' : 'btn';
-  if (source === 'radio') { txtPiste.textContent = RADIOS[numRadio].nom + ' · en direct'; return; }
-  var p = pistes[numPiste];
-  txtPiste.textContent = p ? (p.titre || '') + (p.credit ? ' — ' + p.credit : '') : '';
+/* ---------------- Résultats NBA (ESPN) ---------------- */
+var ESPN = 'https://site.api.espn.com/apis/site/v2/sports/';
+var derniers = [], numRes = 0;
+function scoreDe(c) { var s = c && c.score; if (s === undefined || s === null) { return ''; } return typeof s === 'object' ? (s.displayValue || String(s.value)) : String(s); }
+function chargerResultat(idx) {
+  var eq = EQUIPES[idx];
+  getJSON(ESPN + 'basketball/nba/teams/' + eq.code + '/schedule', function (data) {
+    var abbr = (data.team || {}).abbreviation, evs = data.events || [], cible = null, i;
+    for (i = 0; i < evs.length; i++) {
+      var t = evs[i].competitions[0].status.type;
+      if (t.state === 'in') { cible = evs[i]; break; }
+      if (t.completed) { cible = evs[i]; }
+    }
+    if (!cible) { return; }
+    var cs = cible.competitions[0].competitors, nous = null, eux = null;
+    for (i = 0; i < cs.length; i++) { if (cs[i].team.abbreviation === abbr) { nous = cs[i]; } else { eux = cs[i]; } }
+    var st = cible.competitions[0].status, live = st.type.state === 'in';
+    var mod = { nom: eq.nom, eux: eux.team.shortDisplayName || eux.team.displayName, sn: +scoreDe(nous), se: +scoreDe(eux), live: live,
+      quand: live ? 'Q' + st.period + ' ' + (st.displayClock || '') : jourCourt(lireISO(cible.date)), logos: [nous.team.logos && nous.team.logos[0] ? nous.team.logos[0].href : nous.team.logo, eux.team.logos && eux.team.logos[0] ? eux.team.logos[0].href : eux.team.logo], ligne: '' };
+    derniers[idx] = mod; afficherResultat();
+    getJSON(ESPN + 'basketball/nba/summary?event=' + cible.id, function (m) {
+      var ps = (m.boxscore && m.boxscore.players) || [], best = null, star = null;
+      for (var a = 0; a < ps.length; a++) {
+        var stt = ps[a].statistics && ps[a].statistics[0]; if (!stt) { continue; }
+        var L = stt.labels || [], ip = L.indexOf('PTS'), ir = L.indexOf('REB'), ia = L.indexOf('AST'), ath = stt.athletes || [];
+        for (var b = 0; b < ath.length; b++) {
+          var s = ath[b].stats || [], nm = (ath[b].athlete && ath[b].athlete.displayName) || '';
+          if (!s.length) { continue; }
+          var j = { nom: nm, pts: +s[ip] || 0, reb: +s[ir] || 0, ast: +s[ia] || 0, nous: ps[a].team && ps[a].team.abbreviation === abbr };
+          if (nm.indexOf(JOUEUR_VEDETTE) >= 0) { star = j; }
+          if (j.nous && (!best || j.pts > best.pts)) { best = j; }
+        }
+      }
+      var f = function (j) { return j.nom.split(' ').slice(-1)[0] + ' ' + j.pts + ' pts · ' + j.reb + ' reb · ' + j.ast + ' pds'; };
+      mod.ligne = star ? f(star) : (best ? f(best) : '');
+      if (star && best && best.nom !== star.nom) { mod.ligne2 = 'Meilleur ' + eq.nom + ' : ' + f(best); }
+      afficherResultat();
+    });
+  });
 }
-function chargerPiste() {
-  var p = pistes[numPiste];
-  if (p) { audio.src = p.fichier; }
+function afficherResultat() {
+  var liste = []; for (var k = 0; k < derniers.length; k++) { if (derniers[k]) { liste.push(derniers[k]); } }
+  if (!liste.length) { return; }
+  var m = liste[numRes % liste.length], z = $('resultat'); vider(z);
+  var et = el('div', 'etat'); if (m.live) { et.appendChild(el('span', 'live', 'LIVE')); }
+  et.appendChild(document.createTextNode(m.nom + ' · ' + (m.live ? m.quand : (m.sn > m.se ? 'victoire' : 'défaite') + ' · ' + m.quand))); z.appendChild(et);
+  var l = el('div', 'ligne');
+  var i1 = el('img'); i1.src = m.logos[0] || ''; i1.onerror = function () { this.style.display = 'none'; }; l.appendChild(i1);
+  l.appendChild(el('span', 'sc', m.sn + ' – ' + m.se));
+  var i2 = el('img'); i2.src = m.logos[1] || ''; i2.onerror = function () { this.style.display = 'none'; }; l.appendChild(i2);
+  l.appendChild(el('span', 'eq', m.eux)); z.appendChild(l);
+  if (m.ligne) { var st = el('div', 'st'); st.appendChild(el('div', null, m.ligne)); if (m.ligne2) { st.appendChild(el('div', null, m.ligne2)); } z.appendChild(st); }
 }
-function lancer() {
-  if (source === 'radio') { audio.src = RADIOS[numRadio].url; }   // toujours repartir du direct
-  else if (!audio.src || audio.src.indexOf('musique/') < 0) { chargerPiste(); }
-  var pr = audio.play();
-  if (pr && pr.catch) { pr.catch(function () {}); }
-  enLecture = true;
-  majPlay();
+$('resultat').onclick = function () { numRes++; afficherResultat(); };
+
+/* ---------------- Paris (argent fictif, enregistré sur cet appareil) ---------------- */
+var compte = lsGet('paris-compte', null);
+if (!compte) { compte = { solde: SOLDE_DEPART, paris: [] }; }
+function sauver() { lsSet('paris-compte', compte); majSolde(); }
+var matchs = {}, ticket = [], modeTicket = 'combo', mise = 5, filtre = 'tout', ongletParis = 'matchs';
+function decimale(am) { var v = parseFloat(am); if (!v) { return 0; } var d = v > 0 ? 1 + v / 100 : 1 + 100 / Math.abs(v); return Math.round(d * 100) / 100; }
+function ouvert(m) { return m.etat === 'pre' && m.cotes && new Date() < m.date; }
+function dateUS(d) { var u = new Date(d.getTime() - 6 * 3600000); return '' + u.getUTCFullYear() + pad(u.getUTCMonth() + 1) + pad(u.getUTCDate()); }
+function lireMatch(ev, lig) {
+  var c = ev.competitions[0], h = null, a = null, i;
+  for (i = 0; i < c.competitors.length; i++) { if (c.competitors[i].homeAway === 'home') { h = c.competitors[i]; } else { a = c.competitors[i]; } }
+  if (!h || !a) { return null; }
+  var o = c.odds && c.odds[0], ml = o && o.moneyline, cotes = null;
+  if (ml && ml.home && ml.away && ml.home.close && ml.away.close) {
+    cotes = { '1': decimale(ml.home.close.odds), '2': decimale(ml.away.close.odds) };
+    if (lig === 'ucl') { cotes.N = ml.draw && ml.draw.close ? decimale(ml.draw.close.odds) : (o.drawOdds ? decimale(o.drawOdds.moneyLine) : 0); }
+    if (!cotes['1'] || !cotes['2'] || (lig === 'ucl' && !cotes.N)) { cotes = null; }
+  }
+  var nh = h.team.displayName, na = a.team.displayName;
+  var res = null;
+  if (c.status.type.completed) { var sh = +scoreDe(h), sa = +scoreDe(a); res = sh > sa ? '1' : (sh < sa ? '2' : 'N'); }
+  return { id: lig + '-' + ev.id, ev: ev.id, lig: lig, date: lireISO(ev.date), etat: c.status.type.state, dom: nh, ext: na,
+    domC: h.team.shortDisplayName || nh, extC: a.team.shortDisplayName || na, logoD: h.team.logo, logoE: a.team.logo, cotes: cotes, res: res,
+    choc: GROS.indexOf(nh) >= 0 && GROS.indexOf(na) >= 0, score: c.status.type.state !== 'pre' ? scoreDe(h) + ' – ' + scoreDe(a) : '' };
 }
-function arreter() {
-  audio.pause();
-  if (source === 'radio') { audio.removeAttribute('src'); audio.load(); }   // coupe le flux
-  enLecture = false;
-  majPlay();
-}
-audio.onended = function () { if (source === 'musique') { suivantePiste(); } };
-audio.onerror = function () {
-  if (!enLecture) { return; }
-  if (source === 'musique') { setTimeout(suivantePiste, 1500); }
-  else { txtPiste.textContent = RADIOS[numRadio].nom + ' · indisponible'; enLecture = false; btnPlay.innerHTML = '&#9654;'; }
-};
-function chargerMusique() {
-  getJSON(antiCache(MUSIQUE_URL), function (d) {
-    pistes = (d && d.pistes) || [];
-    if (source === 'musique') { chargerPiste(); }
-    majPlay();
-  }, function () { majPlay(); });
-}
-function suivantePiste() {
-  if (!pistes.length) { return; }
-  numPiste = (numPiste + 1) % pistes.length;
-  chargerPiste();
-  if (enLecture) { var pr = audio.play(); if (pr && pr.catch) { pr.catch(function () {}); } }
-  majPlay();
-}
-function memoriser() {
-  try { localStorage.setItem('source', source); localStorage.setItem('radio', String(numRadio)); } catch (e4) {}
-}
-function choisir(src, n) {
-  audio.pause();
-  source = src;
-  if (src === 'radio') { numRadio = n; } else { audio.removeAttribute('src'); }
-  memoriser();
-  panneau.className = 'radios';
-  dessinerPanneau();
-  lancer();
-}
-function dessinerPanneau() {
-  vider(panneau);
-  var b0 = el('button', source === 'musique' ? 'actif' : '', '♫ Ma musique');
-  b0.type = 'button';
-  b0.onclick = function () { choisir('musique', 0); };
-  panneau.appendChild(b0);
-  for (var i = 0; i < RADIOS.length; i++) {
-    var b = el('button', (source === 'radio' && i === numRadio) ? 'actif' : '', RADIOS[i].nom);
-    b.type = 'button';
-    b.onclick = (function (k) { return function () { choisir('radio', k); }; })(i);
-    panneau.appendChild(b);
+function retenirUCL(m) { var t = TOP.indexOf(m.dom) >= 0 || TOP.indexOf(m.ext) >= 0; return m.choc || t; }
+var aCharger = 0;
+function finCharge() { aCharger--; if (aCharger <= 0) { afficherProchain(); if (!$('v-paris').className.match(/cache/)) { afficherParis(); } regler(); } }
+function chargerMatchs() {
+  var d = new Date(), i, jours = [];
+  aCharger = 0;
+  for (i = 0; i < 3; i++) { jours.push(dateUS(new Date(d.getTime() + i * 86400000))); }
+  for (i = 0; i < jours.length; i++) {
+    aCharger++;
+    getJSON(ESPN + 'basketball/nba/scoreboard?dates=' + jours[i], function (r) {
+      var evs = r.events || []; for (var k = 0; k < evs.length; k++) { var m = lireMatch(evs[k], 'nba'); if (m) { matchs[m.id] = m; } } finCharge();
+    }, finCharge);
+  }
+  /* Ligue des champions : mardis et mercredis des 6 prochaines semaines */
+  for (i = 0; i < 42; i++) {
+    var j = new Date(d.getFullYear(), d.getMonth(), d.getDate() + i);
+    if (j.getDay() !== 2 && j.getDay() !== 3) { continue; }
+    aCharger++;
+    getJSON(ESPN + 'soccer/uefa.champions/scoreboard?dates=' + j.getFullYear() + pad(j.getMonth() + 1) + pad(j.getDate()), function (r) {
+      var evs = r.events || []; for (var k = 0; k < evs.length; k++) { var m = lireMatch(evs[k], 'ucl'); if (m && retenirUCL(m)) { matchs[m.id] = m; } } finCharge();
+    }, finCharge);
   }
 }
-btnRadio.onclick = function () {
-  dessinerPanneau();
-  panneau.className = panneau.className === 'radios ouvert' ? 'radios' : 'radios ouvert';
-};
-btnPlay.onclick = function () {
-  if (source === 'musique' && !pistes.length) { return; }
-  if (enLecture) { arreter(); } else { lancer(); }
-};
-majPlay();
-/* ---------------- Thèmes de couleur (appuyer plusieurs fois) ---------------- */
-var numTheme = 0;
-try { numTheme = parseInt(localStorage.getItem('theme'), 10) || 0; } catch (e1) {}
-function appliquerTheme() {
-  document.documentElement.className = numTheme ? 'th' + numTheme : '';
-  try { localStorage.setItem('theme', String(numTheme)); } catch (e2) {}
+function listeMatchs() {
+  var l = [], k; for (k in matchs) { if (matchs.hasOwnProperty(k)) {
+    var m = matchs[k]; if (m.etat === 'post' && new Date() - m.date > 12 * 3600000) { continue; }
+    if (filtre !== 'tout' && m.lig !== filtre) { continue; } l.push(m); } }
+  l.sort(function (a, b) { return a.date - b.date; }); return l;
 }
-document.getElementById('theme').onclick = function () { numTheme = (numTheme + 1) % NB_THEMES; appliquerTheme(); };
-appliquerTheme();
+function nomPari(m, p) { return p === '1' ? m.domC : (p === '2' ? m.extC : 'Match nul'); }
+function boutonsCotes(m, petit) {
+  var z = el('div', 'cotes'), picks = m.lig === 'ucl' ? ['1', 'N', '2'] : ['1', '2'];
+  for (var i = 0; i < picks.length; i++) {
+    var p = picks[i], sel = false;
+    for (var t = 0; t < ticket.length; t++) { if (ticket[t].id === m.id && ticket[t].p === p) { sel = true; } }
+    var b = el('button', 'cote' + (sel ? ' choisi' : '')); b.type = 'button';
+    b.appendChild(el('small', null, p === 'N' ? 'Nul' : (p === '1' ? m.domC : m.extC)));
+    b.appendChild(el('b', null, m.cotes && m.cotes[p] ? f2(m.cotes[p]) : '—'));
+    if (!ouvert(m)) { b.disabled = true; }
+    b.onclick = (function (mm, pp) { return function () { basculer(mm, pp); if (petit) { montrer('paris'); } }; })(m, p);
+    z.appendChild(b);
+  }
+  return z;
+}
+function basculer(m, p) {
+  if (!ouvert(m)) { return; }
+  for (var i = 0; i < ticket.length; i++) {
+    if (ticket[i].id === m.id) { if (ticket[i].p === p) { ticket.splice(i, 1); } else { ticket[i] = { id: m.id, p: p, o: m.cotes[p] }; } afficherParis(); afficherProchain(); return; }
+  }
+  ticket.push({ id: m.id, p: p, o: m.cotes[p] }); afficherParis(); afficherProchain();
+}
+function afficherProchain() {
+  var m0;
+  var l = [], k; for (k in matchs) { if (matchs.hasOwnProperty(k) && ouvert(matchs[k])) { l.push(matchs[k]); } }
+  l.sort(function (a, b) { return a.date - b.date; });
+  var vedette = null, choc = null;
+  for (var i = 0; i < l.length; i++) {
+    var m = l[i];
+    for (var e = 0; e < EQUIPES.length; e++) { if (!vedette && m.lig === 'nba' && (m.domC === EQUIPES[e].nom || m.extC === EQUIPES[e].nom)) { vedette = m; } }
+    if (!choc && m.choc) { choc = m; }
+  }
+  m0 = vedette || choc || l[0];
+  var z = $('prochain');
+  if (!m0) { z.className = 'prochain cache'; return; }
+  z.className = 'prochain'; vider(z);
+  z.appendChild(el('div', 'q', (m0.lig === 'ucl' ? 'Ligue des champions' : 'NBA') + ' · ' + jourCourt(m0.date) + ' ' + hhmm(m0.date) + (m0.choc ? ' · CHOC' : '')));
+  z.appendChild(el('div', 'm', m0.domC + ' – ' + m0.extC));
+  z.appendChild(boutonsCotes(m0, true));
+}
+function majSolde() {
+  $('p-solde').textContent = eur(compte.solde);
+  $('sport-solde').textContent = '🎟 ' + eur(compte.solde);
+  var enCours = 0; for (var i = 0; i < compte.paris.length; i++) { if (compte.paris[i].statut === 'encours') { enCours++; } }
+  $('n-badge').textContent = enCours; $('n-badge').className = enCours ? 'badge' : 'badge cache';
+}
+function afficherParis() {
+  /* filtres */
+  var pz = $('puces'); vider(pz);
+  var F = [['tout', 'Tout'], ['nba', 'NBA'], ['ucl', 'Ligue des champions']];
+  for (var f = 0; f < F.length; f++) { var b = el('button', filtre === F[f][0] ? 'actif' : '', F[f][1]); b.type = 'button'; b.onclick = (function (k) { return function () { filtre = k; afficherParis(); }; })(F[f][0]); pz.appendChild(b); }
+  $('o-matchs').className = ongletParis === 'matchs' ? 'actif' : '';
+  $('o-mes').className = ongletParis === 'mes' ? 'actif' : '';
+  $('p-v-matchs').className = ongletParis === 'matchs' ? 'pv' : 'pv cache';
+  $('p-v-mes').className = ongletParis === 'mes' ? 'p-liste' : 'p-liste cache';
+  /* liste */
+  var z = $('p-liste'), top = z.scrollTop, l = listeMatchs(), i; vider(z);
+  if (!l.length) { z.appendChild(el('div', 'p-note', aCharger > 0 ? 'Chargement des matchs…' : 'Aucun match à venir pour ce filtre. La Ligue des champions reprend le 20 janvier.')); }
+  var jour = '';
+  for (i = 0; i < l.length; i++) {
+    var m = l[i], jj = jourCourt(m.date);
+    if (jj !== jour) { jour = jj; z.appendChild(el('div', 'p-note', memeJour(m.date, new Date()) ? "Aujourd'hui" : jj)); }
+    var c = el('div', 'match'), mh = el('div', 'mh');
+    var lg = el('span', 'lig' + (m.lig === 'ucl' ? ' ucl' : '')); lg.appendChild(el('i')); lg.appendChild(document.createTextNode(m.lig === 'ucl' ? 'Ligue des champions' : 'NBA')); mh.appendChild(lg);
+    if (m.choc && m.lig === 'ucl') { mh.appendChild(el('span', 'choc', 'CHOC')); }
+    var etat = m.etat === 'in' ? 'En cours · ' + m.score : (m.etat === 'post' ? 'Terminé · ' + m.score : hhmm(m.date) + (m.date.getHours() < 7 ? ' (nuit)' : '') + (m.cotes ? '' : ' · cotes à venir'));
+    mh.appendChild(el('span', 'h', etat)); c.appendChild(mh);
+    var eq = el('div', 'eqs'); var im1 = el('img'); im1.src = m.logoD || ''; im1.onerror = function () { this.style.display = 'none'; }; eq.appendChild(im1);
+    eq.appendChild(document.createTextNode(m.domC)); eq.appendChild(el('span', 'vs', 'vs'));
+    var im2 = el('img'); im2.src = m.logoE || ''; im2.onerror = function () { this.style.display = 'none'; }; eq.appendChild(im2); eq.appendChild(document.createTextNode(m.extC));
+    c.appendChild(eq); c.appendChild(boutonsCotes(m, false)); z.appendChild(c);
+  }
+  z.appendChild(el('div', 'p-note', 'Cotes DraftKings via ESPN, converties en cotes décimales. Paris fictifs, sans argent réel. Football : résultat du match tel qu\'affiché par ESPN.'));
+  z.scrollTop = top;
+  afficherTicket(); afficherMesParis(); majSolde();
+}
+function afficherTicket() {
+  var t = $('ticket'); ticket = ticket.filter(function (s) { return matchs[s.id] && ouvert(matchs[s.id]); });
+  if (!ticket.length) { t.className = 'ticket cache'; return; }
+  t.className = 'ticket'; vider(t);
+  var i, cote = 1;
+  for (i = 0; i < ticket.length; i++) {
+    var s = ticket[i], m = matchs[s.id], l = el('div', 'tk-sel');
+    var ch = el('b', null, nomPari(m, s.p)); ch.style.marginRight = '8px'; l.appendChild(ch); l.appendChild(el('span', 'mute', m.domC + ' – ' + m.extC));
+    l.appendChild(el('span', 'c', '@ ' + f2(s.o)));
+    var x = el('button', 'x', '×'); x.type = 'button'; x.onclick = (function (k) { return function () { ticket.splice(k, 1); afficherParis(); afficherProchain(); }; })(i); l.appendChild(x);
+    t.appendChild(l); cote *= s.o;
+  }
+  var simples = modeTicket === 'simple' && ticket.length > 1, total = simples ? mise * ticket.length : mise, gain = 0;
+  if (simples) { for (i = 0; i < ticket.length; i++) { gain += mise * ticket[i].o; } } else { gain = mise * cote; }
+  var ln = el('div', 'tk-ligne');
+  if (ticket.length > 1) {
+    var md = el('span', 'mode'), M = [['combo', 'Combiné @ ' + f2(cote)], ['simple', 'Simples']];
+    for (i = 0; i < M.length; i++) { var bm = el('button', modeTicket === M[i][0] ? 'actif' : '', M[i][1]); bm.type = 'button'; bm.onclick = (function (k) { return function () { modeTicket = k; afficherTicket(); }; })(M[i][0]); md.appendChild(bm); }
+    ln.appendChild(md);
+  }
+  var ms = el('span', 'mises'), Q = [1, 2, 5, 10, 20];
+  for (i = 0; i < Q.length; i++) { var bq = el('button', mise === Q[i] ? 'actif' : '', Q[i] + ' €'); bq.type = 'button'; bq.onclick = (function (k) { return function () { mise = k; afficherTicket(); }; })(Q[i]); ms.appendChild(bq); }
+  ln.appendChild(ms);
+  var g = el('div', 'tk-gain'); g.appendChild(document.createTextNode('Mise ' + eur(total) + ' · gain potentiel')); g.appendChild(el('b', null, eur(gain))); ln.appendChild(g);
+  var v = el('button', 'valider', 'Parier'); v.type = 'button'; v.disabled = total > compte.solde + 1e-9; v.onclick = placer; ln.appendChild(v);
+  t.appendChild(ln);
+  t.appendChild(el('div', 'tk-err', total > compte.solde + 1e-9 ? 'Solde insuffisant' : ''));
+}
+function placer() {
+  var simples = modeTicket === 'simple' && ticket.length > 1, groupes = [], i;
+  if (simples) { for (i = 0; i < ticket.length; i++) { groupes.push([ticket[i]]); } } else { groupes.push(ticket.slice()); }
+  var total = mise * groupes.length; if (total > compte.solde + 1e-9) { return; }
+  compte.solde = Math.round((compte.solde - total) * 100) / 100;
+  for (i = 0; i < groupes.length; i++) {
+    var g = groupes[i], cote = 1, legs = [];
+    for (var k = 0; k < g.length; k++) { var m = matchs[g[k].id]; cote *= g[k].o;
+      legs.push({ id: m.id, ev: m.ev, lig: m.lig, p: g[k].p, o: g[k].o, choix: nomPari(m, g[k].p), match: m.domC + ' – ' + m.extC }); }
+    compte.paris.unshift({ quand: new Date().getTime(), mise: mise, cote: Math.round(cote * 100) / 100, legs: legs, statut: 'encours', gain: 0 });
+  }
+  ticket = []; sauver(); toast(groupes.length > 1 ? groupes.length + ' paris placés' : 'Pari placé !'); afficherParis(); afficherProchain();
+}
+function afficherMesParis() {
+  var z = $('p-v-mes'); vider(z);
+  var fini = 0, gagne = 0, mis = 0, rendu = 0, i;
+  for (i = 0; i < compte.paris.length; i++) { var p = compte.paris[i]; if (p.statut !== 'encours') { fini++; mis += p.mise; rendu += p.gain; if (p.statut === 'gagne') { gagne++; } } }
+  var st = el('div', 'stats');
+  var S = [[String(compte.paris.length), 'paris'], [fini ? Math.round(gagne / fini * 100) + ' %' : '—', 'réussite'], [fini ? (rendu - mis >= 0 ? '+' : '') + eur(rendu - mis) : '—', 'bilan']];
+  for (i = 0; i < S.length; i++) { var s = el('div', 'stat'); s.appendChild(el('b', i === 2 && fini ? (rendu - mis >= 0 ? 'ok' : 'ko') : null, S[i][0])); s.appendChild(el('small', null, S[i][1])); st.appendChild(s); }
+  z.appendChild(st);
+  if (!compte.paris.length) { z.appendChild(el('div', 'p-note', 'Pas encore de pari. Touche une cote dans l\'onglet Matchs.')); }
+  for (i = 0; i < compte.paris.length; i++) {
+    var b = compte.paris[i], c = el('div', 'pari' + (b.statut === 'gagne' ? ' gagne' : (b.statut === 'perdu' ? ' perdu' : '')));
+    var h = el('div', 'ph'); h.appendChild(el('span', null, (b.legs.length > 1 ? 'Combiné ×' + b.legs.length : 'Simple') + ' · ' + eur(b.mise) + ' @ ' + f2(b.cote)));
+    h.appendChild(el('span', b.statut === 'gagne' ? 'ok' : (b.statut === 'perdu' ? 'ko' : 'acc'), b.statut === 'gagne' ? 'Gagné +' + eur(b.gain) : (b.statut === 'perdu' ? 'Perdu' : 'En cours · ' + eur(b.mise * b.cote))));
+    c.appendChild(h);
+    for (var k = 0; k < b.legs.length; k++) {
+      var lg = b.legs[k], ln = el('div', 'leg');
+      ln.appendChild(el('span', null, lg.choix + ' · ' + lg.match + (lg.score ? ' (' + lg.score + ')' : '')));
+      ln.appendChild(el('span', lg.res ? (lg.res === lg.p ? 'ok' : 'ko') : null, '@ ' + f2(lg.o) + (lg.res ? (lg.res === lg.p ? ' ✓' : ' ✗') : '')));
+      c.appendChild(ln);
+    }
+    z.appendChild(c);
+  }
+  var r = el('button', 'lien', 'Repartir de ' + SOLDE_DEPART + ' €'); r.type = 'button';
+  r.onclick = function () { if (r.getAttribute('data-ok')) { compte = { solde: SOLDE_DEPART, paris: [] }; sauver(); afficherParis(); toast('Solde remis à ' + SOLDE_DEPART + ' €'); } else { r.setAttribute('data-ok', '1'); r.textContent = 'Toucher encore pour confirmer (efface l\'historique)'; } };
+  z.appendChild(r);
+}
+/* Règlement automatique des paris terminés */
+function regler() {
+  var vus = {}, i, k;
+  for (i = 0; i < compte.paris.length; i++) {
+    var p = compte.paris[i]; if (p.statut !== 'encours') { continue; }
+    for (k = 0; k < p.legs.length; k++) { var lg = p.legs[k]; if (!lg.res && !vus[lg.id]) { vus[lg.id] = lg; } }
+  }
+  for (var id in vus) { if (vus.hasOwnProperty(id)) { verifierLeg(vus[id]); } }
+}
+function verifierLeg(lg) {
+  var chemin = lg.lig === 'ucl' ? 'soccer/uefa.champions' : 'basketball/nba';
+  getJSON(ESPN + chemin + '/summary?event=' + lg.ev, function (s) {
+    var hc = s.header && s.header.competitions && s.header.competitions[0]; if (!hc || !hc.status.type.completed) { return; }
+    var h = null, a = null; for (var i = 0; i < hc.competitors.length; i++) { if (hc.competitors[i].homeAway === 'home') { h = hc.competitors[i]; } else { a = hc.competitors[i]; } }
+    var sh = +scoreDe(h), sa = +scoreDe(a), res = sh > sa ? '1' : (sh < sa ? '2' : 'N');
+    appliquerResultat(lg.id, res, sh + ' – ' + sa);
+  });
+}
+function appliquerResultat(id, res, score) {
+  var change = false;
+  for (var i = 0; i < compte.paris.length; i++) {
+    var p = compte.paris[i]; if (p.statut !== 'encours') { continue; }
+    var perdu = false, fini = true, cote = 1;
+    for (var k = 0; k < p.legs.length; k++) {
+      var lg = p.legs[k]; if (lg.id === id && !lg.res) { lg.res = res; lg.score = score; change = true; }
+      if (!lg.res) { fini = false; } else if (lg.res !== lg.p) { perdu = true; } else { cote *= lg.o; }
+    }
+    if (perdu) { p.statut = 'perdu'; p.gain = 0; change = true; }
+    else if (fini) { p.statut = 'gagne'; p.gain = Math.round(p.mise * cote * 100) / 100; compte.solde = Math.round((compte.solde + p.gain) * 100) / 100; toast('Pari gagné : +' + eur(p.gain)); change = true; }
+  }
+  if (change) { sauver(); if (!$('v-paris').className.match(/cache/)) { afficherParis(); } }
+}
+$('o-matchs').onclick = function () { ongletParis = 'matchs'; afficherParis(); };
+$('o-mes').onclick = function () { ongletParis = 'mes'; afficherParis(); };
 
-/* ---------------- Bouton : m'envoyer une notification (ntfy) ---------------- */
-var btnNotif = document.getElementById('notif');
-btnNotif.onclick = function () {
-  var x = new XMLHttpRequest();
-  btnNotif.innerHTML = '…';
-  x.open('POST', NTFY_URL, true);
-  x.onload = function () { btnNotif.innerHTML = x.status < 300 ? '&#10003;' : '!'; };
-  x.onerror = function () { btnNotif.innerHTML = '!'; };
-  x.send('Message depuis l’écran iPad');
-  setTimeout(function () { btnNotif.innerHTML = '&#128276;'; }, 2500);
-};
+/* ---------------- Ambiance : scène pixel + son généré (aucun fichier, libre) ---------------- */
+var AMBIANCES = [ { nom: 'Pluie sur la forêt', son: 'pluie' }, { nom: 'Feu de bois', son: 'feu' }, { nom: 'Vent d\'hiver', son: 'vent' } ];
+var numAmb = lsGet('ambiance', 0) % AMBIANCES.length, ambOn = false, actx = null, ambNoeuds = [], crepit = null;
+var cv = $('amb'), cx = cv.getContext('2d'), W = 120, H = 90, DY = 30, gouttes = [], etoiles = [], flocon = 0, t0 = 0;
+for (var gi = 0; gi < 70; gi++) { gouttes.push([Math.random() * W, Math.random() * H, 1.5 + Math.random() * 1.5]); }
+function tailleAmb() {
+  var w = cv.offsetWidth, h = cv.offsetHeight;
+  H = w > 0 && h > 0 ? Math.max(56, Math.min(150, Math.round(W * h / w))) : 90; DY = H - 60;
+  cv.height = H; etoiles = [];
+  for (var si = 0; si < 30; si++) { etoiles.push([Math.random() * W, Math.random() * (DY + 26), Math.random()]); }
+}
+window.addEventListener('resize', tailleAmb, false);
+function px(x, y, w, h, c) { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); }
+function sapin(x, y, t, c) { for (var r = 0; r < t; r++) { px(x - Math.floor(r / 2), y + r, Math.floor(r / 2) * 2 + 1, 1, c); } px(x, y + t, 1, 2, '#1a0f0a'); }
+function dessinerAmb() {
+  t0++;
+  var h = new Date().getHours() + new Date().getMinutes() / 60, nuit = h < 8 || h >= 17.5, crep = (h >= 16.5 && h < 18.5) || (h >= 7.5 && h < 9);
+  var g = cx.createLinearGradient(0, 0, 0, H);
+  if (nuit) { g.addColorStop(0, '#0d0c1e'); g.addColorStop(1, '#3a2433'); } else if (crep) { g.addColorStop(0, '#3b2a55'); g.addColorStop(0.6, '#c2643a'); g.addColorStop(1, '#f0a050'); } else { g.addColorStop(0, '#6f8fb8'); g.addColorStop(1, '#e8b88a'); }
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  var i;
+  if (nuit) { for (i = 0; i < etoiles.length; i++) { var s = etoiles[i]; if ((t0 + s[2] * 40) % 40 > 3) { px(s[0], s[1], 1, 1, 'rgba(255,240,220,0.8)'); } }
+    cx.fillStyle = '#f6e6c4'; cx.beginPath(); cx.arc(96, 12 + DY * 0.3, 5, 0, 6.3); cx.fill(); }
+  else { cx.fillStyle = crep ? '#ffd27a' : '#fff1c4'; cx.beginPath(); cx.arc(crep ? 30 : 94, crep ? DY + 30 : 11 + DY * 0.3, 6, 0, 6.3); cx.fill(); }
+  cx.save(); cx.translate(0, DY);
+  /* montagnes */
+  cx.fillStyle = nuit ? '#1d1830' : '#5b4a6e';
+  cx.beginPath(); cx.moveTo(0, 40); cx.lineTo(18, 26); cx.lineTo(34, 36); cx.lineTo(56, 20); cx.lineTo(78, 34); cx.lineTo(100, 24); cx.lineTo(120, 36); cx.lineTo(120, 60); cx.lineTo(0, 60); cx.fill();
+  cx.fillStyle = nuit ? '#141022' : '#3b2c40';
+  cx.beginPath(); cx.moveTo(0, 46); cx.lineTo(24, 36); cx.lineTo(46, 44); cx.lineTo(70, 34); cx.lineTo(94, 44); cx.lineTo(120, 38); cx.lineTo(120, 60); cx.lineTo(0, 60); cx.fill();
+  px(0, 52, W, 8, nuit ? '#0e0a14' : '#2a1d20');
+  /* forêt */
+  var tons = nuit ? ['#0b1410', '#0f1c15'] : ['#1f3326', '#284232'];
+  for (i = 0; i < 14; i++) { sapin(4 + i * 9 + (i % 2) * 3, 36 + (i % 3) * 3, 14 + (i % 4) * 2, tons[i % 2]); }
+  /* cabane */
+  px(52, 41, 18, 11, '#3a2418'); px(50, 39, 22, 3, '#24150e'); px(54, 37, 14, 2, '#24150e');
+  var feu = AMBIANCES[numAmb].son === 'feu' && ambOn, fl = feu ? (Math.random() * 0.4 + 0.6) : 0.85;
+  px(56, 44, 5, 4, 'rgba(255,' + Math.round(150 + 60 * fl) + ',70,' + fl + ')'); px(63, 44, 4, 4, 'rgba(255,190,90,' + (nuit || feu ? 0.9 : 0.4) + ')');
+  if (feu || nuit) { cx.fillStyle = 'rgba(255,150,60,0.08)'; cx.beginPath(); cx.arc(61, 46, 14, 0, 6.3); cx.fill(); }
+  px(66, 33, 2, 5, '#24150e');
+  cx.restore();
+  if (feu) { for (i = 0; i < 3; i++) { px(66 + Math.sin((t0 + i * 7) / 5) * 2, DY + 31 - ((t0 + i * 6) % 18), 1, 1, 'rgba(200,190,180,0.5)'); } }
+  /* pluie ou vent */
+  var pleut = meteoActuelle.pluie || (ambOn && AMBIANCES[numAmb].son === 'pluie');
+  if (pleut) { cx.fillStyle = 'rgba(190,210,255,0.55)';
+    for (i = 0; i < gouttes.length; i++) { var d = gouttes[i]; d[1] += d[2]; d[0] -= 0.4; if (d[1] > H) { d[1] = -3; d[0] = Math.random() * W; } if (d[0] < 0) { d[0] += W; } cx.fillRect(Math.round(d[0]), Math.round(d[1]), 1, 2); } }
+  if (ambOn && AMBIANCES[numAmb].son === 'vent') { flocon += 1.2; cx.fillStyle = 'rgba(255,255,255,0.7)';
+    for (i = 0; i < 18; i++) { var fx = (i * 37 + flocon * (1 + i % 3)) % (W + 10) - 5, fy = (i * 13 + Math.sin((flocon + i * 9) / 9) * 4 + flocon * 0.3) % H; cx.fillRect(Math.round(fx), Math.round(fy), 1, 1); } }
+}
+setInterval(dessinerAmb, 110);
+function majAmb() {
+  var z = $('amb-nom'); vider(z); z.appendChild(el('span', 'ondes', ambOn ? '♫' : '♪')); z.appendChild(document.createTextNode(AMBIANCES[numAmb].nom));
+  $('amb-play').innerHTML = ambOn ? '&#10074;&#10074;' : '&#9654;';
+}
+function bruit() {
+  var n = actx.sampleRate * 2, buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0), last = 0;
+  for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.5 + last * 3; }
+  var s = actx.createBufferSource(); s.buffer = buf; s.loop = true; return s;
+}
+function biquad(type, f, q) { var b = actx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) { b.Q.value = q; } return b; }
+function demarrerSon() {
+  if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { toast('Son non disponible'); return; } actx = new AC(); }
+  if (actx.resume) { actx.resume(); }
+  arreterSon();
+  var type = AMBIANCES[numAmb].son, src = bruit(), g = actx.createGain(), sortie = actx.destination;
+  ambNoeuds.push(src, g);
+  if (type === 'pluie') { var hp = biquad('highpass', 400), lp = biquad('lowpass', 2600); g.gain.value = 0.22; src.connect(hp); hp.connect(lp); lp.connect(g); ambNoeuds.push(hp, lp); }
+  else if (type === 'vent') { var bp = biquad('bandpass', 420, 0.7), lfo = actx.createOscillator(), lg = actx.createGain(); lfo.frequency.value = 0.09; lg.gain.value = 0.12; g.gain.value = 0.18; lfo.connect(lg); lg.connect(g.gain); src.connect(bp); bp.connect(g); lfo.start(0); ambNoeuds.push(bp, lfo, lg); }
+  else { var lp2 = biquad('lowpass', 380); g.gain.value = 0.16; src.connect(lp2); lp2.connect(g); ambNoeuds.push(lp2);
+    crepit = setInterval(function () { if (Math.random() < 0.35) { var b = bruit(), hp2 = biquad('highpass', 1800 + Math.random() * 2500), eg = actx.createGain(), t = actx.currentTime;
+      eg.gain.setValueAtTime(0.25 + Math.random() * 0.35, t); eg.gain.exponentialRampToValueAtTime(0.001, t + 0.03 + Math.random() * 0.05);
+      b.connect(hp2); hp2.connect(eg); eg.connect(sortie); b.start(t, Math.random()); b.stop(t + 0.1); } }, 70); }
+  g.connect(sortie); src.start(0);
+}
+function arreterSon() {
+  if (crepit) { clearInterval(crepit); crepit = null; }
+  for (var i = 0; i < ambNoeuds.length; i++) { try { if (ambNoeuds[i].stop) { ambNoeuds[i].stop(0); } ambNoeuds[i].disconnect(); } catch (e) {} }
+  ambNoeuds = [];
+}
+$('amb-play').onclick = function (e) { e.stopPropagation(); ambOn = !ambOn; if (ambOn) { demarrerSon(); } else { arreterSon(); } majAmb(); };
+$('amb').onclick = function () { numAmb = (numAmb + 1) % AMBIANCES.length; lsSet('ambiance', numAmb); if (ambOn) { demarrerSon(); } majAmb(); };
+$('amb-nom').onclick = $('amb').onclick;
 
-/* ---------------- Démarrage et rafraîchissements ---------------- */
+/* ---------------- Démarrage ---------------- */
 function rechargerChaqueNuit() {
-  var d = new Date(), cible = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 4, 0, 0);
-  if (cible <= d) { cible = new Date(cible.getTime() + 24 * 3600000); }
-  setTimeout(function () { window.location.reload(); }, cible - d);
+  var d = new Date(), c = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 4, 0, 0);
+  if (c <= d) { c = new Date(c.getTime() + 864e5); }
+  setTimeout(function () { window.location.reload(); }, c - d);
 }
-
-document.getElementById('match').onclick = matchSuivant;
 document.addEventListener('touchstart', reveiller, false);
 document.addEventListener('click', reveiller, false);
-horloge();
-chargerNBA();
-chargerAgenda();
-chargerMusique();
+horloge(); citation(); tailleAmb(); majAmb(); majSolde(); dessinerStations();
+chargerMeteo(); chargerAir(); chargerAgenda(); chargerMusique();
+for (var e0 = 0; e0 < EQUIPES.length; e0++) { chargerResultat(e0); }
+chargerMatchs();
 setInterval(horloge, 10000);
-setInterval(chargerNBA, RAFRAICHIR.nba * 60000);
-setInterval(chargerAgenda, RAFRAICHIR.agenda * 60000);
-setInterval(matchSuivant, CHANGE_MATCH_SECONDES * 1000);
+setInterval(function () { numCit++; citation(); }, 3600000);
+setInterval(chargerMeteo, 15 * 60000);
+setInterval(chargerAir, 60 * 60000);
+setInterval(chargerAgenda, 2 * 60000);
+setInterval(function () { for (var k = 0; k < EQUIPES.length; k++) { chargerResultat(k); } }, 5 * 60000);
+setInterval(function () { numRes++; afficherResultat(); }, 40000);
+setInterval(chargerMatchs, 20 * 60000);
+setInterval(regler, 10 * 60000);
 rechargerChaqueNuit();
 </script>
 </body>

@@ -16,10 +16,22 @@
   #zoom button { -webkit-appearance: none; background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; width: 30px; padding: 4px 0; margin-left: 6px; font: 13px -apple-system, Helvetica, Arial, sans-serif; }
   #lampe { position: absolute; right: 12px; top: 28px; -webkit-appearance: none; background: rgba(22,20,27,0.7); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.25); border-radius: 18px; padding: 8px 14px; font: 13px -apple-system, Helvetica, Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #lampe.on { color: #2a1c06; background: #ffc45e; border-color: #ffc45e; }
+  html.embed, html.embed body { background: #1d120b; }
+  html.embed #hud, html.embed #vit, html.embed #zoom, html.embed #lampe { display: none; }
+  #retour { display: none; position: absolute; left: 12px; top: 28px; z-index: 5; -webkit-appearance: none; background: rgba(22,20,27,0.7); color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.25); border-radius: 18px; padding: 8px 14px; font: 13px -apple-system, Helvetica, Arial, sans-serif; text-decoration: none; }
+  html.retour #retour { display: block; }
   #vit { position: absolute; right: 12px; bottom: 8px; -webkit-appearance: none; background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.25); border-radius: 14px; padding: 4px 12px; font: 12px -apple-system, Helvetica, Arial, sans-serif; }
 </style>
 </head>
 <body>
+<script>
+(function () {
+  var q = location.search, h = document.documentElement;
+  if (/[?&]embed=1/.test(q)) { h.className += ' embed'; }
+  if (/[?&]retour=1/.test(q)) { h.className += ' retour'; }
+})();
+</script>
+<a id="retour" href="../">&#8592; Accueil</a>
 <canvas id="c"></canvas>
 <div id="hud"></div>
 <button id="vit" type="button">x1</button>
