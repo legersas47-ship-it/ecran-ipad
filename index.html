@@ -60,12 +60,15 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .rond { position: absolute; z-index: 3; width: 38px; height: 38px; border-radius: 50%; background: rgba(20,12,8,0.6); border: 1px solid rgba(255,255,255,0.12); color: #f2e2d2; font-size: 16px; line-height: 36px; text-align: center; }
 
 /* Météo */
-.t-meteo { background: transparent; border: 0; box-shadow: none; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; overflow: visible; }
-.t-meteo .graph { position: relative; -webkit-flex: 1.35; flex: 1.35; margin-bottom: 12px; }
-.t-meteo .petites { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; }
-.t-meteo .petites .tuile { -webkit-flex: 1; flex: 1; margin-right: 12px; }
-.t-meteo .petites .tuile:last-child { margin-right: 0; }
-.barres { position: absolute; left: 10px; right: 10px; top: 46px; bottom: 10px; display: -webkit-flex; display: flex; }
+.actuel { position: absolute; left: 16px; right: 14px; top: 44px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.actuel .gt { white-space: nowrap; -webkit-flex: none; flex: none; font-size: 44px; font-weight: 300; letter-spacing: -1px; line-height: 1; }
+.actuel .gt svg { width: 40px; height: 40px; vertical-align: -6px; margin-left: 4px; }
+.actuel .det { margin-left: 12px; min-width: 0; -webkit-flex: 1; flex: 1; font-size: 12px; color: #c9ad97; line-height: 1.45; }
+.actuel .det span, .actuel .det .air { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.actuel .det b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 15px; font-weight: 500; color: #f4e7da; }
+.air { font-size: 11px; color: #a98f7b; white-space: nowrap; }
+.air i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+.barres { position: absolute; left: 10px; right: 10px; top: 116px; bottom: 10px; display: -webkit-flex; display: flex; }
 .col { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; min-width: 0; }
 .col svg { width: 24px; height: 24px; -webkit-flex: none; flex: none; }
 .col .tmax { font-size: 12px; font-weight: 600; margin-top: 2px; }
@@ -83,10 +86,13 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 
 /* Radios */
 .liste { position: absolute; left: 8px; right: 8px; top: 48px; bottom: 8px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-.station { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; width: 100%; text-align: left; padding: 7px 10px; border-radius: 14px; margin-bottom: 2px; font-size: 13px; }
+.station { cursor: pointer; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; width: 100%; text-align: left; padding: 7px 10px; border-radius: 14px; margin-bottom: 2px; font-size: 13px; }
 .station .lg { width: 30px; height: 30px; border-radius: 9px; margin-right: 10px; -webkit-flex: none; flex: none; text-align: center; line-height: 30px; font-size: 11px; font-weight: 800; color: #fff; }
 .station .nm { -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.station .et { font-size: 12px; opacity: 0.9; }
+.station .et { font-size: 12px; opacity: 0.9; width: 16px; text-align: right; }
+.station .etoile { width: 30px; height: 30px; -webkit-flex: none; flex: none; font-size: 17px; color: #8f7663; }
+.station .etoile.on { color: #ffb347; }
+.station.actif .etoile { color: #fff; }
 .station .nm small { display: block; font-size: 10px; color: #b79b86; margin-top: 1px; }
 .station.actif .nm small { color: rgba(255,255,255,0.8); }
 .groupe { font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: #ff9a55; padding: 10px 10px 4px; }
@@ -154,17 +160,18 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 #loupe.ouvert { display: block; }
 #loupe .img { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
 #loupe .txt { position: absolute; left: 0; right: 0; bottom: 0; max-height: 42%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px 26px 24px; background: linear-gradient(to bottom, rgba(8,4,2,0) 0%, rgba(8,4,2,0.92) 30%); }
-#loupe .txt.mini { max-height: 64px; overflow: hidden; }
+#loupe .txt.ferme { display: none; }
 #loupe h2 { font-size: 22px; font-weight: 600; }
 #loupe p { font-size: 14px; line-height: 1.5; color: #e7cdb7; margin-top: 8px; }
 #loupe .cr { font-size: 12px; color: #a98f7b; margin-top: 6px; }
 #loupe .fermer { position: absolute; right: 16px; top: 22px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.5); color: #fff; font-size: 22px; }
 #loupe .plus { position: absolute; left: 16px; top: 22px; z-index: 2; border-radius: 20px; padding: 10px 16px; background: rgba(0,0,0,0.5); color: #fff; font-size: 13px; }
 
-.pied { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; padding: 12px 6px 0 8px; height: 50px; }
-#heure { font-size: 30px; font-weight: 300; color: #cdb5a2; }
-#date { font-size: 18px; font-weight: 300; color: #a98f7b; margin-left: 10px; }
-#citation { margin-left: auto; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14px; color: #c9ad97; text-align: right; max-width: 62%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entete { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 96px; padding: 0 8px 12px 8px; -webkit-flex: none; flex: none; }
+#heure { font-size: 88px; font-weight: 200; letter-spacing: -3px; line-height: 1; color: #fff4e8; text-shadow: 0 0 30px rgba(255,140,60,0.25); }
+.ent-d { margin-left: 22px; min-width: 0; -webkit-flex: 1; flex: 1; }
+#date { font-size: 28px; font-weight: 300; color: #ffb37a; line-height: 1.1; }
+#citation { margin-top: 6px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14px; color: #c9ad97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #citation span { font-style: normal; font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; color: #8f7663; margin-left: 6px; }
 
 /* Vue Paris */
@@ -237,10 +244,11 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   .grille { display: block; height: auto; }
   .grille > .tuile, .t-meteo { height: 300px; margin-bottom: 12px; }
   .t-appart { height: 340px !important; }
-  .t-meteo { height: 360px; }
   .paris { height: calc(100vh - 140px); min-height: 520px; }
-  .pied { -webkit-flex-wrap: wrap; flex-wrap: wrap; height: auto; padding-bottom: 14px; }
-  #citation { margin-left: 0; max-width: 100%; white-space: normal; text-align: left; margin-top: 6px; }
+  .entete { height: auto; padding-bottom: 14px; }
+  #heure { font-size: 64px; }
+  #date { font-size: 20px; }
+  #citation { white-space: normal; }
 }
 @media (max-width: 480px) {
   .grille > .tuile { height: 270px; }
@@ -265,6 +273,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   </nav>
 
   <div class="main">
+    <div class="entete"><div id="heure">--:--</div><div class="ent-d"><div id="date"></div><div id="citation"></div></div></div>
     <!-- ACCUEIL -->
     <div class="vue" id="v-accueil">
       <div class="grille">
@@ -276,23 +285,10 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
           <div class="bas-g"><b>Appartement</b><span id="appart-meteo">Bordeaux</span></div>
         </section>
 
-        <section class="t-meteo">
-          <div class="tuile graph">
-            <div class="t-tete"><span class="ico">&#9728;&#65039;</span>Météo<span class="droite" id="soleil"></span></div>
-            <div class="barres" id="barres"></div>
-          </div>
-          <div class="petites">
-            <div class="tuile">
-              <div class="t-tete"><span class="ico">&#127777;</span>Dehors</div>
-              <div class="grand" id="temp">--°</div>
-              <div class="sous" id="temp-sous"></div>
-            </div>
-            <div class="tuile">
-              <div class="t-tete"><span class="ico" style="color:#5fd38a">&#10047;</span><span id="air-titre">Air</span></div>
-              <div class="grand" id="air">--</div>
-              <div class="sous" id="air-sous"></div>
-            </div>
-          </div>
+        <section class="tuile t-meteo">
+          <div class="t-tete"><span class="ico">&#9728;&#65039;</span>Météo<span class="droite" id="soleil"></span></div>
+          <div class="actuel"><div class="gt" id="temp">--°</div><div class="det"><b id="temp-desc"></b><span id="temp-sous"></span><div class="air" id="air"></div></div></div>
+          <div class="barres" id="barres"></div>
         </section>
 
         <section class="tuile t-radio">
@@ -331,11 +327,10 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
       </div>
     </div>
 
-    <div class="pied"><div id="heure">--:--</div><div id="date"></div><div id="citation"></div></div>
   </div>
 </div>
 <div id="toast"></div>
-<div id="loupe"><div class="img" id="loupe-img"></div><button class="fermer" id="loupe-fermer" type="button">&#10005;</button><button class="plus" id="loupe-texte" type="button">Masquer le texte</button><div class="txt" id="loupe-txt"></div></div>
+<div id="loupe"><div class="img" id="loupe-img"></div><button class="fermer" id="loupe-fermer" type="button">&#10005;</button><button class="plus" id="loupe-texte" type="button">Lire le texte</button><div class="txt" id="loupe-txt"></div></div>
 
 <script>
 /* ============ RÉGLAGES (tu peux modifier cette partie) ============ */
@@ -441,9 +436,10 @@ function reveiller() { eveilJusqua = new Date().getTime() + EVEIL_MINUTES * 6000
 function horloge() {
   var d = new Date();
   $('heure').textContent = hhmm(d);
-  $('date').textContent = '· ' + jourCourt(d);
+  var jn = JOURS[d.getDay()]; $('date').textContent = jn.charAt(0).toUpperCase() + jn.substr(1) + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
   var h = d.getHours(), nuit = NUIT_DEBUT > NUIT_FIN ? (h >= NUIT_DEBUT || h < NUIT_FIN) : (h >= NUIT_DEBUT && h < NUIT_FIN);
-  document.body.className = (nuit && new Date().getTime() > eveilJusqua) ? 'nuit' : '';
+  var cl = (nuit && new Date().getTime() > eveilJusqua) ? 'nuit' : '';
+  if (document.body.className !== cl) { document.body.className = cl; }
 }
 var numCit = Math.floor(new Date().getTime() / 3600000) % CITATIONS.length;
 function citation() {
@@ -500,11 +496,10 @@ function chargerMeteo() {
     var c = m.current || {}, d = m.daily || {}, cm = codeMeteo(c.weather_code);
     meteoActuelle = { pluie: (c.weather_code >= 51 && c.weather_code <= 67) || (c.weather_code >= 80 && c.weather_code <= 99), nuit: c.is_day === 0, code: c.weather_code };
     $('temp').innerHTML = Math.round(c.temperature_2m) + '°' + iconeMeteo(c.weather_code);
-    $('temp-sous').textContent = cm[0] + ' · ressenti ' + Math.round(c.apparent_temperature) + '°';
+    $('temp-desc').textContent = cm[0];
+    $('temp-sous').textContent = 'ressenti ' + Math.round(c.apparent_temperature) + '° · vent ' + Math.round(c.wind_speed_10m) + ' km/h · ' + Math.round(c.relative_humidity_2m) + ' %';
     $('appart-meteo').textContent = VILLE.nom + ' · ' + Math.round(c.temperature_2m) + '°C · ' + cm[0].toLowerCase();
     if (d.sunrise && d.sunrise[0]) { $('soleil').textContent = 'soleil ' + d.sunrise[0].substr(11, 5) + ' – ' + d.sunset[0].substr(11, 5); }
-    humid = { h: c.relative_humidity_2m, v: c.wind_speed_10m };
-    if (!airOk) { afficherHumidite(); }
     var zone = $('barres'); vider(zone);
     var mx = d.temperature_2m_max || [], mn = d.temperature_2m_min || [], haut = -99, bas = 99, i;
     for (i = 0; i < mx.length; i++) { if (mx[i] > haut) { haut = mx[i]; } if (mn[i] < bas) { bas = mn[i]; } }
@@ -523,24 +518,14 @@ function chargerMeteo() {
     }
   }, function () { $('temp-sous').textContent = 'Météo indisponible'; });
 }
-var airOk = false, humid = null;
-function afficherHumidite() {
-  if (!humid) { return; }
-  $('air-titre').textContent = 'Humidité';
-  $('air').innerHTML = Math.round(humid.h) + '<small>%</small>';
-  $('air-sous').textContent = 'Vent ' + Math.round(humid.v) + ' km/h';
-}
 function chargerAir() {
   getJSON('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + VILLE.lat + '&longitude=' + VILLE.lon + '&current=european_aqi',
   function (a) {
-    var v = a.current && a.current.european_aqi;
-    if (v === undefined || v === null) { afficherHumidite(); return; }
-    airOk = true;
-    var q = v <= 20 ? ['Très bonne', '#48d07a'] : v <= 40 ? ['Bonne', '#8fd34a'] : v <= 60 ? ['Moyenne', '#e0c040'] : v <= 80 ? ['Médiocre', '#ff8a3c'] : ['Mauvaise', '#ff5a4a'];
-    $('air-titre').textContent = 'Air';
-    $('air').innerHTML = Math.round(v) + ' <small style="color:' + q[1] + '">●</small>';
-    $('air-sous').textContent = 'Qualité ' + q[0].toLowerCase();
-  }, function () { airOk = false; afficherHumidite(); });
+    var v = a.current && a.current.european_aqi, z = $('air');
+    if (v === undefined || v === null) { z.innerHTML = ''; return; }
+    var q = v <= 20 ? ['très bon', '#48d07a'] : v <= 40 ? ['bon', '#8fd34a'] : v <= 60 ? ['moyen', '#e0c040'] : v <= 80 ? ['médiocre', '#ff8a3c'] : ['mauvais', '#ff5a4a'];
+    z.innerHTML = '<i style="background:' + q[1] + '"></i>air ' + q[0] + ' (' + Math.round(v) + ')';
+  }, function () { $('air').innerHTML = ''; });
 }
 
 /* ---------------- Radios et musique ---------------- */
@@ -566,23 +551,39 @@ function choisirSource(src, n) {
   lancer();
 }
 function initiales(n) { var p = n.split(' '); return (p.length > 1 ? p[0].charAt(0) + p[1].charAt(0) : n.substr(0, 2)).toUpperCase(); }
-function ligneStation(nom, couleur, actif, fn, lettres, sous) {
-  var b = el('button', 'station' + (actif ? ' actif' : '')); b.type = 'button';
+var favoris = lsGet('favoris', []);
+function estFavori(n) { for (var i = 0; i < favoris.length; i++) { if (favoris[i] === n) { return true; } } return false; }
+function basculerFavori(n) {
+  var f = []; for (var i = 0; i < favoris.length; i++) { if (favoris[i] !== n) { f.push(favoris[i]); } }
+  if (f.length === favoris.length) { f.push(n); toast('★ ' + n + ' ajoutée aux favoris'); }
+  favoris = f; lsSet('favoris', favoris); dessinerStations();
+}
+function ligneStation(nom, couleur, actif, fn, lettres, sous, avecEtoile) {
+  var b = el('div', 'station' + (actif ? ' actif' : ''));
   var lg = el('span', 'lg', lettres); lg.style.background = couleur; b.appendChild(lg);
   var nm = el('span', 'nm', nom); if (sous) { nm.appendChild(el('small', null, sous)); } b.appendChild(nm);
-  if (actif) { b.appendChild(el('span', 'et', enLecture ? '❚❚' : '▶')); }
+  if (avecEtoile) {
+    var et = el('button', 'etoile' + (estFavori(nom) ? ' on' : ''), estFavori(nom) ? '★' : '☆'); et.type = 'button';
+    et.onclick = function (e) { e.stopPropagation(); basculerFavori(nom); }; b.appendChild(et);
+  }
+  b.appendChild(el('span', 'et', actif ? (enLecture ? '❚❚' : '▶') : ''));
   b.onclick = fn; return b;
 }
 function dessinerStations() {
-  var z = $('stations'), top = z.scrollTop; vider(z);
-  if (pistes.length) { z.appendChild(ligneStation('Ma musique', '#5a3a26', source === 'musique', function () { choisirSource('musique', 0); }, '♫')); }
+  var z = $('stations'), top = z.scrollTop, i; vider(z);
+  var clic = function (k) { return function () { choisirSource('radio', k); }; };
+  var ligne = function (k) { var R = RADIOS[k]; return ligneStation(R.nom, R.c, source === 'radio' && k === numRadio, clic(k), initiales(R.nom.replace('BBC ', 'B ')), R.sous, true); };
+  if (favoris.length || pistes.length) { z.appendChild(el('div', 'groupe', '★ Favoris')); }
+  if (pistes.length) { z.appendChild(ligneStation('Ma musique', '#5a3a26', source === 'musique', function () { choisirSource('musique', 0); }, '♫', null, false)); }
+  for (i = 0; i < RADIOS.length; i++) { if (estFavori(RADIOS[i].nom)) { z.appendChild(ligne(i)); } }
   var g = '';
-  for (var i = 0; i < RADIOS.length; i++) {
+  for (i = 0; i < RADIOS.length; i++) {
+    if (estFavori(RADIOS[i].nom)) { continue; }
     if (RADIOS[i].g !== g) { g = RADIOS[i].g; z.appendChild(el('div', 'groupe', g)); }
-    z.appendChild(ligneStation(RADIOS[i].nom, RADIOS[i].c, source === 'radio' && i === numRadio, (function (k) { return function () { choisirSource('radio', k); }; })(i), initiales(RADIOS[i].nom.replace('BBC ', 'B ')), RADIOS[i].sous));
+    z.appendChild(ligne(i));
   }
   z.scrollTop = top;
-  $('radio-etat').textContent = enLecture ? '● en lecture' : '';
+  $('radio-etat').textContent = enLecture ? '● en lecture' : '☆ pour épingler';
   $('n-musique').className = enLecture ? 'actif' : '';
 }
 $('n-musique').onclick = function () { if (enLecture) { arreter(); } else { lancer(); } };
@@ -989,17 +990,17 @@ function ouvrirLoupe() {
   var grande = imageTaille(apod.hd, 1600), im = $('loupe-img');
   im.style.backgroundImage = 'url("' + imageTaille(apod.hd, 700) + '")';
   var g = new Image(); g.onload = function () { im.style.backgroundImage = 'url("' + grande + '")'; }; g.src = grande;
-  var t = $('loupe-txt'); vider(t); t.className = 'txt';
+  var t = $('loupe-txt'); vider(t); t.className = 'txt ferme';
   t.appendChild(el('h2', null, apod.titre));
   t.appendChild(el('div', 'cr', (apod.credit ? 'Crédit : ' + apod.credit + ' · ' : '') + 'NASA APOD · ' + apod.date + ' · texte original en anglais'));
   t.appendChild(el('p', null, apod.texte));
-  $('loupe-texte').textContent = 'Masquer le texte';
+  $('loupe-texte').textContent = 'Lire le texte';
   $('loupe').className = 'ouvert';
 }
 $('nasa').onclick = ouvrirLoupe;
 $('loupe-fermer').onclick = function () { $('loupe').className = ''; };
 $('loupe-img').onclick = function () { $('loupe').className = ''; };
-$('loupe-texte').onclick = function () { var t = $('loupe-txt'), m = t.className === 'txt mini'; t.className = m ? 'txt' : 'txt mini'; this.textContent = m ? 'Masquer le texte' : 'Lire le texte'; };
+$('loupe-texte').onclick = function () { var t = $('loupe-txt'), f = t.className === 'txt ferme'; t.className = f ? 'txt' : 'txt ferme'; this.textContent = f ? 'Masquer le texte' : 'Lire le texte'; };
 apod = lsGet('apod', null); afficherAPOD();
 
 /* ---------------- Démarrage ---------------- */

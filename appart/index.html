@@ -47,7 +47,9 @@
 var VILLE = { lat: 44.8378, lon: -0.5792 };
 var VITESSES = [1, 60, 600];
 var FPS = 12;
-var cv = document.getElementById('c'), cx = cv.getContext('2d');
+var cv = document.getElementById('c'), cx0 = cv.getContext('2d');
+/* la scène est composée dans un tampon puis copiée d'un bloc : jamais d'étape intermédiaire visible (flash blanc sur iOS) */
+var tamp = document.createElement('canvas'), cx = tamp.getContext('2d');
 var pack = Moteur.pack, hs = Moteur.hs;
 var M, W, H, img, frame, base, depth, winPx, tvPx, fl, occ, SX, CW, CHh, cwalk, cht, proj;
 function I(x, y) { return x + y * SX; }
@@ -56,7 +58,7 @@ function demarrer(plan) {
 M = Moteur.construire(plan);
 W = M.W; H = M.H; base = M.base; depth = M.depth; winPx = M.winPx; tvPx = M.tvPx;
 fl = M.fl; occ = M.occ; SX = M.SX; CW = M.CW; CHh = M.CH; cwalk = M.cwalk; cht = M.cht; proj = M.proj;
-cv.width = W; cv.height = H;
+cv.width = W; cv.height = H; tamp.width = W; tamp.height = H;
 img = cx.createImageData(W, H);
 frame = new Uint32Array(img.data.buffer);
 function chemin(x, y, tx, ty) {
@@ -466,6 +468,7 @@ function tick() {
     else if (L.type === 'cuisine' && cuisineAllumee) { lueur(L.x, L.y, L.z, 58, '255,200,120', cuisineActive ? 0.24 : 0.2); lueur(L.x, L.y, L.z - 10, 30, '255,225,170', 0.14); }
   }
   cx.globalCompositeOperation = 'source-over';
+  cx0.drawImage(tamp, 0, 0);
   camera();
 
   var d = new Date(t), hh = d.getHours(), mm = d.getMinutes();
