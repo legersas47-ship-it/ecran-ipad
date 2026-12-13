@@ -64,14 +64,18 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .t-meteo .petites { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; }
 .t-meteo .petites .tuile { -webkit-flex: 1; flex: 1; margin-right: 12px; }
 .t-meteo .petites .tuile:last-child { margin-right: 0; }
-.barres { position: absolute; left: 18px; right: 14px; top: 78px; bottom: 30px; display: -webkit-flex; display: flex; -webkit-align-items: flex-end; align-items: flex-end; }
-.barre { -webkit-flex: 1; flex: 1; position: relative; height: 100%; }
-.barre i { position: absolute; left: 50%; bottom: 0; width: 16px; margin-left: -8px; border-radius: 9px; background: linear-gradient(180deg, #ff9a46, #b8461a); opacity: 0.75; }
-.barre.auj i { opacity: 1; box-shadow: 0 0 14px rgba(255,140,60,0.7); }
-.barre em { position: absolute; left: 0; right: 0; bottom: -22px; text-align: center; font-style: normal; font-size: 11px; color: #b79b86; }
-.barre.auj em { color: #ffb37a; }
-.barre .bulle { position: absolute; left: 50%; width: 56px; margin-left: -28px; text-align: center; background: #c9561d; color: #fff; font-size: 12px; font-weight: 600; border-radius: 12px; padding: 3px 0; }
-.barre .ic { position: absolute; left: 0; right: 0; text-align: center; font-size: 13px; }
+.barres { position: absolute; left: 10px; right: 10px; top: 46px; bottom: 10px; display: -webkit-flex; display: flex; }
+.col { -webkit-flex: 1; flex: 1; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; min-width: 0; }
+.col svg { width: 24px; height: 24px; -webkit-flex: none; flex: none; }
+.col .tmax { font-size: 12px; font-weight: 600; margin-top: 2px; }
+.col .zone { -webkit-flex: 1; flex: 1; width: 100%; position: relative; margin: 4px 0; }
+.col .zone i { position: absolute; left: 50%; width: 12px; margin-left: -6px; border-radius: 7px; background: linear-gradient(180deg, #ff9a46, #a8401a); opacity: 0.7; }
+.col .tmin { font-size: 10px; color: #a98f7b; }
+.col em { font-style: normal; font-size: 11px; color: #b79b86; margin-top: 3px; }
+.col.auj { background: rgba(255,140,60,0.12); border-radius: 12px; }
+.col.auj .zone i { opacity: 1; box-shadow: 0 0 12px rgba(255,140,60,0.65); }
+.col.auj em { color: #ffb37a; font-weight: 600; }
+.grand svg { width: 30px; height: 30px; vertical-align: -2px; margin-left: 6px; }
 .grand { position: absolute; left: 16px; bottom: 28px; font-size: 32px; font-weight: 300; letter-spacing: -0.5px; }
 .grand small { font-size: 13px; margin-left: 6px; }
 .sous { position: absolute; left: 16px; right: 10px; bottom: 9px; font-size: 12px; color: #c9ad97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -86,16 +90,33 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .station.actif .lg { background: rgba(255,255,255,0.22) !important; }
 
 /* Évènement */
-.t-event { background-size: cover; background-position: center 25%; }
-.voile { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(to bottom, rgba(30,16,8,0.15) 20%, rgba(22,12,6,0.92) 100%); }
-.corps { position: absolute; left: 18px; right: 16px; bottom: 16px; z-index: 2; }
-.e-heure { font-size: 46px; font-weight: 200; line-height: 1; letter-spacing: -1px; }
-.e-jour { font-size: 14px; margin-top: 4px; color: #e7cdb7; }
-.e-titre { font-size: 22px; font-weight: 600; line-height: 1.2; margin-top: 10px; }
-.e-lieu { font-size: 14px; margin-top: 8px; color: #e7cdb7; }
-.e-depart { display: inline-block; margin-top: 10px; padding: 5px 12px; border-radius: 14px; font-size: 13px; font-weight: 600; background: #ff8a3c; color: #1d0f06; }
-.e-depart.urgent { background: #ff5a4a; color: #fff; }
-.e-ensuite { margin-top: 8px; font-size: 12px; color: #b79b86; }
+.ag-haut { position: absolute; left: 0; right: 0; top: 0; height: 58%; background-size: cover; background-position: center 25%; }
+.ag-haut .voile2 { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(to bottom, rgba(40,22,12,0.35) 0%, rgba(33,19,11,0.96) 100%); }
+.ag-prochain { position: absolute; left: 16px; right: 14px; top: 46px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; z-index: 2; }
+.ag-ico { width: 62px; height: 62px; -webkit-flex: none; flex: none; border-radius: 18px; background: linear-gradient(135deg, #ff9a46, #c4501c); font-size: 32px; line-height: 62px; text-align: center; margin-right: 14px; box-shadow: 0 8px 20px rgba(200,80,30,0.35); }
+.ag-txt { min-width: 0; -webkit-flex: 1; flex: 1; }
+.ag-titre { font-size: 22px; font-weight: 600; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ag-quand { font-size: 14px; color: #e7cdb7; margin-top: 3px; }
+.ag-quand b { font-size: 18px; font-weight: 500; color: #fff; margin-right: 6px; }
+.ag-puces { margin-top: 6px; white-space: nowrap; overflow: hidden; }
+.ag-puce { display: inline-block; font-size: 12px; border-radius: 10px; padding: 2px 9px; margin-right: 5px; background: rgba(255,255,255,0.1); color: #f2e2d2; }
+.ag-puce.or { background: #ff8a3c; color: #1d0f06; font-weight: 600; }
+.ag-puce.urgent { background: #ff5a4a; color: #fff; font-weight: 600; }
+.semaine { position: absolute; left: 12px; right: 12px; top: 50%; display: -webkit-flex; display: flex; z-index: 2; }
+.jr { -webkit-flex: 1; flex: 1; text-align: center; padding: 5px 0 6px; border-radius: 12px; margin: 0 2px; }
+.jr small { display: block; font-size: 10px; color: #a98f7b; text-transform: uppercase; letter-spacing: 0.6px; }
+.jr b { display: block; font-size: 16px; font-weight: 500; margin: 1px 0 3px; }
+.jr .pts { height: 6px; }
+.jr .pts i { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #ff8a3c; margin: 0 1px; vertical-align: top; }
+.jr.auj { background: linear-gradient(160deg, #ff9440, #d9561c); }
+.jr.auj small, .jr.auj b { color: #fff; }
+.jr.auj .pts i { background: #fff; }
+.ag-liste { position: absolute; left: 16px; right: 14px; bottom: 12px; top: calc(50% + 64px); overflow: hidden; z-index: 2; }
+.ag-l { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 13px; padding: 4px 0; border-top: 1px solid rgba(255,168,100,0.08); }
+.ag-l:first-child { border-top: 0; }
+.ag-l .em { width: 22px; -webkit-flex: none; flex: none; font-size: 14px; }
+.ag-l .j { width: 118px; -webkit-flex: none; flex: none; color: #c9ad97; }
+.ag-l .t { -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .vide { position: absolute; left: 18px; right: 18px; top: 46%; text-align: center; color: #c9ad97; font-size: 15px; }
 .credit { margin-top: 6px; font-size: 9px; color: rgba(255,255,255,0.4); }
 
@@ -243,7 +264,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 
         <section class="t-meteo">
           <div class="tuile graph">
-            <div class="t-tete"><span class="ico">&#9728;</span>Météo · Bordeaux<span class="droite" id="soleil"></span></div>
+            <div class="t-tete"><span class="ico">&#9728;&#65039;</span>Météo<span class="droite" id="soleil"></span></div>
             <div class="barres" id="barres"></div>
           </div>
           <div class="petites">
@@ -427,6 +448,20 @@ var METEO_CODES = { 0: ['Ciel clair', '☀'], 1: ['Plutôt clair', '🌤'], 2: [
   51: ['Bruine', '🌦'], 53: ['Bruine', '🌦'], 55: ['Bruine', '🌦'], 61: ['Pluie', '🌧'], 63: ['Pluie', '🌧'], 65: ['Forte pluie', '🌧'], 66: ['Pluie verglaçante', '🌧'], 67: ['Pluie verglaçante', '🌧'],
   71: ['Neige', '🌨'], 73: ['Neige', '🌨'], 75: ['Neige', '🌨'], 77: ['Neige', '🌨'], 80: ['Averses', '🌦'], 81: ['Averses', '🌦'], 82: ['Fortes averses', '⛈'], 85: ['Neige', '🌨'], 86: ['Neige', '🌨'], 95: ['Orage', '⛈'], 96: ['Orage', '⛈'], 99: ['Orage', '⛈'] };
 function codeMeteo(c) { return METEO_CODES[c] || ['', '']; }
+function iconeMeteo(c) {
+  var soleil = '<circle cx="12" cy="11" r="4.2" fill="#ffc24a"/><g stroke="#ffc24a" stroke-width="1.6" stroke-linecap="round"><path d="M12 2.5v2M12 17.5v2M3.5 11h2M18.5 11h2M6 5l1.4 1.4M16.6 15.6L18 17M6 17l1.4-1.4M16.6 6.4L18 5"/></g>';
+  var nuage = function (x, y, col) { return '<path transform="translate(' + x + ',' + y + ')" d="M6 16h11a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6 1.6A3.3 3.3 0 0 0 6 16z" fill="' + col + '"/>'; };
+  var o = '<svg viewBox="0 0 24 24">';
+  if (c === 0) { o += soleil; }
+  else if (c === 1 || c === 2) { o += '<g transform="translate(-3,-3) scale(0.85)">' + soleil + '</g>' + nuage(1, 2, '#e9dccf'); }
+  else if (c === 3) { o += nuage(0, -1, '#cdbfb2'); }
+  else if (c === 45 || c === 48) { o += '<g stroke="#cdbfb2" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M6 13h12M4 17h16"/></g>'; }
+  else if (c >= 71 && c <= 86 && c !== 80 && c !== 81 && c !== 82) { o += nuage(0, -3, '#e9dccf') + '<g fill="#fff"><circle cx="8" cy="18" r="1.3"/><circle cx="12.5" cy="20" r="1.3"/><circle cx="17" cy="18" r="1.3"/></g>'; }
+  else if (c >= 95) { o += nuage(0, -3, '#bfb0a3') + '<path d="M12 14l-2.5 4.5h2.5L10.5 23l4-6h-2.5l1.5-3z" fill="#ffc24a"/>'; }
+  else if (c >= 51) { o += nuage(0, -3, '#d6c8bb') + '<g stroke="#7fb4ff" stroke-width="1.7" stroke-linecap="round"><path d="M8 16.5l-1 3M12.5 16.5l-1 3M17 16.5l-1 3"/></g>'; }
+  else { o += soleil; }
+  return o + '</svg>';
+}
 var meteoActuelle = { pluie: false, nuit: false, code: 0 };
 function chargerMeteo() {
   getJSON('https://api.open-meteo.com/v1/forecast?latitude=' + VILLE.lat + '&longitude=' + VILLE.lon +
@@ -434,25 +469,27 @@ function chargerMeteo() {
   function (m) {
     var c = m.current || {}, d = m.daily || {}, cm = codeMeteo(c.weather_code);
     meteoActuelle = { pluie: (c.weather_code >= 51 && c.weather_code <= 67) || (c.weather_code >= 80 && c.weather_code <= 99), nuit: c.is_day === 0, code: c.weather_code };
-    $('temp').innerHTML = Math.round(c.temperature_2m) + '°<small>' + cm[1] + '</small>';
+    $('temp').innerHTML = Math.round(c.temperature_2m) + '°' + iconeMeteo(c.weather_code);
     $('temp-sous').textContent = cm[0] + ' · ressenti ' + Math.round(c.apparent_temperature) + '°';
-    $('appart-meteo').textContent = VILLE.nom + ' · ' + Math.round(c.temperature_2m) + '°C ' + cm[1];
-    if (d.sunrise && d.sunrise[0]) { $('soleil').textContent = '☀ ' + d.sunrise[0].substr(11, 5) + '  ·  🌙 ' + d.sunset[0].substr(11, 5); }
+    $('appart-meteo').textContent = VILLE.nom + ' · ' + Math.round(c.temperature_2m) + '°C · ' + cm[0].toLowerCase();
+    if (d.sunrise && d.sunrise[0]) { $('soleil').textContent = 'soleil ' + d.sunrise[0].substr(11, 5) + ' – ' + d.sunset[0].substr(11, 5); }
     humid = { h: c.relative_humidity_2m, v: c.wind_speed_10m };
     if (!airOk) { afficherHumidite(); }
     var zone = $('barres'); vider(zone);
     var mx = d.temperature_2m_max || [], mn = d.temperature_2m_min || [], haut = -99, bas = 99, i;
     for (i = 0; i < mx.length; i++) { if (mx[i] > haut) { haut = mx[i]; } if (mn[i] < bas) { bas = mn[i]; } }
-    var plage = Math.max(1, haut - Math.min(bas, haut - 6));
+    var plage = Math.max(4, haut - bas);
     for (i = 0; i < mx.length; i++) {
-      var b = el('div', 'barre' + (i === 0 ? ' auj' : '')), pc = 25 + 60 * (mx[i] - Math.min(bas, haut - 6)) / plage;
-      var bar = el('i'); bar.style.height = pc + '%'; b.appendChild(bar);
-      var jd = lireLocal(d.time[i]);
-      b.appendChild(el('em', null, i === 0 ? 'Auj.' : JC[jd.getDay()]));
-      var ic = el('div', 'ic', codeMeteo(d.weather_code[i])[1]); ic.style.bottom = (pc + 2) + '%'; b.appendChild(ic);
-      if (i === 0) { var bl = el('div', 'bulle', Math.round(mx[i]) + '° / ' + Math.round(mn[i]) + '°'); bl.style.bottom = (pc + 13) + '%'; b.appendChild(bl); }
-      else { var t = el('div', 'ic', Math.round(mx[i]) + '°'); t.style.bottom = (pc + 13) + '%'; t.style.fontSize = '11px'; t.style.color = '#c9ad97'; b.appendChild(t); }
-      zone.appendChild(b);
+      var col = el('div', 'col' + (i === 0 ? ' auj' : '')), jd = lireLocal(d.time[i]);
+      var ic = el('div'); ic.innerHTML = iconeMeteo(d.weather_code[i]); col.appendChild(ic.firstChild);
+      col.appendChild(el('div', 'tmax', Math.round(mx[i]) + '°'));
+      var zb = el('div', 'zone'), bar = el('i');
+      bar.style.top = (100 * (haut - mx[i]) / plage) + '%';
+      bar.style.bottom = (100 * (mn[i] - bas) / plage) + '%';
+      zb.appendChild(bar); col.appendChild(zb);
+      col.appendChild(el('div', 'tmin', Math.round(mn[i]) + '°'));
+      col.appendChild(el('em', null, i === 0 ? 'Auj.' : JC[jd.getDay()]));
+      zone.appendChild(col);
     }
   }, function () { $('temp-sous').textContent = 'Météo indisponible'; });
 }
@@ -521,6 +558,23 @@ function chargerMusique() {
 }
 
 /* ---------------- Prochain évènement (events.json) ---------------- */
+function iconeEvent(e) {
+  if (e.icone) { return e.icone; }
+  var t = ((e.categorie || '') + ' ' + (e.titre || '') + ' ' + (e.lieu || '')).toLowerCase();
+  var R = [[/cin[ée]|film|utopia|ugc|m[ée]garama/, '🎬'], [/concert|musique|jazz|live|festival/, '🎵'], [/run|course|trail|marathon|sport|foot|basket|match/, '🏃'],
+    [/resto|d[îi]ner|d[ée]jeuner|repas|brunch|ap[ée]ro|bar/, '🍽️'], [/anniv/, '🎂'], [/no[ëe]l/, '🎄'], [/sylvestre|nouvel an|r[ée]veillon/, '🥂'],
+    [/train|avion|vol |voyage|guadeloupe|vacances/, '✈️'], [/maraude|b[ée]n[ée]vol|asso/, '🤝'], [/philo|cours|acropole|conf[ée]rence/, '📚'],
+    [/expo|mus[ée]e|th[ée][âa]tre/, '🎭'], [/travail|bureau|r[ée]union|client|salon/, '💼']];
+  for (var i = 0; i < R.length; i++) { if (R[i][0].test(t)) { return R[i][1]; } }
+  return '📌';
+}
+function dansCombien(q, maintenant) {
+  var min = Math.round((q - maintenant) / 60000);
+  if (min < 0) { return 'en cours'; }
+  if (min < 60) { return 'dans ' + min + ' min'; }
+  var h = Math.floor(min / 60); if (h < 24) { return 'dans ' + h + ' h' + (min % 60 ? ' ' + pad(min % 60) : ''); }
+  var j = Math.round(h / 24); return 'dans ' + j + ' jour' + (j > 1 ? 's' : '');
+}
 function chargerAgenda() {
   getJSON(antiCache(EVENTS_URL), function (d) {
     var liste = (d && d.evenements) || [], maintenant = new Date(), aVenir = [], i;
@@ -531,30 +585,57 @@ function chargerAgenda() {
       if (limite >= maintenant) { aVenir.push({ quand: quand, e: e }); }
     }
     aVenir.sort(function (a, b) { return a.quand - b.quand; });
-    var z = $('event'); vider(z); z.style.backgroundImage = 'none';
-    var tete = el('div', 't-tete'); tete.appendChild(el('span', 'ico', '📅'));
-    if (!aVenir.length) { tete.appendChild(document.createTextNode('À venir')); z.appendChild(tete); z.appendChild(el('div', 'vide', 'Rien de prévu 🎉')); return; }
-    var it = aVenir[0], e0 = it.e, q = it.quand, demain = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() + 1);
-    tete.appendChild(document.createTextNode(e0.categorie || 'Prochain évènement'));
-    if (e0.image) { z.style.backgroundImage = 'url("' + e0.image + '")'; z.style.backgroundPosition = e0.imagePosition || 'center 25%'; }
-    z.appendChild(el('div', 'voile')); z.appendChild(tete);
-    var c = el('div', 'corps');
-    c.appendChild(el('div', 'e-heure', e0.heure || 'Journée'));
-    var jour = memeJour(q, maintenant) ? "Aujourd'hui" : (memeJour(q, demain) ? 'Demain' : '');
-    var pleine = JOURS[q.getDay()] + ' ' + q.getDate() + ' ' + MOIS[q.getMonth()];
-    c.appendChild(el('div', 'e-jour', jour ? jour + ' · ' + pleine : pleine));
-    c.appendChild(el('div', 'e-titre', e0.titre || '(sans titre)'));
-    if (e0.lieu) { c.appendChild(el('div', 'e-lieu', '📍 ' + e0.lieu)); }
-    if (e0.depart) {
-      var dep = lireDateLocale(e0.date, e0.depart), txt = (e0.departTexte || 'Partir à') + ' ' + e0.depart, cls = 'e-depart';
-      if (dep) { var min = Math.round((dep - maintenant) / 60000);
-        if (min <= 0 && q > maintenant) { txt = 'Pars maintenant !'; cls += ' urgent'; }
-        else if (min > 0 && min <= 90) { txt += ' · dans ' + min + ' min'; if (min <= 15) { cls += ' urgent'; } } }
-      c.appendChild(el('div', cls, '🚋 ' + txt));
+    var z = $('event'); vider(z);
+    var auj = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate()), demain = new Date(auj.getTime() + 864e5);
+    /* en-tête */
+    var tete = el('div', 't-tete'); tete.appendChild(el('span', 'ico', '🗓️')); tete.appendChild(document.createTextNode('Agenda'));
+    tete.appendChild(el('span', 'droite', aVenir.length ? aVenir.length + ' à venir' : ''));
+    /* prochain évènement, avec photo éventuelle */
+    var haut = el('div', 'ag-haut');
+    if (aVenir.length && aVenir[0].e.image) { haut.style.backgroundImage = 'url("' + aVenir[0].e.image + '")'; haut.style.backgroundPosition = aVenir[0].e.imagePosition || 'center 25%'; haut.appendChild(el('div', 'voile2')); }
+    z.appendChild(haut); z.appendChild(tete);
+    var p = el('div', 'ag-prochain');
+    if (!aVenir.length) { p.appendChild(el('div', 'ag-ico', '🎉')); var tv = el('div', 'ag-txt'); tv.appendChild(el('div', 'ag-titre', 'Rien de prévu')); tv.appendChild(el('div', 'ag-quand', 'Profite !')); p.appendChild(tv); }
+    else {
+      var it = aVenir[0], e0 = it.e, q = it.quand;
+      p.appendChild(el('div', 'ag-ico', iconeEvent(e0)));
+      var tx = el('div', 'ag-txt');
+      tx.appendChild(el('div', 'ag-titre', e0.titre || '(sans titre)'));
+      var qd = el('div', 'ag-quand'); qd.appendChild(el('b', null, e0.heure || 'Journée'));
+      var jj = memeJour(q, maintenant) ? "Aujourd'hui" : (memeJour(q, demain) ? 'Demain' : JOURS[q.getDay()].charAt(0).toUpperCase() + JOURS[q.getDay()].substr(1) + ' ' + q.getDate() + ' ' + MOIS[q.getMonth()]);
+      qd.appendChild(document.createTextNode(jj)); tx.appendChild(qd);
+      var pu = el('div', 'ag-puces');
+      if (e0.depart) {
+        var dep = lireDateLocale(e0.date, e0.depart), dmin = dep ? Math.round((dep - maintenant) / 60000) : 999;
+        pu.appendChild(el('span', 'ag-puce ' + (dmin <= 15 && q > maintenant ? 'urgent' : 'or'), dmin <= 0 && q > maintenant ? '🚋 Pars maintenant !' : '🚋 ' + (e0.departTexte || 'Partir à') + ' ' + e0.depart));
+      } else if (e0.heure) { pu.appendChild(el('span', 'ag-puce or', dansCombien(q, maintenant))); }
+      if (e0.lieu) { pu.appendChild(el('span', 'ag-puce', '📍 ' + e0.lieu)); }
+      tx.appendChild(pu); p.appendChild(tx);
     }
-    if (aVenir.length > 1) { var s = aVenir[1]; c.appendChild(el('div', 'e-ensuite', 'Ensuite : ' + (memeJour(s.quand, demain) ? 'demain' : jourCourt(s.quand)) + (s.e.heure ? ' ' + s.e.heure : '') + ' · ' + (s.e.titre || ''))); }
-    if (e0.credit) { c.appendChild(el('div', 'credit', 'Photo : ' + e0.credit)); }
-    z.appendChild(c);
+    z.appendChild(p);
+    /* les 7 prochains jours */
+    var sem = el('div', 'semaine');
+    for (i = 0; i < 7; i++) {
+      var jour = new Date(auj.getTime() + i * 864e5), n = 0;
+      for (var k = 0; k < aVenir.length; k++) { if (memeJour(aVenir[k].quand, jour)) { n++; } }
+      var c = el('div', 'jr' + (i === 0 ? ' auj' : ''));
+      c.appendChild(el('small', null, i === 0 ? 'Auj' : JC[jour.getDay()]));
+      c.appendChild(el('b', null, String(jour.getDate())));
+      var pts = el('div', 'pts'); for (var t = 0; t < Math.min(n, 3); t++) { pts.appendChild(el('i')); } c.appendChild(pts);
+      sem.appendChild(c);
+    }
+    z.appendChild(sem);
+    /* la suite */
+    var l = el('div', 'ag-liste');
+    for (i = 1; i < Math.min(aVenir.length, 7); i++) {
+      var s2 = aVenir[i], r = el('div', 'ag-l');
+      r.appendChild(el('span', 'em', iconeEvent(s2.e)));
+      r.appendChild(el('span', 'j', (memeJour(s2.quand, demain) ? 'Demain' : JC[s2.quand.getDay()] + '. ' + s2.quand.getDate()) + (s2.e.heure ? ' · ' + s2.e.heure : '')));
+      r.appendChild(el('span', 't', s2.e.titre || ''));
+      l.appendChild(r);
+    }
+    if (aVenir.length <= 1) { l.appendChild(el('div', 'ag-l mute', 'Rien d\'autre de prévu pour l\'instant.')); }
+    z.appendChild(l);
   }, function () { $('event').innerHTML = '<div class="vide">Agenda indisponible</div>'; });
 }
 
