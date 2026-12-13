@@ -436,7 +436,7 @@
   // ───── les Voiliers : raies du ciel ─────
   var flock = [];
   for (var v = 0; v < 6; v++) {
-    flock.push({ ox: v * 46 + rand(-12, 12), oy: rand(-34, 34), s: rand(0.55, 1.05), p: rand(0, 6), x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, flash: 0, roll: 0 });
+    flock.push({ ox: v * 46 + rand(-12, 12), oy: rand(-34, 34), s: rand(0.55, 1.05), p: rand(0, 6), x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, flash: 0 });
   }
   var flockT = 9;
 
@@ -446,9 +446,9 @@
       var d = dist(x, y, f.x, f.y);
       if (d < 110) {
         // une impulsion, pas un saut : ils accélèrent vers l'avant, puis reprennent leur place
-        f.vx = Math.min(f.vx + 220, 230);
-        f.vy = clamp(f.vy + (f.y >= y ? 300 : -300), -340, 340);
-        f.flash = 2.4; f.roll = TAU; any = true;
+        f.vx = Math.min(f.vx + 130, 140);
+        f.vy = clamp(f.vy + (f.y >= y ? 170 : -170), -200, 200);
+        f.flash = 2.4; any = true;
       }
     });
     if (any) { note(880, 0.5, 'sine', 0.09, 1.5); note(1320, 0.6, 'sine', 0.06, 1.3, 0.1); }
@@ -459,14 +459,17 @@
     flockT += dt;
     var bx = ((flockT * 34) % (W + 560)) - 280;
     flock.forEach(function (f, i) {
-      f.vx += (-2.25 * f.px - 3 * f.vx) * dt; f.vy += (-2.25 * f.py - 3 * f.vy) * dt; // ressort amorti
+      f.vx += (-1.44 * f.px - 2.4 * f.vx) * dt; f.vy += (-1.44 * f.py - 2.4 * f.vy) * dt; // ressort amorti
       f.px += f.vx * dt; f.py += f.vy * dt;
-      f.flash = Math.max(0, f.flash - dt); f.roll = Math.max(0, f.roll - dt * 6);
+      f.flash = Math.max(0, f.flash - dt);
+      var hurry = f.flash / 2.4; // effrayés, ils battent des ailes plus vite
+      f.p += dt * (2.6 + hurry * 9);
+      if (hurry > 0.4 && Math.random() < dt * 9) burst(f.x - 24 * f.s, f.y, 1, C.cream, 12, 0, 4, 0);
       f.x = bx - f.ox + 140 + f.px;
       f.y = 245 + f.oy + Math.sin(flockT * 0.5 + i * 0.7) * 30 + f.py;
-      var flap = Math.sin(flockT * 2.6 + f.p), s = f.s;
-      g.save(); g.translate(f.x, f.y); g.scale(s, s * Math.max(0.2, Math.abs(Math.cos(f.roll))));
-      var col = f.flash > 0 ? C.mustard : C.cream;
+      var flap = Math.sin(f.p), s = f.s;
+      g.save(); g.translate(f.x, f.y); g.rotate(Math.atan2(f.vy, 34 + f.vx) * 0.6); g.scale(s, s);
+      var col = C.cream;
       g.fillStyle = col; g.beginPath(); g.moveTo(30, 0);
       g.quadraticCurveTo(6, -10, -22, -26 - flap * 20); g.quadraticCurveTo(-8, -4, -20, 0);
       g.quadraticCurveTo(-8, 4, -22, 18 + flap * 16); g.quadraticCurveTo(6, 10, 30, 0); g.fill();
@@ -522,7 +525,7 @@
     g.font = 'bold 64px Futura, "Trebuchet MS", sans-serif';
     g.fillText(hh + ':' + mm, 44, 96);
     g.font = 'bold 19px Futura, "Trebuchet MS", sans-serif';
-    g.fillText('L E S   D U N E S   D E   K E S S A', 46, 128);
+    g.fillText('P L A N È T E   K E S S A', 46, 128);
     g.fillStyle = C.mustard; g.fillRect(46, 140, 84, 5);
     g.fillStyle = C.coral; g.fillRect(134, 140, 34, 5);
     if (t < 12) {
