@@ -54,7 +54,102 @@
     line(g, pts, color, w);
   }
 
-  // ───── plans fixes, peints une fois ─────
+  // ───── le monde du jour : il change à 5 h, puis évolue au fil des heures ─────
+  var EMBED = /[?&]embed=1/.test(window.location.search);
+  var RETOUR = /[?&]retour=1/.test(window.location.search);
+  function param(n) { var m = new RegExp('[?&]' + n + '=(-?[0-9.]+)').exec(window.location.search); return m ? parseFloat(m[1]) : null; }
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(a ^ (a >>> 15), a | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function mix(a, b, t) {
+    var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), out = 0;
+    [16, 8, 0].forEach(function (k) { out |= Math.round(lerp((x >> k) & 255, (y >> k) & 255, t)) << k; });
+    return '#' + ('00000' + out.toString(16)).slice(-6);
+  }
+  function clockNow() {
+    var d = new Date(), h = param('h');
+    var hour = h !== null ? h : d.getHours() + d.getMinutes() / 60;
+    var day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000 - 5 * 3600000) / 86400000);
+    return { hour: hour, real: day, day: day + (param('j') || 0), done: mod(hour - 5, 24) / 24 };
+  }
+  var born = clockNow().real;
+  try {
+    var kept = parseInt(window.localStorage.getItem('kessa-born'), 10);
+    if (kept) born = kept; else window.localStorage.setItem('kessa-born', String(born));
+  } catch (e) {}
+
+  var SKIES = {
+    nuit: ['#0b1230', '#101a3e', '#14254c', '#1a3159', '#213d66', '#2a4a72', '#35577c', '#4a5f8a'],
+    aube: ['#2a2358', '#4a3170', '#75407c', '#a95080', '#d9687a', '#f28b72', '#f9b178', '#fdd58e'],
+    jour: ['#1f6f9a', '#2f89ad', '#47a3b8', '#66bbbd', '#8ed0bd', '#bfe0bb', '#efe9bd', '#fbd98f'],
+    soir: ['#14233f', '#17394f', '#1f5a68', '#2f807c', '#74b59a', '#f2d492', '#f6b15a', '#ee7b4d']
+  };
+  var HOURS = [[0, 'nuit'], [5.5, 'nuit'], [7.5, 'aube'], [10, 'jour'], [17, 'jour'], [19.5, 'soir'], [22, 'nuit'], [24, 'nuit']];
+  function skyAt(hour) {
+    var h = mod(hour, 24), i = 0;
+    while (h > HOURS[i + 1][0]) i++;
+    var a = HOURS[i], b = HOURS[i + 1], t = (h - a[0]) / (b[0] - a[0]);
+    return {
+      bands: SKIES[a[1]].map(function (c, k) { return mix(c, SKIES[b[1]][k], t); }),
+      night: (a[1] === 'nuit' ? 1 - t : 0) + (b[1] === 'nuit' ? t : 0)
+    };
+  }
+  // les Veilleurs sortent de 20 h à 8 h 30, pour être encore là au réveil
+  function watchAt(h) { return h >= 12 ? clamp((h - 19.5) / 1.5, 0, 1) : clamp((9 - h) / 1, 0, 1); }
+
+  // sols : [mesa, face éclairée, horizon, dune, rayure, liseré, premier plan, liseré, rayure 1, rayure 2]
+  var TINTS = [
+    ['#a8405f', '#d8705f', '#b84d62', '#8f2f5a', '#7d2754', '#ee6c4d', '#4c1d52', '#c2486a', '#5d2663', '#3d1646'],
+    ['#2d6a72', '#4f9c93', '#3b7f80', '#1f5563', '#19495a', '#5cc8bd', '#132f4a', '#3f8f96', '#1a3f5a', '#0e2540'],
+    ['#a85a2c', '#d98a3d', '#bd6c34', '#8f4128', '#7c3524', '#f2b134', '#4f2030', '#c0602f', '#62283a', '#3a1626'],
+    ['#5b4590', '#8468b4', '#6c529c', '#48316f', '#3d2961', '#b58ae0', '#2a1a4a', '#7d5ab5', '#35215c', '#1d1038']
+  ];
+  var STYLES = ['mesas', 'pics', 'domes', 'aiguilles'];
+  var SHELLS = [['#1f6f78', '#5cc8bd', '#14505c'], ['#c9503f', '#f59a6c', '#8f3530'], ['#c98a1e', '#f8d266', '#8f6013'], ['#6b4b9a', '#b59ae0', '#46306b']];
+  var SHELL_FOR = [0, 1, 3, 2]; // une carapace qui tranche avec la couleur du sol
+  var WHALES = [['#ee6c4d', '#c9503f'], ['#f2b134', '#c98a1e'], ['#5cc8bd', '#2f8f88'], ['#f08fb0', '#c2486a']];
+  var PLANETS = [['#ee6c4d', '#c2486a', '#f2b134'], ['#5cc8bd', '#1f6f78', '#f8e9c4'], ['#b58ae0', '#6b4b9a', '#ee6c4d'], ['#f2b134', '#c9503f', '#f8e9c4']];
+
+  var world = null, crystals = [];
+
+  function makeWorld(day) {
+    var R = rng(Math.imul(day, 2654435761)), age = Math.max(0, day - born);
+    function between(a, b) { return a + R() * (b - a); }
+    var t = mod(day, 4);
+    var w = {
+      day: day, age: age, tint: TINTS[t], style: STYLES[mod(day + Math.floor(day / 4), 4)],
+      shell: SHELLS[SHELL_FOR[t]], whale: WHALES[mod(day + 1 + (t === 2 ? 1 : 0), 4)], planet: PLANETS[mod(day + 2, 4)],
+      px: between(520, 850), py: between(125, 190), pr: between(58, 108), ring: R() < 0.7,
+      arch: R() < 0.65 ? between(360, 760) : null, sleeperX: between(150, 880),
+      garden: Math.min(5, 2 + Math.floor(age / 3) + Math.floor(R() * 2))
+    };
+    // chaque sommet a deux hauteurs : il passe de l'une à l'autre au fil de la journée
+    w.peaks = [90, 250, 520, 720, 930].map(function (x) {
+      return { x: x + between(-60, 60), w: between(55, 135), h0: between(50, 190), h1: between(50, 190) };
+    });
+    w.crystals = [];
+    for (var i = 0, n = 4 + Math.floor(R() * 4); i < n; i++) {
+      w.crystals.push({ x: between(40, 990), base: between(44, 120), h: 0 });
+    }
+    w.far = [];
+    for (var f = 0, nf = 2 + Math.floor(R() * 3); f < nf; f++) {
+      w.far.push({ x: between(0, W), s: between(0.26, 0.46), dir: R() < 0.5 ? -1 : 1, speed: between(4, 9), t: R() * 9 });
+    }
+    w.watchers = [0, 1, 2].map(function (k) { return { x: between(70, 300) + k * 290, h: between(130, 205), p: R() * 6, bow: 0 }; });
+    w.flockN = 4 + Math.floor(R() * 5);
+    w.roulisN = Math.min(10, 4 + Math.floor(R() * 3) + Math.floor(age / 2)); // des petits naissent avec les jours
+    w.walkerX = 90 + mod(w.sleeperX + 340, 840); // loin du Dormeur, pour qu'on le voie s'éveiller w.walkerDir = R() < 0.5 ? -1 : 1;
+    return w;
+  }
+
+  // ───── plans fixes, repeints quand la lumière change ─────
   var grain = (function () {
     var n = document.createElement('canvas'); n.width = n.height = 192;
     var g = n.getContext('2d'), d = g.createImageData(192, 192);
@@ -65,49 +160,49 @@
     g.putImageData(d, 0, 0); return n;
   })();
 
-  function layer(name, paint) {
+  function layer(name, paint, shade) {
     var c = layers[name] || (layers[name] = document.createElement('canvas'));
     c.width = canvas.width; c.height = canvas.height;
     var g = c.getContext('2d');
     g.setTransform(view.dpr * view.s, 0, 0, view.dpr * view.s, view.dpr * view.x, view.dpr * view.y);
     paint(g);
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalCompositeOperation = 'source-atop'; // le grain ne touche que la peinture
+    g.globalCompositeOperation = 'source-atop'; // grain et nuit ne touchent que la peinture
+    if (shade) { g.fillStyle = 'rgba(11,18,48,' + shade + ')'; g.fillRect(0, 0, c.width, c.height); }
     g.fillStyle = g.createPattern(grain, 'repeat'); g.fillRect(0, 0, c.width, c.height);
     g.globalCompositeOperation = 'source-over';
   }
 
   function paintSky(g) {
-    var bands = [
-      [-200, '#14233f'], [110, '#17394f'], [185, '#1f5a68'], [250, '#2f807c'],
-      [305, '#74b59a'], [350, '#f2d492'], [395, '#f6b15a'], [438, '#ee7b4d']
-    ];
-    bands.forEach(function (b, i) {
-      ridge(g, function (x) { return b[0] + Math.sin(x * 0.007 + i * 1.7) * (i ? 9 : 0); }, b[1]);
+    var sky = world.sky, tops = [-200, 110, 185, 250, 305, 350, 395, 438];
+    sky.bands.forEach(function (color, i) {
+      ridge(g, function (x) { return tops[i] + Math.sin(x * 0.007 + i * 1.7 + world.day) * (i ? 9 : 0); }, color);
     });
-    // étoiles à quatre branches
-    var seed = 7;
-    function r() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var i = 0; i < 46; i++) {
-      var x = r() * W, y = r() * 190, s = 2 + r() * 5;
+    var r = rng(world.day + 11);
+    g.globalAlpha = 0.15 + sky.night * 0.85;
+    for (var i = 0; i < 52; i++) {
+      var x = r() * W, y = r() * 230, s = 2 + r() * 5;
       poly(g, [x, y - s, x + s * 0.22, y - s * 0.22, x + s, y, x + s * 0.22, y + s * 0.22,
         x, y + s, x - s * 0.22, y + s * 0.22, x - s, y, x - s * 0.22, y - s * 0.22], C.cream);
     }
-    // soleil couchant à anneaux
-    [[118, 'rgba(248,233,196,0.16)'], [94, 'rgba(248,233,196,0.28)'], [70, C.cream]].forEach(function (a) {
-      circle(g, 300, 428, a[0], a[1]);
-    });
-    g.save(); g.beginPath(); g.arc(300, 428, 70, 0, TAU); g.clip(); // rayures limitées au disque
-    for (var k = 0; k < 5; k++) {
-      g.fillStyle = k % 2 ? '#f6b15a' : '#ee7b4d';
-      g.fillRect(230, 412 + k * 13, 140, 2 + k * 1.4);
+    g.globalAlpha = 1;
+    // le soleil suit l'heure
+    var p = (world.hour - 6) / 14;
+    if (p > -0.03 && p < 1.03) {
+      var sx = 110 + p * 800, sy = 450 - Math.sin(clamp(p, 0, 1) * Math.PI) * 235;
+      [[112, 'rgba(248,233,196,0.16)'], [90, 'rgba(248,233,196,0.28)'], [66, C.cream]].forEach(function (a) { circle(g, sx, sy, a[0], a[1]); });
+      if (sy > 350) {
+        g.save(); g.beginPath(); g.arc(sx, sy, 66, 0, TAU); g.clip();
+        for (var k = 0; k < 5; k++) { g.fillStyle = sky.bands[k % 2 ? 6 : 7]; g.fillRect(sx - 70, sy - 16 + k * 13, 140, 2 + k * 1.4); }
+        g.restore();
+      }
     }
-    g.restore();
-    // géante rayée et son anneau
-    var px = 812, py = 148, pr = 96;
+    // la géante du jour
+    var px = world.px, py = world.py, pr = world.pr, col = world.planet;
     function ring(front) {
-      g.save(); g.translate(px, py); g.rotate(-0.32);
-      [[176, 30, C.mustard, 13], [152, 25, C.cream, 4]].forEach(function (a) {
+      if (!world.ring) return;
+      g.save(); g.translate(px, py); g.rotate(-0.32); g.scale(pr / 96, pr / 96);
+      [[176, 30, col[2], 13], [152, 25, C.cream, 4]].forEach(function (a) {
         g.strokeStyle = a[2]; g.lineWidth = a[3]; g.beginPath();
         g.ellipse(0, 0, a[0], a[1], 0, front ? 0 : Math.PI, front ? Math.PI : TAU); g.stroke();
       });
@@ -115,10 +210,10 @@
     }
     ring(false);
     g.save(); g.beginPath(); g.arc(px, py, pr, 0, TAU); g.clip();
-    g.fillStyle = C.coral; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    g.fillStyle = col[0]; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
     g.translate(px, py); g.rotate(-0.32);
-    [[-70, 18, C.rose], [-34, 9, C.cream], [-8, 26, '#d9534a'], [36, 12, C.mustard], [62, 24, C.rose]].forEach(function (b) {
-      g.fillStyle = b[2]; g.fillRect(-pr * 1.3, b[0], pr * 2.6, b[1]);
+    [[-0.73, 0.19, col[1]], [-0.35, 0.09, C.cream], [-0.08, 0.27, col[1]], [0.38, 0.12, col[2]], [0.65, 0.25, col[1]]].forEach(function (b) {
+      g.fillStyle = b[2]; g.fillRect(-pr * 1.3, b[0] * pr, pr * 2.6, b[1] * pr);
     });
     g.rotate(0.32);
     g.fillStyle = 'rgba(28,18,54,0.42)';
@@ -126,48 +221,63 @@
     g.bezierCurveTo(pr * 0.35, pr * 0.55, pr * 0.45, -pr * 0.5, pr * -0.156, -pr * 0.988); g.fill();
     g.restore();
     ring(true);
-    circle(g, 640, 86, 24, C.aqua); circle(g, 649, 80, 21, C.cream); circle(g, 655, 76, 18, '#17394f');
+    var mx = mod(world.day * 137 + world.hour * 14, 760) + 200;
+    circle(g, mx, 84, 20, C.aqua); circle(g, mx + 8, 79, 17, C.cream); circle(g, mx + 13, 76, 15, sky.bands[0]);
   }
 
-  function mesa(g, x, w, h) {
-    var y = farY(x) + 16;
-    poly(g, [x - w, y, x - w * 0.72, y - h * 0.34, x - w * 0.6, y - h * 0.36, x - w * 0.48, y - h,
-      x + w * 0.42, y - h, x + w * 0.55, y - h * 0.5, x + w * 0.7, y - h * 0.46, x + w, y], '#a8405f');
-    poly(g, [x + w * 0.05, y - h, x + w * 0.42, y - h, x + w * 0.55, y - h * 0.5, x + w * 0.7, y - h * 0.46,
-      x + w, y, x + w * 0.3, y], '#d8705f');
-    for (var i = 1; i < 4; i++) line(g, [x - w * 0.45, y - h + i * h * 0.17, x + w * 0.35, y - h + i * h * 0.17], '#8a2f56', 3);
+  function mountain(g, m) {
+    var x = m.x, w = m.w, h = lerp(m.h0, m.h1, world.done), y = farY(x) + 16, T = world.tint, i;
+    if (world.style === 'pics') {
+      poly(g, [x - w, y, x - w * 0.12, y - h * 1.12, x + w, y], T[0]);
+      poly(g, [x - w * 0.12, y - h * 1.12, x + w, y, x + w * 0.2, y], T[1]);
+      poly(g, [x - w * 0.37, y - h * 0.82, x - w * 0.12, y - h * 1.12, x + w * 0.2, y - h * 0.8, x - w * 0.02, y - h * 0.87], C.cream);
+    } else if (world.style === 'domes') {
+      g.fillStyle = T[0]; g.beginPath(); g.ellipse(x, y, w, h, 0, Math.PI, TAU); g.fill();
+      g.fillStyle = T[1]; g.beginPath(); g.ellipse(x, y, w, h, 0, Math.PI * 1.5, TAU); g.lineTo(x, y); g.fill();
+      for (i = 1; i < 4; i++) { g.strokeStyle = T[4]; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y, w * (1 - i * 0.22), h * (1 - i * 0.22), 0, Math.PI, TAU); g.stroke(); }
+    } else if (world.style === 'aiguilles') {
+      [[-0.55, 0.7, 0.3], [0.05, 1.2, 0.34], [0.58, 0.55, 0.28]].forEach(function (a) {
+        var cx = x + a[0] * w, hh = h * a[1], ww = w * a[2];
+        poly(g, [cx - ww, y, cx - ww * 0.35, y - hh, cx + ww * 0.3, y - hh * 0.96, cx + ww, y], T[0]);
+        poly(g, [cx + ww * 0.3, y - hh * 0.96, cx + ww, y, cx + ww * 0.1, y], T[1]);
+        circle(g, cx - ww * 0.02, y - hh, ww * 0.42, T[1]);
+      });
+    } else {
+      poly(g, [x - w, y, x - w * 0.72, y - h * 0.34, x - w * 0.6, y - h * 0.36, x - w * 0.48, y - h,
+        x + w * 0.42, y - h, x + w * 0.55, y - h * 0.5, x + w * 0.7, y - h * 0.46, x + w, y], T[0]);
+      poly(g, [x + w * 0.05, y - h, x + w * 0.42, y - h, x + w * 0.55, y - h * 0.5, x + w * 0.7, y - h * 0.46, x + w, y, x + w * 0.3, y], T[1]);
+      for (i = 1; i < 4; i++) line(g, [x - w * 0.45, y - h + i * h * 0.17, x + w * 0.35, y - h + i * h * 0.17], T[4], 3);
+    }
   }
 
   function paintFar(g) {
-    mesa(g, 96, 120, 150); mesa(g, 205, 52, 76); mesa(g, 548, 70, 92); mesa(g, 938, 140, 186);
-    // arche de pierre
-    g.strokeStyle = '#a8405f'; g.lineWidth = 34; g.beginPath();
-    g.ellipse(712, 482, 74, 108, 0, Math.PI, TAU); g.stroke();
-    g.strokeStyle = '#d8705f'; g.lineWidth = 9; g.beginPath();
-    g.ellipse(712, 482, 86, 120, 0, Math.PI * 1.5, TAU); g.stroke();
-    ridge(g, farY, '#b84d62');
+    world.peaks.forEach(function (m) { mountain(g, m); });
+    if (world.arch !== null) {
+      g.strokeStyle = world.tint[0]; g.lineWidth = 34; g.beginPath(); g.ellipse(world.arch, 482, 74, 108, 0, Math.PI, TAU); g.stroke();
+      g.strokeStyle = world.tint[1]; g.lineWidth = 9; g.beginPath(); g.ellipse(world.arch, 482, 86, 120, 0, Math.PI * 1.5, TAU); g.stroke();
+    }
+    ridge(g, farY, world.tint[2]);
   }
 
-  var crystals = [
-    { x: 74, h: 108 }, { x: 112, h: 64 }, { x: 452, h: 46 }, { x: 886, h: 132 }, { x: 930, h: 76 }, { x: 852, h: 58 }
-  ];
   function paintMid(g) {
+    var grow = 0.7 + world.done * 0.3 + Math.min(world.age * 0.03, 0.45); // les cristaux poussent
     crystals.forEach(function (c) {
+      c.h = c.base * grow;
       var y = midY(c.x) + 14, w = c.h * 0.17;
       poly(g, [c.x - w, y, c.x - w * 0.8, y - c.h * 0.78, c.x, y - c.h, c.x, y], C.aqua);
       poly(g, [c.x, y, c.x, y - c.h, c.x + w * 0.8, y - c.h * 0.78, c.x + w, y], C.teal);
     });
-    ridge(g, midY, '#8f2f5a');
-    ridgeLine(g, midY, 2, C.coral, 5);
-    ridgeLine(g, midY, 34, '#7d2754', 14);
-    ridgeLine(g, midY, 70, '#7d2754', 6);
+    ridge(g, midY, world.tint[3]);
+    ridgeLine(g, midY, 2, world.tint[5], 5);
+    ridgeLine(g, midY, 34, world.tint[4], 14);
+    ridgeLine(g, midY, 70, world.tint[4], 6);
   }
 
   function paintNear(g) {
-    ridge(g, nearY, C.plum);
-    ridgeLine(g, nearY, 2, C.rose, 5);
-    ridgeLine(g, nearY, 30, '#5d2663', 12);
-    ridgeLine(g, nearY, 62, '#3d1646', 16);
+    ridge(g, nearY, world.tint[6]);
+    ridgeLine(g, nearY, 2, world.tint[7], 5);
+    ridgeLine(g, nearY, 30, world.tint[8], 12);
+    ridgeLine(g, nearY, 62, world.tint[9], 16);
   }
 
   function paintFront(g) {
@@ -177,7 +287,7 @@
       g.save(); g.translate(x, y); g.rotate(a);
       g.fillStyle = col; g.beginPath(); g.moveTo(0, 0);
       g.quadraticCurveTo(len * 0.45, -len * 0.2, len, 0); g.quadraticCurveTo(len * 0.45, len * 0.2, 0, 0); g.fill();
-      line(g, [4, 0, len * 0.85, 0], C.plum, 2); g.restore();
+      line(g, [4, 0, len * 0.85, 0], world.tint[6], 2); g.restore();
     }
     [-2.5, -2.1, -1.7, -1.25, -0.8].forEach(function (a, i) { leaf(52, 752, 112 + (i % 2) * 34, a, C.ink); });
     [-2.35, -1.9, -1.45, -1.0, -0.6].forEach(function (a, i) { leaf(978, 748, 120 + (i % 2) * 40, a, C.ink); });
@@ -269,22 +379,22 @@
     g.scale(k.dir, 1); // dessinée tournée vers la droite
     // pattes du fond
     var f;
-    f = foot(-92, 0.5); leg(g, -62, by + 22, f.x, f.y - 8, '#14505c', 17);
-    f = foot(58, 0.0); leg(g, 56, by + 22, f.x, f.y - 8, '#14505c', 17);
+    f = foot(-92, 0.5); leg(g, -62, by + 22, f.x, f.y - 8, world.shell[2], 17);
+    f = foot(58, 0.0); leg(g, 56, by + 22, f.x, f.y - 8, world.shell[2], 17);
     // queue
-    g.strokeStyle = C.teal; g.lineCap = 'round';
+    g.strokeStyle = world.shell[0]; g.lineCap = 'round';
     var tx = -112, ty = by + 6, i;
     for (i = 0; i < 12; i++) {
       var nx = tx - 13, ny = ty + 3 + Math.sin(k.t * 1.3 - i * 0.45) * 3 - i * 0.55;
-      line(g, [tx, ty, nx, ny], C.teal, 24 - i * 1.8); tx = nx; ty = ny;
+      line(g, [tx, ty, nx, ny], world.shell[0], 24 - i * 1.8); tx = nx; ty = ny;
     }
     circle(g, tx, ty, 9, C.mustard);
     // cou et tête
     var hx = 162 + k.look * 6, hy = by - 92 + k.look * 46 + Math.sin(k.t * 0.9) * 6;
     k.headY = hy;
-    g.strokeStyle = C.teal; g.lineWidth = 30; g.beginPath(); g.moveTo(98, by + 4);
+    g.strokeStyle = world.shell[0]; g.lineWidth = 30; g.beginPath(); g.moveTo(98, by + 4);
     g.quadraticCurveTo(160, by + 4, hx, hy); g.stroke();
-    oval(g, hx + 12, hy, 36, 25, C.teal, 0.18 * (1 - k.look));
+    oval(g, hx + 12, hy, 36, 25, world.shell[0], 0.18 * (1 - k.look));
     line(g, [hx - 6, hy - 18, hx - 30, hy - 52], C.mustard, 5);
     line(g, [hx + 8, hy - 20, hx + 2, hy - 58], C.mustard, 5);
     circle(g, hx - 30, hy - 52, 7, C.coral); circle(g, hx + 2, hy - 58, 7, C.coral);
@@ -293,7 +403,7 @@
     oval(g, hx + 23, hy - 3 + k.look * 2, 6, 7 * blink, C.ink);
     line(g, [hx + 28, hy + 13, hx + 44, hy + 9], C.ink, 3);
     // jardin porté sur le dos, derrière le dôme
-    [[-66, 92, 26], [-14, 128, 36], [46, 100, 29]].forEach(function (s, n) {
+    [[-66, 92, 26], [-14, 128, 36], [46, 100, 29], [-40, 66, 19], [22, 70, 18]].slice(0, world.garden).forEach(function (s, n) {
       var sway = Math.sin(k.t * 0.8 + n * 2) * 5, top = by - 50 - s[1];
       line(g, [s[0], by - 40, s[0] + sway, top], C.ink, 7);
       g.fillStyle = n === 1 ? C.coral : C.mustard;
@@ -301,7 +411,7 @@
       for (var j = -2; j <= 2; j++) {
         var lx = s[0] + sway + j * s[2] * 0.4, ly = top + 13 + (j & 1) * 9 + Math.sin(k.t * 2 + j + n) * 2;
         line(g, [lx, top, lx, ly], C.ink, 1.5);
-        var on = k.look > 0.3 && Math.sin(k.t * 6 + j + n * 2) > -0.3;
+        var on = (k.look > 0.3 && Math.sin(k.t * 6 + j + n * 2) > -0.3) || world.sky.night > 0.5;
         if (on) circle(g, lx, ly, 9, 'rgba(248,233,196,0.3)');
         circle(g, lx, ly, on ? 5 : 3.5, on ? C.cream : C.aqua);
       }
@@ -311,15 +421,15 @@
     g.beginPath(); g.moveTo(-128, by + 24);
     g.bezierCurveTo(-118, by - 90, 92, by - 108, 124, by + 14);
     g.quadraticCurveTo(10, by + 68, -128, by + 24); g.closePath();
-    g.fillStyle = C.teal; g.fill(); g.clip();
-    g.strokeStyle = C.aqua; g.lineWidth = 11;
+    g.fillStyle = world.shell[0]; g.fill(); g.clip();
+    g.strokeStyle = world.shell[1]; g.lineWidth = 11;
     for (i = 0; i < 4; i++) { g.beginPath(); g.ellipse(-10, by + 40, 48 + i * 30, 34 + i * 24, 0, Math.PI, TAU); g.stroke(); }
     g.fillStyle = C.cream; g.fillRect(-140, by + 20, 280, 9);
     g.fillStyle = C.coral; g.fillRect(-140, by + 29, 280, 50);
     g.restore();
     // pattes de devant
-    f = foot(-66, 0.25); leg(g, -82, by + 34, f.x, f.y + 4, C.teal, 22);
-    f = foot(92, 0.75); leg(g, 80, by + 34, f.x, f.y + 4, C.teal, 22);
+    f = foot(-66, 0.25); leg(g, -82, by + 34, f.x, f.y + 4, world.shell[0], 22);
+    f = foot(92, 0.75); leg(g, 80, by + 34, f.x, f.y + 4, world.shell[0], 22);
     g.restore();
   }
 
@@ -352,10 +462,10 @@
       var r = i < 4 ? 40 + i * 3 : 52 - (i - 3) * 2.9;
       g.save(); g.translate(a.x, a.y); g.rotate(ang);
       if (whale.dir < 0) g.scale(1, -1);
-      if (i === N) poly(g, [6, 0, -46, -44, -26, -2, -46, 40], C.coral);
-      if (i === 6) poly(g, [14, 20, -52, 98, -22, 18], '#c9503f');
-      if (i === 9) poly(g, [12, -20, -34, -72, -24, -14], '#c9503f');
-      circle(g, 0, 0, r, C.coral);
+      if (i === N) poly(g, [6, 0, -46, -44, -26, -2, -46, 40], world.whale[0]);
+      if (i === 6) poly(g, [14, 20, -52, 98, -22, 18], world.whale[1]);
+      if (i === 9) poly(g, [12, -20, -34, -72, -24, -14], world.whale[1]);
+      circle(g, 0, 0, r, world.whale[0]);
       g.fillStyle = C.cream; g.beginPath(); g.arc(0, 0, r, 0.22 * Math.PI, 0.78 * Math.PI); g.fill();
       if (i % 3 === 1 && i < 16) circle(g, 0, -r * 0.55, 5, C.mustard);
       if (i === 0) {
@@ -370,18 +480,12 @@
     // gerbes de sable à l'entrée et à la sortie
     var head = whaleAt(p);
     if (!whale.splashed && head.y < nearY(head.x)) { whale.splashed = 1; burst(head.x, nearY(head.x), 60, C.rose, 190, 190, 9, 420); }
-    if (whale.splashed === 1 && p > 0.5 && head.y > nearY(head.x)) { whale.splashed = 2; burst(head.x, nearY(head.x), 70, C.coral, 220, 200, 10, 420); }
+    if (whale.splashed === 1 && p > 0.5 && head.y > nearY(head.x)) { whale.splashed = 2; burst(head.x, nearY(head.x), 70, world.whale[0], 220, 200, 10, 420); }
     if (p > 1.42) { whale.active = false; whale.wait = rand(22, 40); }
   }
 
   // ───── les Roulis : petites bêtes curieuses ─────
   var roulis = [];
-  [C.mustard, C.aqua, C.cream, C.coral, C.mustard, C.aqua, C.cream].forEach(function (col, i) {
-    var x = 200 + i * 105 + rand(-25, 25);
-    roulis.push({ x: x, goal: x, r: rand(15, 24), c: col, off: rand(10, 38), h: 0, vy: 0, t: rand(0, 9),
-      think: rand(1, 5), fear: 0, spin: 0, dir: 1, ex: 0, ey: 0 });
-  });
-
   function scare(x, y) {
     var any = false;
     roulis.forEach(function (c) {
@@ -398,7 +502,7 @@
     var held = finger.down && finger.age > 0.6;
     roulis.forEach(function (c, i) {
       c.t += dt; c.fear = Math.max(0, c.fear - dt); c.think -= dt;
-      if (held && !c.fear) c.goal = clamp(finger.x + (i - 3) * 44, 40, W - 40); // le doigt posé les attire
+      if (held && !c.fear) c.goal = clamp(finger.x + (i - roulis.length / 2) * 40, 40, W - 40); // le doigt posé les attire
       else if (c.think <= 0) { c.goal = clamp(c.x + rand(-140, 140), 80, W - 80); c.think = rand(2.5, 7); }
       var dx = c.goal - c.x;
       if (c.h <= 0 && Math.abs(dx) > 8) {
@@ -435,10 +539,24 @@
 
   // ───── les Voiliers : raies du ciel ─────
   var flock = [];
-  for (var v = 0; v < 6; v++) {
-    flock.push({ ox: v * 46 + rand(-12, 12), oy: rand(-34, 34), s: rand(0.55, 1.05), p: rand(0, 6), x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, flash: 0 });
-  }
   var flockT = 9;
+
+  function populate() {
+    crystals = world.crystals;
+    var colors = [C.mustard, C.aqua, C.cream, C.coral], i;
+    roulis = [];
+    for (i = 0; i < world.roulisN; i++) {
+      var x = 120 + (i + 0.5) * 780 / world.roulisN + rand(-25, 25), baby = i >= 6;
+      roulis.push({ x: x, goal: x, r: baby ? rand(10, 13) : rand(15, 24), c: colors[(i + mod(world.day, 4)) % 4], off: rand(10, 38),
+        h: 0, vy: 0, t: rand(0, 9), think: rand(1, 5), fear: 0, spin: 0, dir: 1, ex: 0, ey: 0 });
+    }
+    flock = [];
+    for (i = 0; i < world.flockN; i++) {
+      flock.push({ ox: i * 46 + rand(-12, 12), oy: rand(-34, 34), s: rand(0.55, 1.05), p: rand(0, 6), x: 0, y: 0, px: 0, py: 0, vx: 0, vy: 0, flash: 0 });
+    }
+    walker.x = world.walkerX; walker.dir = world.walkerDir;
+    sleeper.rise = 0; sleeper.timer = 0; sleeper.wait = rand(35, 80);
+  }
 
   function startle(x, y) {
     var any = false;
@@ -469,7 +587,7 @@
       f.y = 245 + f.oy + Math.sin(flockT * 0.5 + i * 0.7) * 30 + f.py;
       var flap = Math.sin(f.p), s = f.s;
       g.save(); g.translate(f.x, f.y); g.rotate(Math.atan2(f.vy, 34 + f.vx) * 0.6); g.scale(s, s);
-      var col = C.cream;
+      var col = world.day % 2 ? C.mustard : C.cream;
       g.fillStyle = col; g.beginPath(); g.moveTo(30, 0);
       g.quadraticCurveTo(6, -10, -22, -26 - flap * 20); g.quadraticCurveTo(-8, -4, -20, 0);
       g.quadraticCurveTo(-8, 4, -22, 18 + flap * 16); g.quadraticCurveTo(6, 10, 30, 0); g.fill();
@@ -497,7 +615,7 @@
       var base = midY(c.x) + 14;
       if (Math.abs(x - c.x) < 34 && y > base - c.h - 20 && y < base) {
         any = true; burst(c.x, base - c.h, 14, C.cream, 100, 20, 4, 10);
-        note([523, 659, 784, 880, 1047, 1175][i], 1.8, 'sine', 0.14);
+        note([523, 659, 784, 880, 1047, 1175][i % 6], 1.8, 'sine', 0.14);
       }
     });
     return any;
@@ -517,24 +635,114 @@
     });
   }
 
-  // ───── habillage : heure et cadre d'affiche ─────
-  function drawPoster(g, t) {
-    var d = new Date(), hh = ('0' + d.getHours()).slice(-2), mm = ('0' + d.getMinutes()).slice(-2);
-    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
-    g.fillStyle = C.cream;
-    g.font = 'bold 64px Futura, "Trebuchet MS", sans-serif';
-    g.fillText(hh + ':' + mm, 44, 96);
-    g.font = 'bold 19px Futura, "Trebuchet MS", sans-serif';
-    g.fillText('P L A N È T E   K E S S A', 46, 128);
-    g.fillStyle = C.mustard; g.fillRect(46, 140, 84, 5);
-    g.fillStyle = C.coral; g.fillRect(134, 140, 34, 5);
-    if (t < 12) {
-      g.globalAlpha = clamp((12 - t) / 3, 0, 1); g.textAlign = 'center'; g.fillStyle = C.cream;
-      g.font = '18px Futura, "Trebuchet MS", sans-serif';
-      g.fillText('touchez le ciel, le sable, les bêtes…', W / 2, 740);
-      g.globalAlpha = 1; g.textAlign = 'left';
+  // ───── silhouettes de Marcheuses au loin ─────
+  function drawFarWalkers(g, dt) {
+    var haze = mix(world.sky.bands[6], world.tint[0], 0.55);
+    world.far.forEach(function (f) {
+      f.t += dt; f.x += f.dir * f.speed * dt;
+      if (f.x < -130) f.x = W + 130; else if (f.x > W + 130) f.x = -130;
+      g.save(); g.translate(f.x, farY(f.x) + 6); g.scale(f.s * f.dir, f.s);
+      [-70, -38, 42, 74].forEach(function (hip, i) {
+        var a = f.t * 1.1 + i * Math.PI / 2, fx = hip + Math.sin(a) * 30, lift = Math.max(0, Math.cos(a)) * 20;
+        line(g, [hip, -150, (hip + fx) / 2 - 24, -82, fx, -lift], haze, 13);
+      });
+      g.fillStyle = haze; g.beginPath(); g.ellipse(0, -150, 104, 70, 0, Math.PI, TAU); g.fill();
+      oval(g, 0, -150, 104, 24, haze);
+      line(g, [88, -156, 128, -170, 142, -232], haze, 24);
+      oval(g, 154, -236, 28, 19, haze);
+      line(g, [-96, -150, -150, -132, -186, -140], haze, 11);
+      line(g, [-30, -205, -34, -262], haze, 7); line(g, [30, -208, 36, -246], haze, 7);
+      oval(g, -34, -264, 27, 14, haze); oval(g, 36, -248, 21, 11, haze);
+      g.restore();
+    });
+  }
+
+  // ───── le Dormeur de pierre : une fausse montagne ─────
+  var sleeper = { rise: 0, timer: 0, wait: 50, t: 0, y: 0 };
+  function wakeSleeper(touched) {
+    sleeper.timer = 9;
+    if (touched) { note(52, 3, 'sine', 0.34, 1.5); note(78, 2.4, 'triangle', 0.1, 1.2, 0.5); }
+    burst(world.sleeperX, midY(world.sleeperX), 30, world.tint[1], 120, 90, 8, 300);
+  }
+  function sleeperHit(x, y) {
+    return Math.abs(x - world.sleeperX) < 85 && y > sleeper.y - 140 && y < sleeper.y + 6;
+  }
+  function drawSleeper(g, dt) {
+    var k = sleeper, T = world.tint, x = world.sleeperX;
+    k.t += dt; k.wait -= dt; k.timer = Math.max(0, k.timer - dt);
+    if (k.wait <= 0) { wakeSleeper(false); k.wait = rand(70, 150); }
+    k.rise = ease(k.rise, k.timer > 0 ? 1 : 0, 1.1, dt);
+    var base = midY(x) + 16, y = base - k.rise * 92 + Math.sin(k.t * 0.7) * 2;
+    k.y = y;
+    if (k.rise > 0.03) {
+      [-58, 58].forEach(function (d, i) {
+        var step = Math.sin(k.t * 3 + i * Math.PI) * 6 * k.rise;
+        line(g, [x + d * 0.8, y - 16, x + d * 1.35, (y + base) / 2 - 8, x + d * 1.15 + step, base + 8], T[0], 24);
+      });
     }
-    g.strokeStyle = C.cream; g.lineWidth = 3; g.strokeRect(14, 14, W - 28, H - 28);
+    var shade = world.sky.night * 0.3;
+    poly(g, [x - 90, y, x - 70, y - 46, x - 56, y - 50, x - 46, y - 128, x + 36, y - 134, x + 52, y - 70, x + 68, y - 62, x + 90, y], T[0]);
+    poly(g, [x + 8, y - 132, x + 36, y - 134, x + 52, y - 70, x + 68, y - 62, x + 90, y, x + 30, y], T[1]);
+    if (shade > 0.02) poly(g, [x - 90, y, x - 70, y - 46, x - 46, y - 128, x + 36, y - 134, x + 52, y - 70, x + 90, y], 'rgba(11,18,48,' + shade + ')');
+    [[-32, 26], [-8, 40], [16, 22]].forEach(function (c) {
+      poly(g, [x + c[0] - 8, y - 128, x + c[0], y - 128 - c[1], x + c[0] + 8, y - 130], C.aqua);
+    });
+    var open = clamp((k.rise - 0.12) * 1.6, 0, 1), ey = y - 88;
+    if (open <= 0.02) line(g, [x - 30, ey, x - 8, ey + 5, x + 14, ey], T[4], 4);
+    else {
+      oval(g, x - 8, ey, 24, 17 * open, C.cream);
+      var lx = finger.down ? clamp((finger.x - x) / 90, -1, 1) : Math.sin(k.t * 0.8);
+      oval(g, x - 8 + lx * 9, ey + 1, 9, 12 * open, C.ink);
+    }
+  }
+
+  // ───── les Veilleurs : la nuit et au petit matin ─────
+  function drawWatchers(g, dt, t) {
+    var a = world.watch;
+    if (a <= 0.01) return;
+    world.watchers.forEach(function (v, i) {
+      v.bow = ease(v.bow, 0, 0.6, dt);
+      var base = midY(v.x) + 34, sway = Math.sin(t * 0.6 + v.p) * 14;
+      var hx = v.x + sway, hy = base - v.h * a + v.bow * 70 + Math.sin(t * 1.3 + v.p) * 5;
+      [-30, 4, 34].forEach(function (d) {
+        line(g, [hx, hy + 14, v.x + d * 1.3 + sway * 0.3, hy + (base - hy) * 0.55, v.x + d, base], C.ink, 5);
+      });
+      v.hx = hx; v.hy = hy;
+      circle(g, hx, hy, 46, 'rgba(248,233,196,' + 0.1 * a + ')');
+      oval(g, hx, hy, 19, 26, C.ink);
+      var blink = ((t + i * 1.7) % 6.1) > 5.95 ? 0.1 : 1;
+      oval(g, hx, hy - 3, 11, 11 * blink, C.cream); oval(g, hx, hy - 3, 4, 7 * blink, C.teal);
+      for (var j = -1; j <= 1; j++) {
+        var lx = hx + j * 12 + Math.sin(t * 1.8 + j + v.p) * 5, ly = hy + 52 + Math.abs(j) * -8;
+        line(g, [hx + j * 9, hy + 20, lx, ly], C.ink, 2);
+        circle(g, lx, ly, 9, 'rgba(92,200,189,' + 0.25 * a + ')'); circle(g, lx, ly, 3.5, C.aqua);
+      }
+    });
+  }
+  function touchWatchers(x, y) {
+    if (world.watch < 0.5) return false;
+    return world.watchers.some(function (v, i) {
+      if (dist(x, y, v.hx, v.hy) > 40) return false;
+      v.bow = 1; note([392, 494, 587][i], 2, 'sine', 0.14, 1.02); burst(v.hx, v.hy, 14, C.aqua, 80, 20, 4, 8);
+      return true;
+    });
+  }
+
+  // ───── l'heure et le nom : seulement au toucher, puis ils s'effacent ─────
+  var info = { age: 99 };
+  function drawInfo(g, dt) {
+    info.age += dt;
+    var a = info.age < 0.4 ? info.age / 0.4 : info.age < 4 ? 1 : 1 - (info.age - 4) / 1.2;
+    if (a <= 0 || EMBED) return;
+    var d = new Date(), time = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    g.globalAlpha = clamp(a, 0, 1) * 0.9;
+    g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+    [['rgba(11,18,48,0.55)', 1.5], [C.cream, 0]].forEach(function (p) {
+      g.fillStyle = p[0];
+      g.font = '300 34px "Avenir Next", Futura, sans-serif'; g.fillText(time, 34 + p[1], 58 + p[1]);
+      g.font = '600 12px Futura, "Trebuchet MS", sans-serif'; g.fillText('K  E  S  S  A', 36 + p[1], 80 + p[1]);
+    });
+    g.globalAlpha = 1;
   }
 
   // ───── toucher ─────
@@ -545,10 +753,15 @@
   function press(x, y) {
     finger.down = true; finger.x = x; finger.y = y; finger.age = 0;
     unlock();
+    // toucher l'heure visible ramène au tableau de bord
+    if (RETOUR && info.age > 0.3 && info.age < 4.8 && x < 200 && y < 110) { window.location.href = '../'; return; }
+    info.age = info.age > 0.4 && info.age < 4 ? 0.4 : 0;
     if (touchPlants(x, y)) return;
     if (scare(x, y)) return;
     if (startle(x, y)) return;
+    if (touchWatchers(x, y)) return;
     if (walkerHit(x, y)) { walkerTouched(); return; }
+    if (sleeperHit(x, y)) { wakeSleeper(true); return; }
     if (y > midY(x) - 10) {
       burst(x, y, 22, C.rose, 110, 110, 7, 380);
       breach(x, x < W / 2 ? 1 : -1);
@@ -569,6 +782,15 @@
   window.addEventListener('mouseup', release);
 
   // ───── boucle ─────
+  var veil = 1;
+  function rebuild() {
+    var c = clockNow();
+    if (!world || c.day !== world.day) { world = makeWorld(c.day); populate(); veil = 1; }
+    world.hour = c.hour; world.done = c.done; world.sky = skyAt(c.hour); world.watch = watchAt(c.hour);
+    var n = world.sky.night;
+    layer('sky', paintSky); layer('far', paintFar, n * 0.36); layer('mid', paintMid, n * 0.34);
+    layer('near', paintNear, n * 0.3); layer('front', paintFront);
+  }
   function resize() {
     var cw = window.innerWidth, ch = window.innerHeight;
     view.dpr = Math.min(window.devicePixelRatio || 1, 1.5); // l'A7 n'a qu'1 Go de mémoire
@@ -577,34 +799,40 @@
     view.y = (ch - H * view.s) / 2;
     canvas.width = Math.round(cw * view.dpr);
     canvas.height = Math.round(ch * view.dpr);
-    layer('sky', paintSky); layer('far', paintFar); layer('mid', paintMid); layer('near', paintNear); layer('front', paintFront);
+    rebuild();
   }
 
   var last = 0, clock = 0;
   function frame(now) {
     window.requestAnimationFrame(frame);
-    if (now - last < 31) return; // 30 images par seconde : fluide et sobre
+    if (now - last < (EMBED ? 48 : 31)) return; // 30 images par seconde, 20 dans l'aperçu
     var dt = Math.min(0.08, (now - last) / 1000 || 0.033);
     last = now; clock += dt;
     if (finger.down) finger.age += dt;
     var k = view.dpr * view.s;
     function blit(name) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layers[name], 0, 0); ctx.setTransform(k, 0, 0, k, view.dpr * view.x, view.dpr * view.y); }
     blit('sky');
+    drawFarWalkers(ctx, dt);
     drawFlock(ctx, dt);
     blit('far');
+    drawSleeper(ctx, dt);
     drawWalker(ctx, dt);
     blit('mid');
+    drawWatchers(ctx, dt, clock);
     drawWhale(ctx, dt);
     blit('near');
     drawRoulis(ctx, dt);
     drawParts(ctx, dt);
     blit('front');
     drawBlooms(ctx, dt, clock);
-    drawPoster(ctx, clock);
+    drawInfo(ctx, dt);
+    if (veil > 0) { ctx.globalAlpha = veil; ctx.fillStyle = C.night; ctx.fillRect(-200, -200, W + 400, H + 400); ctx.globalAlpha = 1; veil -= dt * 0.8; }
   }
 
   var pending = 0;
   window.addEventListener('resize', function () { clearTimeout(pending); pending = setTimeout(resize, 150); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) rebuild(); });
+  setInterval(rebuild, 5 * 60 * 1000); // la lumière et les montagnes évoluent
   resize();
   window.requestAnimationFrame(frame);
 })();

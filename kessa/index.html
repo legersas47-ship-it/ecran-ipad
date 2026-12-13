@@ -17,14 +17,10 @@
       touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
     }
-    #retour { display: none; position: fixed; left: 50%; top: 28px; width: 112px; margin-left: -56px; z-index: 5; box-sizing: border-box; text-align: center; background: rgba(20,35,63,0.75); color: #f8e9c4; border: 2px solid rgba(248,233,196,0.55); border-radius: 18px; padding: 7px 0; font: 14px Futura, "Trebuchet MS", sans-serif; text-decoration: none; }
-    html.retour #retour { display: block; }
   </style>
 </head>
 <body>
-  <a id="retour" href="../">&#8592; Accueil</a>
   <canvas id="c" aria-label="Les dunes de Kessa. Touchez le monde."></canvas>
-  <script>if (/[?&]retour=1/.test(location.search)) document.documentElement.className = 'retour';</script>
-  <script src="world.js?v=3"></script>
+  <script src="world.js?v=4"></script>
 </body>
 </html>
