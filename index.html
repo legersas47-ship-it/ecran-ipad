@@ -52,7 +52,8 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .acc { color: #ff8a3c; }
 
 /* Appart */
-.t-appart iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+.t-appart iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.t-appart .capte { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; }
 .t-appart .bas-g { position: absolute; left: 14px; bottom: 12px; z-index: 3; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
 .t-appart .bas-g b { display: block; font-size: 15px; font-weight: 500; }
 .t-appart .bas-g span { font-size: 12px; color: #d9c2ae; }
@@ -86,6 +87,9 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .station .lg { width: 30px; height: 30px; border-radius: 9px; margin-right: 10px; -webkit-flex: none; flex: none; text-align: center; line-height: 30px; font-size: 11px; font-weight: 800; color: #fff; }
 .station .nm { -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .station .et { font-size: 12px; opacity: 0.9; }
+.station .nm small { display: block; font-size: 10px; color: #b79b86; margin-top: 1px; }
+.station.actif .nm small { color: rgba(255,255,255,0.8); }
+.groupe { font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: #ff9a55; padding: 10px 10px 4px; }
 .station.actif { background: linear-gradient(135deg, #ff9440, #de5a1e); color: #fff; box-shadow: 0 6px 16px rgba(230,100,40,0.35); }
 .station.actif .lg { background: rgba(255,255,255,0.22) !important; }
 
@@ -141,13 +145,22 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .cote.choisi small { color: #3a1a06; }
 .cote:disabled { opacity: 0.4; }
 
-/* Ambiance */
-.t-amb canvas { position: absolute; left: 10px; top: 44px; width: calc(100% - 20px); height: calc(100% - 96px); border-radius: 14px; image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated; }
-.amb-bas { position: absolute; left: 14px; right: 12px; bottom: 10px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
-.amb-bas .nm { -webkit-flex: 1; flex: 1; font-size: 14px; }
-.amb-bas .nm .ondes { color: #ff8a3c; margin-right: 6px; }
+.t-nasa { cursor: pointer; background-size: cover; background-position: center; }
+.t-nasa .voile { background: linear-gradient(to bottom, rgba(20,11,6,0.55) 0%, rgba(20,11,6,0) 30%, rgba(20,11,6,0) 55%, rgba(20,11,6,0.92) 100%); }
+.nasa-bas { position: absolute; left: 16px; right: 14px; bottom: 12px; z-index: 2; }
+.nasa-bas b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
+.nasa-bas small { display: block; font-size: 11px; color: #d9c2ae; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#loupe { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40; background: rgba(8,4,2,0.97); display: none; }
+#loupe.ouvert { display: block; }
+#loupe .img { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
+#loupe .txt { position: absolute; left: 0; right: 0; bottom: 0; max-height: 42%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px 26px 24px; background: linear-gradient(to bottom, rgba(8,4,2,0) 0%, rgba(8,4,2,0.92) 30%); }
+#loupe .txt.mini { max-height: 64px; overflow: hidden; }
+#loupe h2 { font-size: 22px; font-weight: 600; }
+#loupe p { font-size: 14px; line-height: 1.5; color: #e7cdb7; margin-top: 8px; }
+#loupe .cr { font-size: 12px; color: #a98f7b; margin-top: 6px; }
+#loupe .fermer { position: absolute; right: 16px; top: 22px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.5); color: #fff; font-size: 22px; }
+#loupe .plus { position: absolute; left: 16px; top: 22px; z-index: 2; border-radius: 20px; padding: 10px 16px; background: rgba(0,0,0,0.5); color: #fff; font-size: 13px; }
 
-/* Pied de page */
 .pied { display: -webkit-flex; display: flex; -webkit-align-items: baseline; align-items: baseline; padding: 12px 6px 0 8px; height: 50px; }
 #heure { font-size: 30px; font-weight: 300; color: #cdb5a2; }
 #date { font-size: 18px; font-weight: 300; color: #a98f7b; margin-left: 10px; }
@@ -258,6 +271,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
         <section class="tuile t-appart" id="t-appart">
           <iframe src="appart/?embed=1" title="Mon appart" scrolling="no"></iframe>
           <div class="t-tete"><span class="pastille"><span class="pt"></span>En direct</span></div>
+          <div class="capte" id="appart-capte"></div>
           <button class="rond" id="appart-grand" type="button" style="right:12px;top:10px">&#x2922;</button>
           <div class="bas-g"><b>Appartement</b><span id="appart-meteo">Bordeaux</span></div>
         </section>
@@ -294,10 +308,10 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
           <div class="prochain cache" id="prochain"></div>
         </section>
 
-        <section class="tuile t-amb">
-          <div class="t-tete"><span class="ico">&#127794;</span>Ambiance</div>
-          <canvas id="amb" width="120" height="90"></canvas>
-          <div class="amb-bas"><div class="nm" id="amb-nom"><span class="ondes">&#9835;</span>Pluie sur la forêt</div><button class="rond" id="amb-play" type="button" style="position:static">&#9654;</button></div>
+        <section class="tuile t-nasa" id="nasa">
+          <div class="voile"></div>
+          <div class="t-tete"><span class="ico">&#10024;</span>Image du jour<span class="droite">NASA</span></div>
+          <div class="nasa-bas" id="nasa-bas"><b>Chargement…</b></div>
         </section>
       </div>
     </div>
@@ -321,6 +335,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   </div>
 </div>
 <div id="toast"></div>
+<div id="loupe"><div class="img" id="loupe-img"></div><button class="fermer" id="loupe-fermer" type="button">&#10005;</button><button class="plus" id="loupe-texte" type="button">Masquer le texte</button><div class="txt" id="loupe-txt"></div></div>
 
 <script>
 /* ============ RÉGLAGES (tu peux modifier cette partie) ============ */
@@ -333,18 +348,32 @@ var NTFY_URL = 'https://ntfy.sh/ecran-simon-21ff5db4fc00163d';
 var NUIT_DEBUT = 1, NUIT_FIN = 7, EVEIL_MINUTES = 5;
 var SOLDE_DEPART = 100;
 var RADIOS = [
-  { nom: 'Radio Nova',     c: '#7a3cc9', url: 'https://novazz.ice.infomaniak.ch/novazz-128.mp3' },
-  { nom: 'Radio Meuh',     c: '#2e8b57', url: 'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3' },
-  { nom: 'FIP',            c: '#d6336c', url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
-  { nom: 'TSF Jazz',       c: '#b8860b', url: 'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3' },
-  { nom: 'France Inter',   c: '#c0392b', url: 'https://icecast.radiofrance.fr/franceinter-midfi.mp3' },
-  { nom: 'franceinfo',     c: '#e67e22', url: 'https://icecast.radiofrance.fr/franceinfo-midfi.mp3' },
-  { nom: 'France Culture', c: '#6c3483', url: 'https://icecast.radiofrance.fr/franceculture-midfi.mp3' },
-  { nom: 'France Musique', c: '#a93226', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
-  { nom: 'ici Gironde',    c: '#1f6f8b', url: 'https://icecast.radiofrance.fr/fbgironde-midfi.mp3' },
-  { nom: 'RTL',            c: '#cc2222', url: 'https://icecast.rtl.fr/rtl-1-44-128' },
-  { nom: 'Europe 1',       c: '#3355aa', url: 'https://stream.europe1.fr/europe1.mp3' },
-  { nom: 'RMC',            c: '#1d4f91', url: 'https://audio.bfmtv.com/rmcradio_128.mp3' }
+  { g: 'France', nom: 'Radio Nova',     c: '#7a3cc9', url: 'https://novazz.ice.infomaniak.ch/novazz-128.mp3' },
+  { g: 'France', nom: 'Radio Meuh',     c: '#2e8b57', url: 'https://radiomeuh.ice.infomaniak.ch/radiomeuh-128.mp3' },
+  { g: 'France', nom: 'FIP',            c: '#d6336c', url: 'https://icecast.radiofrance.fr/fip-midfi.mp3' },
+  { g: 'France', nom: 'TSF Jazz',       c: '#b8860b', url: 'https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3' },
+  { g: 'France', nom: 'France Inter',   c: '#c0392b', url: 'https://icecast.radiofrance.fr/franceinter-midfi.mp3' },
+  { g: 'France', nom: 'franceinfo',     c: '#e67e22', url: 'https://icecast.radiofrance.fr/franceinfo-midfi.mp3' },
+  { g: 'France', nom: 'France Culture', c: '#6c3483', url: 'https://icecast.radiofrance.fr/franceculture-midfi.mp3' },
+  { g: 'France', nom: 'France Musique', c: '#a93226', url: 'https://icecast.radiofrance.fr/francemusique-midfi.mp3' },
+  { g: 'France', nom: 'RTL',            c: '#cc2222', url: 'https://icecast.rtl.fr/rtl-1-44-128' },
+  { g: 'France', nom: 'Europe 1',       c: '#3355aa', url: 'https://stream.europe1.fr/europe1.mp3' },
+  { g: 'Sport en direct', nom: 'RMC',          sous: 'foot et matchs en direct', c: '#1d4f91', url: 'https://audio.bfmtv.com/rmcradio_128.mp3' },
+  { g: 'Sport en direct', nom: 'ici Gironde',  sous: 'UBB, Girondins, sport local', c: '#1f6f8b', url: 'https://icecast.radiofrance.fr/fbgironde-midfi.mp3' },
+  { g: 'Sport en direct', nom: 'Sud Radio',    sous: 'rugby en direct', c: '#b03a2e', url: 'https://start-sud.ice.infomaniak.ch/start-sud-high.mp3' },
+  { g: 'Sport en direct', nom: 'talkSPORT',    sous: 'en anglais · Premier League', c: '#0b5aa6', url: 'https://radio.talksport.com/stream' },
+  { g: 'Anglais', nom: 'BBC Radio 1',     c: '#e3176b', url: 'https://as-hls-ww-live.akamaized.net/pool_01505109/live/ww/bbc_radio_one/bbc_radio_one.isml/bbc_radio_one-audio%3d96000.norewind.m3u8' },
+  { g: 'Anglais', nom: 'BBC Radio 2',     c: '#e46b1c', url: 'https://as-hls-ww-live.akamaized.net/pool_74208725/live/ww/bbc_radio_two/bbc_radio_two.isml/bbc_radio_two-audio%3d96000.norewind.m3u8' },
+  { g: 'Anglais', nom: 'BBC 6 Music',     c: '#1aa39b', url: 'https://as-hls-ww-live.akamaized.net/pool_81827798/live/ww/bbc_6music/bbc_6music.isml/bbc_6music-audio%3d96000.norewind.m3u8' },
+  { g: 'Anglais', nom: 'BBC World Service', c: '#8e1c1c', url: 'https://stream.live.vc.bbcmedia.co.uk/bbc_world_service' },
+  { g: 'Anglais', nom: 'Capital',         c: '#1565c0', url: 'https://media-ssl.musicradio.com/CapitalMP3' },
+  { g: 'Anglais', nom: 'Heart',           c: '#d81b60', url: 'https://media-ssl.musicradio.com/HeartLondonMP3' },
+  { g: 'Anglais', nom: 'Virgin Radio UK', c: '#c62828', url: 'https://radio.virginradio.co.uk/stream' },
+  { g: 'Anglais', nom: 'Radio X',         c: '#333333', url: 'https://media-ssl.musicradio.com/RadioXUKMP3' },
+  { g: 'Anglais', nom: 'Smooth',          c: '#6a1b9a', url: 'https://media-ssl.musicradio.com/SmoothUK' },
+  { g: 'Anglais', nom: 'Classic FM',      c: '#4e342e', url: 'https://media-ssl.musicradio.com/ClassicFMMP3' },
+  { g: 'Anglais', nom: 'NTS Radio',       c: '#222222', url: 'https://stream-relay-geo.ntslive.net/stream' },
+  { g: 'Anglais', nom: 'LBC',             c: '#00838f', url: 'https://media-ssl.musicradio.com/LBCUK' }
 ];
 /* Ligue des champions : clubs dont les matchs sont proposés */
 var TOP = ['Real Madrid', 'Barcelona', 'Bayern Munich', 'Paris Saint-Germain', 'Manchester City', 'Liverpool', 'Arsenal', 'Internazionale'];
@@ -436,6 +465,7 @@ $('n-paris').onclick = function () { montrer('paris'); };
 function ouvrirAppart() { window.location.href = 'appart/?retour=1'; }
 $('n-appart').onclick = ouvrirAppart;
 $('appart-grand').onclick = ouvrirAppart;
+$('appart-capte').onclick = ouvrirAppart;
 $('n-notif').onclick = function () {
   var x = new XMLHttpRequest(); x.open('POST', NTFY_URL, true);
   x.onload = function () { toast(x.status < 300 ? 'Notification envoyée' : 'Échec de l\'envoi'); };
@@ -514,7 +544,8 @@ function chargerAir() {
 }
 
 /* ---------------- Radios et musique ---------------- */
-var pistes = [], numPiste = 0, enLecture = false, source = lsGet('source', 'radio'), numRadio = lsGet('radio', 0);
+var pistes = [], numPiste = 0, enLecture = false, source = lsGet('source', 'radio'), numRadio = 0, nomRadio = lsGet('radioNom', 'Radio Nova');
+for (var ri = 0; ri < RADIOS.length; ri++) { if (RADIOS[ri].nom === nomRadio) { numRadio = ri; } }
 if (numRadio >= RADIOS.length) { numRadio = 0; }
 var audio = new Audio();
 function lancer() {
@@ -531,22 +562,24 @@ function choisirSource(src, n) {
   var meme = src === source && (src === 'musique' || n === numRadio);
   if (meme && enLecture) { arreter(); return; }
   audio.pause(); source = src; if (src === 'radio') { numRadio = n; }
-  lsSet('source', source); lsSet('radio', numRadio);
+  lsSet('source', source); lsSet('radioNom', RADIOS[numRadio].nom);
   lancer();
 }
 function initiales(n) { var p = n.split(' '); return (p.length > 1 ? p[0].charAt(0) + p[1].charAt(0) : n.substr(0, 2)).toUpperCase(); }
-function ligneStation(nom, couleur, actif, fn, lettres) {
+function ligneStation(nom, couleur, actif, fn, lettres, sous) {
   var b = el('button', 'station' + (actif ? ' actif' : '')); b.type = 'button';
   var lg = el('span', 'lg', lettres); lg.style.background = couleur; b.appendChild(lg);
-  b.appendChild(el('span', 'nm', nom));
+  var nm = el('span', 'nm', nom); if (sous) { nm.appendChild(el('small', null, sous)); } b.appendChild(nm);
   if (actif) { b.appendChild(el('span', 'et', enLecture ? '❚❚' : '▶')); }
   b.onclick = fn; return b;
 }
 function dessinerStations() {
   var z = $('stations'), top = z.scrollTop; vider(z);
   if (pistes.length) { z.appendChild(ligneStation('Ma musique', '#5a3a26', source === 'musique', function () { choisirSource('musique', 0); }, '♫')); }
+  var g = '';
   for (var i = 0; i < RADIOS.length; i++) {
-    z.appendChild(ligneStation(RADIOS[i].nom, RADIOS[i].c, source === 'radio' && i === numRadio, (function (k) { return function () { choisirSource('radio', k); }; })(i), initiales(RADIOS[i].nom)));
+    if (RADIOS[i].g !== g) { g = RADIOS[i].g; z.appendChild(el('div', 'groupe', g)); }
+    z.appendChild(ligneStation(RADIOS[i].nom, RADIOS[i].c, source === 'radio' && i === numRadio, (function (k) { return function () { choisirSource('radio', k); }; })(i), initiales(RADIOS[i].nom.replace('BBC ', 'B ')), RADIOS[i].sous));
   }
   z.scrollTop = top;
   $('radio-etat').textContent = enLecture ? '● en lecture' : '';
@@ -926,88 +959,48 @@ function appliquerResultat(id, res, score) {
 $('o-matchs').onclick = function () { ongletParis = 'matchs'; afficherParis(); };
 $('o-mes').onclick = function () { ongletParis = 'mes'; afficherParis(); };
 
-/* ---------------- Ambiance : scène pixel + son généré (aucun fichier, libre) ---------------- */
-var AMBIANCES = [ { nom: 'Pluie sur la forêt', son: 'pluie' }, { nom: 'Feu de bois', son: 'feu' }, { nom: 'Vent d\'hiver', son: 'vent' } ];
-var numAmb = lsGet('ambiance', 0) % AMBIANCES.length, ambOn = false, actx = null, ambNoeuds = [], crepit = null;
-var cv = $('amb'), cx = cv.getContext('2d'), W = 120, H = 90, DY = 30, gouttes = [], etoiles = [], flocon = 0, t0 = 0;
-for (var gi = 0; gi < 70; gi++) { gouttes.push([Math.random() * W, Math.random() * H, 1.5 + Math.random() * 1.5]); }
-function tailleAmb() {
-  var w = cv.offsetWidth, h = cv.offsetHeight;
-  H = w > 0 && h > 0 ? Math.max(56, Math.min(150, Math.round(W * h / w))) : 90; DY = H - 60;
-  cv.height = H; etoiles = [];
-  for (var si = 0; si < 30; si++) { etoiles.push([Math.random() * W, Math.random() * (DY + 26), Math.random()]); }
+/* ---------------- Image astronomique du jour (NASA APOD, science.nasa.gov) ---------------- */
+var APOD = 'https://science.nasa.gov/wp-json/wp/v2/apod-basic', apod = null;
+function texteSeul(h) { var d = document.createElement('div'); d.innerHTML = (h || '').replace(/<strong>Explanation:<\/strong>/i, ''); return (d.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
+function imageTaille(u, w) { return (u || '').replace('https://assets.science.nasa.gov/content/dam/', 'https://assets.science.nasa.gov/dynamicimage/assets/') + (u && u.indexOf('/content/dam/') > 0 ? '?w=' + w + '&fit=clip' : ''); }
+function codeJour(d) { return String(d.getFullYear()).substr(2) + pad(d.getMonth() + 1) + pad(d.getDate()); }
+function chargerAPOD(recul) {
+  recul = recul || 0;
+  if (recul > 6) { $('nasa-bas').innerHTML = '<b>Image indisponible</b>'; return; }
+  var j = new Date(new Date().getTime() - recul * 864e5);
+  getJSON(APOD + (recul ? '/' + codeJour(j) : ''), function (r) {
+    var a = r && r.length !== undefined ? r[0] : r;
+    if (!a || a.media_type !== 'image' || !a.hdurl) { chargerAPOD(recul + 1); return; }
+    apod = { titre: a.title, texte: texteSeul(a.explanation), credit: texteSeul(a.copyright || a.credit), date: a.date, hd: a.hdurl, lien: a.permalink };
+    lsSet('apod', apod); afficherAPOD();
+  }, function () { if (!apod) { chargerAPOD(recul + 1); } });
 }
-window.addEventListener('resize', tailleAmb, false);
-function px(x, y, w, h, c) { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); }
-function sapin(x, y, t, c) { for (var r = 0; r < t; r++) { px(x - Math.floor(r / 2), y + r, Math.floor(r / 2) * 2 + 1, 1, c); } px(x, y + t, 1, 2, '#1a0f0a'); }
-function dessinerAmb() {
-  t0++;
-  var h = new Date().getHours() + new Date().getMinutes() / 60, nuit = h < 8 || h >= 17.5, crep = (h >= 16.5 && h < 18.5) || (h >= 7.5 && h < 9);
-  var g = cx.createLinearGradient(0, 0, 0, H);
-  if (nuit) { g.addColorStop(0, '#0d0c1e'); g.addColorStop(1, '#3a2433'); } else if (crep) { g.addColorStop(0, '#3b2a55'); g.addColorStop(0.6, '#c2643a'); g.addColorStop(1, '#f0a050'); } else { g.addColorStop(0, '#6f8fb8'); g.addColorStop(1, '#e8b88a'); }
-  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
-  var i;
-  if (nuit) { for (i = 0; i < etoiles.length; i++) { var s = etoiles[i]; if ((t0 + s[2] * 40) % 40 > 3) { px(s[0], s[1], 1, 1, 'rgba(255,240,220,0.8)'); } }
-    cx.fillStyle = '#f6e6c4'; cx.beginPath(); cx.arc(96, 12 + DY * 0.3, 5, 0, 6.3); cx.fill(); }
-  else { cx.fillStyle = crep ? '#ffd27a' : '#fff1c4'; cx.beginPath(); cx.arc(crep ? 30 : 94, crep ? DY + 30 : 11 + DY * 0.3, 6, 0, 6.3); cx.fill(); }
-  cx.save(); cx.translate(0, DY);
-  /* montagnes */
-  cx.fillStyle = nuit ? '#1d1830' : '#5b4a6e';
-  cx.beginPath(); cx.moveTo(0, 40); cx.lineTo(18, 26); cx.lineTo(34, 36); cx.lineTo(56, 20); cx.lineTo(78, 34); cx.lineTo(100, 24); cx.lineTo(120, 36); cx.lineTo(120, 60); cx.lineTo(0, 60); cx.fill();
-  cx.fillStyle = nuit ? '#141022' : '#3b2c40';
-  cx.beginPath(); cx.moveTo(0, 46); cx.lineTo(24, 36); cx.lineTo(46, 44); cx.lineTo(70, 34); cx.lineTo(94, 44); cx.lineTo(120, 38); cx.lineTo(120, 60); cx.lineTo(0, 60); cx.fill();
-  px(0, 52, W, 8, nuit ? '#0e0a14' : '#2a1d20');
-  /* forêt */
-  var tons = nuit ? ['#0b1410', '#0f1c15'] : ['#1f3326', '#284232'];
-  for (i = 0; i < 14; i++) { sapin(4 + i * 9 + (i % 2) * 3, 36 + (i % 3) * 3, 14 + (i % 4) * 2, tons[i % 2]); }
-  /* cabane */
-  px(52, 41, 18, 11, '#3a2418'); px(50, 39, 22, 3, '#24150e'); px(54, 37, 14, 2, '#24150e');
-  var feu = AMBIANCES[numAmb].son === 'feu' && ambOn, fl = feu ? (Math.random() * 0.4 + 0.6) : 0.85;
-  px(56, 44, 5, 4, 'rgba(255,' + Math.round(150 + 60 * fl) + ',70,' + fl + ')'); px(63, 44, 4, 4, 'rgba(255,190,90,' + (nuit || feu ? 0.9 : 0.4) + ')');
-  if (feu || nuit) { cx.fillStyle = 'rgba(255,150,60,0.08)'; cx.beginPath(); cx.arc(61, 46, 14, 0, 6.3); cx.fill(); }
-  px(66, 33, 2, 5, '#24150e');
-  cx.restore();
-  if (feu) { for (i = 0; i < 3; i++) { px(66 + Math.sin((t0 + i * 7) / 5) * 2, DY + 31 - ((t0 + i * 6) % 18), 1, 1, 'rgba(200,190,180,0.5)'); } }
-  /* pluie ou vent */
-  var pleut = meteoActuelle.pluie || (ambOn && AMBIANCES[numAmb].son === 'pluie');
-  if (pleut) { cx.fillStyle = 'rgba(190,210,255,0.55)';
-    for (i = 0; i < gouttes.length; i++) { var d = gouttes[i]; d[1] += d[2]; d[0] -= 0.4; if (d[1] > H) { d[1] = -3; d[0] = Math.random() * W; } if (d[0] < 0) { d[0] += W; } cx.fillRect(Math.round(d[0]), Math.round(d[1]), 1, 2); } }
-  if (ambOn && AMBIANCES[numAmb].son === 'vent') { flocon += 1.2; cx.fillStyle = 'rgba(255,255,255,0.7)';
-    for (i = 0; i < 18; i++) { var fx = (i * 37 + flocon * (1 + i % 3)) % (W + 10) - 5, fy = (i * 13 + Math.sin((flocon + i * 9) / 9) * 4 + flocon * 0.3) % H; cx.fillRect(Math.round(fx), Math.round(fy), 1, 1); } }
+function afficherAPOD() {
+  if (!apod) { return; }
+  var z = $('nasa'), petite = imageTaille(apod.hd, 700), img = new Image();
+  img.onload = function () { z.style.backgroundImage = 'url("' + petite + '")'; };
+  img.onerror = function () { z.style.backgroundImage = 'url("' + apod.hd + '")'; };
+  img.src = petite;
+  var b = $('nasa-bas'); vider(b); b.appendChild(el('b', null, apod.titre));
+  b.appendChild(el('small', null, (apod.credit ? '© ' + apod.credit + ' · ' : '') + 'toucher pour agrandir'));
 }
-setInterval(dessinerAmb, 110);
-function majAmb() {
-  var z = $('amb-nom'); vider(z); z.appendChild(el('span', 'ondes', ambOn ? '♫' : '♪')); z.appendChild(document.createTextNode(AMBIANCES[numAmb].nom));
-  $('amb-play').innerHTML = ambOn ? '&#10074;&#10074;' : '&#9654;';
+function ouvrirLoupe() {
+  if (!apod) { return; }
+  var grande = imageTaille(apod.hd, 1600), im = $('loupe-img');
+  im.style.backgroundImage = 'url("' + imageTaille(apod.hd, 700) + '")';
+  var g = new Image(); g.onload = function () { im.style.backgroundImage = 'url("' + grande + '")'; }; g.src = grande;
+  var t = $('loupe-txt'); vider(t); t.className = 'txt';
+  t.appendChild(el('h2', null, apod.titre));
+  t.appendChild(el('div', 'cr', (apod.credit ? 'Crédit : ' + apod.credit + ' · ' : '') + 'NASA APOD · ' + apod.date + ' · texte original en anglais'));
+  t.appendChild(el('p', null, apod.texte));
+  $('loupe-texte').textContent = 'Masquer le texte';
+  $('loupe').className = 'ouvert';
 }
-function bruit() {
-  var n = actx.sampleRate * 2, buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0), last = 0;
-  for (var i = 0; i < n; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.5 + last * 3; }
-  var s = actx.createBufferSource(); s.buffer = buf; s.loop = true; return s;
-}
-function biquad(type, f, q) { var b = actx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) { b.Q.value = q; } return b; }
-function demarrerSon() {
-  if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) { toast('Son non disponible'); return; } actx = new AC(); }
-  if (actx.resume) { actx.resume(); }
-  arreterSon();
-  var type = AMBIANCES[numAmb].son, src = bruit(), g = actx.createGain(), sortie = actx.destination;
-  ambNoeuds.push(src, g);
-  if (type === 'pluie') { var hp = biquad('highpass', 400), lp = biquad('lowpass', 2600); g.gain.value = 0.22; src.connect(hp); hp.connect(lp); lp.connect(g); ambNoeuds.push(hp, lp); }
-  else if (type === 'vent') { var bp = biquad('bandpass', 420, 0.7), lfo = actx.createOscillator(), lg = actx.createGain(); lfo.frequency.value = 0.09; lg.gain.value = 0.12; g.gain.value = 0.18; lfo.connect(lg); lg.connect(g.gain); src.connect(bp); bp.connect(g); lfo.start(0); ambNoeuds.push(bp, lfo, lg); }
-  else { var lp2 = biquad('lowpass', 380); g.gain.value = 0.16; src.connect(lp2); lp2.connect(g); ambNoeuds.push(lp2);
-    crepit = setInterval(function () { if (Math.random() < 0.35) { var b = bruit(), hp2 = biquad('highpass', 1800 + Math.random() * 2500), eg = actx.createGain(), t = actx.currentTime;
-      eg.gain.setValueAtTime(0.25 + Math.random() * 0.35, t); eg.gain.exponentialRampToValueAtTime(0.001, t + 0.03 + Math.random() * 0.05);
-      b.connect(hp2); hp2.connect(eg); eg.connect(sortie); b.start(t, Math.random()); b.stop(t + 0.1); } }, 70); }
-  g.connect(sortie); src.start(0);
-}
-function arreterSon() {
-  if (crepit) { clearInterval(crepit); crepit = null; }
-  for (var i = 0; i < ambNoeuds.length; i++) { try { if (ambNoeuds[i].stop) { ambNoeuds[i].stop(0); } ambNoeuds[i].disconnect(); } catch (e) {} }
-  ambNoeuds = [];
-}
-$('amb-play').onclick = function (e) { e.stopPropagation(); ambOn = !ambOn; if (ambOn) { demarrerSon(); } else { arreterSon(); } majAmb(); };
-$('amb').onclick = function () { numAmb = (numAmb + 1) % AMBIANCES.length; lsSet('ambiance', numAmb); if (ambOn) { demarrerSon(); } majAmb(); };
-$('amb-nom').onclick = $('amb').onclick;
+$('nasa').onclick = ouvrirLoupe;
+$('loupe-fermer').onclick = function () { $('loupe').className = ''; };
+$('loupe-img').onclick = function () { $('loupe').className = ''; };
+$('loupe-texte').onclick = function () { var t = $('loupe-txt'), m = t.className === 'txt mini'; t.className = m ? 'txt' : 'txt mini'; this.textContent = m ? 'Masquer le texte' : 'Lire le texte'; };
+apod = lsGet('apod', null); afficherAPOD();
 
 /* ---------------- Démarrage ---------------- */
 function rechargerChaqueNuit() {
@@ -1017,13 +1010,14 @@ function rechargerChaqueNuit() {
 }
 document.addEventListener('touchstart', reveiller, false);
 document.addEventListener('click', reveiller, false);
-horloge(); citation(); tailleAmb(); majAmb(); majSolde(); dessinerStations();
-chargerMeteo(); chargerAir(); chargerAgenda(); chargerMusique();
+horloge(); citation(); majSolde(); dessinerStations();
+chargerMeteo(); chargerAir(); chargerAgenda(); chargerMusique(); chargerAPOD(0);
 for (var e0 = 0; e0 < EQUIPES.length; e0++) { chargerResultat(e0); }
 chargerMatchs();
 setInterval(horloge, 10000);
 setInterval(function () { numCit++; citation(); }, 3600000);
 setInterval(chargerMeteo, 15 * 60000);
+setInterval(function () { chargerAPOD(0); }, 3 * 3600000);
 setInterval(chargerAir, 60 * 60000);
 setInterval(chargerAgenda, 2 * 60000);
 setInterval(function () { for (var k = 0; k < EQUIPES.length; k++) { chargerResultat(k); } }, 5 * 60000);
