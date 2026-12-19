@@ -154,6 +154,9 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .cote.choisi { background: #ff8a3c; border-color: #ff8a3c; color: #1d0f06; }
 .cote.choisi small { color: #3a1a06; }
 .cote:disabled { opacity: 0.4; }
+.cote.pm { border-color: rgba(120,160,255,0.38); }
+.cote.pm.choisi { background: #ff8a3c; border-color: #ff8a3c; }
+.srcl { font-size: 11px; color: #a98f7b; margin: 7px 2px 4px; letter-spacing: 0.3px; }
 
 .t-nasa { cursor: pointer; background-size: cover; background-position: center; }
 .t-nasa .voile { background: linear-gradient(to bottom, rgba(20,11,6,0.55) 0%, rgba(20,11,6,0) 30%, rgba(20,11,6,0) 55%, rgba(20,11,6,0.92) 100%); }
@@ -773,7 +776,19 @@ if (!compte) { compte = { solde: SOLDE_DEPART, paris: [] }; }
 function sauver() { lsSet('paris-compte', compte); majSolde(); }
 var matchs = {}, ticket = [], modeTicket = 'combo', mise = 5, filtre = 'tout', ongletParis = 'matchs';
 function decimale(am) { var v = parseFloat(am); if (!v) { return 0; } var d = v > 0 ? 1 + v / 100 : 1 + 100 / Math.abs(v); return Math.round(d * 100) / 100; }
-function ouvert(m) { return m.etat === 'pre' && m.cotes && new Date() < m.date; }
+var poly = {};
+function polyProb(m, p) { var e = poly[m.id], v = e ? e[p] : 0; return (v >= 0.02 && v <= 0.98) ? v : 0; }
+function cotePoly(m, p) { var v = polyProb(m, p); return v ? Math.round(100 / v) / 100 : 0; }
+function aPoly(m) { var ps = m.lig === 'ucl' ? ['1', 'N', '2'] : ['1', '2'], n = 0, i; for (i = 0; i < ps.length; i++) { if (cotePoly(m, ps[i])) { n++; } } return n >= 2; }
+function coteSrc(m, p, s) { return s === 'pm' ? cotePoly(m, p) : (m.cotes && m.cotes[p] ? m.cotes[p] : 0); }
+function ouvert(m) { return m.etat === 'pre' && (m.cotes || aPoly(m)) && new Date() < m.date; }
+function chargerPoly() {
+  getJSON('polymarket.json?t=' + new Date().getTime(), function (r) {
+    var frais = r && r.matchs && r.maj && new Date().getTime() - r.maj < 12 * 3600000;
+    poly = frais ? r.matchs : {};
+    afficherProchain(); if (!$('v-paris').className.match(/cache/)) { afficherParis(); }
+  }, function () { });
+}
 function dateUS(d) { var u = new Date(d.getTime() - 6 * 3600000); return '' + u.getUTCFullYear() + pad(u.getUTCMonth() + 1) + pad(u.getUTCDate()); }
 function lireMatch(ev, lig) {
   var c = ev.competitions[0], h = null, a = null, i;
@@ -797,7 +812,7 @@ var aCharger = 0;
 function finCharge() { aCharger--; if (aCharger <= 0) { afficherProchain(); if (!$('v-paris').className.match(/cache/)) { afficherParis(); } regler(); } }
 function chargerMatchs() {
   var d = new Date(), i, jours = [];
-  aCharger = 0;
+  aCharger = 0; chargerPoly();
   for (i = 0; i < 3; i++) { jours.push(dateUS(new Date(d.getTime() + i * 86400000))); }
   for (i = 0; i < jours.length; i++) {
     aCharger++;
@@ -822,26 +837,29 @@ function listeMatchs() {
   l.sort(function (a, b) { return a.date - b.date; }); return l;
 }
 function nomPari(m, p) { return p === '1' ? m.domC : (p === '2' ? m.extC : 'Match nul'); }
-function boutonsCotes(m, petit) {
+function boutonsCotes(m, petit, src) {
+  src = src || 'dk';
   var z = el('div', 'cotes'), picks = m.lig === 'ucl' ? ['1', 'N', '2'] : ['1', '2'];
   for (var i = 0; i < picks.length; i++) {
-    var p = picks[i], sel = false;
-    for (var t = 0; t < ticket.length; t++) { if (ticket[t].id === m.id && ticket[t].p === p) { sel = true; } }
-    var b = el('button', 'cote' + (sel ? ' choisi' : '')); b.type = 'button';
+    var p = picks[i], sel = false, o = coteSrc(m, p, src);
+    for (var t = 0; t < ticket.length; t++) { if (ticket[t].id === m.id && ticket[t].p === p && ticket[t].s === src) { sel = true; } }
+    var b = el('button', 'cote' + (src === 'pm' ? ' pm' : '') + (sel ? ' choisi' : '')); b.type = 'button';
     b.appendChild(el('small', null, p === 'N' ? 'Nul' : (p === '1' ? m.domC : m.extC)));
-    b.appendChild(el('b', null, m.cotes && m.cotes[p] ? f2(m.cotes[p]) : '—'));
-    if (!ouvert(m)) { b.disabled = true; }
-    b.onclick = (function (mm, pp) { return function () { basculer(mm, pp); if (petit) { montrer('paris'); } }; })(m, p);
+    b.appendChild(el('b', null, o ? f2(o) : '—'));
+    if (!ouvert(m) || !o) { b.disabled = true; }
+    b.onclick = (function (mm, pp, ss) { return function () { basculer(mm, pp, ss); if (petit) { montrer('paris'); } }; })(m, p, src);
     z.appendChild(b);
   }
   return z;
 }
-function basculer(m, p) {
-  if (!ouvert(m)) { return; }
+function basculer(m, p, src) {
+  src = src || 'dk';
+  var o = coteSrc(m, p, src);
+  if (!ouvert(m) || !o) { return; }
   for (var i = 0; i < ticket.length; i++) {
-    if (ticket[i].id === m.id) { if (ticket[i].p === p) { ticket.splice(i, 1); } else { ticket[i] = { id: m.id, p: p, o: m.cotes[p] }; } afficherParis(); afficherProchain(); return; }
+    if (ticket[i].id === m.id) { if (ticket[i].p === p && ticket[i].s === src) { ticket.splice(i, 1); } else { ticket[i] = { id: m.id, p: p, o: o, s: src }; } afficherParis(); afficherProchain(); return; }
   }
-  ticket.push({ id: m.id, p: p, o: m.cotes[p] }); afficherParis(); afficherProchain();
+  ticket.push({ id: m.id, p: p, o: o, s: src }); afficherParis(); afficherProchain();
 }
 function afficherProchain() {
   var m0;
@@ -859,7 +877,7 @@ function afficherProchain() {
   z.className = 'prochain'; vider(z);
   z.appendChild(el('div', 'q', (m0.lig === 'ucl' ? 'Ligue des champions' : 'NBA') + ' · ' + jourCourt(m0.date) + ' ' + hhmm(m0.date) + (m0.choc ? ' · CHOC' : '')));
   z.appendChild(el('div', 'm', m0.domC + ' – ' + m0.extC));
-  z.appendChild(boutonsCotes(m0, true));
+  z.appendChild(boutonsCotes(m0, true, m0.cotes ? 'dk' : 'pm'));
 }
 function majSolde() {
   $('p-solde').textContent = eur(compte.solde);
@@ -886,14 +904,18 @@ function afficherParis() {
     var c = el('div', 'match'), mh = el('div', 'mh');
     var lg = el('span', 'lig' + (m.lig === 'ucl' ? ' ucl' : '')); lg.appendChild(el('i')); lg.appendChild(document.createTextNode(m.lig === 'ucl' ? 'Ligue des champions' : 'NBA')); mh.appendChild(lg);
     if (m.choc && m.lig === 'ucl') { mh.appendChild(el('span', 'choc', 'CHOC')); }
-    var etat = m.etat === 'in' ? 'En cours · ' + m.score : (m.etat === 'post' ? 'Terminé · ' + m.score : hhmm(m.date) + (m.date.getHours() < 7 ? ' (nuit)' : '') + (m.cotes ? '' : ' · cotes à venir'));
+    var etat = m.etat === 'in' ? 'En cours · ' + m.score : (m.etat === 'post' ? 'Terminé · ' + m.score : hhmm(m.date) + (m.date.getHours() < 7 ? ' (nuit)' : '') + (m.cotes || aPoly(m) ? '' : ' · cotes à venir'));
     mh.appendChild(el('span', 'h', etat)); c.appendChild(mh);
     var eq = el('div', 'eqs'); var im1 = el('img'); im1.src = m.logoD || ''; im1.onerror = function () { this.style.display = 'none'; }; eq.appendChild(im1);
     eq.appendChild(document.createTextNode(m.domC)); eq.appendChild(el('span', 'vs', 'vs'));
     var im2 = el('img'); im2.src = m.logoE || ''; im2.onerror = function () { this.style.display = 'none'; }; eq.appendChild(im2); eq.appendChild(document.createTextNode(m.extC));
-    c.appendChild(eq); c.appendChild(boutonsCotes(m, false)); z.appendChild(c);
+    c.appendChild(eq);
+    var pm = aPoly(m), dk = m.cotes || !pm;
+    if (dk) { if (pm) { c.appendChild(el('div', 'srcl', 'DraftKings')); } c.appendChild(boutonsCotes(m, false, 'dk')); }
+    if (pm) { c.appendChild(el('div', 'srcl', 'Polymarket · probabilité du marché')); c.appendChild(boutonsCotes(m, false, 'pm')); }
+    z.appendChild(c);
   }
-  z.appendChild(el('div', 'p-note', 'Cotes DraftKings via ESPN, converties en cotes décimales. Paris fictifs, sans argent réel. Football : résultat du match tel qu\'affiché par ESPN.'));
+  z.appendChild(el('div', 'p-note', 'Cotes DraftKings via ESPN, converties en cotes décimales. Cotes Polymarket : probabilité du marché convertie en cote (1 ÷ probabilité), sans marge, mise à jour toutes les 30 min. Paris fictifs, sans argent réel. Football : résultat du match tel qu\'affiché par ESPN.'));
   z.scrollTop = top;
   afficherTicket(); afficherMesParis(); majSolde();
 }
@@ -904,7 +926,7 @@ function afficherTicket() {
   var i, cote = 1;
   for (i = 0; i < ticket.length; i++) {
     var s = ticket[i], m = matchs[s.id], l = el('div', 'tk-sel');
-    var ch = el('b', null, nomPari(m, s.p)); ch.style.marginRight = '8px'; l.appendChild(ch); l.appendChild(el('span', 'mute', m.domC + ' – ' + m.extC));
+    var ch = el('b', null, nomPari(m, s.p)); ch.style.marginRight = '8px'; l.appendChild(ch); l.appendChild(el('span', 'mute', m.domC + ' – ' + m.extC + (s.s === 'pm' ? ' · Polymarket' : '')));
     l.appendChild(el('span', 'c', '@ ' + f2(s.o)));
     var x = el('button', 'x', '×'); x.type = 'button'; x.onclick = (function (k) { return function () { ticket.splice(k, 1); afficherParis(); afficherProchain(); }; })(i); l.appendChild(x);
     t.appendChild(l); cote *= s.o;
@@ -933,7 +955,7 @@ function placer() {
   for (i = 0; i < groupes.length; i++) {
     var g = groupes[i], cote = 1, legs = [];
     for (var k = 0; k < g.length; k++) { var m = matchs[g[k].id]; cote *= g[k].o;
-      legs.push({ id: m.id, ev: m.ev, lig: m.lig, p: g[k].p, o: g[k].o, choix: nomPari(m, g[k].p), match: m.domC + ' – ' + m.extC }); }
+      legs.push({ id: m.id, ev: m.ev, lig: m.lig, p: g[k].p, o: g[k].o, src: g[k].s || 'dk', choix: nomPari(m, g[k].p), match: m.domC + ' – ' + m.extC }); }
     compte.paris.unshift({ quand: new Date().getTime(), mise: mise, cote: Math.round(cote * 100) / 100, legs: legs, statut: 'encours', gain: 0 });
   }
   ticket = []; sauver(); toast(groupes.length > 1 ? groupes.length + ' paris placés' : 'Pari placé !'); afficherParis(); afficherProchain();
@@ -954,7 +976,7 @@ function afficherMesParis() {
     c.appendChild(h);
     for (var k = 0; k < b.legs.length; k++) {
       var lg = b.legs[k], ln = el('div', 'leg');
-      ln.appendChild(el('span', null, lg.choix + ' · ' + lg.match + (lg.score ? ' (' + lg.score + ')' : '')));
+      ln.appendChild(el('span', null, lg.choix + ' · ' + lg.match + (lg.src === 'pm' ? ' · Polymarket' : '') + (lg.score ? ' (' + lg.score + ')' : '')));
       ln.appendChild(el('span', lg.res ? (lg.res === lg.p ? 'ok' : 'ko') : null, '@ ' + f2(lg.o) + (lg.res ? (lg.res === lg.p ? ' ✓' : ' ✗') : '')));
       c.appendChild(ln);
     }
@@ -1057,6 +1079,7 @@ chargerMatchs();
 setInterval(horloge, 10000);
 setInterval(function () { numCit++; citation(); }, 3600000);
 setInterval(chargerMeteo, 15 * 60000);
+setInterval(chargerPoly, 15 * 60000);
 setInterval(function () { chargerAPOD(0); }, 3 * 3600000);
 setInterval(chargerAir, 60 * 60000);
 setInterval(chargerAgenda, 2 * 60000);
