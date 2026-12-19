@@ -145,13 +145,15 @@ async function principal() {
   console.log('Matchs ESPN : ' + espn.length + ' (' + espn.filter(function (m) { return m.lig === 'nba'; }).length + ' NBA)');
 
   var brut = await evenementsTag('nba'), ucl = [];
-  var tagsUcl = ['ucl', 'champions-league', 'uefa-champions-league'];
+  var tagsUcl = ['ucl', 'champions-league', 'uefa-champions-league'], diagTags = {};
   for (var t = 0; t < tagsUcl.length; t++) {
-    try { ucl = ucl.concat(await evenementsTag(tagsUcl[t])); } catch (e) { console.log('Tag ' + tagsUcl[t] + ' ignoré : ' + e.message); }
+    try { var lot = await evenementsTag(tagsUcl[t]); diagTags[tagsUcl[t]] = lot.length; ucl = ucl.concat(lot); }
+    catch (e) { diagTags[tagsUcl[t]] = 'erreur ' + e.message.slice(-40); console.log('Tag ' + tagsUcl[t] + ' ignoré : ' + e.message); }
   }
-  var vus = {}, evenements = [];
+  var vus = {}, evenements = [], slugsUcl = [];
   brut.concat(ucl).forEach(function (ev) {
     var slug = ev.slug || '';
+    if (/^ucl-/.test(slug) && slugsUcl.length < 12 && slugsUcl.indexOf(slug) < 0) { slugsUcl.push(slug); }
     if (vus[slug] || !/^(nba|ucl)-/.test(slug) || !dateDuSlug(slug)) { return; }
     vus[slug] = 1;
     var lignes = lireEvenement(ev).filter(function (l) { return isFinite(l.prob); });
@@ -174,7 +176,8 @@ async function principal() {
   if (ancien && ancien.matchs && JSON.stringify(ancien.matchs) === JSON.stringify(sortie) && maintenant - ancien.maj < FRAICHEUR_MAX) {
     console.log('Rien de changé, fichier laissé tel quel.'); return;
   }
-  fs.writeFileSync(SORTIE, JSON.stringify({ maj: maintenant, matchs: sortie }) + '\n');
+  var diag = { nbaEvts: brut.length, tags: diagTags, evenements: evenements.length, slugsUcl: slugsUcl };
+  fs.writeFileSync(SORTIE, JSON.stringify({ maj: maintenant, matchs: sortie, diag: diag }) + '\n');
   console.log('polymarket.json écrit.');
 }
 
