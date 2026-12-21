@@ -81,7 +81,7 @@
 
   // ───── le ciel : l'heure, la vraie lune ─────
   var SKIES = {
-    nuit: ['#0b1230', '#101a3e', '#14254c', '#1a3159', '#213d66', '#2a4a72', '#35577c', '#4a5f8a'],
+    nuit: ['#02040c', '#050a1f', '#0a1233', '#14194a', '#231d58', '#3a2a68', '#5b3a78', '#8a4a80'],
     aube: ['#2a2358', '#4a3170', '#75407c', '#a95080', '#d9687a', '#f28b72', '#f9b178', '#fdd58e'],
     jour: ['#1f6f9a', '#2f89ad', '#47a3b8', '#66bbbd', '#8ed0bd', '#bfe0bb', '#efe9bd', '#fbd98f'],
     soir: ['#14233f', '#17394f', '#1f5a68', '#2f807c', '#74b59a', '#f2d492', '#f6b15a', '#ee7b4d']
@@ -116,8 +116,11 @@
 
   // étoiles qui tournent avec le ciel, et la constellation du jardinier
   var STARS = (function () {
-    var r = rng(77), out = [];
-    for (var i = 0; i < 170; i++) out.push({ a: r() * TAU, d: 40 + r() * 900, s: 1.5 + r() * 3.5 });
+    var r = rng(77), out = [], tints = ['#f8e9c4', '#cfe2ff', '#ffd9b0', '#ffffff', '#bcd0ff'];
+    for (var i = 0; i < 420; i++) {
+      var big = r() < 0.035;
+      out.push({ a: r() * TAU, d: 30 + r() * 950, s: big ? 3.5 + r() * 2.5 : 0.8 + r() * 1.7, c: tints[Math.floor(r() * 5)], big: big, tw: r() * TAU });
+    }
     return out;
   })();
   var CONST = (function () {
@@ -132,26 +135,75 @@
   })();
   function litStars() { return Math.min(CONST.length, Math.floor(S.harvests / 6)); }
 
+  // le fond profond (voie lactée, nébuleuses, galaxie) : peint une seule fois, comme une photo
+  var deep = null, DEEPX = 288;
+  function buildDeep() {
+    deep = document.createElement('canvas'); deep.width = 1600; deep.height = 470;
+    var g = deep.getContext('2d'), r = rng(4242), i, t;
+    function blob(x, y, rad, rgb, a) {
+      var gr = g.createRadialGradient(x + DEEPX, y, 0, x + DEEPX, y, rad);
+      gr.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); gr.addColorStop(0.5, 'rgba(' + rgb + ',' + (a * 0.4).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+      g.fillStyle = gr; g.fillRect(x + DEEPX - rad, y - rad, rad * 2, rad * 2);
+    }
+    var ax = -250, ay = 470, bx = 1300, by = 10, dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy), nx = -dy / L, ny = dx / L;
+    function band(t, off) { return [ax + dx * t + nx * off, ay + dy * t + ny * off + Math.sin(t * 7) * 18]; }
+    g.globalCompositeOperation = 'screen';
+    for (i = 0; i <= 50; i++) {
+      t = i / 50; var c = band(t, 0), w = 1 + Math.sin(t * 5) * 0.2;
+      blob(c[0], c[1], 160 * w, '120,110,210', 0.075); blob(c[0], c[1], 95 * w, '200,190,255', 0.09); blob(c[0], c[1], 45 * w, '255,236,215', 0.07);
+    }
+    blob(band(0.38, 0)[0], band(0.38, 0)[1], 130, '255,185,130', 0.16);
+    blob(230, 175, 210, '194,72,106', 0.30); blob(265, 145, 110, '255,140,170', 0.22);
+    blob(830, 235, 200, '31,160,170', 0.26); blob(860, 215, 100, '120,230,220', 0.2);
+    blob(560, 85, 160, '120,80,220', 0.25); blob(150, 330, 130, '90,120,230', 0.2);
+    g.globalCompositeOperation = 'source-over';
+    for (i = 0; i < 16; i++) { var d = band(r(), (r() - 0.5) * 70); blob(d[0], d[1], 28 + r() * 45, '2,4,14', 0.34); }
+    g.globalCompositeOperation = 'screen';
+    for (i = 0; i < 3600; i++) {
+      var q = band(r(), (r() + r() + r() - 1.5) * 150);
+      g.fillStyle = 'rgba(255,' + (225 + Math.floor(r() * 30)) + ',' + (200 + Math.floor(r() * 55)) + ',' + (0.15 + r() * 0.6).toFixed(2) + ')';
+      var sz = r() < 0.06 ? 1.7 : 0.9; g.fillRect(q[0] + DEEPX, q[1], sz, sz);
+    }
+    // une galaxie spirale lointaine
+    g.save(); g.translate(500 + DEEPX, 168); g.rotate(-0.5); g.scale(1, 0.38);
+    blob(-DEEPX, 0, 1, '0,0,0', 0);
+    var core = g.createRadialGradient(0, 0, 0, 0, 0, 26);
+    core.addColorStop(0, 'rgba(255,230,190,0.95)'); core.addColorStop(0.4, 'rgba(255,200,150,0.35)'); core.addColorStop(1, 'rgba(255,200,150,0)');
+    g.fillStyle = core; g.fillRect(-30, -30, 60, 60);
+    for (var arm = 0; arm < 2; arm++) for (i = 0; i < 320; i++) {
+      var th = i * 0.055 + arm * Math.PI, rad = 4 + i * 0.3, sx = Math.cos(th) * rad + (r() - 0.5) * 7, sy = Math.sin(th) * rad + (r() - 0.5) * 7;
+      g.fillStyle = 'rgba(' + (i < 120 ? '255,225,190' : '175,205,255') + ',' + (0.75 - i / 480).toFixed(2) + ')'; g.fillRect(sx, sy, 1.6, 1.6);
+    }
+    g.restore();
+    g.globalCompositeOperation = 'source-over';
+  }
+
   function buildBg() {
-    var hour = hourNow(), sky = skyAt(hour), n = sky.night;
+    var hour = hourNow(), sky = skyAt(hour), n = sky.night, i;
     bgNight = n; bgLit = litStars();
     function dk(c) { return mix(c, '#0d1330', n * 0.62); }
     soil = [dk('#3a1646'), dk('#5d2663'), dk('#6d2f6f'), dk('#8f4a88')];
+    if (!deep) buildDeep();
     if (!bg) bg = document.createElement('canvas');
     bg.width = canvas.width; bg.height = canvas.height;
     var g = bg.getContext('2d');
     g.setTransform(view.dpr * view.s, 0, 0, view.dpr * view.s, view.dpr * view.x, view.dpr * view.y);
-    var tops = [-1500, 110, 185, 250, 305, 350, 395, 438];
-    sky.bands.forEach(function (color, i) {
-      ridge(g, function (x) { return tops[i] + Math.sin(x * 0.007 + i * 1.7) * (i ? 9 : 0); }, color);
-    });
-    // étoiles
-    var rot = (now() / 86164000) * TAU, i, st, sx, sy;
-    g.globalAlpha = 0.12 + n * 0.88;
+    var gr = g.createLinearGradient(0, -80, 0, 440);
+    for (i = 0; i < 8; i++) gr.addColorStop(i / 7, sky.bands[i]);
+    g.fillStyle = gr; g.fillRect(-1500, -1500, W + 3000, 1500 + 480);
+    if (n > 0.02) { g.globalAlpha = Math.min(1, n * 1.1); g.drawImage(deep, -DEEPX, 0); g.globalAlpha = 1; }
+    // étoiles, avec les plus brillantes en croix comme sur les photos du télescope
+    var rot = (now() / 86164000) * TAU, st, sx, sy;
     for (i = 0; i < STARS.length; i++) {
       st = STARS[i];
       sx = W / 2 + Math.cos(st.a + rot) * st.d; sy = 380 + Math.sin(st.a + rot) * st.d * 0.7;
-      if (sy < 395 && sy > -40 && sx > -40 && sx < W + 40) star4(g, sx, sy, st.s, C.cream);
+      if (sy > 395 || sy < -40 || sx < -40 || sx > W + 40) continue;
+      g.globalAlpha = (0.1 + n * 0.9) * (0.65 + 0.35 * Math.sin(st.tw));
+      if (st.big) {
+        circle(g, sx, sy, st.s * 3.2, 'rgba(200,215,255,0.12)');
+        seg(g, sx - st.s * 5, sy, sx + st.s * 5, sy, 'rgba(248,233,196,0.55)', 1); seg(g, sx, sy - st.s * 5, sx, sy + st.s * 5, 'rgba(248,233,196,0.55)', 1);
+        circle(g, sx, sy, st.s * 0.7, '#ffffff');
+      } else circle(g, sx, sy, st.s * 0.55, st.c);
     }
     g.globalAlpha = 1;
     // constellation : une étoile de plus toutes les 6 récoltes
@@ -164,10 +216,40 @@
     // le soleil suit l'heure, la lune a sa vraie phase
     var p = (hour - 6) / 14;
     if (p > -0.03 && p < 1.03) {
-      var px = 110 + p * 800, py = 450 - Math.sin(clamp(p, 0, 1) * Math.PI) * 235;
-      [[96, 'rgba(248,233,196,0.16)'], [76, 'rgba(248,233,196,0.28)'], [56, C.cream]].forEach(function (a) { circle(g, px, py, a[0], a[1]); });
+      var spx = 110 + p * 800, spy = 450 - Math.sin(clamp(p, 0, 1) * Math.PI) * 235;
+      [[96, 'rgba(248,233,196,0.16)'], [76, 'rgba(248,233,196,0.28)'], [56, C.cream]].forEach(function (a) { circle(g, spx, spy, a[0], a[1]); });
     }
     drawMoon(g, 880, 110, 40, moonPhase(), sky.bands[1], 0.25 + n * 0.75);
+    // la géante à anneaux, comme sur une photo de sonde
+    var px = 770, py = 292, pr = 76, col = ['#ee6c4d', '#c2486a', '#f2b134'];
+    g.globalAlpha = 0.45 + 0.55 * n;
+    function ring(front) {
+      g.save(); g.translate(px, py); g.rotate(-0.32); g.scale(pr / 96, pr / 96);
+      [[176, 30, col[2], 13], [152, 25, C.cream, 4]].forEach(function (a) {
+        g.strokeStyle = a[2]; g.lineWidth = a[3]; g.beginPath();
+        g.ellipse(0, 0, a[0], a[1], 0, front ? 0 : Math.PI, front ? Math.PI : TAU); g.stroke();
+      });
+      g.restore();
+    }
+    circle(g, px, py, pr + 14, 'rgba(238,108,77,0.10)');
+    ring(false);
+    g.save(); g.beginPath(); g.arc(px, py, pr, 0, TAU); g.clip();
+    g.fillStyle = col[0]; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    g.translate(px, py); g.rotate(-0.32);
+    [[-0.73, 0.19, col[1]], [-0.35, 0.09, C.cream], [-0.08, 0.27, col[1]], [0.38, 0.12, col[2]], [0.65, 0.25, col[1]]].forEach(function (b) {
+      g.fillStyle = b[2]; g.fillRect(-pr * 1.3, b[0] * pr, pr * 2.6, b[1] * pr);
+    });
+    g.rotate(0.32); g.translate(-px, -py);
+    var sh = g.createRadialGradient(px - 28, py - 28, 6, px, py, pr);
+    sh.addColorStop(0, 'rgba(255,255,255,0.2)'); sh.addColorStop(0.55, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(10,5,30,0.7)');
+    g.fillStyle = sh; g.fillRect(px - pr, py - pr, pr * 2, pr * 2);
+    g.restore();
+    ring(true);
+    g.globalAlpha = 1;
+    // voile de l'horizon
+    var hz = g.createLinearGradient(0, 290, 0, 440);
+    hz.addColorStop(0, 'rgba(190,90,150,0)'); hz.addColorStop(1, 'rgba(225,125,125,' + (0.3 * n).toFixed(3) + ')');
+    g.fillStyle = hz; g.fillRect(-1500, 290, W + 3000, 150);
     // collines et champ
     ridge(g, function (x) { return 408 + Math.sin(x * 0.006 + 1) * 12; }, dk('#b84d62'));
     ridge(g, function (x) { return 436 + Math.sin(x * 0.0057 + 2.2) * 14 + Math.sin(x * 0.014) * 5; }, dk('#8f2f5a'));
@@ -195,10 +277,13 @@
     var plots = [], open = [];
     for (var i = 0; i < NB; i++) { plots.push(null); open.push(i >= 12); }
     return { v: 1, coins: 12, plots: plots, open: open, stock: [0, 0, 0, 0], val: [0, 0, 0, 0],
-      up: { serre: 0, panier: 0, lanterne: 0 }, harvests: 0 };
+      up: { serre: 0, panier: 0, lanterne: 0 }, harvests: 0, mon: [0, 0, 0, 0, 0, 0] };
   }
   function load() {
-    try { var s = JSON.parse(window.localStorage.getItem('kessa-jardin')); if (s && s.v === 1) return s; } catch (e) {}
+    try {
+      var s = JSON.parse(window.localStorage.getItem('kessa-jardin'));
+      if (s && s.v === 1) { if (!s.mon) s.mon = [0, 0, 0, 0, 0, 0]; return s; } // la progression d'avant est conservée
+    } catch (e) {}
     return freshState();
   }
   var S = load();
@@ -237,7 +322,7 @@
   function ripeList() { var l = []; for (var i = 0; i < NB; i++) if (S.plots[i] && ripe(S.plots[i])) l.push(i); return l; }
 
   // ───── plantes à l'écran ─────
-  var sel = -1, selPlot = -1, selUntil = 0, panel = false;
+  var sel = -1, selPlot = -1, selUntil = 0, panel = 0;
   var parts = [], pops = [], toasts = [];
   function burst(x, y, n, color, speed) {
     for (var i = 0; i < n; i++) {
@@ -262,7 +347,7 @@
   }
   function harvest(list) {
     if (!list.length) return;
-    var vals = list.map(function (i) { return CROPS[S.plots[i].c].sell * synergy(i, S.plots[i].c) * freshness(S.plots[i]); });
+    var vals = list.map(function (i) { return CROPS[S.plots[i].c].sell * synergy(i, S.plots[i].c) * freshness(S.plots[i]) * (1 + (S.plots[i].y || 0)); });
     var before = litStars();
     list.forEach(function (i, n) {
       var c = S.plots[i].c, p = plotPos(i);
@@ -403,13 +488,162 @@
     var p = progress(pl), rp = ripe(pl), fr = rp ? freshness(pl) : 1, sway = Math.sin(tm * 0.9 + i * 1.7) * 3.5 * sc * p;
     if (p < 0.12) oval(g, x, y - 3 * sc, 14 * sc, 6 * sc, soil[3]);
     DRAW[pl.c](g, x, y, sc, p, fr, sway, tm, rp);
+    if (pl.bl && pl.bl.length) pl.bl.forEach(function (b, k) { star4(g, x + (k - (pl.bl.length - 1) / 2) * 15 * sc, y + 21 * sc, 5.5 * sc, MON[b].col); });
     if (rp && fr < 0.999) { g.globalAlpha = 0.9; txt(g, 'se fane', x, y + 22 * sc, 11 * sc, 'rgba(248,233,196,0.75)', 'center'); g.globalAlpha = 1; }
     if (i === selPlot) { g.strokeStyle = C.cream; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 58 * sc, 18 * sc, 0, 0, TAU); g.stroke(); }
+  }
+
+  // ───── les monstres : visiteurs fertilisants, silhouettes du fond ─────
+  var MON = [
+    { nom: 'Brouteur des dunes', col: '#7bd88f', col2: '#3f8f6a', sp: 0.20, yd: 0, w: 28, sc: 1, bonus: 15, desc: '-20 % de temps de pousse' },
+    { nom: 'Lumiolo', col: '#5cc8bd', col2: '#d8fff4', sp: 0, yd: 0.30, w: 26, sc: 1, bonus: 25, desc: '+30 % de rendement' },
+    { nom: 'Gobe-lune', col: '#b58ae0', col2: '#6b4b9a', sp: 0.15, yd: 0.20, w: 20, sc: 0.9, bonus: 40, desc: '-15 % de temps, +20 % de rendement' },
+    { nom: 'Moussaillon', col: '#f59a6c', col2: '#c9503f', sp: 0.35, yd: 0, w: 16, sc: 1, bonus: 60, desc: '-35 % de temps de pousse' },
+    { nom: 'Spectre d\u2019astre', col: '#f08fb0', col2: '#f8e9c4', sp: 0, yd: 0.80, w: 7, sc: 1, bonus: 150, desc: '+80 % de rendement (rare)' },
+    { nom: 'Titan des sables', col: C.mustard, col2: '#c98a1e', sp: 0.50, yd: 0.60, w: 3, sc: 0.62, bonus: 400, desc: '-50 % de temps, +60 % de rendement (très rare)' }
+  ];
+  // pal = { a : couleur du corps, b : couleur secondaire, e : yeux }
+  function drawMonster(g, t, x, y, s, d, tm, pal, walking) {
+    var a = pal.a, b = pal.b, e = pal.e, k, bob = walking ? Math.sin(tm * 6) * 1.6 : Math.sin(tm * 2) * 1;
+    g.save(); g.translate(x, y); g.scale(d * s, s);
+    if (t === 0) {
+      for (k = 0; k < 4; k++) seg(g, -16 + k * 10.6, -16 + bob, -16 + k * 10.6 + (walking ? Math.sin(tm * 6 + k * 1.6) * 4 : 0), 0, b, 6);
+      oval(g, 0, -30 + bob, 28, 18, a); circle(g, 28, -36 + bob, 12, a);
+      poly(g, [22, -45 + bob, 26, -60 + bob, 31, -46 + bob], b); poly(g, [30, -46 + bob, 36, -60 + bob, 38, -44 + bob], b);
+      circle(g, 32, -39 + bob, 3.2, e);
+    } else if (t === 1) {
+      var cy = -62 + Math.sin(tm * 2) * 6;
+      for (k = 0; k < 5; k++) {
+        g.strokeStyle = a; g.lineWidth = 3; g.lineCap = 'round'; g.globalAlpha = 0.8; g.beginPath(); g.moveTo(-20 + k * 10, cy);
+        g.quadraticCurveTo(-20 + k * 10 + Math.sin(tm * 2.4 + k) * 8, cy + 25, -20 + k * 10 + Math.sin(tm * 2 + k * 2) * 6, cy + 54); g.stroke(); g.globalAlpha = 1;
+      }
+      g.fillStyle = a; g.beginPath(); g.ellipse(0, cy, 26, 22, 0, Math.PI, 0); g.closePath(); g.fill();
+      g.globalAlpha = 0.6; circle(g, 0, cy - 6, 11, b); g.globalAlpha = 1;
+      circle(g, -8, cy - 4, 2.8, e); circle(g, 8, cy - 4, 2.8, e);
+    } else if (t === 2) {
+      oval(g, -14, -4, 11, 6, b); oval(g, 14, -4, 11, 6, b);
+      circle(g, 0, -38 + bob, 34, a); circle(g, -8, -46 + bob, 24, 'rgba(255,255,255,0.08)');
+      circle(g, 9, -42 + bob, 11, e); circle(g, 11, -41 + bob, 5, '#1c1236');
+      g.strokeStyle = b; g.lineWidth = 3; g.beginPath(); g.arc(4, -30 + bob, 12, 0.2, 2.6); g.stroke();
+    } else if (t === 3) {
+      for (k = 0; k < 3; k++) {
+        var lx = -10 + k * 10, lz = walking ? Math.sin(tm * 8 + k * 2) * 3 : 0;
+        seg(g, lx, -12, lx + 12 + lz, -6, b, 3); seg(g, lx + 12 + lz, -6, lx + 16 + lz, 0, b, 3);
+        seg(g, -lx, -12, -lx - 12 - lz, -6, b, 3); seg(g, -lx - 12 - lz, -6, -lx - 16 - lz, 0, b, 3);
+      }
+      oval(g, 0, -16 + bob, 22, 13, a);
+      seg(g, 18, -20, 34, -36 + Math.sin(tm * 3) * 3, b, 4); seg(g, -18, -20, -34, -36 - Math.sin(tm * 3) * 3, b, 4);
+      circle(g, 36, -40 + Math.sin(tm * 3) * 3, 8, b); circle(g, -36, -40 - Math.sin(tm * 3) * 3, 8, b);
+      seg(g, -7, -26 + bob, -7, -36 + bob, a, 3); seg(g, 7, -26 + bob, 7, -36 + bob, a, 3);
+      circle(g, -7, -38 + bob, 4.5, e); circle(g, 7, -38 + bob, 4.5, e);
+    } else if (t === 4) {
+      var gy = -50 + Math.sin(tm * 1.8) * 5;
+      g.globalAlpha = 0.88; g.fillStyle = a; g.beginPath(); g.arc(0, gy, 26, Math.PI, 0);
+      g.lineTo(26, gy + 40);
+      for (k = 5; k >= -5; k--) g.lineTo(k * 5.2, gy + 40 + Math.sin(tm * 5 + k) * 4 * (k % 2 ? 1 : -1));
+      g.closePath(); g.fill(); g.globalAlpha = 1;
+      circle(g, 0, gy + 4, 12, 'rgba(255,255,255,0.14)');
+      star4(g, -9, gy - 2, 6, e); star4(g, 9, gy - 2, 6, e);
+      for (k = 0; k < 4; k++) circle(g, Math.sin(tm + k * 1.7) * 36, gy - 10 + Math.cos(tm * 1.3 + k * 2.1) * 30, 1.8, e);
+    } else {
+      poly(g, [-28, -84, -12, -84, -12, 0, -28, 0], b); poly(g, [12, -84, 28, -84, 28, 0, 12, 0], b);
+      oval(g, 0, -102 + bob, 48, 32, a);
+      for (k = 0; k < 3; k++) seg(g, -22 + k * 22, -90 + bob, -22 + k * 22, -78 + bob, b, 5);
+      circle(g, 0, -140 + bob, 21, a);
+      for (k = 0; k < 5; k++) poly(g, [-20 + k * 10, -156 + bob, -15 + k * 10, -176 + bob, -10 + k * 10, -156 + bob], b);
+      circle(g, -8, -142 + bob, 4.5, e); circle(g, 8, -142 + bob, 4.5, e);
+    }
+    g.restore();
+  }
+  function monPal(t) { return { a: MON[t].col, b: MON[t].col2, e: C.cream }; }
+  // trois silhouettes qui marchent sur les collines du fond, tout est calé sur l'horloge
+  var WALKERS = [{ t: 5, sp: 5, off: 0, s: 0.55 }, { t: 0, sp: 8, off: 600, s: 0.8 }, { t: 2, sp: 4, off: 1100, s: 0.85 }];
+  function midRidgeY(x) { return 436 + Math.sin(x * 0.0057 + 2.2) * 14 + Math.sin(x * 0.014) * 5; }
+  function drawBgMonsters(g, tm) {
+    var n = bgNight, pal = { a: mix('#1c1236', '#8f2f5a', 0.28 * (1 - n)), b: mix('#150d2b', '#8f2f5a', 0.2 * (1 - n)), e: n > 0.25 ? '#7ff0e0' : mix('#1c1236', '#8f2f5a', 0.28) };
+    WALKERS.forEach(function (w) {
+      var x = mod(tm * w.sp + w.off, W + 500) - 250;
+      g.globalAlpha = 0.9; drawMonster(g, w.t, x, midRidgeY(x) + 10, w.s, 1, tm * 0.45, pal, true); g.globalAlpha = 1;
+    });
+  }
+
+  // les visites : tous les 20 minutes, un monstre peut venir fertiliser une plante qui pousse.
+  // Le tirage ne dépend que de l'horloge : on rattrape donc les visites manquées à l'ouverture.
+  var SLOT = 20 * 60000, MAXBACK = 48 * 3600000, visitor = null;
+  function slotVisit(slot) {
+    var R = rng(Math.imul(slot, 2654435761) ^ 0x5bd1e995), a = R(), b = R(), c = R(), d = R();
+    return { t: (slot + b) * SLOT, a: a, c: c, d: d };
+  }
+  function pickMon(c) {
+    var tot = 0, k; MON.forEach(function (m) { tot += m.w; });
+    var x = c * tot;
+    for (k = 0; k < MON.length; k++) { x -= MON[k].w; if (x < 0) return k; }
+    return 0;
+  }
+  function nightAt(t) { var d = new Date(t); return skyAt(d.getHours() + d.getMinutes() / 60).night; }
+  function resolveVisit(v) {
+    if (v.a > 0.35 + 0.4 * nightAt(v.t)) return null; // plus de visites la nuit
+    var cand = [], tot = 0, i, k; // les Lumifleurs attirent trois fois plus
+    for (i = 0; i < NB; i++) {
+      var q = S.plots[i];
+      if (q && q.t0 <= v.t && v.t < q.t0 + q.dur) { var w = q.c === 0 ? 3 : 1; cand.push([i, w]); tot += w; }
+    }
+    if (!cand.length) return null;
+    var x = v.d * tot, idx = cand[cand.length - 1][0];
+    for (k = 0; k < cand.length; k++) { x -= cand[k][1]; if (x < 0) { idx = cand[k][0]; break; } }
+    var m = pickMon(v.c), pl = S.plots[idx], rem = pl.t0 + pl.dur - v.t;
+    if (MON[m].sp) pl.dur = (v.t - pl.t0) + rem * (1 - MON[m].sp);
+    pl.y = Math.min(2, (pl.y || 0) + MON[m].yd);
+    pl.bl = pl.bl || []; pl.bl.push(m); if (pl.bl.length > 4) pl.bl.shift();
+    S.mon[m]++;
+    return { mon: m, plot: idx, t: v.t, first: S.mon[m] === 1 };
+  }
+  function tick() {
+    var t = now();
+    if (!S.lastT || S.lastT > t) S.lastT = t;
+    if (t - S.lastT > MAXBACK) S.lastT = t - MAXBACK;
+    var s0 = Math.floor(S.lastT / SLOT), s1 = Math.floor(t / SLOT), found = [], s;
+    for (s = s0; s <= s1; s++) {
+      var v = slotVisit(s);
+      if (v.t > S.lastT && v.t <= t) { var r = resolveVisit(v); if (r) found.push(r); }
+    }
+    S.lastT = t;
+    if (!found.length) return;
+    found.forEach(function (r) {
+      if (r.first) { S.coins += MON[r.mon].bonus; toast('Nouveau monstre : ' + MON[r.mon].nom + ' (+' + MON[r.mon].bonus + ' pièces)'); }
+    });
+    var live = found.length === 1 && t - found[0].t < 30000 && !document.hidden && !EMBED;
+    if (live) {
+      var f = found[0], pl = S.plots[f.plot];
+      startVisitor(f);
+      if (!f.first) toast(MON[f.mon].nom + ' fertilise ta ' + CROPS[pl.c].nom + ' : ' + MON[f.mon].desc);
+    } else if (!EMBED) {
+      toast('Pendant ton absence : ' + found.length + ' visite' + (found.length > 1 ? 's' : '') + ' de monstres, regarde tes plantes');
+    }
+    save();
+  }
+  function startVisitor(f) {
+    var P = plotPos(f.plot), dir = P.x < W / 2 ? 1 : -1;
+    visitor = { mon: f.mon, plot: f.plot, t: 0, dir: dir, from: dir > 0 ? -90 : W + 90, hit: false };
+  }
+  function drawVisitor(g, dt, tm) {
+    if (!visitor) return;
+    var v = visitor, P = plotPos(v.plot), m = MON[v.mon], tx = P.x - v.dir * 66 * P.sc, x, walking = true;
+    v.t += dt;
+    if (v.t < 2.4) { var q = v.t / 2.4; x = lerp(v.from, tx, q * (2 - q)); }
+    else if (v.t < 4.4) {
+      x = tx; walking = false;
+      if (!v.hit) { v.hit = true; burst(P.x, P.y - 50 * P.sc, 26, m.col, 150); burst(P.x, P.y - 30 * P.sc, 12, C.cream, 90); }
+      if (Math.random() < 0.3) burst(P.x + (Math.random() - 0.5) * 60, P.y - 20 - Math.random() * 60, 1, m.col, 40);
+    } else if (v.t < 6.8) { var q2 = (v.t - 4.4) / 2.4; x = lerp(tx, v.from, q2 * q2); }
+    else { visitor = null; return; }
+    drawMonster(g, v.mon, x, P.y + 16 * P.sc, 1.05 * m.sc * P.sc, v.dir, tm, monPal(v.mon), walking);
   }
 
   // ───── interface ─────
   var BACK = { x: 14, y: 14, w: 66, h: 44 };
   var UPB = { x: W - 150, y: 14, w: 136, h: 44 };
+  var BEST = { x: RETOUR ? 94 : 14, y: 14, w: 124, h: 44 };
   var HARV = { x: 566, y: H - 74, w: 180, h: 62 };
   var SELL = { x: W - 270, y: H - 74, w: 250, h: 62 };
   function seedBtn(c) { return { x: 20 + c * 136, y: H - 74, w: 126, h: 62 }; }
@@ -441,6 +675,7 @@
     button(g, { x: W / 2 - mw / 2, y: 18, w: mw, h: 36 }, 'rgba(20,35,63,0.75)');
     txt(g, ms, W / 2, 37, 17, C.cream, 'center');
     button(g, UPB, 'rgba(20,35,63,0.8)'); star4(g, UPB.x + 24, UPB.y + 22, 10, C.mustard); txt(g, 'Améliorer', UPB.x + 42, UPB.y + 23, 17, C.cream);
+    button(g, BEST, 'rgba(20,35,63,0.8)'); circle(g, BEST.x + 22, BEST.y + 22, 9, '#b58ae0'); circle(g, BEST.x + 25, BEST.y + 20, 3, C.cream); txt(g, 'Bestiaire', BEST.x + 40, BEST.y + 23, 16, C.cream);
     coin(g, W - 172, 36, 12); txt(g, String(Math.floor(S.coins)), W - 190, 37, 26, C.cream, 'right');
     // bas : graines, récolter, vendre
     for (c = 0; c < 4; c++) {
@@ -464,10 +699,11 @@
       var pl = S.plots[selPlot], P = plotPos(selPlot), k = CROPS[pl.c], p = progress(pl);
       var cx = clamp(P.x, 140, W - 140), cy = Math.max(70, P.y - 175 * P.sc);
       var sy = synergy(selPlot, pl.c) - 1;
-      button(g, { x: cx - 130, y: cy - 6, w: 260, h: 84 }, 'rgba(20,35,63,0.92)');
+      button(g, { x: cx - 130, y: cy - 6, w: 260, h: (pl.y || (pl.bl && pl.bl.length)) ? 106 : 84 }, 'rgba(20,35,63,0.92)');
       txt(g, k.nom, cx, cy + 14, 18, k.col, 'center');
       txt(g, ripe(pl) ? 'Prête' : 'Pousse ' + Math.floor(p * 100) + ' % · prête dans ' + fmt(pl.t0 + pl.dur - now()), cx, cy + 38, 15, C.cream, 'center', 'normal');
-      txt(g, 'Voisins ' + pct(sy) + ' · vaut ≈ ' + Math.round(k.sell * (1 + sy) * pan()), cx, cy + 60, 15, sy < 0 ? C.sand : C.aqua, 'center', 'normal');
+      txt(g, 'Voisins ' + pct(sy) + ' · vaut ≈ ' + Math.round(k.sell * (1 + sy) * (1 + (pl.y || 0)) * pan()), cx, cy + 60, 15, sy < 0 ? C.sand : C.aqua, 'center', 'normal');
+      if (pl.y || (pl.bl && pl.bl.length)) txt(g, 'Visiteurs : ' + pct(pl.y || 0) + ' de rendement', cx, cy + 82, 15, C.mustard, 'center', 'normal');
     }
     // messages
     var t = Date.now(), y = 86;
@@ -480,14 +716,29 @@
     });
   }
 
+  function panelRect() { return panel === 2 ? { x: 62, y: 96, w: 900, h: 560 } : { x: 172, y: 130, w: 680, h: 470 }; }
+  function drawBestiary(g, R) {
+    txt(g, 'Bestiaire', R.x + 30, R.y + 40, 28, C.cream);
+    txt(g, 'Les monstres sont attirés par les plantes qui poussent (les Lumifleurs en attirent 3 fois plus) et les fertilisent. Plus de visites la nuit.', R.x + 30, R.y + 78, 14, C.sand, 'left', 'normal');
+    for (var k = 0; k < 6; k++) {
+      var cx = R.x + 20 + (k % 3) * 290, cy = R.y + 104 + Math.floor(k / 3) * 220, seen = S.mon[k] > 0, m = MON[k];
+      rrect(g, cx, cy, 276, 204, 14); g.fillStyle = 'rgba(248,233,196,0.07)'; g.fill();
+      var pal = seen ? monPal(k) : { a: '#0d1330', b: '#0a0f26', e: '#0d1330' };
+      drawMonster(g, k, cx + 138, cy + (k === 5 ? 120 : 128), (k === 5 ? 0.62 : 0.95), 1, now() / 1000, pal, false);
+      txt(g, seen ? m.nom : '???', cx + 138, cy + 148, 18, seen ? m.col : 'rgba(248,233,196,0.5)', 'center');
+      txt(g, seen ? m.desc : 'Pas encore rencontré', cx + 138, cy + 170, 13, 'rgba(248,233,196,0.8)', 'center', 'normal');
+      txt(g, seen ? 'vu ' + S.mon[k] + ' fois' : 'prime : ' + m.bonus + ' pièces', cx + 138, cy + 190, 12, C.sand, 'center', 'normal');
+    }
+  }
   function drawPanel(g) {
     g.fillStyle = 'rgba(8,12,30,0.72)'; g.fillRect(-1500, -1500, W + 3000, H + 3000);
-    var R = { x: 172, y: 130, w: 680, h: 470 };
+    var R = panelRect();
     button(g, R, '#1b2950');
-    txt(g, 'Améliorations', R.x + 30, R.y + 40, 28, C.cream);
-    txt(g, 'Voisinage : chaque espèce a deux compagnes (+20 %) et déteste ses semblables (-10 %).', R.x + 30, R.y + 78, 14, C.sand, 'left', 'normal');
     var cl = { x: R.x + R.w - 64, y: R.y + 14, w: 48, h: 48 };
     seg(g, cl.x + 14, cl.y + 14, cl.x + 34, cl.y + 34, C.cream, 4); seg(g, cl.x + 34, cl.y + 14, cl.x + 14, cl.y + 34, C.cream, 4);
+    if (panel === 2) { drawBestiary(g, R); return; }
+    txt(g, 'Améliorations', R.x + 30, R.y + 40, 28, C.cream);
+    txt(g, 'Voisinage : chaque espèce a deux compagnes (+20 %) et déteste ses semblables (-10 %).', R.x + 30, R.y + 78, 14, C.sand, 'left', 'normal');
     for (var k = 0; k < UPS.length; k++) {
       var u = UPS[k], lv = S.up[u.id], y = R.y + 110 + k * 114, maxed = lv >= u.cost.length;
       rrect(g, R.x + 20, y, R.w - 40, 98, 14); g.fillStyle = 'rgba(248,233,196,0.07)'; g.fill();
@@ -501,8 +752,9 @@
     }
   }
   function panelPress(x, y) {
-    var R = { x: 172, y: 130, w: 680, h: 470 };
-    if (!inR(x, y, R) || inR(x, y, { x: R.x + R.w - 64, y: R.y + 14, w: 48, h: 48 })) { panel = false; return; }
+    var R = panelRect();
+    if (!inR(x, y, R) || inR(x, y, { x: R.x + R.w - 64, y: R.y + 14, w: 48, h: 48 })) { panel = 0; return; }
+    if (panel === 2) return;
     for (var k = 0; k < UPS.length; k++) {
       var yy = R.y + 110 + k * 114;
       if (inR(x, y, { x: R.x + R.w - 210, y: yy + 22, w: 170, h: 54 })) buyUp(k);
@@ -515,7 +767,8 @@
     var i, c;
     if (panel) { panelPress(x, y); return; }
     if (RETOUR && inR(x, y, BACK)) { window.location.href = '../'; return; }
-    if (inR(x, y, UPB)) { panel = true; return; }
+    if (inR(x, y, UPB)) { panel = 1; return; }
+    if (inR(x, y, BEST)) { panel = 2; return; }
     for (c = 0; c < 4; c++) if (inR(x, y, seedBtn(c))) { sel = sel === c ? -1 : c; selPlot = -1; return; }
     if (inR(x, y, HARV)) { harvest(ripeList()); return; }
     if (inR(x, y, SELL)) { sell(); return; }
@@ -547,13 +800,14 @@
     canvas.width = Math.round(cw * view.dpr); canvas.height = Math.round(ch * view.dpr);
     buildBg();
   }
-  var last = 0, lastMin = -1;
+  var last = 0, lastMin = -1, lastTick = -5000;
   function frame(ts) {
     window.requestAnimationFrame(frame);
     if (ts - last < (EMBED ? 100 : 42)) return;
     var dt = Math.min(0.1, (ts - last) / 1000 || 0.04); last = ts;
     var m = Math.floor(Date.now() / 60000);
     if (m !== lastMin || bgLit !== litStars()) { lastMin = m; buildBg(); }
+    if (ts - lastTick > 1000) { lastTick = ts; tick(); }
     var tm = now() / 1000, k = view.dpr * view.s, i;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0);
     ctx.setTransform(k, 0, 0, k, view.dpr * view.x, view.dpr * view.y);
@@ -564,7 +818,9 @@
       if (q >= 1) { shoot.t = -1; shoot.at = Date.now() + 40000 + Math.random() * 80000; }
       else { var sx = shoot.x + q * 230, sy = shoot.y + q * 110; ctx.globalAlpha = (1 - q) * bgNight; seg(ctx, sx, sy, sx - 70, sy - 34, C.cream, 2.5); ctx.globalAlpha = 1; }
     }
+    drawBgMonsters(ctx, tm);
     for (i = 0; i < NB; i++) drawPlot(ctx, i, tm);
+    drawVisitor(ctx, dt, tm);
     // lucioles
     if (bgNight > 0.3) {
       for (i = 0; i < 14; i++) {
@@ -590,7 +846,7 @@
   window.addEventListener('resize', function () { clearTimeout(pending); pending = setTimeout(resize, 150); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
-    buildBg();
+    tick(); buildBg();
     var n = ripeList().length;
     if (n && !EMBED) toast(n + ' récolte' + (n > 1 ? 's' : '') + ' t\u2019attend' + (n > 1 ? 'ent' : '') + ' au jardin');
   });
