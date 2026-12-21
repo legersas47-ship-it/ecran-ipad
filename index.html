@@ -346,13 +346,6 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 <div id="loupe"><div class="img" id="loupe-img"></div><button class="fermer" id="loupe-fermer" type="button">&#10005;</button><button class="plus" id="loupe-texte" type="button">Lire le texte</button><div class="txt" id="loupe-txt"></div></div>
 
 <script>
-/* Empreinte de la page telle que servie, prise avant toute modification (voir « Mise à jour automatique ») */
-function empreinte(doc) {
-  var t = (doc.head.innerHTML + doc.body.innerHTML).replace(/\s+/g, ' ').replace(/ $/, ''), h = 5381;
-  for (var i = 0; i < t.length; i++) { h = ((h << 5) + h + t.charCodeAt(i)) >>> 0; }
-  return h.toString(36);
-}
-var VERSION = empreinte(document);
 /* ============ RÉGLAGES (tu peux modifier cette partie) ============ */
 var VILLE = { nom: 'Bordeaux', lat: 44.84, lon: -0.58 };
 var EQUIPES = [ { code: 'sa', nom: 'Spurs' }, { code: 'bos', nom: 'Celtics' } ];   // abréviations ESPN
@@ -1104,29 +1097,8 @@ function rechargerChaqueNuit() {
   setTimeout(function () { window.location.reload(); }, c - d);
 }
 
-/* ---------------- Mise à jour automatique ----------------
-   Compare la page en ligne à celle affichée et recharge si elle a changé. Rien à incrémenter à la main.
-   Ne touche jamais au localStorage (paris, favoris, jardin) : même adresse, donc mêmes données. */
-var majPrete = '', dernierToucher = 0;
-function verifierVersion() {
-  if (majPrete) { appliquerMaj(); return; }
-  var x = new XMLHttpRequest();
-  x.open('GET', antiCache(window.location.pathname), true); x.timeout = 20000;
-  x.onload = function () {
-    var t = x.responseText;
-    if (x.status !== 200 || t.indexOf('var VERSION = empreinte(document)') < 0 || !/<\/html>\s*$/.test(t)) { return; }
-    var v = empreinte(new DOMParser().parseFromString(t, 'text/html'));
-    if (v === VERSION || window.location.search.indexOf('maj=' + v) >= 0) { return; } // déjà rechargée pour cette version : pas de boucle
-    majPrete = v; appliquerMaj();
-  };
-  x.send();
-}
-function appliquerMaj() { // jamais pendant la radio, un pari en préparation, une image ouverte ou une utilisation en cours
-  if (!majPrete || enLecture || ticket.length || $('loupe').className || new Date().getTime() - dernierToucher < 60000) { return; }
-  window.location.replace(window.location.pathname + '?maj=' + majPrete);
-}
-document.addEventListener('touchstart', function () { dernierToucher = new Date().getTime(); }, false);
-/* Geste discret : trois appuis rapides sur l'avatar forcent le rechargement, en contournant le cache */
+/* Geste discret : trois appuis rapides sur l'avatar forcent le rechargement, en contournant le cache.
+   Le localStorage (paris, favoris, jardin) n'est pas touché. */
 var appuisAvatar = [];
 $('avatar').onclick = function () {
   var t = new Date().getTime();
@@ -1139,11 +1111,6 @@ $('avatar').onclick = function () {
   x.onload = function () { if (x.status === 200) { window.location.replace(antiCache(window.location.pathname)); } else { rate(); } };
   x.onerror = x.ontimeout = rate; x.send();
 };
-document.addEventListener('visibilitychange', function () { if (!document.hidden) { verifierVersion(); } }, false);
-window.addEventListener('pageshow', function (e) { if (e.persisted) { verifierVersion(); } }, false);
-setInterval(verifierVersion, 5 * 60000);
-setInterval(appliquerMaj, 30000);
-setTimeout(verifierVersion, 3000);
 document.addEventListener('touchstart', reveiller, false);
 document.addEventListener('click', reveiller, false);
 horloge(); citation(); majSolde(); dessinerStations();
