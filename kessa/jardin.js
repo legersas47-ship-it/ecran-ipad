@@ -445,8 +445,9 @@
   }
   function neighbors(i) {
     var r = Math.floor(i / COLS), c = i % COLS, out = [];
+    function add(rr, cc) { if (rr >= 0 && rr < 3 && cc >= 0 && cc < COLS) out.push(rr * COLS + cc); }
     if (c > 0) out.push(i - 1); if (c < COLS - 1) out.push(i + 1);
-    if (r > 0) out.push(i - COLS); if (r < 2) out.push(i + COLS);
+    if (r === 1) { add(0, c); add(0, c + 1); add(2, c); add(2, c + 1); } else { add(1, c - 1); add(1, c); }
     return out;
   }
   // voisins : une espèce « compagne » (la suivante ou la précédente du cycle) donne +20 %, la même espèce -10 %
@@ -484,7 +485,8 @@
 
   function plotPos(i) {
     var r = Math.floor(i / COLS), c = i % COLS, sc = 0.78 + r * 0.11;
-    return { x: W / 2 + (c - 2.5) * (132 + r * 14), y: 450 + r * 92, sc: sc };
+    var sp = 132 + r * 14; // en quinconce : la rangée du milieu est décalée d'une demi-parcelle
+    return { x: W / 2 + (c - 2.5) * sp + (r === 1 ? 0.25 : -0.25) * sp, y: 450 + r * 92, sc: sc };
   }
   function plant(i, c) {
     var k = CROPS[c];
@@ -625,6 +627,7 @@
     var P = plotPos(i), sc = P.sc, x = P.x, y = P.y, pl = S.plots[i];
     if (!S.open[i]) {
       oval(g, x, y, 54 * sc, 16 * sc, 'rgba(20,10,40,0.28)');
+      if (veille) return;
       rrect(g, x - 7 * sc, y - 6 * sc, 14 * sc, 11 * sc, 2); g.fillStyle = 'rgba(248,233,196,0.5)'; g.fill();
       g.strokeStyle = 'rgba(248,233,196,0.5)'; g.lineWidth = 2.2 * sc; g.beginPath(); g.arc(x, y - 6 * sc, 4.5 * sc, Math.PI, 0); g.stroke();
       txt(g, String(unlockCost()), x + 2, y + 15 * sc, 13 * sc, 'rgba(248,233,196,0.7)', 'center');
@@ -640,7 +643,7 @@
     if (p < 0.12) oval(g, x, y - 3 * sc, 14 * sc, 6 * sc, soil[3]);
     DRAW[pl.c](g, x, y, sc, p, fr, sway, tm, rp);
     if (pl.bl && pl.bl.length) pl.bl.forEach(function (b, k) { star4(g, x + (k - (pl.bl.length - 1) / 2) * 15 * sc, y + 21 * sc, 5.5 * sc, MON[b].col); });
-    if (rp && fr < 0.999) { g.globalAlpha = 0.9; txt(g, 'se fane', x, y + 22 * sc, 11 * sc, 'rgba(248,233,196,0.75)', 'center'); g.globalAlpha = 1; }
+    if (rp && fr < 0.999 && !veille) { g.globalAlpha = 0.9; txt(g, 'se fane', x, y + 22 * sc, 11 * sc, 'rgba(248,233,196,0.75)', 'center'); g.globalAlpha = 1; }
     if (i === selPlot) { g.strokeStyle = C.cream; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 58 * sc, 18 * sc, 0, 0, TAU); g.stroke(); }
   }
 
@@ -980,6 +983,13 @@
     veille = false; if (AU.master && AU.on) AU.master.gain.setTargetAtTime(0.6, AU.ctx.currentTime, 0.3);
     return true; // le toucher qui réveille ne fait rien d'autre
   }
+  function plotAct(i) {
+    var pl = S.plots[i];
+    if (!S.open[i]) buyPlot(i);
+    else if (!pl) { if (sel >= 0) plant(i, sel); else toast('Choisis une graine en bas, puis touche une parcelle'); }
+    else if (ripe(pl)) harvest([i]);
+    else { selPlot = i; selUntil = Date.now() + 7000; }
+  }
   function press(x, y) {
     if (EMBED) return;
     if (wake()) return;
@@ -992,16 +1002,16 @@
     for (c = 0; c < 4; c++) if (inR(x, y, seedBtn(c))) { sel = sel === c ? -1 : c; selPlot = -1; return; }
     if (inR(x, y, HARV)) { harvest(ripeList()); return; }
     if (inR(x, y, SELL)) { sell(); return; }
+    // on vise d'abord le sol (ellipse de la parcelle), seulement ensuite le corps d'une plante :
+    // une plante du premier rang ne cache plus la parcelle de derrière
     for (i = NB - 1; i >= 0; i--) {
-      var P = plotPos(i);
-      if (Math.abs(x - P.x) < 62 * P.sc && y > P.y - 130 * P.sc && y < P.y + 24 * P.sc) {
-        var pl = S.plots[i];
-        if (!S.open[i]) buyPlot(i);
-        else if (!pl) { if (sel >= 0) plant(i, sel); else toast('Choisis une graine en bas, puis touche une parcelle'); }
-        else if (ripe(pl)) harvest([i]);
-        else { selPlot = i; selUntil = Date.now() + 7000; }
-        return;
-      }
+      var P = plotPos(i), dx = (x - P.x) / (60 * P.sc), dy = (y - P.y) / (22 * P.sc);
+      if (dx * dx + dy * dy < 1) { plotAct(i); return; }
+    }
+    for (i = NB - 1; i >= 0; i--) {
+      if (!S.plots[i]) continue;
+      var Q = plotPos(i);
+      if (Math.abs(x - Q.x) < 32 * Q.sc && y > Q.y - 120 * Q.sc && y < Q.y) { plotAct(i); return; }
     }
     selPlot = -1;
   }
@@ -1035,14 +1045,17 @@
       if (!veille && !panel && Date.now() - lastAct > vt) {
         veille = true; if (AU.master) AU.master.gain.setTargetAtTime(AU.on ? 0.22 : 0, AU.ctx.currentTime, 1);
       }
-      if (veille) { // noir presque total, juste l'heure qui dérive doucement ; un seul dessin par seconde
-        if (Date.now() - lastV < 1000) return;
+      if (veille) { // jardin et silhouettes toujours visibles, mais sombres, sans aucun texte, et l'heure bien lisible
+        if (Date.now() - lastV < 400) return;
         lastV = Date.now();
-        var vd = new Date(now()), rd = ripeList().length, dy = ((vd.getMinutes() % 7) - 3) * 9;
-        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        var vd = new Date(now()), dy = ((vd.getMinutes() % 7) - 3) * 8;
+        ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0);
         ctx.setTransform(k, 0, 0, k, view.dpr * view.x, view.dpr * view.y);
-        txt(ctx, ('0' + vd.getHours()).slice(-2) + ':' + ('0' + vd.getMinutes()).slice(-2), W / 2, H / 2 + dy, 150, 'rgba(190,140,70,0.5)', 'center');
-        txt(ctx, (rd ? rd + ' prête' + (rd > 1 ? 's' : '') + ' · ' : '') + (S.autoUntil > now() ? 'jardinier actif' : 'le jardin pousse'), W / 2, H / 2 + 100 + dy, 22, 'rgba(248,233,196,0.28)', 'center', 'normal');
+        drawBgMonsters(ctx, tm);
+        for (i = 0; i < NB; i++) drawPlot(ctx, i, tm);
+        drawVisitor(ctx, 0.4, tm);
+        ctx.fillStyle = 'rgba(2,4,12,0.72)'; ctx.fillRect(-1500, -1500, W + 3000, H + 3000);
+        txt(ctx, ('0' + vd.getHours()).slice(-2) + ':' + ('0' + vd.getMinutes()).slice(-2), W / 2, 215 + dy, 150, 'rgba(248,233,196,0.95)', 'center');
         return;
       }
     }
