@@ -1,19 +1,20 @@
-name: Cotes Polymarket
+name: Paris loufoques
 
 on:
   schedule:
     - cron: '7,37 * * * *'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
-      - 'scripts/polymarket.js'
-      - '.github/workflows/polymarket.yml'
+      - 'scripts/loufoques.js'
+      - '.github/workflows/loufoques.yml'
 
 permissions:
   contents: write
 
 concurrency:
-  group: polymarket
+  group: loufoques
   cancel-in-progress: false
 
 jobs:
@@ -25,15 +26,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Récupérer les cotes
-        run: node scripts/polymarket.js
+      - name: Récupérer les paris loufoques
+        run: node scripts/loufoques.js
       - name: Publier si changé
+        if: github.ref == 'refs/heads/main'
         run: |
-          if [ -n "$(git status --porcelain polymarket.json)" ]; then
+          if [ -n "$(git status --porcelain loufoques.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add polymarket.json
-            git commit -m "Cotes Polymarket"
+            git add loufoques.json
+            git commit -m "Paris loufoques"
             git pull --rebase -q origin main
             git push -q
           fi
