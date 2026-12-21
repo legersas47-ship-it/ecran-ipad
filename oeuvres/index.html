@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Œuvres">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../icone-maison.png">
+<link rel="apple-touch-icon" href="../icone-maison.png">
+<title>Mes œuvres</title>
+<style>
+/* Diaporama des œuvres Garmin (ES5 / iOS 12, iPad mini 2) */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #000; }
+body { color: #fff; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+button { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; background: none; border: 0; outline: 0; }
+#scene { position: absolute; z-index: 0; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; transition: opacity 3s; }
+body.nuit #scene { opacity: 0.32; }
+.couche { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; visibility: hidden; }
+.cadre { position: absolute; overflow: hidden; }
+.cadre img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.cadre i { position: absolute; }
+
+/* Commandes : invisibles tant qu'on ne touche pas l'écran */
+.cmd { z-index: 5; opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+body.visible .cmd { opacity: 1; pointer-events: auto; }
+#retour { position: absolute; left: 18px; top: 18px; top: calc(18px + env(safe-area-inset-top)); width: 48px; height: 48px; border-radius: 50%; background: rgba(18,18,22,0.72); }
+#bas { position: absolute; left: 0; right: 0; bottom: 22px; bottom: calc(22px + env(safe-area-inset-bottom)); text-align: center; pointer-events: none !important; }
+#titre { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 12px; text-shadow: 0 1px 5px #000; }
+#titre span { color: rgba(255,255,255,0.55); margin-left: 8px; }
+.barre { display: inline-block; background: rgba(18,18,22,0.78); border-radius: 30px; padding: 5px 8px; white-space: nowrap; }
+body.visible .barre { pointer-events: auto; }
+.barre button { width: 52px; height: 50px; vertical-align: middle; color: rgba(255,255,255,0.8); }
+svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+#coeur.actif { color: #ff5a6e; } #coeur.actif svg { fill: currentColor; }
+#favoris { width: auto !important; padding: 0 14px; font-size: 14px; border-radius: 22px; height: 38px !important; }
+#favoris.actif { background: #fff; color: #111; }
+#panneau { display: none; margin: 0 auto 10px; background: rgba(18,18,22,0.88); border-radius: 22px; padding: 12px 14px; }
+#panneau.ouvert { display: inline-block; }
+body.visible #panneau { pointer-events: auto; }
+.ligne { text-align: left; white-space: nowrap; }
+.ligne b { display: inline-block; width: 82px; font-weight: 400; font-size: 13px; color: rgba(255,255,255,0.55); }
+.ligne button { padding: 0 13px; height: 42px; font-size: 14px; color: rgba(255,255,255,0.75); border-radius: 21px; }
+.ligne button.actif { background: rgba(255,255,255,0.16); color: #fff; }
+#mot { position: absolute; z-index: 6; left: 0; right: 0; top: 46%; text-align: center; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+#mot span { display: inline-block; background: rgba(18,18,22,0.85); border-radius: 22px; padding: 12px 20px; font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="scene"><div class="couche"></div><div class="couche"></div></div>
+<button id="retour" class="cmd" type="button" aria-label="Retour à l'accueil"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div id="bas" class="cmd">
+  <div id="panneau">
+    <div class="ligne" id="l-trans"><b>Transition</b></div>
+    <div class="ligne" id="l-duree"><b>Rythme</b></div>
+    <div class="ligne" id="l-cadre"><b>Cadre</b></div>
+  </div>
+  <div id="titre"></div>
+  <div class="barre">
+    <button id="prec" type="button" aria-label="Précédente"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button>
+    <button id="lecture" type="button"></button>
+    <button id="suiv" type="button" aria-label="Suivante"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
+    <button id="coeur" type="button" aria-label="Favori"><svg viewBox="0 0 24 24"><path d="M12 20S4 15.200 4 9.500A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 20 9.500C20 15.200 12 20 12 20z"/></svg></button>
+    <button id="favoris" type="button">Favoris</button>
+    <button id="reglages" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.500" cy="8" r="2.300"/><circle cx="8.500" cy="16" r="2.300"/></svg></button>
+  </div>
+</div>
+<div id="mot"><span></span></div>
+<script src="liste.js?v=1"></script>
+<script src="diapo.js?v=1"></script>
+</body>
+</html>
