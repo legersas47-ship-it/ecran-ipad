@@ -51,17 +51,12 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .mute { color: #b79b86; }
 .acc { color: #ff8a3c; }
 
-/* Appart */
-.t-appart iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
-.t-appart .capte { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; }
-.t-appart .bas-g { position: absolute; left: 14px; bottom: 12px; z-index: 3; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
-.t-appart .bas-g b { display: block; font-size: 15px; font-weight: 500; }
-.t-appart .bas-g span { font-size: 12px; color: #d9c2ae; }
+/* Kessa */
+.t-kessa iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+.t-kessa .capte { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; }
+.t-kessa .bas-g { position: absolute; left: 14px; bottom: 12px; z-index: 3; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
+.t-kessa .bas-g b { display: block; font-size: 15px; font-weight: 500; }
 .rond { position: absolute; z-index: 3; width: 38px; height: 38px; border-radius: 50%; background: rgba(20,12,8,0.6); border: 1px solid rgba(255,255,255,0.12); color: #f2e2d2; font-size: 16px; line-height: 36px; text-align: center; }
-
-.points { position: absolute; right: 10px; bottom: 8px; z-index: 3; padding: 8px 4px; }
-.points i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-left: 6px; background: rgba(255,255,255,0.4); }
-.points i.on { background: #ff8a3c; }
 
 /* Météo */
 .actuel { position: absolute; left: 16px; right: 14px; top: 44px; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
@@ -259,7 +254,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   .avatar { margin-left: auto; }
   .grille { display: block; height: auto; }
   .grille > .tuile, .t-meteo { height: 300px; margin-bottom: 12px; }
-  .t-appart { height: 340px !important; }
+  .t-kessa { height: 340px !important; }
   .paris { height: calc(100vh - 140px); min-height: 520px; }
   .entete { height: auto; padding-bottom: 14px; }
   #heure { font-size: 64px; }
@@ -282,7 +277,6 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <button id="n-accueil" class="actif" type="button" title="Accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
     <button id="n-paris" type="button" title="Paris"><svg viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span class="badge cache" id="n-badge"></span></button>
     <button id="n-musique" type="button" title="Musique / radio"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
-    <button id="n-appart" type="button" title="Mon appartement"><svg viewBox="0 0 24 24"><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/><path d="M3 12.5a1.5 1.5 0 0 1 3 0V14h12v-1.5a1.5 1.5 0 0 1 3 0V18H3z"/><path d="M5 18v2M19 18v2"/></svg></button>
     <button id="n-kessa" type="button" title="Plan&#232;te Kessa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M7.200 9.300C3.5 11 2 13 2.800 14.400c1.100 1.900 6.200 1 11.400-2s8.100-6.700 7-8.600c-.800-1.300-3.400-1.300-6.400-.3"/></svg></button>
     <button id="n-oeuvres" type="button" title="Mes &#339;uvres"><svg viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M4 16l4.500-4.500 3.500 3.500 3-3 5 5"/><circle cx="15.500" cy="8.800" r="1.300"/></svg></button>
     <button id="n-notif" type="button" title="M'envoyer une notification"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button>
@@ -295,13 +289,12 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <!-- ACCUEIL -->
     <div class="vue" id="v-accueil">
       <div class="grille">
-        <section class="tuile t-appart" id="t-appart">
-          <iframe id="apercu" src="appart/?embed=1" title="Aperçu en direct" scrolling="no"></iframe>
+        <section class="tuile t-kessa" id="t-kessa">
+          <iframe src="kessa/?embed=1&amp;v=10" title="Planète Kessa en direct" scrolling="no"></iframe>
           <div class="t-tete"><span class="pastille"><span class="pt"></span>En direct</span></div>
-          <div class="capte" id="appart-capte"></div>
-          <button class="rond" id="appart-grand" type="button" style="right:12px;top:10px">&#x2922;</button>
-          <div class="bas-g"><b id="apercu-nom">Appartement</b><span id="appart-meteo">Bordeaux</span><span id="kessa-sous" class="cache">Glissez pour revenir chez vous</span></div>
-          <div class="points" id="points"><i class="on"></i><i></i></div>
+          <div class="capte" id="kessa-capte"></div>
+          <button class="rond" id="kessa-grand" type="button" style="right:12px;top:10px">&#x2922;</button>
+          <div class="bas-g"><b>Planète Kessa</b></div>
         </section>
 
         <section class="tuile t-meteo">
@@ -478,44 +471,12 @@ function montrer(vue) {
 }
 $('n-accueil').onclick = function () { montrer('accueil'); };
 $('n-paris').onclick = function () { montrer('paris'); };
-function ouvrirAppart() { window.location.href = 'appart/?retour=1'; }
-$('n-appart').onclick = ouvrirAppart;
-$('n-kessa').onclick = function () { window.location.href = 'kessa/?retour=1'; };
+function ouvrirKessa() { window.location.href = 'kessa/?retour=1'; }
+$('n-kessa').onclick = ouvrirKessa;
 $('n-oeuvres').onclick = function () { window.location.href = 'oeuvres/'; };
 
-/* aperçu en direct : on glisse entre l'appartement et Kessa ; un seul tourne à la fois */
-var APERCUS = [
-  { nom: 'Appartement', src: 'appart/?embed=1', page: 'appart/?retour=1' },
-  { nom: 'Planète Kessa', src: 'kessa/?embed=1&v=10', page: 'kessa/?retour=1' }
-];
-var apercu = 0;
-function montrerApercu(n) {
-  if (n === apercu) return;
-  apercu = n;
-  $('apercu').contentWindow.location.replace(APERCUS[n].src);
-  $('apercu-nom').textContent = APERCUS[n].nom;
-  $('appart-meteo').className = n ? 'cache' : '';
-  $('kessa-sous').className = n ? '' : 'cache';
-  var p = $('points').getElementsByTagName('i');
-  p[0].className = n ? '' : 'on'; p[1].className = n ? 'on' : '';
-  try { localStorage.setItem('apercu', String(n)); } catch (e) {}
-}
-function ouvrirApercu() { window.location.href = APERCUS[apercu].page; }
-$('appart-grand').onclick = ouvrirApercu;
-$('appart-capte').onclick = ouvrirApercu;
-$('points').onclick = function () { montrerApercu(1 - apercu); };
-(function () {
-  var zone = $('appart-capte'), x0 = 0, y0 = 0;
-  zone.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; });
-  zone.addEventListener('touchmove', function (e) {
-    if (Math.abs(e.touches[0].clientX - x0) > Math.abs(e.touches[0].clientY - y0)) e.preventDefault();
-  }, { passive: false });
-  zone.addEventListener('touchend', function (e) {
-    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { e.preventDefault(); montrerApercu(1 - apercu); }
-  });
-})();
-try { if (localStorage.getItem('apercu') === '1') { $('apercu').onload = function () { this.onload = null; montrerApercu(1); }; } } catch (e) {}
+$('kessa-grand').onclick = ouvrirKessa;
+$('kessa-capte').onclick = ouvrirKessa;
 $('n-notif').onclick = function () {
   var x = new XMLHttpRequest(); x.open('POST', NTFY_URL, true);
   x.onload = function () { toast(x.status < 300 ? 'Notification envoyée' : 'Échec de l\'envoi'); };
@@ -552,7 +513,6 @@ function chargerMeteo() {
     $('temp').innerHTML = Math.round(c.temperature_2m) + '°' + iconeMeteo(c.weather_code);
     $('temp-desc').textContent = cm[0];
     $('temp-sous').textContent = 'ressenti ' + Math.round(c.apparent_temperature) + '° · vent ' + Math.round(c.wind_speed_10m) + ' km/h · ' + Math.round(c.relative_humidity_2m) + ' %';
-    $('appart-meteo').textContent = VILLE.nom + ' · ' + Math.round(c.temperature_2m) + '°C · ' + cm[0].toLowerCase();
     if (d.sunrise && d.sunrise[0]) { $('soleil').textContent = 'soleil ' + d.sunrise[0].substr(11, 5) + ' – ' + d.sunset[0].substr(11, 5); }
     var zone = $('barres'); vider(zone);
     var mx = d.temperature_2m_max || [], mn = d.temperature_2m_min || [], haut = -99, bas = 99, i;
