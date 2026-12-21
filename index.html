@@ -281,7 +281,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <button id="n-oeuvres" type="button" title="Mes &#339;uvres"><svg viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M4 16l4.500-4.500 3.500 3.500 3-3 5 5"/><circle cx="15.500" cy="8.800" r="1.300"/></svg></button>
     <button id="n-notif" type="button" title="M'envoyer une notification"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button>
     <div class="espace"></div>
-    <div class="avatar" style="background-image:url(apple-touch-icon.png)"></div>
+    <div class="avatar" id="avatar" style="background-image:url(apple-touch-icon.png)"></div>
   </nav>
 
   <div class="main">
@@ -1126,6 +1126,19 @@ function appliquerMaj() { // jamais pendant la radio, un pari en préparation, u
   window.location.replace(window.location.pathname + '?maj=' + majPrete);
 }
 document.addEventListener('touchstart', function () { dernierToucher = new Date().getTime(); }, false);
+/* Geste discret : trois appuis rapides sur l'avatar forcent le rechargement, en contournant le cache */
+var appuisAvatar = [];
+$('avatar').onclick = function () {
+  var t = new Date().getTime();
+  appuisAvatar.push(t); appuisAvatar = appuisAvatar.slice(-3);
+  if (appuisAvatar.length < 3 || t - appuisAvatar[0] > 1500) { return; }
+  appuisAvatar = []; toast('Rechargement…');
+  // vérifie d'abord que le site répond, pour ne pas quitter l'écran hors connexion
+  var x = new XMLHttpRequest(), rate = function () { toast('Pas de connexion, réessayez'); };
+  x.open('GET', antiCache(window.location.pathname), true); x.timeout = 15000;
+  x.onload = function () { if (x.status === 200) { window.location.replace(antiCache(window.location.pathname)); } else { rate(); } };
+  x.onerror = x.ontimeout = rate; x.send();
+};
 document.addEventListener('visibilitychange', function () { if (!document.hidden) { verifierVersion(); } }, false);
 window.addEventListener('pageshow', function (e) { if (e.persisted) { verifierVersion(); } }, false);
 setInterval(verifierVersion, 5 * 60000);
