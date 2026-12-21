@@ -279,15 +279,83 @@
     return { v: 1, coins: 12, plots: plots, open: open, stock: [0, 0, 0, 0], val: [0, 0, 0, 0],
       up: { serre: 0, panier: 0, lanterne: 0 }, harvests: 0, mon: [0, 0, 0, 0, 0, 0] };
   }
+  function fix(s) { // chaque nouveauté ajoute ses champs ici : une vieille sauvegarde reste valable
+    if (!s.mon) s.mon = [0, 0, 0, 0, 0, 0]; if (!s.ts) s.ts = 0; if (!s.autoUntil) { s.autoFrom = 0; s.autoUntil = 0; } return s;
+  } // la progression d'avant est conservée
   function load() {
     try {
       var s = JSON.parse(window.localStorage.getItem('kessa-jardin'));
-      if (s && s.v === 1) { if (!s.mon) s.mon = [0, 0, 0, 0, 0, 0]; return s; } // la progression d'avant est conservée
+      if (s && s.v === 1 && s.plots) return fix(s);
     } catch (e) {}
-    return freshState();
+    return fix(freshState());
   }
   var S = load();
-  function save() { if (DEBUG) return; try { window.localStorage.setItem('kessa-jardin', JSON.stringify(S)); } catch (e) {} }
+
+  // ───── synchronisation : une copie en ligne, partagée par Safari, l'icône d'accueil et l'aperçu ─────
+  // (sur iOS, chacun a sa propre mémoire locale). On ne perd jamais de progression : la copie la plus
+  // avancée gagne (récoltes, parcelles, améliorations, monstres), et à égalité la plus récente.
+  var SYNC_URL = 'https://textdb.dev/api/data/kessa-539466668a7e8d405f1a8bbf';
+  var sync = { ok: false, need: false, busy: false, timer: 0, tried: false };
+  function score(s) {
+    var n = (s.harvests || 0), k;
+    for (k in s.up) n += 5 * s.up[k];
+    s.open.forEach(function (o, i) { if (o && i < 12) n += 3; });
+    (s.mon || []).forEach(function (m) { if (m) n += 5; });
+    return n;
+  }
+  var snap = '';
+  function stamp() { // date la sauvegarde seulement si quelque chose a vraiment changé
+    var lt = S.lastT, ts = S.ts; S.lastT = 0; S.ts = 0;
+    var j = JSON.stringify(S); S.lastT = lt; S.ts = ts;
+    if (j === snap) return false;
+    snap = j; S.ts = Date.now(); return true;
+  }
+  (function () { var ts0 = S.ts; stamp(); S.ts = ts0; })(); // l'état chargé sert de référence
+  function save() {
+    if (DEBUG) return;
+    var changed = stamp();
+    try { window.localStorage.setItem('kessa-jardin', JSON.stringify(S)); } catch (e) {}
+    if (changed) { sync.need = true; clearTimeout(sync.timer); sync.timer = setTimeout(push, 2500); }
+  }
+  function backupLocal() { try { window.localStorage.setItem('kessa-jardin-avant', JSON.stringify(S)); } catch (e) {} }
+  function exportCode() {
+    try { window.prompt('Copie ce code et garde-le : il restaure ton jardin.', window.btoa(unescape(encodeURIComponent(JSON.stringify(S))))); } catch (e) {}
+  }
+  function importCode() {
+    var c = null, r = null;
+    try { c = window.prompt('Colle ton code de sauvegarde'); } catch (e) {}
+    if (!c) return;
+    try { r = JSON.parse(decodeURIComponent(escape(window.atob(c.replace(/\s+/g, ''))))); } catch (e) {}
+    if (!r || r.v !== 1 || !r.plots) { toast('Code invalide'); return; }
+    backupLocal(); S = fix(r); visitor = null; snap = ''; save(); push(); toast('Jardin restauré');
+  }
+  function push() {
+    if (DEBUG || sync.busy || !window.fetch) return;
+    sync.busy = true;
+    window.fetch(SYNC_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(S) })
+      .then(function (r) { sync.busy = false; if (!r.ok) throw 0; sync.ok = true; sync.need = false; })
+      .catch(function () { sync.busy = false; sync.ok = false; });
+  }
+  function pull() {
+    if (DEBUG || sync.busy || !window.fetch) return;
+    sync.busy = true;
+    window.fetch(SYNC_URL + '?_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (r.status === 404) return ''; if (!r.ok) throw 0; return r.text(); })
+      .then(function (txt) {
+        var rem = null;
+        sync.busy = false; sync.ok = true;
+        try { rem = JSON.parse(txt); } catch (e) {}
+        if (!rem || rem.v !== 1 || !rem.plots) { push(); return; } // copie en ligne encore vide
+        fix(rem);
+        var a = score(S), b = score(rem);
+        if (b > a || (b === a && rem.ts > S.ts)) {
+          backupLocal(); S = rem; visitor = null; selPlot = -1; snap = ''; stamp(); S.ts = rem.ts;
+          try { window.localStorage.setItem('kessa-jardin', JSON.stringify(S)); } catch (e) {}
+          toast('Jardin synchronisé');
+        } else if (a > b || S.ts > rem.ts) { push(); }
+      })
+      .catch(function () { sync.busy = false; sync.ok = false; });
+  }
 
   function progress(pl) { return clamp((now() - pl.t0) / pl.dur, 0, 1); }
   function ripe(pl) { return now() >= pl.t0 + pl.dur; }
@@ -598,8 +666,33 @@
     S.mon[m]++;
     return { mon: m, plot: idx, t: v.t, first: S.mon[m] === 1 };
   }
-  function tick() {
+  // le jardinier de nuit : récolte (-10 %) et replante tout seul pendant la durée achetée, même hors-ligne
+  function autoRun(t) {
+    if (!S.autoUntil) return 0;
+    var end = Math.min(t, S.autoUntil), did = 0, i, guard;
+    for (i = 0; i < NB; i++) {
+      guard = 0;
+      while (S.plots[i] && guard++ < 300) {
+        var pl = S.plots[i], at = Math.max(pl.t0 + pl.dur, S.autoFrom);
+        if (at > end) break;
+        var k = CROPS[pl.c], v = k.sell * synergy(i, pl.c) * (1 + (pl.y || 0)) * 0.9;
+        S.stock[pl.c]++; S.val[pl.c] += v; S.harvests++; did++;
+        if (S.coins >= k.seed) { S.coins -= k.seed; S.plots[i] = { c: pl.c, t0: at, dur: k.dur / (1 + 0.15 * S.up.serre) }; }
+        else S.plots[i] = null;
+      }
+    }
+    if (t >= S.autoUntil) { S.autoFrom = 0; S.autoUntil = 0; did = did || -1; }
+    return did;
+  }
+  function buyAuto(h, cost) {
+    if (S.coins < cost) { toast('Pas assez de pièces'); return; }
     var t = now();
+    S.coins -= cost;
+    if (S.autoUntil > t) S.autoUntil += h * 3600000; else { S.autoFrom = t; S.autoUntil = t + h * 3600000; }
+    autoRun(t); save(); toast('Le jardinier veille pour ' + h + ' h de plus');
+  }
+  function tick() {
+    var t = now(), gap = t - (S.lastT || t);
     if (!S.lastT || S.lastT > t) S.lastT = t;
     if (t - S.lastT > MAXBACK) S.lastT = t - MAXBACK;
     var s0 = Math.floor(S.lastT / SLOT), s1 = Math.floor(t / SLOT), found = [], s;
@@ -607,7 +700,12 @@
       var v = slotVisit(s);
       if (v.t > S.lastT && v.t <= t) { var r = resolveVisit(v); if (r) found.push(r); }
     }
+    var did = autoRun(t);
     S.lastT = t;
+    if (did) {
+      if (did > 0 && gap > 120000 && !EMBED) toast('Pendant ton absence, le jardinier a récolté ' + did + ' fois');
+      save();
+    }
     if (!found.length) return;
     found.forEach(function (r) {
       if (r.first) { S.coins += MON[r.mon].bonus; toast('Nouveau monstre : ' + MON[r.mon].nom + ' (+' + MON[r.mon].bonus + ' pièces)'); }
@@ -677,6 +775,9 @@
     button(g, UPB, 'rgba(20,35,63,0.8)'); star4(g, UPB.x + 24, UPB.y + 22, 10, C.mustard); txt(g, 'Améliorer', UPB.x + 42, UPB.y + 23, 17, C.cream);
     button(g, BEST, 'rgba(20,35,63,0.8)'); circle(g, BEST.x + 22, BEST.y + 22, 9, '#b58ae0'); circle(g, BEST.x + 25, BEST.y + 20, 3, C.cream); txt(g, 'Bestiaire', BEST.x + 40, BEST.y + 23, 16, C.cream);
     coin(g, W - 172, 36, 12); txt(g, String(Math.floor(S.coins)), W - 190, 37, 26, C.cream, 'right');
+    circle(g, W - 18, 72, 4, sync.ok && !sync.need ? C.aqua : 'rgba(248,233,196,0.35)');
+    txt(g, sync.ok ? (sync.need ? 'envoi…' : 'synchronisé') : 'hors ligne', W - 28, 72, 12, 'rgba(248,233,196,0.6)', 'right', 'normal');
+    if (S.autoUntil > now()) txt(g, 'Jardinier : encore ' + fmt(S.autoUntil - now()), 20, 82, 13, C.aqua);
     // bas : graines, récolter, vendre
     for (c = 0; c < 4; c++) {
       var r = seedBtn(c), on = sel === c, can = S.coins >= CROPS[c].seed;
@@ -716,7 +817,7 @@
     });
   }
 
-  function panelRect() { return panel === 2 ? { x: 62, y: 96, w: 900, h: 560 } : { x: 172, y: 130, w: 680, h: 470 }; }
+  function panelRect() { return panel === 2 ? { x: 62, y: 96, w: 900, h: 560 } : { x: 172, y: 50, w: 680, h: 670 }; }
   function drawBestiary(g, R) {
     txt(g, 'Bestiaire', R.x + 30, R.y + 40, 28, C.cream);
     txt(g, 'Les monstres sont attirés par les plantes qui poussent (les Lumifleurs en attirent 3 fois plus) et les fertilisent. Plus de visites la nuit.', R.x + 30, R.y + 78, 14, C.sand, 'left', 'normal');
@@ -740,7 +841,7 @@
     txt(g, 'Améliorations', R.x + 30, R.y + 40, 28, C.cream);
     txt(g, 'Voisinage : chaque espèce a deux compagnes (+20 %) et déteste ses semblables (-10 %).', R.x + 30, R.y + 78, 14, C.sand, 'left', 'normal');
     for (var k = 0; k < UPS.length; k++) {
-      var u = UPS[k], lv = S.up[u.id], y = R.y + 110 + k * 114, maxed = lv >= u.cost.length;
+      var u = UPS[k], lv = S.up[u.id], y = R.y + 104 + k * 110, maxed = lv >= u.cost.length;
       rrect(g, R.x + 20, y, R.w - 40, 98, 14); g.fillStyle = 'rgba(248,233,196,0.07)'; g.fill();
       txt(g, u.nom, R.x + 40, y + 28, 22, C.cream);
       txt(g, u.desc, R.x + 40, y + 58, 16, 'rgba(248,233,196,0.75)', 'left', 'normal');
@@ -750,15 +851,35 @@
       if (maxed) txt(g, 'Maximum', b.x + b.w / 2, b.y + 28, 18, C.cream, 'center');
       else { coin(g, b.x + 34, b.y + 28, 11); txt(g, String(u.cost[lv]), b.x + 54, b.y + 29, 22, C.cream); }
     }
+    var ya = R.y + 104 + 3 * 110;
+    rrect(g, R.x + 20, ya, R.w - 40, 98, 14); g.fillStyle = 'rgba(248,233,196,0.07)'; g.fill();
+    txt(g, 'Jardinier de nuit', R.x + 40, ya + 28, 22, C.cream);
+    txt(g, 'Récolte (-10 %) et replante tout seul, même quand tu dors', R.x + 40, ya + 58, 15, 'rgba(248,233,196,0.75)', 'left', 'normal');
+    txt(g, S.autoUntil > now() ? 'Actif : encore ' + fmt(S.autoUntil - now()) : 'Inactif', R.x + 40, ya + 80, 14, S.autoUntil > now() ? C.aqua : C.sand, 'left', 'normal');
+    [[8, 200, 340], [24, 500, 180]].forEach(function (o) {
+      var b = { x: R.x + R.w - o[2], y: ya + 22, w: 150, h: 54 };
+      button(g, b, S.coins >= o[1] ? C.teal : 'rgba(31,111,120,0.4)');
+      txt(g, o[0] + ' h', b.x + 16, b.y + 28, 20, C.cream); coin(g, b.x + 88, b.y + 28, 9); txt(g, String(o[1]), b.x + 102, b.y + 29, 19, C.cream);
+    });
+    [['Exporter', 30], ['Importer', 240]].forEach(function (o) {
+      var b = { x: R.x + o[1], y: R.y + R.h - 64, w: 190, h: 44 };
+      button(g, b, 'rgba(248,233,196,0.14)'); txt(g, o[0] + ' une sauvegarde', b.x + b.w / 2, b.y + 23, 14, C.cream, 'center');
+    });
+    txt(g, sync.ok ? 'Copie en ligne à jour' : 'Pas de connexion', R.x + R.w - 30, R.y + R.h - 42, 14, sync.ok ? C.aqua : C.sand, 'right', 'normal');
   }
   function panelPress(x, y) {
     var R = panelRect();
     if (!inR(x, y, R) || inR(x, y, { x: R.x + R.w - 64, y: R.y + 14, w: 48, h: 48 })) { panel = 0; return; }
     if (panel === 2) return;
     for (var k = 0; k < UPS.length; k++) {
-      var yy = R.y + 110 + k * 114;
+      var yy = R.y + 104 + k * 110;
       if (inR(x, y, { x: R.x + R.w - 210, y: yy + 22, w: 170, h: 54 })) buyUp(k);
     }
+    var ya = R.y + 104 + 3 * 110;
+    if (inR(x, y, { x: R.x + R.w - 340, y: ya + 22, w: 150, h: 54 })) buyAuto(8, 200);
+    if (inR(x, y, { x: R.x + R.w - 180, y: ya + 22, w: 150, h: 54 })) buyAuto(24, 500);
+    if (inR(x, y, { x: R.x + 30, y: R.y + R.h - 64, w: 190, h: 44 })) exportCode();
+    if (inR(x, y, { x: R.x + 240, y: R.y + R.h - 64, w: 190, h: 44 })) importCode();
   }
 
   // ───── toucher ─────
@@ -846,11 +967,16 @@
   window.addEventListener('resize', function () { clearTimeout(pending); pending = setTimeout(resize, 150); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
-    tick(); buildBg();
+    pull(); tick(); buildBg();
     var n = ripeList().length;
     if (n && !EMBED) toast(n + ' récolte' + (n > 1 ? 's' : '') + ' t\u2019attend' + (n > 1 ? 'ent' : '') + ' au jardin');
   });
-  window.addEventListener('pagehide', save);
+  window.addEventListener('pagehide', function () {
+    save();
+    if (sync.need && window.fetch && !DEBUG) { try { window.fetch(SYNC_URL, { method: 'PUT', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(S) }); } catch (e) {} }
+  });
+  setInterval(function () { if (document.hidden) return; if (sync.need) push(); else pull(); }, 45000);
+  pull();
   resize();
   (function () {
     var n = ripeList().length;
