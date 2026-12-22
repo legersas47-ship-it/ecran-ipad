@@ -278,6 +278,17 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .lien { color: #b79b86; text-decoration: underline; font-size: 12px; padding: 10px; }
 #toast { position: fixed; left: 50%; top: 24px; width: 260px; margin-left: -130px; text-align: center; background: #f4e7da; color: #241309; font-weight: 600; border-radius: 14px; padding: 10px; z-index: 50; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 
+/* Télé */
+.tele { height: 100%; display: -webkit-flex; display: flex; }
+.tl-g { -webkit-flex: 1; flex: 1; min-width: 0; margin-right: 14px; }
+.tl-ecran { position: relative; width: 100%; padding-top: 56.25%; border-radius: 22px; overflow: hidden; background: #000; border: 1px solid rgba(255,168,100,0.13); }
+.tl-ecran video, .tl-ecran iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+.tl-msg { position: absolute; left: 24px; right: 24px; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); text-align: center; font-size: 16px; line-height: 1.4; color: #c9ad97; pointer-events: none; }
+.tl-bas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 8px 0; }
+.tl-bas b { -webkit-flex: 1; flex: 1; min-width: 0; font-size: 22px; font-weight: 600; }
+.tl-bas button { padding: 9px 15px; border-radius: 19px; font-size: 14px; border: 1px solid rgba(255,168,100,0.25); color: #f2e2d2; }
+.tl-d { width: 270px; -webkit-flex: none; flex: none; }
+
 /* Portrait et iPhone : une colonne qui défile */
 @media (orientation: portrait), (max-width: 760px) {
   body { overflow: auto; -webkit-overflow-scrolling: touch; }
@@ -294,6 +305,9 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   .a-tete h1 { width: 100%; margin-bottom: 6px; }
   .a-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #lecture { display: block; height: auto; }
+  .tele { display: block; height: auto; }
+  .tl-g { margin: 0 0 14px; }
+  .tl-d { width: auto; height: 480px; }
   .l-img { width: 100%; height: 260px; }
   .l-txt, .l-txt.seul { padding: 20px 20px 28px; }
   .paris { height: calc(100vh - 140px); min-height: 520px; }
@@ -320,6 +334,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <button id="n-actus" type="button" title="Actualités"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12.500h8M8 16h5"/></svg></button>
     <button id="n-paris" type="button" title="Paris"><svg viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span class="badge cache" id="n-badge"></span></button>
     <button id="n-musique" type="button" title="Musique / radio"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+    <button id="n-tele" type="button" title="Télé"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4M8 22h8"/></svg></button>
     <button id="n-kessa" type="button" title="Plan&#232;te Kessa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M7.200 9.300C3.5 11 2 13 2.800 14.400c1.100 1.900 6.200 1 11.400-2s8.100-6.700 7-8.600c-.800-1.300-3.400-1.300-6.400-.3"/></svg></button>
     <button id="n-oeuvres" type="button" title="Mes &#339;uvres"><svg viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M4 16l4.500-4.500 3.500 3.500 3-3 5 5"/><circle cx="15.500" cy="8.800" r="1.300"/></svg></button>
     <button id="n-notif" type="button" title="M'envoyer une notification"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button>
@@ -396,6 +411,17 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
       </div>
     </div>
 
+    <!-- TÉLÉ -->
+    <div class="vue cache" id="v-tele">
+      <div class="tele">
+        <div class="tl-g">
+          <div class="tl-ecran"><div id="tl-lecteur"></div><div class="tl-msg" id="tl-msg"></div></div>
+          <div class="tl-bas"><b id="tl-nom">Télé</b><button class="cache" id="tl-stop" type="button">Arrêter</button></div>
+        </div>
+        <section class="tuile tl-d"><div class="t-tete">Chaînes</div><div class="liste" id="tl-liste"></div></section>
+      </div>
+    </div>
+
   </div>
 </div>
 <div id="toast"></div>
@@ -438,6 +464,27 @@ var RADIOS = [
   { g: 'Anglais', nom: 'Classic FM',      c: '#4e342e', url: 'https://media-ssl.musicradio.com/ClassicFMMP3' },
   { g: 'Anglais', nom: 'NTS Radio',       c: '#222222', url: 'https://stream-relay-geo.ntslive.net/stream' },
   { g: 'Anglais', nom: 'LBC',             c: '#00838f', url: 'https://media-ssl.musicradio.com/LBCUK' }
+];
+/* Télé en direct. flux : lu directement par l'iPad ; page : lecteur officiel de la chaîne dans un cadre. */
+var CHAINES = [
+  { g: 'En français', nom: 'France 24', l: '24', c: '#0a8fc4', url: 'https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_900.m3u8' },
+  { g: 'En français', nom: 'franceinfo', c: '#c98a00', page: 'https://www.youtube.com/embed/live_stream?channel=UCO6K_kkdP-lnSCiO3tPx7WA&playsinline=1&rel=0', sous: 'par YouTube, pub possible' },
+  { g: 'En français', nom: 'Euronews', c: '#1f4e9c', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8' },
+  { g: 'En français', nom: 'Arte', c: '#d9441e', url: 'https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8' },
+  { g: 'En français', nom: 'TV5MONDE Info', c: '#2a63b8', url: 'https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8' },
+  { g: 'En français', nom: 'Africanews', c: '#8a5a1c', url: 'https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8' },
+  { g: 'Clips et musique', nom: 'Deluxe Music', c: '#7a3cc9', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8' },
+  { g: 'Clips et musique', nom: 'Deluxe Dance', c: '#a02fa8', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8' },
+  { g: 'Clips et musique', nom: 'Deluxe Rap', c: '#4a3a8c', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/65183/65183_264_live.m3u8' },
+  { g: 'Clips et musique', nom: 'RTL 102.5', c: '#c62828', sous: 'Italie', url: 'https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S97044836/tbbP8T1ZRPBL/playlist_video.m3u8' },
+  { g: 'Clips et musique', nom: 'RTL 102.5 Disco', c: '#b8860b', sous: 'Italie', url: 'https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S51100361/0Fb4R3k82b5Z/playlist_video.m3u8' },
+  { g: 'Clips et musique', nom: 'm2o', c: '#d6336c', sous: 'Italie', url: 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8' },
+  { g: 'Clips et musique', nom: 'Deejay TV', c: '#1565c0', sous: 'Italie', url: 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8' },
+  { g: 'Clips et musique', nom: 'Radio Italia', c: '#2e8b57', sous: 'Italie', url: 'https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8' },
+  { g: 'En anglais', nom: 'GB News', c: '#1d2f6f', url: 'https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8' },
+  { g: 'En anglais', nom: 'Al Jazeera', c: '#b97a14', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
+  { g: 'En anglais', nom: 'Bloomberg', c: '#444444', url: 'https://bloomberg.com/media-manifest/streams/eu.m3u8' },
+  { g: 'En anglais', nom: 'DW', c: '#0f6fae', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' }
 ];
 /* Ligue des champions : clubs dont les matchs sont proposés */
 var TOP = ['Real Madrid', 'Barcelona', 'Bayern Munich', 'Paris Saint-Germain', 'Manchester City', 'Liverpool', 'Arsenal', 'Internazionale'];
@@ -507,7 +554,7 @@ function horloge() {
   $('heure').textContent = hhmm(d);
   var jn = JOURS[d.getDay()]; $('date').textContent = jn.charAt(0).toUpperCase() + jn.substr(1) + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
   var h = d.getHours(), nuit = NUIT_DEBUT > NUIT_FIN ? (h >= NUIT_DEBUT || h < NUIT_FIN) : (h >= NUIT_DEBUT && h < NUIT_FIN);
-  var cl = (nuit && new Date().getTime() > eveilJusqua) ? 'nuit' : '';
+  var cl = (nuit && new Date().getTime() > eveilJusqua && !teleJoue()) ? 'nuit' : '';
   if (document.body.className !== cl) { document.body.className = cl; }
 }
 var numCit = Math.floor(new Date().getTime() / 3600000) % CITATIONS.length;
@@ -522,14 +569,18 @@ function montrer(vue) {
   $('v-accueil').className = vue === 'accueil' ? 'vue' : 'vue cache';
   $('v-paris').className = vue === 'paris' ? 'vue' : 'vue cache';
   $('v-actus').className = vue === 'actus' ? 'vue' : 'vue cache';
+  $('v-tele').className = vue === 'tele' ? 'vue' : 'vue cache';
   $('n-accueil').className = vue === 'accueil' ? 'actif' : '';
   $('n-actus').className = vue === 'actus' ? 'actif' : '';
   $('n-paris').className = vue === 'paris' ? 'actif' : '';
+  $('n-tele').className = vue === 'tele' ? 'actif' : '';
   if (vue === 'paris') { afficherParis(); }
+  if (vue === 'tele') { dessinerTele(); } else { arreterTele(); }
 }
 $('n-accueil').onclick = function () { montrer('accueil'); };
 $('n-actus').onclick = function () { ouvrirActus(); };
 $('n-paris').onclick = function () { montrer('paris'); };
+$('n-tele').onclick = function () { montrer('tele'); };
 function ouvrirKessa() { window.location.href = 'kessa/?retour=1'; }
 $('n-kessa').onclick = ouvrirKessa;
 $('n-oeuvres').onclick = function () { window.location.href = 'oeuvres/'; };
@@ -639,6 +690,7 @@ for (var ri = 0; ri < RADIOS.length; ri++) { if (RADIOS[ri].nom === nomRadio) { 
 if (numRadio >= RADIOS.length) { numRadio = 0; }
 var audio = new Audio();
 function lancer() {
+  arreterTele();
   if (source === 'radio') { audio.src = RADIOS[numRadio].url; }
   else if (pistes[numPiste]) { audio.src = pistes[numPiste].fichier; }
   else { return; }
@@ -695,6 +747,63 @@ $('n-musique').onclick = function () { if (enLecture) { arreter(); } else { lanc
 function chargerMusique() {
   getJSON(antiCache(MUSIQUE_URL), function (d) { pistes = (d && d.pistes) || []; if (source === 'musique' && !pistes.length) { source = 'radio'; } dessinerStations(); }, function () { dessinerStations(); });
 }
+
+/* ---------------- Télé en direct ---------------- */
+var numTele = -1, videoTele = null, minuterieTele = null, enPanneTele = false;
+function teleJoue() { return numTele >= 0 && !enPanneTele && !(videoTele && videoTele.paused); }
+function viderTele() {
+  clearTimeout(minuterieTele);
+  var v = videoTele; videoTele = null;
+  // couper le flux avant de retirer la vidéo, sinon l'iPad continue de le télécharger
+  if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+  vider($('tl-lecteur'));
+}
+function arreterTele() {
+  if (numTele < 0) { return; }
+  viderTele(); numTele = -1; enPanneTele = false; dessinerTele();
+}
+function lancerTele(n) {
+  var c = CHAINES[n], v, cadre, pr;
+  if (enLecture) { arreter(); }
+  viderTele(); numTele = n; enPanneTele = false;
+  if (c.page) {
+    cadre = el('iframe'); cadre.setAttribute('allow', 'autoplay; encrypted-media; fullscreen'); cadre.setAttribute('allowfullscreen', '');
+    cadre.src = c.page; $('tl-lecteur').appendChild(cadre);
+    dessinerTele(); $('tl-msg').textContent = '';
+    return;
+  }
+  v = videoTele = el('video');
+  v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.controls = true;
+  var panne = function () {
+    if (videoTele !== v) { return; }
+    viderTele(); enPanneTele = true; dessinerTele();
+    $('tl-msg').textContent = c.nom + ' ne répond pas. Appuie de nouveau sur la chaîne pour réessayer.';
+  };
+  v.addEventListener('error', panne);
+  v.addEventListener('timeupdate', function () { if (videoTele === v && v.currentTime > 0) { clearTimeout(minuterieTele); $('tl-msg').textContent = ''; } });
+  v.src = c.url; $('tl-lecteur').appendChild(v);
+  minuterieTele = setTimeout(panne, 25000);
+  pr = v.play();
+  if (pr && pr['catch']) {
+    pr['catch'](function (e) { if (videoTele === v && e && e.name === 'NotAllowedError') { clearTimeout(minuterieTele); $('tl-msg').textContent = ''; } });
+  }
+  dessinerTele(); $('tl-msg').textContent = 'Chargement de ' + c.nom + '…';
+}
+function dessinerTele() {
+  var z = $('tl-liste'), haut = z.scrollTop, g = '', i, c, b; vider(z);
+  var clic = function (k) { return function () { if (k === numTele && !enPanneTele) { arreterTele(); } else { lancerTele(k); } }; };
+  for (i = 0; i < CHAINES.length; i++) {
+    c = CHAINES[i];
+    if (c.g !== g) { g = c.g; z.appendChild(el('div', 'groupe', g)); }
+    b = ligneStation(c.nom, c.c, i === numTele, clic(i), c.l || initiales(c.nom), c.sous, false);
+    b.lastChild.textContent = i === numTele ? '●' : ''; z.appendChild(b);
+  }
+  z.scrollTop = haut;
+  $('tl-nom').textContent = numTele < 0 ? 'Télé' : CHAINES[numTele].nom;
+  $('tl-stop').className = numTele < 0 ? 'cache' : '';
+  if (numTele < 0) { $('tl-msg').textContent = 'Choisis une chaîne dans la liste.'; }
+}
+$('tl-stop').onclick = arreterTele;
 
 /* ---------------- Prochain évènement (events.json) ---------------- */
 function iconeEvent(e) {
@@ -1324,7 +1433,9 @@ if (fluxActus.general || fluxActus.idees) { majActus(); }
 function rechargerChaqueNuit() {
   var d = new Date(), c = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 4, 0, 0);
   if (c <= d) { c = new Date(c.getTime() + 864e5); }
-  setTimeout(function () { window.location.reload(); }, c - d);
+  // si la télé est allumée, attendre qu'elle soit éteinte
+  var recharger = function () { if (teleJoue()) { setTimeout(recharger, 10 * 60000); } else { window.location.reload(); } };
+  setTimeout(recharger, c - d);
 }
 
 /* Geste discret : trois appuis rapides sur l'avatar forcent le rechargement, en contournant le cache.
