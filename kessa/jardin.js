@@ -342,11 +342,24 @@
 
   // ───── les plantes ─────
   var CROPS = [
-    { nom: 'Lumifleur', seed: 3, sell: 6, dur: 20 * 60000, col: C.aqua },
-    { nom: 'Perle-pomme', seed: 10, sell: 28, dur: 90 * 60000, col: '#f08fb0' },
-    { nom: 'Sablier-vigne', seed: 40, sell: 150, dur: 5 * 3600000, col: C.mustard },
-    { nom: 'Arbre-comète', seed: 150, sell: 650, dur: 12 * 3600000, col: C.coral }
+    { nom: 'Lumifleur', seed: 3, sell: 6, dur: 20 * 60000, col: C.aqua, unl: 0, qb: 50 },
+    { nom: 'Perle-pomme', seed: 10, sell: 28, dur: 90 * 60000, col: '#f08fb0', unl: 0, qb: 250 },
+    { nom: 'Sablier-vigne', seed: 40, sell: 150, dur: 5 * 3600000, col: C.mustard, unl: 0, qb: 1500 },
+    { nom: 'Arbre-comète', seed: 150, sell: 650, dur: 12 * 3600000, col: C.coral, b: C.teal, unl: 0, qb: 8000 },
+    { nom: 'Fleur-aurore', seed: 800, sell: 4200, dur: 24 * 3600000, col: '#7ee0a0', unl: 5000, qb: 40000 },
+    { nom: 'Cristal-lotus', seed: 4000, sell: 27000, dur: 48 * 3600000, col: '#9ad0ff', unl: 40000, qb: 250000 },
+    { nom: 'Banian stellaire', seed: 20000, sell: 180000, dur: 96 * 3600000, col: '#d6a0ff', unl: 300000, qb: 2000000 },
+    { nom: 'Cœur de nébuleuse', seed: 120000, sell: 1400000, dur: 168 * 3600000, col: '#ff7aa8', b: '#7a3a9a', unl: 3000000, qb: 15000000 }
   ];
+  var NC = CROPS.length, MAXQ = 12;
+  function zeros(n) { var a = []; for (var i = 0; i < n; i++) a.push(0); return a; }
+  function fmtN(n) {
+    n = Math.floor(n);
+    if (n < 10000) return String(n);
+    var u = ['k', 'M', 'B', 'T', 'Qa'], i = -1, v = n;
+    while (v >= 1000 && i < u.length - 1) { v /= 1000; i++; }
+    return (v < 10 ? v.toFixed(2) : v < 100 ? v.toFixed(1) : String(Math.floor(v))) + u[i];
+  }
   var UPS = [
     { id: 'serre', nom: 'Serre étoilée', desc: 'Les graines poussent 15 % plus vite', cost: [60, 150, 350, 800] },
     { id: 'panier', nom: 'Panier d\u2019astronome', desc: 'Tout se vend 10 % plus cher', cost: [50, 120, 260, 520, 1000] },
@@ -356,11 +369,18 @@
   function freshState() {
     var plots = [], open = [];
     for (var i = 0; i < NB; i++) { plots.push(null); open.push(i >= 12); }
-    return { v: 1, coins: 12, plots: plots, open: open, stock: [0, 0, 0, 0], val: [0, 0, 0, 0],
-      up: { serre: 0, panier: 0, lanterne: 0 }, harvests: 0, mon: [0, 0, 0, 0, 0, 0] };
+    return { v: 1, coins: 12, plots: plots, open: open, stock: zeros(NC), val: zeros(NC),
+      up: { serre: 0, panier: 0, lanterne: 0 }, harvests: 0, mon: [0, 0, 0, 0, 0, 0],
+      q: zeros(NC), unl: [1, 1, 1, 1, 0, 0, 0, 0], earned: 0, run: 0, stars: 0, rebirths: 0, medals: {} };
   }
   function fix(s) { // chaque nouveauté ajoute ses champs ici : une vieille sauvegarde reste valable
-    if (!s.mon) s.mon = [0, 0, 0, 0, 0, 0]; if (!s.ts) s.ts = 0; if (!s.autoUntil) { s.autoFrom = 0; s.autoUntil = 0; } return s;
+    if (!s.mon) s.mon = [0, 0, 0, 0, 0, 0]; if (!s.ts) s.ts = 0; if (!s.autoUntil) { s.autoFrom = 0; s.autoUntil = 0; }
+    while (s.stock.length < NC) s.stock.push(0);
+    while (s.val.length < NC) s.val.push(0);
+    if (!s.q) s.q = zeros(NC); while (s.q.length < NC) s.q.push(0);
+    if (!s.unl) s.unl = [1, 1, 1, 1, 0, 0, 0, 0]; while (s.unl.length < NC) s.unl.push(0);
+    if (s.earned === undefined) { s.earned = Math.round((s.coins || 0) + (s.harvests || 0) * 30); s.run = s.earned; s.stars = 0; s.rebirths = 0; s.medals = {}; }
+    return s;
   } // la progression d'avant est conservée
   function load() {
     try {
@@ -381,6 +401,9 @@
     for (k in s.up) n += 5 * s.up[k];
     s.open.forEach(function (o, i) { if (o && i < 12) n += 3; });
     (s.mon || []).forEach(function (m) { if (m) n += 5; });
+    n += (s.stars || 0) * 300 + (s.rebirths || 0) * 500 + (s.unl || []).reduce(function (a, u) { return a + (u ? 8 : 0); }, 0);
+    (s.q || []).forEach(function (l) { n += 2 * l; });
+    for (k in (s.medals || {})) n += 5;
     return n;
   }
   var snap = '';
@@ -455,15 +478,15 @@
     var m = 1;
     neighbors(i).forEach(function (j) {
       var q = S.plots[j]; if (!q) return;
-      var d = mod(q.c - c, 4);
+      var d = mod(q.c % 4 - c % 4, 4);
       if (d === 1 || d === 3) m += 0.2; else if (d === 0) m -= 0.1;
     });
     return clamp(m, 0.6, 1.8);
   }
-  function mk(c) { return c === marketIdx() ? 1.6 : 1; }
+  function mk(c) { return c % 4 === marketIdx() ? 1.6 : 1; }
   function pan() { return 1 + 0.1 * S.up.panier; }
   function stockValue() {
-    var v = 0; for (var c = 0; c < 4; c++) v += S.val[c] * mk(c) * pan();
+    var v = 0; for (var c = 0; c < NC; c++) v += S.val[c] * mk(c) * mult();
     return Math.round(v);
   }
   function openCount() { var n = 0; S.open.forEach(function (o) { if (o) n++; }); return n; }
@@ -490,15 +513,16 @@
   }
   function plant(i, c) {
     var k = CROPS[c];
+    if (!S.unl[c]) { toast('Plante à débloquer au laboratoire'); panel = 3; return; }
     if (S.coins < k.seed) { toast('Pas assez de pièces pour cette graine'); return; }
     S.coins -= k.seed;
-    S.plots[i] = { c: c, t0: now(), dur: k.dur / (1 + 0.15 * S.up.serre) };
+    S.plots[i] = { c: c, t0: now(), dur: growDur(c) };
     var p = plotPos(i); burst(p.x, p.y, 10, '#8a5a3a', 90);
     sfx('plant'); save();
   }
   function harvest(list) {
     if (!list.length) return;
-    var vals = list.map(function (i) { return CROPS[S.plots[i].c].sell * synergy(i, S.plots[i].c) * freshness(S.plots[i]) * (1 + (S.plots[i].y || 0)); });
+    var vals = list.map(function (i) { return CROPS[S.plots[i].c].sell * synergy(i, S.plots[i].c) * freshness(S.plots[i]) * (1 + (S.plots[i].y || 0)) * qMult(S.plots[i].c); });
     var before = litStars();
     list.forEach(function (i, n) {
       var c = S.plots[i].c, p = plotPos(i);
@@ -514,8 +538,8 @@
   function sell() {
     var v = stockValue();
     if (!v) { toast('Rien à vendre : récolte d\u2019abord'); return; }
-    S.coins += v; S.stock = [0, 0, 0, 0]; S.val = [0, 0, 0, 0];
-    pop('+' + v, W - 150, H - 100, C.mustard); burst(W - 150, H - 80, 22, C.mustard, 200); sfx('sell');
+    S.coins += v; S.earned += v; S.run += v; S.stock = zeros(NC); S.val = zeros(NC); medalsCheck();
+    pop('+' + fmtN(v), W - 150, H - 100, C.mustard); burst(W - 150, H - 80, 22, C.mustard, 200); sfx('sell');
     save();
   }
   function buyPlot(i) {
@@ -551,7 +575,7 @@
     if (p > 0.6) { leaf(g, x + sway * 0.7, y - h * 0.72, lf * 0.8, -2.4, gc); leaf(g, x + sway * 0.7, y - h * 0.8, lf * 0.8, -0.7, gc); }
     if (p < 0.35) { circle(g, tx, ty, 4 * sc, '#8fd9a8'); return; }
     var open = rp ? 1 : (p - 0.35) / 0.65, len = (6 + 16 * open) * sc;
-    for (k = 0; k < 5; k++) leaf(g, tx, ty, len, -Math.PI / 2 + (k - 2) * 0.55 * (0.4 + open * 0.6), wilt(C.aqua, fr));
+    for (k = 0; k < 5; k++) leaf(g, tx, ty, len, -Math.PI / 2 + (k - 2) * 0.55 * (0.4 + open * 0.6), wilt(PAL.a, fr));
     circle(g, tx, ty, 4 * sc, C.cream);
     if (rp) {
       var pulse = 1 + Math.sin(tm * 2.2) * 0.08;
@@ -574,7 +598,7 @@
       var f = clamp((p - th) / 0.22, 0, 1), r = (4 + 8 * f) * sc;
       var fx = x + sway * 0.6 + ox[k] * sc, fy = y - h * oy[k] + (k === 2 ? -6 * sc : 8 * sc);
       seg(g, x + sway * 0.5, y - h * (oy[k] + 0.08), fx, fy - r, gc, 2 * sc);
-      var col = wilt(mix('#cfe3a0', '#f08fb0', rp ? 1 : clamp(p * 1.1, 0, 1)), fr);
+      var col = wilt(mix('#cfe3a0', PAL.a, rp ? 1 : clamp(p * 1.1, 0, 1)), fr);
       if (rp) glow(g, fx, fy, r, '240,143,176', 0.3 * fr);
       circle(g, fx, fy, r, col); circle(g, fx - r * 0.3, fy - r * 0.3, r * 0.3, 'rgba(248,233,196,0.85)');
     }
@@ -597,7 +621,7 @@
       var fx = vx + (k % 2 ? 14 : -14) * sc, fy = vy + 16 * sc, w = (5 + 6 * f) * sc, hh = (8 + 9 * f) * sc;
       seg(g, vx, vy, fx, fy - hh, gc, 1.6 * sc);
       if (rp) glow(g, fx, fy, hh, '242,177,52', 0.3 * fr);
-      var col = wilt(rp ? C.mustard : mix('#cfe3a0', C.mustard, f), fr);
+      var col = wilt(rp ? PAL.a : mix('#cfe3a0', PAL.a, f), fr);
       poly(g, [fx - w, fy - hh, fx + w, fy - hh, fx, fy], col); poly(g, [fx, fy, fx - w, fy + hh, fx + w, fy + hh], col);
       poly(g, [fx - w * 0.5, fy + hh, fx + w * 0.5, fy + hh, fx, fy + hh * 0.35], 'rgba(248,233,196,0.9)');
     }
@@ -607,7 +631,7 @@
     poly(g, [x - w, y, x + w, y, tx + w * 0.6, y - h, tx - w * 0.6, y - h], wilt('#6b3a6e', fr));
     if (p > 0.3) { seg(g, tx, y - h * 0.62, tx - 28 * sc * p, y - h * 0.8, '#6b3a6e', 4 * sc); seg(g, tx, y - h * 0.55, tx + 30 * sc * p, y - h * 0.76, '#6b3a6e', 4 * sc); }
     var cx = [[0, 0], [-30, 10], [30, 10], [-14, -22], [16, -20]], n = Math.min(5, 1 + Math.floor(p * 5)), cs = (0.45 + 0.55 * p) * 20 * sc;
-    for (k = 0; k < n; k++) circle(g, tx + cx[k][0] * sc * (0.5 + p * 0.5), y - h + cx[k][1] * sc * (0.5 + p * 0.5), cs, wilt(k % 2 ? '#2f8f98' : C.teal, fr));
+    for (k = 0; k < n; k++) circle(g, tx + cx[k][0] * sc * (0.5 + p * 0.5), y - h + cx[k][1] * sc * (0.5 + p * 0.5), cs, wilt(k % 2 ? mix(PAL.b, '#ffffff', 0.15) : PAL.b, fr));
     for (k = 0; k < n * 2; k++) {
       var tw = 0.5 + 0.5 * Math.sin(tm * 1.7 + k * 2.3);
       circle(g, tx + Math.sin(k * 5.1) * 30 * sc * p, y - h + Math.cos(k * 3.7) * 22 * sc * p, 1.8 * sc, 'rgba(248,233,196,' + (0.3 + tw * 0.6).toFixed(2) + ')');
@@ -618,10 +642,10 @@
       if (p <= th) continue;
       var f = clamp((p - th) / 0.2, 0, 1), fx = tx + fo[k][0] * sc, fy = y - h + fo[k][1] * sc, r = (3 + 6 * f) * sc;
       if (rp) { glow(g, fx, fy, r, '238,108,77', 0.3 * fr); seg(g, fx, fy, fx - 20 * sc, fy - 12 * sc, 'rgba(248,233,196,0.5)', r * 0.9); }
-      circle(g, fx, fy, r, wilt(rp ? C.coral : mix('#cfe3a0', C.mustard, f), fr)); circle(g, fx - r * 0.3, fy - r * 0.3, r * 0.3, C.cream);
+      circle(g, fx, fy, r, wilt(rp ? PAL.a : mix('#cfe3a0', PAL.a, f), fr)); circle(g, fx - r * 0.3, fy - r * 0.3, r * 0.3, C.cream);
     }
   }
-  var DRAW = [drawLumi, drawPerle, drawSablier, drawComete];
+  var DRAW = [drawLumi, drawPerle, drawSablier, drawComete], PAL = { a: C.aqua, b: C.teal };
 
   function drawPlot(g, i, tm) {
     var P = plotPos(i), sc = P.sc, x = P.x, y = P.y, pl = S.plots[i];
@@ -641,7 +665,8 @@
     }
     var p = progress(pl), rp = ripe(pl), fr = rp ? freshness(pl) : 1, sway = Math.sin(tm * 0.9 + i * 1.7) * 3.5 * sc * p;
     if (p < 0.12) oval(g, x, y - 3 * sc, 14 * sc, 6 * sc, soil[3]);
-    DRAW[pl.c](g, x, y, sc, p, fr, sway, tm, rp);
+    PAL.a = CROPS[pl.c].col; PAL.b = CROPS[pl.c].b || C.teal;
+    DRAW[pl.c % 4](g, x, y, sc, p, fr, sway, tm, rp);
     if (pl.bl && pl.bl.length) pl.bl.forEach(function (b, k) { star4(g, x + (k - (pl.bl.length - 1) / 2) * 15 * sc, y + 21 * sc, 5.5 * sc, MON[b].col); });
     if (rp && fr < 0.999 && !veille) { g.globalAlpha = 0.9; txt(g, 'se fane', x, y + 22 * sc, 11 * sc, 'rgba(248,233,196,0.75)', 'center'); g.globalAlpha = 1; }
     if (i === selPlot) { g.strokeStyle = C.cream; g.lineWidth = 2; g.beginPath(); g.ellipse(x, y, 58 * sc, 18 * sc, 0, 0, TAU); g.stroke(); }
@@ -740,7 +765,7 @@
     var cand = [], tot = 0, i, k; // les Lumifleurs attirent trois fois plus
     for (i = 0; i < NB; i++) {
       var q = S.plots[i];
-      if (q && q.t0 <= v.t && v.t < q.t0 + q.dur) { var w = q.c === 0 ? 3 : 1; cand.push([i, w]); tot += w; }
+      if (q && q.t0 <= v.t && v.t < q.t0 + q.dur) { var w = q.c % 4 === 0 ? 3 : 1; cand.push([i, w]); tot += w; }
     }
     if (!cand.length) return null;
     var x = v.d * tot, idx = cand[cand.length - 1][0];
@@ -761,9 +786,9 @@
       while (S.plots[i] && guard++ < 300) {
         var pl = S.plots[i], at = Math.max(pl.t0 + pl.dur, S.autoFrom);
         if (at > end) break;
-        var k = CROPS[pl.c], v = k.sell * synergy(i, pl.c) * (1 + (pl.y || 0)) * 0.9;
+        var k = CROPS[pl.c], v = k.sell * synergy(i, pl.c) * (1 + (pl.y || 0)) * qMult(pl.c) * 0.9;
         S.stock[pl.c]++; S.val[pl.c] += v; S.harvests++; did++;
-        if (S.coins >= k.seed) { S.coins -= k.seed; S.plots[i] = { c: pl.c, t0: at, dur: k.dur / (1 + 0.15 * S.up.serre) }; }
+        if (S.coins >= k.seed) { S.coins -= k.seed; S.plots[i] = { c: pl.c, t0: at, dur: growDur(pl.c) }; }
         else S.plots[i] = null;
       }
     }
@@ -771,8 +796,9 @@
     return did;
   }
   function buyAuto(h, cost) {
-    if (S.coins < cost) { toast('Pas assez de pièces'); return; }
     var t = now();
+    if (Math.max(0, S.autoUntil - t) + h * 3600000 > 24 * 3600000 + 60000) { toast('Réserve du jardinier limitée à 24 h'); return; }
+    if (S.coins < cost) { toast('Pas assez de pièces'); return; }
     S.coins -= cost;
     if (S.autoUntil > t) S.autoUntil += h * 3600000; else { S.autoFrom = t; S.autoUntil = t + h * 3600000; }
     autoRun(t); save(); toast('Le jardinier veille pour ' + h + ' h de plus');
@@ -786,6 +812,7 @@
       var v = slotVisit(s);
       if (v.t > S.lastT && v.t <= t) { var r = resolveVisit(v); if (r) found.push(r); }
     }
+    if (medalsCheck()) save();
     var did = autoRun(t);
     S.lastT = t;
     if (did) {
@@ -832,7 +859,7 @@
   var SND = { x: BEST.x + BEST.w + 10, y: 14, w: 44, h: 44 };
   var HARV = { x: 566, y: H - 74, w: 180, h: 62 };
   var SELL = { x: W - 270, y: H - 74, w: 250, h: 62 };
-  function seedBtn(c) { return { x: 20 + c * 136, y: H - 74, w: 126, h: 62 }; }
+  function seedBtn(c) { return { x: 14 + c * 68, y: H - 74, w: 64, h: 62 }; }
   function inR(x, y, r) { return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; }
   function button(g, r, bg, alpha) { g.globalAlpha = alpha === undefined ? 1 : alpha; rrect(g, r.x, r.y, r.w, r.h, 14); g.fillStyle = bg; g.fill(); g.globalAlpha = 1; }
   function fmt(ms) {
@@ -866,28 +893,29 @@
     poly(g, [SND.x + 11, SND.y + 18, SND.x + 17, SND.y + 18, SND.x + 24, SND.y + 12, SND.x + 24, SND.y + 32, SND.x + 17, SND.y + 26, SND.x + 11, SND.y + 26], C.cream);
     if (AU.on) { g.strokeStyle = C.cream; g.lineWidth = 2.4; g.lineCap = 'round'; g.beginPath(); g.arc(SND.x + 25, SND.y + 22, 6, -0.9, 0.9); g.stroke(); g.beginPath(); g.arc(SND.x + 25, SND.y + 22, 11, -0.9, 0.9); g.stroke(); }
     else seg(g, SND.x + 29, SND.y + 15, SND.x + 38, SND.y + 29, C.coral, 3);
-    coin(g, W - 172, 36, 12); txt(g, String(Math.floor(S.coins)), W - 190, 37, 26, C.cream, 'right');
+    coin(g, W - 172, 36, 12); txt(g, fmtN(S.coins), W - 190, 37, 26, C.cream, 'right');
     var cd = new Date(now());
     txt(g, ('0' + cd.getHours()).slice(-2) + ':' + ('0' + cd.getMinutes()).slice(-2), 20, 112, 28, 'rgba(248,233,196,0.85)', 'left');
     circle(g, W - 18, 72, 4, sync.ok && !sync.need ? C.aqua : 'rgba(248,233,196,0.35)');
     txt(g, sync.ok ? (sync.need ? 'envoi…' : 'synchronisé') : 'hors ligne', W - 28, 72, 12, 'rgba(248,233,196,0.6)', 'right', 'normal');
     if (S.autoUntil > now()) txt(g, 'Jardinier : encore ' + fmt(S.autoUntil - now()), 20, 82, 13, C.aqua);
     // bas : graines, récolter, vendre
-    for (c = 0; c < 4; c++) {
-      var r = seedBtn(c), on = sel === c, can = S.coins >= CROPS[c].seed;
-      button(g, r, on ? C.cream : 'rgba(20,35,63,0.85)', can || on ? 1 : 0.55);
-      circle(g, r.x + 20, r.y + 22, 9, CROPS[c].col);
-      txt(g, CROPS[c].nom, r.x + 34, r.y + 20, 13, on ? C.ink : C.cream);
-      coin(g, r.x + 20, r.y + 46, 6); txt(g, String(CROPS[c].seed), r.x + 32, r.y + 47, 16, on ? C.ink : C.sand);
-      if (S.stock[c]) txt(g, '×' + S.stock[c], r.x + r.w - 10, r.y + 47, 16, on ? C.teal : C.aqua, 'right');
+    for (c = 0; c < NC; c++) {
+      var r = seedBtn(c), on = sel === c, op = S.unl[c], can = S.coins >= CROPS[c].seed, mx = r.x + r.w / 2;
+      button(g, r, on ? C.cream : 'rgba(20,35,63,0.85)', op && (can || on) ? 1 : 0.5);
+      circle(g, mx, r.y + 18, 10, CROPS[c].col);
+      if (!op) { rrect(g, mx - 6, r.y + 32, 12, 10, 2); g.fillStyle = 'rgba(248,233,196,0.7)'; g.fill(); g.strokeStyle = 'rgba(248,233,196,0.7)'; g.lineWidth = 2; g.beginPath(); g.arc(mx, r.y + 32, 4, Math.PI, 0); g.stroke(); }
+      else txt(g, fmtN(CROPS[c].seed), mx, r.y + 41, 14, on ? C.ink : C.sand, 'center');
+      if (S.stock[c]) txt(g, '×' + S.stock[c], mx, r.y + 56, 12, on ? C.teal : C.aqua, 'center');
     }
+    if (sel >= 0) txt(g, CROPS[sel].nom + ' · ' + fmtN(CROPS[sel].seed) + ' pièces la graine', 16, H - 86, 15, C.cream);
     var rl = ripeList().length;
     button(g, HARV, rl ? C.teal : 'rgba(20,35,63,0.6)', rl ? 1 : 0.7);
     txt(g, rl ? 'Récolter (' + rl + ')' : 'Rien de mûr', HARV.x + HARV.w / 2, HARV.y + HARV.h / 2 + 1, 19, rl ? C.cream : 'rgba(248,233,196,0.55)', 'center');
     var sv = stockValue();
     button(g, SELL, sv ? C.coral : 'rgba(20,35,63,0.6)', sv ? 1 : 0.7);
     txt(g, 'Vendre', SELL.x + 18, SELL.y + 22, 19, sv ? C.cream : 'rgba(248,233,196,0.55)');
-    txt(g, sv ? 'stock ≈ ' + sv : 'stock vide', SELL.x + 18, SELL.y + 46, 15, sv ? C.cream : 'rgba(248,233,196,0.45)', 'left', 'normal');
+    txt(g, sv ? 'stock ≈ ' + fmtN(sv) : 'stock vide', SELL.x + 18, SELL.y + 46, 15, sv ? C.cream : 'rgba(248,233,196,0.45)', 'left', 'normal');
     if (sv) coin(g, SELL.x + SELL.w - 24, SELL.y + 31, 12);
     // fiche de la plante touchée
     if (selPlot >= 0 && Date.now() < selUntil && S.plots[selPlot]) {
@@ -897,7 +925,7 @@
       button(g, { x: cx - 130, y: cy - 6, w: 260, h: (pl.y || (pl.bl && pl.bl.length)) ? 106 : 84 }, 'rgba(20,35,63,0.92)');
       txt(g, k.nom, cx, cy + 14, 18, k.col, 'center');
       txt(g, ripe(pl) ? 'Prête' : 'Pousse ' + Math.floor(p * 100) + ' % · prête dans ' + fmt(pl.t0 + pl.dur - now()), cx, cy + 38, 15, C.cream, 'center', 'normal');
-      txt(g, 'Voisins ' + pct(sy) + ' · vaut ≈ ' + Math.round(k.sell * (1 + sy) * (1 + (pl.y || 0)) * pan()), cx, cy + 60, 15, sy < 0 ? C.sand : C.aqua, 'center', 'normal');
+      txt(g, 'Voisins ' + pct(sy) + ' · vaut ≈ ' + fmtN(k.sell * (1 + sy) * (1 + (pl.y || 0)) * qMult(pl.c) * mult()), cx, cy + 60, 15, sy < 0 ? C.sand : C.aqua, 'center', 'normal');
       if (pl.y || (pl.bl && pl.bl.length)) txt(g, 'Visiteurs : ' + pct(pl.y || 0) + ' de rendement', cx, cy + 82, 15, C.mustard, 'center', 'normal');
     }
     // messages
@@ -911,7 +939,7 @@
     });
   }
 
-  function panelRect() { return panel === 2 ? { x: 62, y: 96, w: 900, h: 560 } : { x: 172, y: 50, w: 680, h: 670 }; }
+  function panelRect() { return panel === 2 ? { x: 62, y: 120, w: 900, h: 560 } : panel === 1 ? { x: 172, y: 120, w: 680, h: 610 } : { x: 112, y: 100, w: 800, h: 640 }; }
   function drawBestiary(g, R) {
     txt(g, 'Bestiaire', R.x + 30, R.y + 40, 28, C.cream);
     txt(g, 'Les monstres sont attirés par les plantes qui poussent (les Lumifleurs en attirent 3 fois plus) et les fertilisent. Plus de visites la nuit.', R.x + 30, R.y + 78, 14, C.sand, 'left', 'normal');
@@ -925,13 +953,69 @@
       txt(g, seen ? 'vu ' + S.mon[k] + ' fois' : 'prime : ' + m.bonus + ' pièces', cx + 138, cy + 190, 12, C.sand, 'center', 'normal');
     }
   }
+  function drawTabs(g, R) {
+    [['Jardin', 1], ['Labo', 3], ['Étoiles', 4], ['Bestiaire', 2]].forEach(function (t, i) {
+      var b = { x: R.x + i * 150, y: R.y - 52, w: 140, h: 42 }, on = panel === t[1];
+      button(g, b, on ? C.cream : 'rgba(27,41,80,0.95)'); txt(g, t[0], b.x + b.w / 2, b.y + 22, 17, on ? C.ink : C.cream, 'center');
+    });
+  }
+  function tabPress(x, y, R) {
+    var ids = [1, 3, 4, 2], i;
+    for (i = 0; i < 4; i++) if (inR(x, y, { x: R.x + i * 150, y: R.y - 52, w: 140, h: 42 })) { panel = ids[i]; return true; }
+    return false;
+  }
+  function drawLab(g, R) {
+    txt(g, 'Laboratoire', R.x + 30, R.y + 34, 26, C.cream);
+    txt(g, 'Sélectionne tes graines : chaque niveau ajoute +30 % de valeur. Les plantes rares se débloquent ici.', R.x + 30, R.y + 66, 14, C.sand, 'left', 'normal');
+    for (var c = 0; c < NC; c++) {
+      var k = CROPS[c], y = R.y + 88 + c * 64, op = S.unl[c];
+      rrect(g, R.x + 20, y, R.w - 40, 56, 12); g.fillStyle = 'rgba(248,233,196,0.07)'; g.fill();
+      circle(g, R.x + 48, y + 28, 12, op ? k.col : 'rgba(248,233,196,0.25)');
+      txt(g, k.nom, R.x + 74, y + 19, 18, op ? C.cream : 'rgba(248,233,196,0.55)');
+      txt(g, op ? 'Niv ' + S.q[c] + '/' + MAXQ + ' · vaut ' + fmtN(k.sell * qMult(c)) + ' · pousse ' + fmt(growDur(c)) : 'Plante rare · vaut ' + fmtN(k.sell) + ' · pousse ' + fmt(k.dur), R.x + 74, y + 41, 13, 'rgba(248,233,196,0.7)', 'left', 'normal');
+      var b = { x: R.x + R.w - 250, y: y + 7, w: 210, h: 42 }, maxed = op && S.q[c] >= MAXQ, cost = op ? costQ(c) : k.unl, can = !maxed && S.coins >= cost;
+      button(g, b, maxed ? 'rgba(248,233,196,0.15)' : can ? (op ? C.coral : C.teal) : 'rgba(238,108,77,0.3)');
+      if (maxed) txt(g, 'Maximum', b.x + b.w / 2, b.y + 22, 16, C.cream, 'center');
+      else { txt(g, op ? 'Niveau +1' : 'Débloquer', b.x + 14, b.y + 22, 15, C.cream); coin(g, b.x + 128, b.y + 21, 8); txt(g, fmtN(cost), b.x + 140, b.y + 22, 16, C.cream); }
+    }
+  }
+  function drawStars(g, R) {
+    txt(g, 'Étoiles et médailles', R.x + 30, R.y + 34, 26, C.cream);
+    txt(g, 'Étoiles : ' + S.stars + '  (chacune : +10 % de ventes, plantes 3 % plus rapides)', R.x + 30, R.y + 70, 17, C.mustard, 'left', 'normal');
+    txt(g, 'Médailles : ' + medalCount() + '/' + MEDALS.length + '  (+2 % de ventes chacune)', R.x + 30, R.y + 96, 17, C.aqua, 'left', 'normal');
+    var gp = starPotential(), nx = Math.round(5000 * (gp + 1) * (gp + 1));
+    rrect(g, R.x + 20, R.y + 120, R.w - 40, 92, 14); g.fillStyle = 'rgba(248,233,196,0.07)'; g.fill();
+    txt(g, 'Renaissance', R.x + 40, R.y + 146, 22, C.cream);
+    txt(g, 'Repars de zéro (plantes, pièces, labo, améliorations),', R.x + 40, R.y + 166, 13, 'rgba(248,233,196,0.75)', 'left', 'normal');
+    txt(g, 'en gardant étoiles, médailles et monstres.', R.x + 40, R.y + 184, 13, 'rgba(248,233,196,0.75)', 'left', 'normal');
+    txt(g, 'Gagné cette vie : ' + fmtN(S.run) + ' · prochaine étoile à ' + fmtN(nx), R.x + 40, R.y + 204, 13, C.sand, 'left', 'normal');
+    var b = { x: R.x + R.w - 240, y: R.y + 144, w: 200, h: 48 };
+    button(g, b, gp >= 1 ? C.coral : 'rgba(238,108,77,0.3)');
+    txt(g, gp >= 1 ? (Date.now() < rebirthArm ? 'Confirmer (+' + gp + ' ★)' : 'Renaître (+' + gp + ' ★)') : 'Pas encore', b.x + b.w / 2, b.y + 25, 18, C.cream, 'center');
+    MEDALS.forEach(function (m, i) {
+      var cx = R.x + 20 + (i % 4) * 192, cy = R.y + 232 + Math.floor(i / 4) * 92, got = S.medals[m.id];
+      rrect(g, cx, cy, 182, 82, 12); g.fillStyle = got ? 'rgba(242,177,52,0.16)' : 'rgba(248,233,196,0.05)'; g.fill();
+      circle(g, cx + 30, cy + 41, 17, got ? C.mustard : 'rgba(248,233,196,0.15)'); if (got) star4(g, cx + 30, cy + 41, 9, C.cream);
+      txt(g, m.nom, cx + 58, cy + 30, 14, got ? C.cream : 'rgba(248,233,196,0.5)');
+      txt(g, m.d, cx + 58, cy + 54, 12, 'rgba(248,233,196,0.6)', 'left', 'normal');
+    });
+  }
+  function starsPress(x, y, R) {
+    if (inR(x, y, { x: R.x + R.w - 240, y: R.y + 144, w: 200, h: 48 })) rebirth();
+  }
+  function labPress(x, y, R) {
+    for (var c = 0; c < NC; c++) if (inR(x, y, { x: R.x + R.w - 250, y: R.y + 88 + c * 64 + 7, w: 210, h: 42 })) labAct(c);
+  }
   function drawPanel(g) {
     g.fillStyle = 'rgba(8,12,30,0.72)'; g.fillRect(-1500, -1500, W + 3000, H + 3000);
     var R = panelRect();
     button(g, R, '#1b2950');
     var cl = { x: R.x + R.w - 64, y: R.y + 14, w: 48, h: 48 };
     seg(g, cl.x + 14, cl.y + 14, cl.x + 34, cl.y + 34, C.cream, 4); seg(g, cl.x + 34, cl.y + 14, cl.x + 14, cl.y + 34, C.cream, 4);
+    drawTabs(g, R);
     if (panel === 2) { drawBestiary(g, R); return; }
+    if (panel === 3) { drawLab(g, R); return; }
+    if (panel === 4) { drawStars(g, R); return; }
     txt(g, 'Améliorations', R.x + 30, R.y + 40, 28, C.cream);
     txt(g, 'Voisinage : chaque espèce a deux compagnes (+20 %) et déteste ses semblables (-10 %).', R.x + 30, R.y + 78, 14, C.sand, 'left', 'normal');
     for (var k = 0; k < UPS.length; k++) {
@@ -943,7 +1027,7 @@
       var b = { x: R.x + R.w - 210, y: y + 22, w: 170, h: 54 }, can = !maxed && S.coins >= u.cost[lv];
       button(g, b, maxed ? 'rgba(248,233,196,0.15)' : can ? C.coral : 'rgba(238,108,77,0.35)');
       if (maxed) txt(g, 'Maximum', b.x + b.w / 2, b.y + 28, 18, C.cream, 'center');
-      else { coin(g, b.x + 34, b.y + 28, 11); txt(g, String(u.cost[lv]), b.x + 54, b.y + 29, 22, C.cream); }
+      else { coin(g, b.x + 34, b.y + 28, 11); txt(g, fmtN(u.cost[lv]), b.x + 54, b.y + 29, 22, C.cream); }
     }
     var ya = R.y + 104 + 3 * 110;
     rrect(g, R.x + 20, ya, R.w - 40, 98, 14); g.fillStyle = 'rgba(248,233,196,0.07)'; g.fill();
@@ -963,8 +1047,11 @@
   }
   function panelPress(x, y) {
     var R = panelRect();
+    if (tabPress(x, y, R)) return;
     if (!inR(x, y, R) || inR(x, y, { x: R.x + R.w - 64, y: R.y + 14, w: 48, h: 48 })) { panel = 0; return; }
     if (panel === 2) return;
+    if (panel === 3) { labPress(x, y, R); return; }
+    if (panel === 4) { starsPress(x, y, R); return; }
     for (var k = 0; k < UPS.length; k++) {
       var yy = R.y + 104 + k * 110;
       if (inR(x, y, { x: R.x + R.w - 210, y: yy + 22, w: 170, h: 54 })) buyUp(k);
@@ -974,6 +1061,60 @@
     if (inR(x, y, { x: R.x + R.w - 180, y: ya + 22, w: 150, h: 54 })) buyAuto(24, 500);
     if (inR(x, y, { x: R.x + 30, y: R.y + R.h - 64, w: 190, h: 44 })) exportCode();
     if (inR(x, y, { x: R.x + 240, y: R.y + R.h - 64, w: 190, h: 44 })) importCode();
+  }
+
+  // ───── économie profonde : laboratoire, médailles, renaissance ─────
+  var MEDALS = [
+    { id: 'h50', nom: 'Récolteur', d: '50 récoltes', f: function () { return S.harvests >= 50; } },
+    { id: 'h500', nom: 'Moissonneur', d: '500 récoltes', f: function () { return S.harvests >= 500; } },
+    { id: 'h5k', nom: 'Faucheur d\u2019astres', d: '5 000 récoltes', f: function () { return S.harvests >= 5000; } },
+    { id: 'h50k', nom: 'Jardinier cosmique', d: '50 000 récoltes', f: function () { return S.harvests >= 50000; } },
+    { id: 'e1k', nom: 'Premier magot', d: '1 000 pièces vendues', f: function () { return S.earned >= 1e3; } },
+    { id: 'e100k', nom: 'Marchand', d: '100 k vendues', f: function () { return S.earned >= 1e5; } },
+    { id: 'e10M', nom: 'Magnat', d: '10 M vendues', f: function () { return S.earned >= 1e7; } },
+    { id: 'e1B', nom: 'Empire', d: '1 Md vendues', f: function () { return S.earned >= 1e9; } },
+    { id: 'm3', nom: 'Éleveur', d: '3 monstres rencontrés', f: function () { return seenMon() >= 3; } },
+    { id: 'm6', nom: 'Bestiaire complet', d: '6 monstres rencontrés', f: function () { return seenMon() >= 6; } },
+    { id: 'u6', nom: 'Botaniste', d: '6 plantes débloquées', f: function () { return unlCount() >= 6; } },
+    { id: 'u8', nom: 'Encyclopédie', d: '8 plantes débloquées', f: function () { return unlCount() >= 8; } },
+    { id: 'q5', nom: 'Sélectionneur', d: 'Une graine niveau 5', f: function () { return Math.max.apply(null, S.q) >= 5; } },
+    { id: 'r1', nom: 'Renaissance', d: 'Renaître une fois', f: function () { return S.rebirths >= 1; } }
+  ];
+  function seenMon() { var n = 0; S.mon.forEach(function (m) { if (m) n++; }); return n; }
+  function unlCount() { var n = 0; S.unl.forEach(function (u) { if (u) n++; }); return n; }
+  function medalCount() { var n = 0; MEDALS.forEach(function (m) { if (S.medals[m.id]) n++; }); return n; }
+  function mult() { return pan() * (1 + 0.1 * S.stars) * (1 + 0.02 * medalCount()); }
+  function growDur(c) { return CROPS[c].dur / ((1 + 0.15 * S.up.serre) * (1 + 0.03 * S.stars)); }
+  function qMult(c) { return 1 + 0.3 * S.q[c]; }
+  function costQ(c) { return Math.round(CROPS[c].qb * Math.pow(3, S.q[c])); }
+  function medalsCheck() {
+    var got = false;
+    MEDALS.forEach(function (m) { if (!S.medals[m.id] && m.f()) { S.medals[m.id] = 1; got = true; toast('Médaille : ' + m.nom + ' (+2 % de ventes)'); sfx('star'); } });
+    return got;
+  }
+  function labAct(c) {
+    if (!S.unl[c]) {
+      if (S.coins < CROPS[c].unl) { toast('Il faut ' + fmtN(CROPS[c].unl) + ' pièces pour débloquer cette plante'); return; }
+      S.coins -= CROPS[c].unl; S.unl[c] = 1; sfx('star'); toast(CROPS[c].nom + ' débloquée'); save(); return;
+    }
+    if (S.q[c] >= MAXQ) return;
+    var cost = costQ(c);
+    if (S.coins < cost) { toast('Pas assez de pièces'); return; }
+    S.coins -= cost; S.q[c]++; sfx('buy'); save();
+  }
+  function starPotential() { return Math.floor(Math.sqrt(S.run / 5000)); }
+  var rebirthArm = 0;
+  function rebirth() {
+    var g = starPotential();
+    if (g < 1) { toast('Pas encore assez gagné pour renaître'); return; }
+    if (Date.now() > rebirthArm) { rebirthArm = Date.now() + 6000; toast('Touche encore pour renaître (+' + g + ' étoile' + (g > 1 ? 's' : '') + ')'); return; }
+    var f = freshState();
+    S.stars += g; S.rebirths++; S.run = 0;
+    S.coins = 12 + 20 * S.stars; S.plots = f.plots; S.open = f.open; S.stock = f.stock; S.val = f.val;
+    S.up = f.up; S.q = f.q; S.unl = f.unl;
+    visitor = null; selPlot = -1; sel = -1; panel = 0;
+    toast('Renaissance ! Tu gagnes ' + g + ' étoile' + (g > 1 ? 's' : '') + ' permanente' + (g > 1 ? 's' : ''));
+    sfx('star'); medalsCheck(); save(); push();
   }
 
   // ───── toucher ─────
@@ -999,7 +1140,7 @@
     if (inR(x, y, UPB)) { panel = 1; return; }
     if (inR(x, y, BEST)) { panel = 2; return; }
     if (inR(x, y, SND)) { audioUnlock(); toggleSound(); return; }
-    for (c = 0; c < 4; c++) if (inR(x, y, seedBtn(c))) { sel = sel === c ? -1 : c; selPlot = -1; return; }
+    for (c = 0; c < NC; c++) if (inR(x, y, seedBtn(c))) { if (!S.unl[c]) { panel = 3; return; } sel = sel === c ? -1 : c; selPlot = -1; return; }
     if (inR(x, y, HARV)) { harvest(ripeList()); return; }
     if (inR(x, y, SELL)) { sell(); return; }
     // on vise d'abord le sol (ellipse de la parcelle), seulement ensuite le corps d'une plante :
