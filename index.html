@@ -51,7 +51,13 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .mute { color: #b79b86; }
 .acc { color: #ff8a3c; }
 
-/* Kessa */
+/* Kessa et œuvres : deux volets que l'on fait glisser */
+.volets { position: absolute; left: 0; top: 0; width: 200%; height: 100%; -webkit-transform: translate3d(0,0,0); transform: translate3d(0,0,0); transition: -webkit-transform 0.35s ease-out; transition: transform 0.35s ease-out; }
+.volets.oeuvre { -webkit-transform: translate3d(-50%,0,0); transform: translate3d(-50%,0,0); }
+.volet { position: absolute; left: 0; top: 0; width: 50%; height: 100%; overflow: hidden; }
+.volet + .volet { left: 50%; background-color: #040204; background-size: cover; background-position: center; }
+.t-kessa .volet .bas-g { bottom: 28px; right: 14px; }
+.t-kessa .bas-g small { display: block; font-size: 11px; color: #d9c2ae; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-kessa iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
 .t-kessa .capte { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; }
 .t-kessa .bas-g { position: absolute; left: 14px; bottom: 12px; z-index: 3; text-shadow: 0 1px 6px rgba(0,0,0,0.8); }
@@ -150,21 +156,50 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .cote.choisi small { color: #3a1a06; }
 .cote:disabled { opacity: 0.4; }
 
-.t-nasa { cursor: pointer; background-size: cover; background-position: center; }
-.t-nasa .voile { background: linear-gradient(to bottom, rgba(20,11,6,0.55) 0%, rgba(20,11,6,0) 30%, rgba(20,11,6,0) 55%, rgba(20,11,6,0.92) 100%); }
-.nasa-bas { position: absolute; left: 16px; right: 14px; bottom: 12px; z-index: 2; }
-.nasa-bas b { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
-.nasa-bas small { display: block; font-size: 11px; color: #d9c2ae; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#loupe { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40; background: rgba(8,4,2,0.97); display: none; }
-#loupe.ouvert { display: block; }
-#loupe .img { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-size: contain; background-repeat: no-repeat; background-position: center; }
-#loupe .txt { position: absolute; left: 0; right: 0; bottom: 0; max-height: 42%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 18px 26px 24px; background: linear-gradient(to bottom, rgba(8,4,2,0) 0%, rgba(8,4,2,0.92) 30%); }
-#loupe .txt.ferme { display: none; }
-#loupe h2 { font-size: 22px; font-weight: 600; }
-#loupe p { font-size: 14px; line-height: 1.5; color: #e7cdb7; margin-top: 8px; }
-#loupe .cr { font-size: 12px; color: #a98f7b; margin-top: 6px; }
-#loupe .fermer { position: absolute; right: 16px; top: 22px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: rgba(0,0,0,0.5); color: #fff; font-size: 22px; }
-#loupe .plus { position: absolute; left: 16px; top: 22px; z-index: 2; border-radius: 20px; padding: 10px 16px; background: rgba(0,0,0,0.5); color: #fff; font-size: 13px; }
+/* Actualités : tuile de l'accueil, page et lecture */
+.actu { position: relative; display: block; width: 100%; overflow: hidden; text-align: left; cursor: pointer; background-color: #3a2214; background-size: cover; background-position: center 30%; }
+.actu:before { content: ""; position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(to bottom, rgba(20,11,6,0.5) 0%, rgba(20,11,6,0.05) 35%, rgba(20,11,6,0.93) 92%); }
+.actu.nue { background-image: linear-gradient(150deg, #7a3a18 0%, #2a160c 75%); }
+.actu .bas { position: absolute; left: 14px; right: 14px; bottom: 13px; text-shadow: 0 1px 5px rgba(0,0,0,0.8); }
+.actu .cat { display: block; font-size: 12px; font-weight: 600; color: #ffa565; }
+.actu .cat small { font-size: 11px; font-weight: 400; color: #d9c2ae; margin-left: 6px; }
+.actu .tit { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-top: 3px; font-size: 15px; font-weight: 600; line-height: 1.27; color: #fff4e8; }
+#actu-une { position: absolute; left: 0; top: 0; height: 100%; opacity: 0; transition: opacity 0.6s; }
+#actu-une .bas { left: 16px; right: 16px; bottom: 30px; }
+#actu-une .tit { font-size: 19px; }
+.points { position: absolute; left: 50%; bottom: 4px; z-index: 4; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; }
+.points button { width: 20px; height: 24px; }
+.points button:after { content: ""; display: block; width: 6px; height: 6px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.4); }
+.points button.on:after { background: #ff9440; }
+.actus { position: relative; height: 100%; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.a-tete { -webkit-flex: none; flex: none; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-bottom: 12px; }
+.a-tete h1 { font-size: 26px; font-weight: 600; margin: 0 18px 0 8px; }
+.a-tete button { padding: 9px 15px; border-radius: 19px; font-size: 14px; color: #c9ad97; }
+.a-tete button.actif { background: linear-gradient(135deg, #ff9440, #e2581c); color: #fff; }
+.a-liste { -webkit-flex: 1; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.a-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 14px; }
+.a-grille .actu { height: 262px; border-radius: 22px; border: 1px solid rgba(255,168,100,0.13); }
+#lecture { height: 100%; display: -webkit-flex; display: flex; }
+#lecture.cache { display: none; }
+.l-img { width: 36%; -webkit-flex: none; flex: none; background-size: cover; background-position: center; }
+.l-txt { -webkit-flex: 1; flex: 1; min-width: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 24px 66px 30px 28px; font-size: 17px; line-height: 1.58; color: #ead9c9; }
+.l-txt.seul { padding-left: 90px; padding-right: 90px; }
+.l-txt .cat { font-size: 13px; font-weight: 600; color: #ffa565; }
+.l-txt h1 { font-size: 26px; line-height: 1.22; font-weight: 600; color: #fff4e8; margin: 5px 0 8px; }
+.l-txt .src { font-size: 13px; line-height: 1.45; color: #b79b86; }
+.l-txt p, .l-txt ul, .l-txt ol, .l-txt blockquote, .l-txt figure { margin-top: 14px; }
+.l-txt .chapo { font-weight: 600; color: #fff4e8; }
+.l-txt ul, .l-txt ol { padding-left: 22px; }
+.l-txt li p { margin-top: 4px; }
+.l-txt h2, .l-txt h3, .l-txt h4 { margin-top: 24px; font-size: 20px; line-height: 1.3; font-weight: 600; color: #fff4e8; }
+.l-txt blockquote { padding-left: 16px; border-left: 3px solid #ff8a3c; }
+.l-txt a { color: #ffb37a; text-decoration: none; }
+.l-txt img { display: block; max-width: 100%; border-radius: 12px; }
+.l-txt img.compteur { width: 1px; height: 1px; }
+.l-txt figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: #b79b86; }
+.l-txt hr { border: 0; border-top: 1px solid rgba(255,168,100,0.15); margin-top: 18px; }
+.l-txt .orig { display: inline-block; margin-top: 20px; padding: 10px 16px; border: 1px solid rgba(255,168,100,0.3); border-radius: 20px; font-size: 14px; }
+.l-txt .mention { font-size: 12px; line-height: 1.5; color: #b79b86; }
 
 .entete { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 96px; padding: 0 8px 12px 8px; -webkit-flex: none; flex: none; }
 #heure { font-size: 88px; font-weight: 200; letter-spacing: -3px; line-height: 1; color: #fff4e8; text-shadow: 0 0 30px rgba(255,140,60,0.25); }
@@ -254,7 +289,13 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   .avatar { margin-left: auto; }
   .grille { display: block; height: auto; }
   .grille > .tuile, .t-meteo { height: 300px; margin-bottom: 12px; }
-  .t-kessa { height: 340px !important; }
+  .t-kessa, .t-actu { height: 340px !important; }
+  .a-tete { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+  .a-tete h1 { width: 100%; margin-bottom: 6px; }
+  .a-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #lecture { display: block; height: auto; }
+  .l-img { width: 100%; height: 260px; }
+  .l-txt, .l-txt.seul { padding: 20px 20px 28px; }
   .paris { height: calc(100vh - 140px); min-height: 520px; }
   .entete { height: auto; padding-bottom: 14px; }
   #heure { font-size: 64px; }
@@ -262,6 +303,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   #citation { white-space: normal; }
 }
 @media (max-width: 480px) {
+  .a-grille { grid-template-columns: minmax(0, 1fr); }
   .grille > .tuile { height: 270px; }
   .e-heure { font-size: 38px; }
   .p-tete h1 { font-size: 22px; }
@@ -275,6 +317,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   <nav class="nav">
     <div class="logo">S</div>
     <button id="n-accueil" class="actif" type="button" title="Accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
+    <button id="n-actus" type="button" title="Actualités"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 12.500h8M8 16h5"/></svg></button>
     <button id="n-paris" type="button" title="Paris"><svg viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span class="badge cache" id="n-badge"></span></button>
     <button id="n-musique" type="button" title="Musique / radio"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
     <button id="n-kessa" type="button" title="Plan&#232;te Kessa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M7.200 9.300C3.5 11 2 13 2.800 14.400c1.100 1.900 6.200 1 11.400-2s8.100-6.700 7-8.600c-.800-1.300-3.400-1.300-6.400-.3"/></svg></button>
@@ -289,12 +332,10 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <!-- ACCUEIL -->
     <div class="vue" id="v-accueil">
       <div class="grille">
-        <section class="tuile t-kessa" id="t-kessa">
-          <iframe src="kessa/?embed=1&amp;v=10" title="Planète Kessa en direct" scrolling="no"></iframe>
-          <div class="t-tete"><span class="pastille"><span class="pt"></span>En direct</span></div>
-          <div class="capte" id="kessa-capte"></div>
-          <button class="rond" id="kessa-grand" type="button" style="right:12px;top:10px">&#x2922;</button>
-          <div class="bas-g"><b>Planète Kessa</b></div>
+        <section class="tuile t-actu" id="t-actu">
+          <button class="actu nue" id="actu-une" type="button"></button>
+          <div class="t-tete" style="pointer-events:none">Actualités<span class="droite" id="actu-etat">Chargement…</span></div>
+          <div class="points" id="actu-points"></div>
         </section>
 
         <section class="tuile t-meteo">
@@ -316,12 +357,27 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
           <div class="prochain cache" id="prochain"></div>
         </section>
 
-        <section class="tuile t-nasa" id="nasa">
-          <div class="voile"></div>
-          <div class="t-tete"><span class="ico">&#10024;</span>Image du jour<span class="droite">NASA</span></div>
-          <div class="nasa-bas" id="nasa-bas"><b>Chargement…</b></div>
+        <section class="tuile t-kessa" id="t-kessa">
+          <div class="volets" id="volets">
+            <div class="volet">
+              <iframe src="kessa/?embed=1&amp;v=10" title="Planète Kessa en direct" scrolling="no"></iframe>
+              <div class="bas-g"><b>Planète Kessa</b></div>
+            </div>
+            <div class="volet" id="oeuvre"><div class="bas-g"><b id="oeuvre-nom">Mes œuvres</b><small id="oeuvre-info"></small></div></div>
+          </div>
+          <div class="capte" id="kessa-capte"></div>
+          <div class="points" id="volet-points"><button class="on" type="button" title="Planète Kessa"></button><button type="button" title="Mes œuvres"></button></div>
         </section>
       </div>
+    </div>
+
+    <!-- ACTUALITÉS -->
+    <div class="vue cache" id="v-actus">
+      <div class="actus" id="a-page">
+        <div class="a-tete" id="a-filtres"><h1>Actualités</h1></div>
+        <div class="a-liste" id="a-liste"><div class="a-grille" id="a-grille"></div></div>
+      </div>
+      <section class="tuile cache" id="lecture"><div class="l-img" id="l-img"></div><div class="l-txt" id="l-txt"></div><button class="rond" id="l-fermer" type="button" title="Fermer" style="right:14px;top:14px">&#10005;</button></section>
     </div>
 
     <!-- PARIS -->
@@ -343,8 +399,8 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   </div>
 </div>
 <div id="toast"></div>
-<div id="loupe"><div class="img" id="loupe-img"></div><button class="fermer" id="loupe-fermer" type="button">&#10005;</button><button class="plus" id="loupe-texte" type="button">Lire le texte</button><div class="txt" id="loupe-txt"></div></div>
 
+<script src="oeuvres/liste.js?v=3"></script>
 <script>
 /* ============ RÉGLAGES (tu peux modifier cette partie) ============ */
 var VILLE = { nom: 'Bordeaux', lat: 44.84, lon: -0.58 };
@@ -465,18 +521,53 @@ $('citation').onclick = function () { numCit++; citation(); };
 function montrer(vue) {
   $('v-accueil').className = vue === 'accueil' ? 'vue' : 'vue cache';
   $('v-paris').className = vue === 'paris' ? 'vue' : 'vue cache';
+  $('v-actus').className = vue === 'actus' ? 'vue' : 'vue cache';
   $('n-accueil').className = vue === 'accueil' ? 'actif' : '';
+  $('n-actus').className = vue === 'actus' ? 'actif' : '';
   $('n-paris').className = vue === 'paris' ? 'actif' : '';
   if (vue === 'paris') { afficherParis(); }
 }
 $('n-accueil').onclick = function () { montrer('accueil'); };
+$('n-actus').onclick = function () { ouvrirActus(); };
 $('n-paris').onclick = function () { montrer('paris'); };
 function ouvrirKessa() { window.location.href = 'kessa/?retour=1'; }
 $('n-kessa').onclick = ouvrirKessa;
 $('n-oeuvres').onclick = function () { window.location.href = 'oeuvres/'; };
 
-$('kessa-grand').onclick = ouvrirKessa;
-$('kessa-capte').onclick = ouvrirKessa;
+/* Glissement au doigt : aller(+1) vers la gauche, aller(-1) vers la droite. Renvoie une fonction qui dit si l'appui qui se termine était un glissement. */
+function glisser(zone, aller) {
+  var x0 = null, y0 = 0, fin = 0;
+  zone.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, false);
+  zone.addEventListener('touchmove', function (e) { if (x0 !== null && Math.abs(e.touches[0].clientX - x0) > Math.abs(e.touches[0].clientY - y0)) { e.preventDefault(); } }, false);
+  zone.addEventListener('touchend', function (e) {
+    if (x0 === null) { return; }
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) { fin = new Date().getTime(); aller(dx < 0 ? 1 : -1); }
+  }, false);
+  return function () { return new Date().getTime() - fin < 500; };
+}
+
+/* ---------------- Tuile Kessa / œuvres ---------------- */
+var volet = 0, numOeuvre = -1, photosOeuvres = (window.OEUVRES || []).filter(function (o) { return !o[3]; }); // les vidéos restent dans le diaporama
+function oeuvreSuivante() {
+  if (!photosOeuvres.length) { return; }
+  numOeuvre = numOeuvre < 0 ? Math.floor(Math.random() * photosOeuvres.length) : (numOeuvre + 1) % photosOeuvres.length;
+  var o = photosOeuvres[numOeuvre], url = 'oeuvres/img/' + o[0] + '.jpg', img = new Image();
+  img.onload = function () { $('oeuvre').style.backgroundImage = 'url("' + url + '")'; $('oeuvre').style.backgroundColor = o[2]; $('oeuvre-nom').textContent = o[1]; $('oeuvre-info').textContent = o[4] || ''; };
+  img.src = url;
+}
+function montrerVolet(n) {
+  volet = n; $('volets').className = n ? 'volets oeuvre' : 'volets';
+  var b = $('volet-points').children; b[0].className = n ? '' : 'on'; b[1].className = n ? 'on' : '';
+  if (n) { oeuvreSuivante(); }
+}
+$('volet-points').children[0].onclick = function () { montrerVolet(0); };
+$('volet-points').children[1].onclick = function () { montrerVolet(1); };
+var voletGlisse = glisser($('kessa-capte'), function (sens) { if ((sens > 0) !== (volet === 1)) { montrerVolet(sens > 0 ? 1 : 0); } });
+$('kessa-capte').onclick = function () {
+  if (voletGlisse()) { return; }
+  if (volet) { window.location.href = 'oeuvres/'; } else { ouvrirKessa(); }
+};
 $('n-notif').onclick = function () {
   var x = new XMLHttpRequest(); x.open('POST', NTFY_URL, true);
   x.onload = function () { toast(x.status < 300 ? 'Notification envoyée' : 'Échec de l\'envoi'); };
@@ -1047,48 +1138,187 @@ $('o-matchs').onclick = function () { ongletParis = 'matchs'; afficherParis(); }
 $('o-louf').onclick = function () { ongletParis = 'louf'; afficherParis(); };
 $('o-mes').onclick = function () { ongletParis = 'mes'; afficherParis(); };
 
-/* ---------------- Image astronomique du jour (NASA APOD, science.nasa.gov) ---------------- */
-var APOD = 'https://science.nasa.gov/wp-json/wp/v2/apod-basic', apod = null;
-function texteSeul(h) { var d = document.createElement('div'); d.innerHTML = (h || '').replace(/<strong>Explanation:<\/strong>/i, ''); return (d.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }
-function imageTaille(u, w) { return (u || '').replace('https://assets.science.nasa.gov/content/dam/', 'https://assets.science.nasa.gov/dynamicimage/assets/') + (u && u.indexOf('/content/dam/') > 0 ? '?w=' + w + '&fit=clip' : ''); }
-function codeJour(d) { return String(d.getFullYear()).substr(2) + pad(d.getMonth() + 1) + pad(d.getDate()); }
-function chargerAPOD(recul) {
-  recul = recul || 0;
-  if (recul > 6) { $('nasa-bas').innerHTML = '<b>Image indisponible</b>'; return; }
-  var j = new Date(new Date().getTime() - recul * 864e5);
-  getJSON(APOD + (recul ? '/' + codeJour(j) : ''), function (r) {
-    var a = r && r.length !== undefined ? r[0] : r;
-    if (!a || a.media_type !== 'image' || !a.hdurl) { chargerAPOD(recul + 1); return; }
-    apod = { titre: a.title, texte: texteSeul(a.explanation), credit: texteSeul(a.copyright || a.credit), date: a.date, hd: a.hdurl, lien: a.permalink };
-    lsSet('apod', apod); afficherAPOD();
-  }, function () { if (!apod) { chargerAPOD(recul + 1); } });
+/* ---------------- Actualités ----------------
+   franceinfo est lu directement (flux et articles). The Conversation et Bordeaux passent par actus/ (scripts/actus.js).
+   Les articles lisibles en entier passent toujours avant les simples résumés. */
+var FI = 'https://www.franceinfo.fr/';
+var FLUX = { general: 'titres.rss', sport: 'sports.rss', region: 'france/nouvelle-aquitaine.rss' };
+var RUBRIQUES = [['tout', 'Tout'], ['general', 'Général'], ['sport', 'Sport'], ['idees', 'Idées'], ['local', 'Bordeaux']];
+var NOM_RUB = { general: 'Général', sport: 'Sport', idees: 'Idées', local: 'Bordeaux', region: 'Région' };
+var ACTU_JOURS = 4, UNES = 6;
+var fluxActus = lsGet('actus', {}), filtre = 'tout', unes = [], numUne = 0, uneAffichee = null, dUneTuile = false, lectureNo = 0, positionListe = 0;
+
+function getTexte(url, ok, ko) {
+  var x = new XMLHttpRequest(); x.open('GET', url, true); x.timeout = 25000;
+  x.onload = function () { if (x.status >= 200 && x.status < 300) { ok(x.responseText); } else { ko(); } };
+  x.onerror = x.ontimeout = ko; x.send();
 }
-function afficherAPOD() {
-  if (!apod) { return; }
-  var z = $('nasa'), petite = imageTaille(apod.hd, 700), img = new Image();
-  img.onload = function () { z.style.backgroundImage = 'url("' + petite + '")'; };
-  img.onerror = function () { z.style.backgroundImage = 'url("' + apod.hd + '")'; };
-  img.src = petite;
-  var b = $('nasa-bas'); vider(b); b.appendChild(el('b', null, apod.titre));
-  b.appendChild(el('small', null, (apod.credit ? '© ' + apod.credit + ' · ' : '') + 'toucher pour agrandir'));
+function propre(t) { return (t || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''); }
+function lireFlux(xml, rub) {
+  var items = new DOMParser().parseFromString(xml, 'text/xml').getElementsByTagName('item'), r = [];
+  for (var i = 0; i < items.length; i++) {
+    var v = function (n) { var e = items[i].getElementsByTagName(n)[0]; return e ? e.textContent : ''; };
+    var lien = v('link').split('#')[0], d = new Date(v('pubDate')).getTime(), p = items[i].getElementsByTagName('enclosure')[0];
+    // on écarte les directs, les replays et les autres sites : pas d'article complet à lire
+    if (lien.indexOf(FI) !== 0 || !d || /\/(direct-|replay-)/.test(lien)) { continue; }
+    var sport = lien.indexOf(FI + 'sports/') === 0;
+    if (rub === 'sport' && !sport) { continue; }
+    r.push({ r: rub === 'general' && sport ? 'sport' : rub, t: propre(v('title')), d: propre(v('description')), q: d, l: lien, img: p ? p.getAttribute('url') : '', src: 'franceinfo', fi: 1 });
+  }
+  return r;
 }
-function ouvrirLoupe() {
-  if (!apod) { return; }
-  var grande = imageTaille(apod.hd, 1600), im = $('loupe-img');
-  im.style.backgroundImage = 'url("' + imageTaille(apod.hd, 700) + '")';
-  var g = new Image(); g.onload = function () { im.style.backgroundImage = 'url("' + grande + '")'; }; g.src = grande;
-  var t = $('loupe-txt'); vider(t); t.className = 'txt ferme';
-  t.appendChild(el('h2', null, apod.titre));
-  t.appendChild(el('div', 'cr', (apod.credit ? 'Crédit : ' + apod.credit + ' · ' : '') + 'NASA APOD · ' + apod.date + ' · texte original en anglais'));
-  t.appendChild(el('p', null, apod.texte));
-  $('loupe-texte').textContent = 'Lire le texte';
-  $('loupe').className = 'ouvert';
+function chargerActus() {
+  var attente = 4, fini = function () { if (--attente === 0) { lsSet('actus', fluxActus); majActus(); } };
+  var un = function (rub) {
+    getTexte(antiCache(FI + FLUX[rub]), function (x) { var l = lireFlux(x, rub); if (l.length) { fluxActus[rub] = l; } fini(); }, fini);
+  };
+  un('general'); un('sport'); un('region');
+  getJSON(antiCache('actus/liste.json'), function (j) {
+    fluxActus.idees = (j.idees || []).map(function (a) { return { r: 'idees', t: a.t, d: a.d, q: lireISO(a.date).getTime(), l: a.l, img: a.img, src: 'The Conversation', id: a.id, aut: a.aut }; });
+    fluxActus.local = (j.local || []).map(function (a) { return { r: 'local', t: a.t, d: a.d, q: lireISO(a.date).getTime(), l: a.l, img: a.img, src: a.src }; });
+    fluxActus.verifies = j.franceinfo || {};
+    fini();
+  }, fini);
 }
-$('nasa').onclick = ouvrirLoupe;
-$('loupe-fermer').onclick = function () { $('loupe').className = ''; };
-$('loupe-img').onclick = function () { $('loupe').className = ''; };
-$('loupe-texte').onclick = function () { var t = $('loupe-txt'), f = t.className === 'txt ferme'; t.className = f ? 'txt' : 'txt ferme'; this.textContent = f ? 'Masquer le texte' : 'Lire le texte'; };
-apod = lsGet('apod', null); afficherAPOD();
+function complet(a) { return !!(a.fi || a.id); }
+function listeActus(f) {
+  var vus = {}, max = new Date().getTime() - ACTU_JOURS * 864e5;
+  var prendre = function (rub) {
+    return (fluxActus[rub] || []).filter(function (a) { if (vus[a.l] || (fluxActus.verifies || {})[a.l] === 0 || (a.fi && rub !== 'region' && a.q < max)) { return false; } vus[a.l] = 1; return true; });
+  };
+  var parDate = function (a, b) { return b.q - a.q; };
+  var region = prendre('region').filter(function (a) { return a.q > new Date().getTime() - 14 * 864e5; }), sport = prendre('sport'), general = [];
+  prendre('general').forEach(function (a) { (a.r === 'sport' ? sport : general).push(a); });
+  var l = { general: general, sport: sport.sort(parDate), idees: prendre('idees'), local: region.sort(parDate).concat(prendre('local')) };
+  if (f !== 'tout') { return l[f]; }
+  // un mélange équilibré d'articles complets, puis les résumés
+  var tout = [], suite = [l.general, l.sport, l.idees, region];
+  for (var i = 0; i < 12; i++) { suite.forEach(function (s) { if (s[i]) { tout.push(s[i]); } }); }
+  return tout.concat(prendreResumes(l.local));
+}
+function prendreResumes(l) { return l.filter(function (a) { return !complet(a); }); }
+function quand(q) { var d = new Date(q), n = new Date(); return memeJour(d, n) ? hhmm(d) : memeJour(d, new Date(n.getTime() - 864e5)) ? 'hier' : jourCourt(d); }
+function remplirCarte(b, a, note) {
+  vider(b); b.className = 'actu nue'; b.style.backgroundImage = '';
+  if (a.img) { b.className = 'actu'; b.style.backgroundImage = 'url("' + a.img.replace(/"/g, '%22') + '"), linear-gradient(150deg, #7a3a18 0%, #2a160c 75%)'; }
+  var bas = el('span', 'bas'), cat = el('span', 'cat', NOM_RUB[a.r]);
+  if (note) { cat.appendChild(el('small', null, note)); }
+  bas.appendChild(cat); bas.appendChild(el('span', 'tit', a.t)); b.appendChild(bas);
+}
+
+/* Tuile de l'accueil : un titre à la fois, toujours lisible en entier */
+function majActus() {
+  unes = listeActus('tout').filter(complet).slice(0, UNES);
+  if (numUne >= unes.length) { numUne = 0; }
+  // le titre affiché ne bouge pas : la nouvelle liste prend la suite au prochain fondu
+  if (!uneAffichee && unes.length) { afficherUne(0); } else { dessinerPoints(); }
+  if (!unes.length) { $('actu-etat').textContent = 'Indisponible'; }
+  // jamais de changement sous les yeux du lecteur
+  if ($('v-actus').className.match(/cache/)) { dessinerActus(); }
+}
+function dessinerPoints() {
+  var z = $('actu-points'); vider(z);
+  unes.forEach(function (a, i) { var b = el('button', i === numUne ? 'on' : ''); b.type = 'button'; b.onclick = function () { afficherUne(i); }; z.appendChild(b); });
+}
+var minuteurUne = 0;
+function afficherUne(i) {
+  var a = unes[i], z = $('actu-une'); if (!a) { return; }
+  numUne = i; dessinerPoints(); clearTimeout(minuteurUne);
+  var poser = function () {
+    clearTimeout(minuteurUne); poser = function () {};
+    z.style.opacity = 0;
+    minuteurUne = setTimeout(function () { uneAffichee = a; remplirCarte(z, a); $('actu-etat').textContent = quand(a.q); z.style.opacity = 1; }, uneAffichee ? 600 : 0);
+  };
+  if (!a.img) { poser(); return; }
+  var img = new Image(), no = i;
+  img.onload = function () { if (numUne === no) { poser(); } };
+  img.onerror = function () { a.img = ''; if (numUne === no) { poser(); } };
+  img.src = a.img;
+}
+function uneSuivante(sens) { if (unes.length > 1) { afficherUne((numUne + sens + unes.length) % unes.length); } }
+var uneGlisse = glisser($('t-actu'), uneSuivante);
+$('actu-une').onclick = function () { if (!uneGlisse() && uneAffichee) { dUneTuile = true; montrer('actus'); lireArticle(uneAffichee); } };
+
+/* Page Actualités */
+RUBRIQUES.forEach(function (r) {
+  var b = el('button', null, r[1]); b.type = 'button'; b.setAttribute('data-r', r[0]);
+  b.onclick = function () { filtre = r[0]; dessinerActus(); $('a-liste').scrollTop = 0; };
+  $('a-filtres').appendChild(b);
+});
+function dessinerActus() {
+  var bs = $('a-filtres').getElementsByTagName('button'), g = $('a-grille'), l = listeActus(filtre); vider(g);
+  for (var i = 0; i < bs.length; i++) { bs[i].className = bs[i].getAttribute('data-r') === filtre ? 'actif' : ''; }
+  l.forEach(function (a) {
+    var b = el('button', 'actu'); b.type = 'button'; remplirCarte(b, a, quand(a.q) + (complet(a) ? '' : ' · résumé'));
+    b.onclick = function () { dUneTuile = false; lireArticle(a); }; g.appendChild(b);
+  });
+  if (!l.length) { g.appendChild(el('div', 'p-note', 'Aucun article pour le moment.')); }
+}
+function ouvrirActus() { fermerLecture(); dessinerActus(); montrer('actus'); }
+
+/* Lecture d'un article */
+function fermerLecture() {
+  lectureNo++; $('lecture').className = 'tuile cache'; $('a-page').className = 'actus'; vider($('l-txt'));
+  $('a-liste').scrollTop = positionListe;
+}
+$('l-fermer').onclick = function () { fermerLecture(); if (dUneTuile) { montrer('accueil'); } };
+function imageLecture(url) { $('l-img').className = url ? 'l-img' : 'l-img cache'; $('l-img').style.backgroundImage = url ? 'url("' + url.replace(/"/g, '%22') + '")' : ''; $('l-txt').className = url ? 'l-txt' : 'l-txt seul'; }
+function lienOrigine(a, texte) { var o = el('a', 'orig', texte); o.href = a.l; o.target = '_blank'; o.rel = 'noopener'; return o; }
+function lireArticle(a) {
+  var no = ++lectureNo, z = $('l-txt'), corps = el('div');
+  if (!$('a-page').className.match(/cache/)) { positionListe = $('a-liste').scrollTop; }
+  $('a-page').className = 'actus cache'; $('lecture').className = 'tuile';
+  vider(z); imageLecture(a.img);
+  if (a.img) { var essai = new Image(); essai.onerror = function () { if (no === lectureNo) { imageLecture(''); } }; essai.src = a.img; }
+  z.appendChild(el('div', 'cat', NOM_RUB[a.r])); z.appendChild(el('h1', null, a.t));
+  z.appendChild(el('div', 'src', a.src + ' · ' + jourCourt(new Date(a.q)) + ', ' + hhmm(new Date(a.q))));
+  (a.aut || []).forEach(function (n) { z.appendChild(el('div', 'src', n)); });
+  if (a.d) { z.appendChild(el('p', 'chapo', a.d)); }
+  z.appendChild(corps); z.scrollTop = 0;
+  var rate = function () { if (no === lectureNo) { vider(corps); corps.appendChild(el('p', 'mention', 'L’article complet n’a pas pu être chargé ici.')); corps.appendChild(lienOrigine(a, 'Ouvrir l’article')); } };
+  if (!complet(a)) {
+    corps.appendChild(el('p', 'mention', a.src + ' ne permet pas de lire l’article complet ici.')); corps.appendChild(lienOrigine(a, 'Ouvrir l’article')); return;
+  }
+  corps.appendChild(el('p', 'mention', 'Chargement de l’article…'));
+  if (a.id) {
+    getJSON('actus/' + a.id + '.json', function (j) {
+      if (no !== lectureNo) { return; }
+      corps.innerHTML = j.html; // nettoyé par scripts/actus.js, qui n'admet que des balises de texte
+      var ls = corps.getElementsByTagName('a'); for (var i = 0; i < ls.length; i++) { ls[i].target = '_blank'; ls[i].rel = 'noopener'; }
+      // la photo d'ouverture est déjà à gauche : on n'en garde que la légende
+      var f = corps.firstElementChild, im = f && f.tagName === 'FIGURE' && f.getElementsByTagName('img')[0]; if (im && a.img) { f.removeChild(im); }
+      corps.appendChild(el('p', 'mention', 'Article republié depuis The Conversation France sous licence Creative Commons (CC BY-ND).'));
+      corps.appendChild(lienOrigine(a, 'Lire l’article original'));
+    }, rate);
+  } else {
+    getTexte(a.l, function (h) {
+      if (no !== lectureNo) { return; }
+      var t = articleFranceinfo(h); if (!t) { rate(); return; }
+      vider(corps); corps.appendChild(t.corps); if (t.img) { var g = new Image(); g.onload = function () { if (no === lectureNo) { imageLecture(t.img); } }; g.src = t.img; }
+      corps.appendChild(el('p', 'mention', 'Article de franceinfo.')); corps.appendChild(lienOrigine(a, 'Voir sur franceinfo.fr'));
+    }, rate);
+  }
+}
+/* Extrait le texte d'une page franceinfo. On recopie seulement les paragraphes, sans lien, publicité ni module. */
+function articleFranceinfo(h) {
+  var i = h.indexOf('<div class="c-body">'); if (i < 0) { return null; }
+  var src = new DOMParser().parseFromString(h.substr(i, 250000), 'text/html').body.firstElementChild, corps = document.createElement('div'), n = 0;
+  var recopier = function (de, vers) {
+    for (var c = de.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { vers.appendChild(document.createTextNode(c.nodeValue)); continue; }
+      if (c.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|BUTTON|SVG|IMG|FIGURE)$/i.test(c.tagName)) { continue; }
+      if (/^(EM|STRONG|B|I|LI|BR|P|SUP|SUB)$/.test(c.tagName)) { var x = document.createElement(c.tagName); recopier(c, x); vers.appendChild(x); } else { recopier(c, vers); }
+    }
+  };
+  for (var c = src.firstElementChild; c; c = c.nextElementSibling) {
+    if (!/^(P|H2|H3|H4|UL|OL|BLOCKQUOTE)$/.test(c.tagName) || !propre(c.textContent)) { continue; }
+    var x = document.createElement(c.tagName); recopier(c, x); corps.appendChild(x); n += propre(c.textContent).length;
+  }
+  if (n < 250) { return null; }
+  var m = /<meta[^>]*property="og:image"[^>]*content="(https:\/\/[^"]+)"/.exec(h);
+  return { corps: corps, img: m ? m[1].replace(/&amp;/g, '&') : '' };
+}
+if (fluxActus.general || fluxActus.idees) { majActus(); }
 
 /* ---------------- Démarrage ---------------- */
 function rechargerChaqueNuit() {
@@ -1114,7 +1344,7 @@ $('avatar').onclick = function () {
 document.addEventListener('touchstart', reveiller, false);
 document.addEventListener('click', reveiller, false);
 horloge(); citation(); majSolde(); dessinerStations();
-chargerMeteo(); chargerAir(); chargerAgenda(); chargerMusique(); chargerAPOD(0);
+chargerMeteo(); chargerAir(); chargerAgenda(); chargerMusique(); chargerActus();
 for (var e0 = 0; e0 < EQUIPES.length; e0++) { chargerResultat(e0); }
 chargerMatchs();
 setInterval(horloge, 10000);
@@ -1122,7 +1352,8 @@ setInterval(function () { numCit++; citation(); }, 3600000);
 setInterval(chargerMeteo, 15 * 60000);
 chargerLoufoques();
 setInterval(chargerLoufoques, 15 * 60000);
-setInterval(function () { chargerAPOD(0); }, 3 * 3600000);
+setInterval(chargerActus, 60 * 60000);
+setInterval(function () { if (!$('v-accueil').className.match(/cache/)) { uneSuivante(1); if (volet) { oeuvreSuivante(); } } }, 20000);
 setInterval(chargerAir, 60 * 60000);
 setInterval(chargerAgenda, 2 * 60000);
 setInterval(function () { for (var k = 0; k < EQUIPES.length; k++) { chargerResultat(k); } }, 5 * 60000);
