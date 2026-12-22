@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kessa · aperçu forêt luminescente</title>
+<meta name="claude:search" content="Aperçu d'un jardin nocturne luminescent inspiré d'une lune extraterrestre : planète géante, îles flottantes, arbres aux filaments lumineux, plantes qui réagissent au toucher, créatures en silhouette. On touche le sol pour faire briller les plantes et on peut accélérer le temps pour voir la pousse lente.">
+<style>
+  html, body { margin: 0; height: 100%; background: #01030a; overflow: hidden; }
+  canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; -webkit-user-select: none; user-select: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+(function () {
+  'use strict';
+  var W = 1024, H = 768, TAU = Math.PI * 2, HORIZON = 440;
+  var canvas = document.getElementById('c'), ctx = canvas.getContext('2d', { alpha: false });
+  var view = { s: 1, x: 0, y: 0, dpr: 1 }, bg = null;
+  var px = 0, pxT = 0; // parallaxe : on glisse pour regarder autour
+  var speeds = [1, 600, 6000], speedI = 0, simT = 0, last = 0;
+
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), a | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function glow(g, x, y, r, rgb, a) {
+    var gr = g.createRadialGradient(x, y, 0, x, y, r);
+    gr.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); gr.addColorStop(0.45, 'rgba(' + rgb + ',' + (a * 0.35).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+    g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  // ───── fond statique : ciel, planète, aurores, îles flottantes, montagnes ─────
+  function buildBg() {
+    bg = document.createElement('canvas'); bg.width = 1800; bg.height = H;
+    var g = bg.getContext('2d'), r = rng(11), i, OX = 388;
+    g.translate(OX, 0);
+    var sky = g.createLinearGradient(0, 0, 0, HORIZON + 20);
+    sky.addColorStop(0, '#01030a'); sky.addColorStop(0.35, '#031427'); sky.addColorStop(0.62, '#0a3550'); sky.addColorStop(0.85, '#15626e'); sky.addColorStop(1, '#3a6d9a');
+    g.fillStyle = sky; g.fillRect(-OX, 0, 1800, HORIZON + 40);
+    for (i = 0; i < 380; i++) { var sx = -OX + r() * 1800, sy = r() * 330, a = 0.2 + r() * 0.7; g.fillStyle = 'rgba(' + (200 + r() * 55 | 0) + ',' + (225 + r() * 30 | 0) + ',255,' + a.toFixed(2) + ')'; g.fillRect(sx, sy, r() < 0.05 ? 2 : 1, r() < 0.05 ? 2 : 1); }
+    g.globalCompositeOperation = 'lighter';
+    glow(g, 700, 140, 380, '40,120,200', 0.18); glow(g, 300, 300, 300, '120,60,200', 0.10); glow(g, 880, 360, 260, '0,200,170', 0.16);
+    for (i = 0; i < 3; i++) { // aurores
+      g.beginPath(); for (var x = -300; x <= 1400; x += 20) { var y = 90 + i * 55 + Math.sin(x * 0.006 + i * 2) * 38; if (x === -300) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.strokeStyle = 'rgba(' + (i === 1 ? '150,90,255' : '60,230,200') + ',0.10)'; g.lineWidth = 46; g.stroke();
+      g.strokeStyle = 'rgba(' + (i === 1 ? '190,140,255' : '120,255,220') + ',0.08)'; g.lineWidth = 14; g.stroke();
+    }
+    g.globalCompositeOperation = 'source-over';
+    // la planète géante
+    var pxp = 250, pyp = 190, pr = 135;
+    glow(g, pxp, pyp, pr * 2.1, '60,170,255', 0.28);
+    g.save(); g.beginPath(); g.arc(pxp, pyp, pr, 0, TAU); g.clip();
+    g.fillStyle = '#144d7a'; g.fillRect(pxp - pr, pyp - pr, pr * 2, pr * 2);
+    var bands = [['#1f78a8', 0.14], ['#0d3556', 0.10], ['#38a6c8', 0.07], ['#17608f', 0.16], ['#0b2d4a', 0.09], ['#2b8fb5', 0.12]];
+    var yb = pyp - pr; for (i = 0; i < 14; i++) { var bb = bands[i % bands.length]; g.fillStyle = bb[0]; g.globalAlpha = 0.55; g.beginPath(); g.moveTo(pxp - pr, yb); for (var xx = -pr; xx <= pr; xx += 16) g.lineTo(pxp + xx, yb + Math.sin(xx * 0.05 + i) * 5); g.lineTo(pxp + pr, yb + bb[1] * pr); for (xx = pr; xx >= -pr; xx -= 16) g.lineTo(pxp + xx, yb + bb[1] * pr + Math.sin(xx * 0.05 + i) * 5); g.closePath(); g.fill(); yb += bb[1] * pr * 0.9; }
+    g.globalAlpha = 1;
+    var sh = g.createRadialGradient(pxp + 55, pyp - 50, 10, pxp, pyp, pr);
+    sh.addColorStop(0, 'rgba(190,240,255,0.30)'); sh.addColorStop(0.5, 'rgba(0,10,30,0)'); sh.addColorStop(1, 'rgba(0,4,14,0.85)');
+    g.fillStyle = sh; g.fillRect(pxp - pr, pyp - pr, pr * 2, pr * 2);
+    g.restore();
+    g.strokeStyle = 'rgba(120,220,255,0.35)'; g.lineWidth = 3; g.beginPath(); g.arc(pxp, pyp, pr, -1.2, 0.9); g.stroke();
+    // montagnes lointaines dans la brume
+    function ridge(y0, amp, col, seed) { var rr = rng(seed); g.fillStyle = col; g.beginPath(); g.moveTo(-OX, HORIZON + 60); var yy = y0; for (var x = -OX; x <= 1420; x += 14) { yy = y0 + Math.sin(x * 0.004 + seed) * amp + Math.sin(x * 0.013) * amp * 0.4 + rr() * 3; g.lineTo(x, yy); } g.lineTo(1420, HORIZON + 60); g.closePath(); g.fill(); }
+    ridge(392, 26, '#0e4a63', 3); ridge(414, 20, '#0a3a52', 5);
+    // îles flottantes : roche, lianes, cascade
+    var isl = [[560, 215, 170, 0.55], [770, 290, 120, 0.7], [910, 185, 95, 0.5], [430, 300, 80, 0.75], [1010, 330, 70, 0.8], [640, 330, 60, 0.85]];
+    isl.forEach(function (o, k) {
+      var cx = o[0], cy = o[1], w = o[2], fog = o[3], rr = rng(40 + k), col = mixc([6, 26, 40], [20, 100, 120], fog * 0.6);
+      var waterfallX = cx + (rr() - 0.5) * w * 0.6;
+      var wf = g.createLinearGradient(0, cy + w * 0.2, 0, HORIZON + 10); wf.addColorStop(0, 'rgba(190,240,255,0.55)'); wf.addColorStop(1, 'rgba(120,200,230,0)');
+      g.fillStyle = wf; g.fillRect(waterfallX - 2, cy + w * 0.25, 4, HORIZON - cy - w * 0.2);
+      g.fillStyle = col; g.beginPath(); g.moveTo(cx - w, cy);
+      for (var t = -1; t <= 1.001; t += 0.25) g.lineTo(cx + t * w, cy - 10 - Math.sin((t + 1) * 3.1 + k) * 12 * (1 - Math.abs(t) * 0.3));
+      g.lineTo(cx + w, cy + 4);
+      for (t = 1; t >= -1; t -= 0.25) g.lineTo(cx + t * w * 0.85, cy + 4 + (1 - Math.abs(t)) * w * 0.55 + rr() * 14);
+      g.closePath(); g.fill();
+      g.fillStyle = 'rgba(40,220,190,' + (0.35 * (1 - fog * 0.4)).toFixed(2) + ')'; g.fillRect(cx - w, cy - 11, w * 2, 2); // lisière lumineuse
+      for (var v = 0; v < 12; v++) { var vx = cx - w * 0.9 + rr() * w * 1.8, vl = 10 + rr() * w * 0.5; g.strokeStyle = 'rgba(40,200,170,' + (0.25 * (1 - fog * 0.3)).toFixed(2) + ')'; g.lineWidth = 1; g.beginPath(); g.moveTo(vx, cy); g.lineTo(vx + (rr() - 0.5) * 6, cy + vl); g.stroke(); }
+      g.globalCompositeOperation = 'lighter'; glow(g, cx, cy - 14, w * 0.9, '30,200,170', 0.07); g.globalCompositeOperation = 'source-over';
+    });
+    // forêt lointaine : points luminescents le long de l'horizon
+    g.globalCompositeOperation = 'lighter';
+    for (i = 0; i < 160; i++) { var fx = -OX + r() * 1800, fy = HORIZON - 30 + r() * 50; glow(g, fx, fy, 6 + r() * 8, r() < 0.5 ? '40,255,200' : '120,160,255', 0.35); }
+    g.globalCompositeOperation = 'source-over';
+    // sol
+    var gr = g.createLinearGradient(0, HORIZON - 20, 0, H); gr.addColorStop(0, '#0a3a48'); gr.addColorStop(0.15, '#052029'); gr.addColorStop(1, '#010608');
+    g.fillStyle = gr; g.beginPath(); g.moveTo(-OX, HORIZON + 10); for (var x2 = -OX; x2 <= 1420; x2 += 20) g.lineTo(x2, HORIZON - 6 + Math.sin(x2 * 0.008) * 8); g.lineTo(1420, H); g.lineTo(-OX, H); g.closePath(); g.fill();
+    g.globalCompositeOperation = 'lighter';
+    for (i = 0; i < 70; i++) glow(g, -OX + r() * 1800, HORIZON + 40 + r() * (H - HORIZON - 40), 30 + r() * 60, r() < 0.6 ? '20,200,170' : '90,110,255', 0.06 + r() * 0.07); // mousses lumineuses
+    g.globalCompositeOperation = 'source-over';
+    // mare au premier plan
+    var pool = g.createLinearGradient(0, 600, 0, 720); pool.addColorStop(0, 'rgba(20,140,160,0.55)'); pool.addColorStop(1, 'rgba(5,40,60,0.7)');
+    g.fillStyle = pool; g.beginPath(); g.ellipse(520, 665, 250, 42, 0, 0, TAU); g.fill();
+  }
+  function mixc(a, b, t) { return 'rgb(' + Math.round(a[0] + (b[0] - a[0]) * t) + ',' + Math.round(a[1] + (b[1] - a[1]) * t) + ',' + Math.round(a[2] + (b[2] - a[2]) * t) + ')'; }
+
+  // ───── arbres aux filaments (comme l'Arbre des âmes) ─────
+  var TREES = [{ x: 150, y: 560, h: 330, cr: 190, n: 110, seed: 7, s: 1 }, { x: 880, y: 540, h: 300, cr: 170, n: 100, seed: 9, s: 0.95 }, { x: 560, y: 470, h: 120, cr: 78, n: 60, seed: 12, s: 0.5 }];
+  TREES.forEach(function (t) { var r = rng(t.seed); t.st = []; for (var i = 0; i < t.n; i++) t.st.push({ a: r() * TAU, d: Math.sqrt(r()), len: 0.45 + r() * 0.55, ph: r() * TAU, hue: r(), curl: (r() - 0.5) * 60 }); });
+  function drawTree(g, t, tm) {
+    var cx = t.x + px * 18 * t.s, cy = t.y - t.h, i;
+    g.fillStyle = '#04111a'; g.beginPath(); // tronc
+    g.moveTo(t.x - 32 * t.s, t.y + 20); g.quadraticCurveTo(t.x - 14 * t.s, t.y - t.h * 0.5, cx - 12 * t.s, cy + 20); g.lineTo(cx + 12 * t.s, cy + 20); g.quadraticCurveTo(t.x + 18 * t.s, t.y - t.h * 0.5, t.x + 36 * t.s, t.y + 20); g.closePath(); g.fill();
+    g.strokeStyle = 'rgba(60,220,200,0.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(t.x + 36 * t.s, t.y + 20); g.quadraticCurveTo(t.x + 18 * t.s, t.y - t.h * 0.5, cx + 12 * t.s, cy + 20); g.stroke();
+    g.globalCompositeOperation = 'lighter'; glow(g, cx, cy, t.cr * 1.2, '60,200,230', 0.10);
+    g.lineWidth = 1;
+    for (i = 0; i < t.n; i++) {
+      var s = t.st[i], sx = cx + Math.cos(s.a) * t.cr * s.d * 0.9, sy = cy + Math.sin(s.a) * t.cr * 0.28 * s.d - 6;
+      var sway = Math.sin(tm * 0.7 + s.ph) * 7 * s.len, ex = sx + s.curl * 0.4 + sway, ey = sy + t.h * 0.95 * s.len;
+      var hue = s.hue, rgb = hue < 0.6 ? '90,230,255' : '170,130,255';
+      g.strokeStyle = 'rgba(' + rgb + ',0.32)'; g.beginPath(); g.moveTo(sx, sy); g.quadraticCurveTo(sx + s.curl + sway * 0.5, (sy + ey) / 2, ex, ey); g.stroke();
+      var pulse = 0.5 + 0.5 * Math.sin(tm * 1.6 + s.ph * 3);
+      glow(g, ex, ey, 5 + 5 * pulse, rgb, 0.5 * (0.4 + pulse * 0.6));
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  // ───── plantes : trois espèces, une pousse lente, elles réagissent au toucher ─────
+  var SLOTS = [], PL = [];
+  (function () {
+    var r = rng(77), cols = 7, rows = 3, k = 0;
+    for (var rr = 0; rr < rows; rr++) for (var c = 0; c < cols; c++) {
+      var sc = 0.62 + rr * 0.24, xx = 70 + (c + (rr % 2 ? 0.5 : 0)) * 135 + (r() - 0.5) * 30, yy = 520 + rr * 88 + (r() - 0.5) * 14;
+      var kind = (c + rr) % 3; // 0 lanterne, 1 spirale, 2 fougère
+      PL.push({ x: xx, y: yy, sc: sc, kind: kind, start: -r() * [7200, 28800, 86400][kind], dur: [7200, 28800, 86400][kind], react: 0, ph: r() * TAU, hue: r() });
+    }
+  })();
+  function growth(p) { var e = (simT - p.start) % (p.dur * 1.25); return clamp(e / p.dur, 0, 1); }
+  function plantColors(p) { return p.kind === 0 ? ['120,255,200', '40,200,255'] : p.kind === 1 ? ['255,120,220', '170,90,255'] : ['90,255,150', '60,230,255']; }
+  function drawPlant(g, p, tm) {
+    var gr = growth(p), ripe = gr >= 1, sc = p.sc, x = p.x + px * 30 * sc, y = p.y, re = p.react, cols = plantColors(p), a = cols[0], b = cols[1];
+    var H0 = (20 + 120 * gr) * sc, pulse = 0.55 + 0.45 * Math.sin(tm * 1.3 + p.ph), lit = clamp(0.35 + re * 0.9 + (ripe ? 0.4 : gr * 0.3), 0, 1.2), sway = Math.sin(tm * 0.8 + p.ph) * 5 * sc * gr, i;
+    g.globalCompositeOperation = 'lighter'; glow(g, x, y, 40 * sc + 30 * lit * sc, b, 0.10 + 0.12 * lit);
+    g.globalCompositeOperation = 'source-over';
+    if (p.kind === 0) { // lanterne : tige et bulbes
+      g.strokeStyle = 'rgba(30,110,100,0.95)'; g.lineWidth = 3 * sc; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + sway * 0.4, y - H0 * 0.5, x + sway, y - H0); g.stroke();
+      var nb = 1 + Math.floor(gr * 3);
+      for (i = 0; i < nb; i++) { var f = clamp(gr * 3 - i, 0, 1), bx = x + sway * (0.5 + i * 0.2) + (i - 1) * 14 * sc, by = y - H0 * (0.55 + i * 0.22), rad = (5 + 11 * f) * sc;
+        g.strokeStyle = 'rgba(30,110,100,0.9)'; g.lineWidth = 2 * sc; g.beginPath(); g.moveTo(x + sway * (0.3 + i * 0.2), y - H0 * (0.4 + i * 0.2)); g.lineTo(bx, by + rad); g.stroke();
+        g.globalCompositeOperation = 'lighter'; glow(g, bx, by, rad * 3.2, a, 0.4 * lit * (0.6 + pulse * 0.4)); circle(g, bx, by, rad, 'rgba(' + a + ',' + (0.7 * lit).toFixed(2) + ')'); circle(g, bx, by, rad * 0.45, 'rgba(255,255,255,' + (0.85 * lit).toFixed(2) + ')'); g.globalCompositeOperation = 'source-over'; }
+    } else if (p.kind === 1) { // spirale : éventail qui se referme au toucher
+      var open = 1 - re * 0.8, n = 7;
+      for (i = 0; i < n; i++) {
+        var ang = -Math.PI / 2 + (i - (n - 1) / 2) * 0.28 * open, len = H0 * (0.55 + 0.45 * Math.sin((i + 0.5) / n * Math.PI) * 0.6 + 0.2), tx = x + Math.cos(ang) * len + sway, ty = y + Math.sin(ang) * len;
+        g.strokeStyle = 'rgba(40,90,110,0.9)'; g.lineWidth = 2.2 * sc; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(ang) * len * 0.5, y + Math.sin(ang) * len * 0.5 - 10 * sc, tx, ty); g.stroke();
+        g.globalCompositeOperation = 'lighter'; var sp = 4 + 8 * gr; g.strokeStyle = 'rgba(' + a + ',' + (0.55 * lit).toFixed(2) + ')'; g.lineWidth = 1.5 * sc;
+        g.beginPath(); for (var q = 0; q <= 14; q++) { var th = q * 0.55, rr = (q / 14) * sp * sc * 1.6; g.lineTo(tx + Math.cos(th + i) * rr, ty + Math.sin(th + i) * rr * 0.9); } g.stroke();
+        glow(g, tx, ty, 10 * sc, a, 0.35 * lit); g.globalCompositeOperation = 'source-over';
+      }
+    } else { // fougère luminescente
+      g.strokeStyle = 'rgba(25,100,90,0.95)'; g.lineWidth = 2.5 * sc; g.lineCap = 'round';
+      for (var fr = 0; fr < 3; fr++) {
+        var dir = (fr - 1) * 0.55, L = H0 * (0.8 + 0.1 * fr % 0.3), ex = x + Math.sin(dir) * L * 0.9 + sway, ey = y - Math.cos(dir) * L;
+        g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.sin(dir) * L * 0.2, y - L * 0.6, ex, ey); g.stroke();
+        for (i = 1; i <= 8; i++) { var t = i / 9, fxp = (x + (ex - x) * t * t * 0.9 + sway * t), fyp = y + (ey - y) * t, ll = (1 - t) * 26 * sc * Math.max(0.2, gr), ps = (i % 2 ? 1 : -1);
+          g.strokeStyle = 'rgba(25,100,90,0.9)'; g.lineWidth = 1.6 * sc; g.beginPath(); g.moveTo(fxp, fyp); g.lineTo(fxp + ps * ll, fyp - ll * 0.25); g.stroke();
+          g.globalCompositeOperation = 'lighter'; circle(g, fxp + ps * ll, fyp - ll * 0.25, 2.2 * sc, 'rgba(' + a + ',' + (0.8 * lit).toFixed(2) + ')'); g.globalCompositeOperation = 'source-over'; }
+      }
+    }
+    if (ripe) { g.globalCompositeOperation = 'lighter'; for (i = 0; i < 4; i++) { var th2 = tm * 0.4 + i * 1.6 + p.ph, rr2 = 22 * sc; circle(g, x + Math.cos(th2) * rr2, y - H0 - 8 * sc + Math.sin(th2 * 1.3) * 8 * sc, 2.4 * sc, 'rgba(255,255,255,0.8)'); } g.globalCompositeOperation = 'source-over'; }
+  }
+  function circle(g, x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.fill(); }
+
+  // ───── spores, graines des âmes, ondes ─────
+  var SP = [], SEEDS = [], RIP = [];
+  (function () { var r = rng(5); for (var i = 0; i < 150; i++) SP.push({ x: r() * W, y: HORIZON - 40 + r() * (H - HORIZON), vx: (r() - 0.5) * 8, vy: -4 - r() * 14, ph: r() * TAU, sz: 0.8 + r() * 1.8, depth: 0.3 + r() * 0.9 }); })();
+  function touch(x, y) {
+    if (y > HORIZON + 10) {
+      RIP.push({ x: x, y: y, t: 0 });
+      PL.forEach(function (p) { var d = Math.sqrt((p.x - x) * (p.x - x) + (p.y - y) * (p.y - y) * 3); if (d < 260) p.react = Math.max(p.react, 1 - d / 300); });
+      for (var i = 0; i < 26; i++) SP.push({ x: x + (Math.random() - 0.5) * 80, y: y - Math.random() * 20, vx: (Math.random() - 0.5) * 60, vy: -20 - Math.random() * 60, ph: Math.random() * TAU, sz: 1 + Math.random() * 2, depth: 1, life: 4 });
+    } else { SEEDS.push({ x: x, y: y, t: 0, ph: Math.random() * TAU }); }
+  }
+  // créatures en silhouette
+  var BEASTS = [{ x: 150, sp: 6, s: 0.55 }, { x: 330, sp: 5, s: 0.45 }, { x: 640, sp: 4, s: 0.4 }];
+  function drawBeast(g, b, tm) {
+    var x = ((b.x + tm * b.sp) % 1500) - 200, y = HORIZON + 6, s = b.s, w = Math.sin(tm * 2 + b.x) * 5 * s;
+    g.fillStyle = '#031017'; g.beginPath(); g.ellipse(x, y - 34 * s, 46 * s, 22 * s, 0, 0, TAU); g.fill(); // corps
+    g.beginPath(); g.moveTo(x + 40 * s, y - 40 * s); g.lineTo(x + 78 * s, y - 52 * s); g.lineTo(x + 84 * s, y - 40 * s); g.lineTo(x + 70 * s, y - 30 * s); g.closePath(); g.fill(); // tête en marteau
+    g.fillRect(x + 76 * s, y - 60 * s, 8 * s, 28 * s);
+    for (var k = 0; k < 4; k++) { var lx = x + (k < 2 ? -26 : 20) * s + (k % 2) * 14 * s; g.fillRect(lx, y - 20 * s, 8 * s, 22 * s + (k % 2 ? w : -w)); }
+    g.globalCompositeOperation = 'lighter'; circle(g, x + 80 * s, y - 52 * s, 2.2 * s, 'rgba(120,255,230,0.9)'); g.globalCompositeOperation = 'source-over';
+  }
+  function drawFlyer(g, tm) {
+    var u = ((tm * 0.018) % 1), x = W + 80 - u * (W + 260), y = 120 + Math.sin(u * 7) * 40 + u * 60, f = Math.sin(tm * 3.2) * 0.7, s = 0.9 - u * 0.25;
+    g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = 'rgba(2,12,18,0.96)';
+    g.beginPath(); g.ellipse(0, 0, 26, 7, -0.05, 0, TAU); g.fill();
+    for (var d = -1; d <= 1; d += 2) { g.beginPath(); g.moveTo(0, -2); g.quadraticCurveTo(d * 40, -30 - f * 40, d * 110, -6 - f * 60); g.quadraticCurveTo(d * 70, 4 - f * 10, d * 46, 8); g.lineTo(0, 6); g.closePath(); g.fill(); }
+    g.beginPath(); g.moveTo(24, -2); g.lineTo(52, -3); g.lineTo(26, 4); g.closePath(); g.fill(); g.moveTo(-24, 2); g.lineTo(-70, 12); g.lineTo(-24, 6); g.fill();
+    g.restore();
+  }
+
+  // ───── boucle ─────
+  var mist = [{ y: 430, sp: 5, a: 0.16 }, { y: 520, sp: -8, a: 0.12 }, { y: 640, sp: 11, a: 0.10 }];
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    var dt = Math.min(0.05, (ts - last) / 1000 || 0.016); last = ts;
+    simT += dt * speeds[speedI]; var tm = ts / 1000;
+    px += (pxT - px) * Math.min(1, dt * 3);
+    var k = view.dpr * view.s;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#01030a'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(k, 0, 0, k, view.dpr * view.x, view.dpr * view.y);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
+    ctx.drawImage(bg, -388 + px * 16, 0);
+    drawFlyer(ctx, tm);
+    BEASTS.forEach(function (b) { drawBeast(ctx, b, tm); });
+    drawTree(ctx, TREES[2], tm);
+    mist.forEach(function (m) { var off = (tm * m.sp) % 400, gr = ctx.createLinearGradient(0, m.y - 40, 0, m.y + 40); gr.addColorStop(0, 'rgba(120,220,230,0)'); gr.addColorStop(0.5, 'rgba(120,220,230,' + m.a + ')'); gr.addColorStop(1, 'rgba(120,220,230,0)'); ctx.fillStyle = gr; ctx.fillRect(0, m.y - 40, W, 80); });
+    drawTree(ctx, TREES[0], tm); drawTree(ctx, TREES[1], tm);
+    var i;
+    for (i = 0; i < RIP.length; i++) { var rp = RIP[i]; rp.t += dt; if (rp.t > 2.2) { RIP.splice(i--, 1); continue; } ctx.strokeStyle = 'rgba(120,255,230,' + (0.5 * (1 - rp.t / 2.2)).toFixed(2) + ')'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.t * 150, rp.t * 150 * 0.28, 0, 0, TAU); ctx.stroke(); }
+    PL.forEach(function (p) { p.react = Math.max(0, p.react - dt * 0.35); });
+    PL.forEach(function (p) { drawPlant(ctx, p, tm); });
+    ctx.globalCompositeOperation = 'lighter';
+    for (i = SP.length - 1; i >= 0; i--) {
+      var s = SP[i]; s.x += (s.vx + Math.sin(tm + s.ph) * 6) * dt; s.y += s.vy * dt;
+      if (s.life !== undefined) { s.life -= dt; if (s.life <= 0) { SP.splice(i, 1); continue; } }
+      else if (s.y < 60) { s.y = H + 10; s.x = Math.random() * W; }
+      var fl = 0.35 + 0.65 * Math.abs(Math.sin(tm * 1.5 + s.ph)), al = (s.life !== undefined ? clamp(s.life / 2, 0, 1) : 1) * fl;
+      glow(ctx, s.x + px * 40 * s.depth, s.y, 5 * s.sz + 2, '170,255,240', 0.5 * al); circle(ctx, s.x + px * 40 * s.depth, s.y, s.sz * 0.8, 'rgba(255,255,255,' + (0.9 * al).toFixed(2) + ')');
+    }
+    for (i = SEEDS.length - 1; i >= 0; i--) { // graines des âmes
+      var sd = SEEDS[i]; sd.t += dt; if (sd.t > 9) { SEEDS.splice(i, 1); continue; }
+      var xx = sd.x + Math.sin(sd.t * 1.1 + sd.ph) * 40 + sd.t * 14, yy = sd.y - sd.t * 22 + Math.sin(sd.t * 2) * 5, al2 = clamp(1 - sd.t / 9, 0, 1);
+      glow(ctx, xx, yy, 34, '200,235,255', 0.35 * al2);
+      for (var tt = 0; tt < 9; tt++) { var ta = tt / 9 * TAU; ctx.strokeStyle = 'rgba(210,240,255,' + (0.45 * al2).toFixed(2) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.quadraticCurveTo(xx + Math.cos(ta) * 12, yy + Math.sin(ta) * 8 + 10, xx + Math.cos(ta) * 20 + Math.sin(tm * 2 + tt) * 4, yy + 26 + Math.sin(ta) * 8); ctx.stroke(); }
+      circle(ctx, xx, yy, 3, 'rgba(255,255,255,' + al2.toFixed(2) + ')');
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    // feuillages sombres au premier plan
+    ctx.fillStyle = '#010a0e';
+    [[0, 1], [W, -1]].forEach(function (c) { ctx.beginPath(); ctx.moveTo(c[0], H); ctx.lineTo(c[0], 560); for (var q = 0; q < 6; q++) ctx.quadraticCurveTo(c[0] - c[1] * (60 + q * 20), 600 + q * 40 - 20, c[0] - c[1] * (30 + q * 38), 640 + q * 28); ctx.lineTo(c[0] - c[1] * 120, H); ctx.closePath(); ctx.fill(); });
+    var vg = ctx.createRadialGradient(W / 2, H * 0.55, H * 0.35, W / 2, H * 0.55, H * 0.95); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,3,8,0.62)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+    // interface minimale : le temps accéléré
+    ctx.fillStyle = 'rgba(2,14,22,0.7)'; ctx.beginPath(); ctx.moveTo(14, 14); ctx.lineTo(300, 14); ctx.lineTo(300, 62); ctx.lineTo(14, 62); ctx.closePath(); ctx.fill();
+    ctx.font = 'bold 15px Helvetica, Arial, sans-serif'; ctx.fillStyle = '#cfeee8'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    ctx.fillText(speedI ? 'Pousse accélérée ×' + speeds[speedI] : 'Temps réel (pousse très lente)', 26, 30); ctx.font = '12px Helvetica, Arial, sans-serif'; ctx.fillStyle = 'rgba(207,238,232,0.65)'; ctx.fillText('touche ici pour changer · touche le sol ou le ciel', 26, 50);
+  }
+  function resize() {
+    var cw = window.innerWidth, ch = window.innerHeight; view.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    view.s = Math.max(cw / W, ch / H) * (cw / ch < 1 ? 1 : 1); view.s = Math.min(cw / W, ch / H); if (cw / ch < 1.2) view.s = Math.max(cw / W, ch / H);
+    view.x = (cw - W * view.s) / 2; view.y = (ch - H * view.s) / 2; canvas.width = Math.round(cw * view.dpr); canvas.height = Math.round(ch * view.dpr);
+  }
+  var lastMove = 0;
+  function pt(e) { var t = e.changedTouches ? e.changedTouches[0] : e; return { x: (t.clientX - view.x) / view.s, y: (t.clientY - view.y) / view.s, cx: t.clientX }; }
+  function press(e) { var p = pt(e); if (p.x < 300 && p.y < 64) { speedI = (speedI + 1) % speeds.length; return; } touch(p.x, p.y); pxT = clamp((p.cx / window.innerWidth - 0.5) * -2, -1, 1) * 0.5; }
+  canvas.addEventListener('touchstart', function (e) { e.preventDefault(); press(e); }, { passive: false });
+  canvas.addEventListener('touchmove', function (e) { e.preventDefault(); var p = pt(e); pxT = clamp((p.cx / window.innerWidth - 0.5) * -2, -1, 1) * 0.6; var n = Date.now(); if (n - lastMove > 180 && p.y > HORIZON + 10) { lastMove = n; touch(p.x, p.y); } }, { passive: false });
+  canvas.addEventListener('mousedown', press);
+  canvas.addEventListener('mousemove', function (e) { var p = pt(e); pxT = clamp((p.cx / window.innerWidth - 0.5) * -2, -1, 1) * 0.6; });
+  window.addEventListener('resize', resize);
+  buildBg(); resize(); requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
