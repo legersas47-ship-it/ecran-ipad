@@ -241,6 +241,12 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .pari .leg span:last-child { margin-left: auto; padding-left: 8px; white-space: nowrap; }
 .ok { color: #48d07a; } .ko { color: #ff6b5e; }
 .lien { color: #b79b86; text-decoration: underline; font-size: 12px; padding: 10px; }
+#transfert { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 45; background: rgba(8,4,2,0.97); padding: 40px 60px; }
+#transfert.cache { display: none; }
+#transfert h2 { font-size: 22px; margin: 0 0 10px; }
+#transfert p { font-size: 15px; line-height: 1.4; margin: 0 0 14px; }
+#transfert textarea { display: block; width: 100%; height: 200px; box-sizing: border-box; font-size: 16px; padding: 10px; border-radius: 12px; border: 0; background: #f4e7da; color: #241309; -webkit-user-select: text; user-select: text; }
+#transfert button { margin: 16px 12px 0 0; padding: 12px 20px; border-radius: 20px; border: 0; background: #f4e7da; color: #241309; font-size: 15px; font-weight: 600; }
 #toast { position: fixed; left: 50%; top: 24px; width: 260px; margin-left: -130px; text-align: center; background: #f4e7da; color: #241309; font-weight: 600; border-radius: 14px; padding: 10px; z-index: 50; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 
 /* Portrait et iPhone : une colonne qui défile */
@@ -342,6 +348,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 
   </div>
 </div>
+<div id="transfert" class="cache"></div>
 <div id="toast"></div>
 <div id="loupe"><div class="img" id="loupe-img"></div><button class="fermer" id="loupe-fermer" type="button">&#10005;</button><button class="plus" id="loupe-texte" type="button">Lire le texte</button><div class="txt" id="loupe-txt"></div></div>
 
@@ -934,7 +941,7 @@ function afficherLoufoques() {
     }
     z.appendChild(c);
   }
-  z.appendChild(el('div', 'p-note', 'Questions insolites tirées de Polymarket (en anglais), mises à jour toutes les 30 min. Cote = 1 ÷ probabilité du marché, sans marge. Le pari est réglé quand Polymarket tranche la question. Paris fictifs, sans argent réel.'));
+  z.appendChild(el('div', 'p-note', 'Questions insolites tirées de Polymarket (en anglais), mises à jour toutes les 2 h. Cote = 1 ÷ probabilité du marché, sans marge. Le pari est réglé quand Polymarket tranche la question. Paris fictifs, sans argent réel.'));
   z.scrollTop = top;
 }
 function afficherTicket() {
@@ -1006,6 +1013,9 @@ function afficherMesParis() {
   var r = el('button', 'lien', 'Repartir de ' + SOLDE_DEPART + ' €'); r.type = 'button';
   r.onclick = function () { if (r.getAttribute('data-ok')) { compte = { solde: SOLDE_DEPART, paris: [] }; sauver(); afficherParis(); toast('Solde remis à ' + SOLDE_DEPART + ' €'); } else { r.setAttribute('data-ok', '1'); r.textContent = 'Toucher encore pour confirmer (efface l\'historique)'; } };
   z.appendChild(r);
+  var ex = el('button', 'lien', 'Copier mes données'), im = el('button', 'lien', 'Coller mes données');
+  ex.type = im.type = 'button'; ex.onclick = ouvrirExport; im.onclick = ouvrirImport;
+  z.appendChild(ex); z.appendChild(im);
 }
 /* Règlement automatique des paris terminés */
 function regler() {
@@ -1042,6 +1052,59 @@ function appliquerResultat(id, res, score) {
     else if (fini) { p.statut = 'gagne'; p.gain = Math.round(p.mise * cote * 100) / 100; compte.solde = Math.round((compte.solde + p.gain) * 100) / 100; toast('Pari gagné : +' + eur(p.gain)); change = true; }
   }
   if (change) { sauver(); if (!$('v-paris').className.match(/cache/)) { afficherParis(); } }
+}
+/* ---------------- Transfert des données vers une autre adresse du site ----------------
+   La mémoire locale est liée à l'adresse : on copie un code dans l'ancienne appli et on le colle dans la nouvelle.
+   La clé de la lampe est un secret : elle n'est jamais mise dans le code et se ressaisit à la main. */
+var NON_TRANSFERE = ['appart-cle-prise', 'apod', 'avant-import'];
+function donneesLocales() {
+  var d = {}, i, k;
+  for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (NON_TRANSFERE.indexOf(k) < 0) { d[k] = localStorage.getItem(k); } }
+  return d;
+}
+function codeTransfert() { return window.btoa(unescape(encodeURIComponent(JSON.stringify({ app: 'mon-ecran', v: 1, data: donneesLocales() })))); }
+function lireTransfert(code) {
+  var r, c, k;
+  try { r = JSON.parse(decodeURIComponent(escape(window.atob(code.replace(/\s+/g, ''))))); c = JSON.parse(r.data['paris-compte']); } catch (e) { return null; }
+  if (r.app !== 'mon-ecran' || r.v !== 1 || !c || typeof c.solde !== 'number' || !c.paris || c.paris.length === undefined) { return null; }
+  for (k in r.data) { if (r.data.hasOwnProperty(k) && (typeof r.data[k] !== 'string' || NON_TRANSFERE.indexOf(k) >= 0)) { return null; } }
+  return { data: r.data, compte: c };
+}
+function resumeCompte(c) { return eur(c.solde) + ' et ' + c.paris.length + (c.paris.length > 1 ? ' paris' : ' pari'); }
+function fermerTransfert() { $('transfert').className = 'cache'; vider($('transfert')); }
+function boutonTransfert(texte, action) { var b = el('button', null, texte); b.type = 'button'; b.onclick = action; $('transfert').appendChild(b); return b; }
+function ouvrirExport() {
+  var z = $('transfert'), t = el('textarea'); vider(z); sauver();
+  z.appendChild(el('h2', null, 'Copier mes données'));
+  z.appendChild(el('p', null, 'Ce code contient ' + resumeCompte(compte) + ', tes favoris et tes réglages. Copie-le, puis colle-le dans la nouvelle appli. Rien n\'est effacé ici.'));
+  t.readOnly = true; t.value = codeTransfert(); z.appendChild(t);
+  boutonTransfert('Copier', function () {
+    var ok = false; t.focus(); t.setSelectionRange(0, t.value.length);
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    toast(ok ? 'Code copié' : 'Copie impossible : sélectionne le texte');
+  });
+  boutonTransfert('Fermer', fermerTransfert);
+  z.className = '';
+}
+function ouvrirImport() {
+  var z = $('transfert'), t = el('textarea'), info = el('p', null, 'Colle ici le code copié dans l\'ancienne appli. Il remplacera les paris de cette appli : ' + resumeCompte(compte) + '.'), pret = null;
+  vider(z); z.appendChild(el('h2', null, 'Coller mes données')); z.appendChild(info); z.appendChild(t);
+  var b = boutonTransfert('Vérifier', function () {
+    var k;
+    if (!pret) {
+      pret = lireTransfert(t.value);
+      if (!pret) { toast('Code invalide ou incomplet'); return; }
+      info.textContent = 'Code valide : ' + resumeCompte(pret.compte) + '. Toucher « Remplacer » pour l\'enregistrer ici.'; b.textContent = 'Remplacer'; return;
+    }
+    try {
+      localStorage.setItem('avant-import', JSON.stringify(donneesLocales()));
+      for (k in pret.data) { if (pret.data.hasOwnProperty(k)) { localStorage.setItem(k, pret.data[k]); } }
+    } catch (e) { toast('Enregistrement impossible'); return; }
+    window.location.reload();
+  });
+  t.oninput = function () { pret = null; b.textContent = 'Vérifier'; };
+  boutonTransfert('Annuler', fermerTransfert);
+  z.className = '';
 }
 $('o-matchs').onclick = function () { ongletParis = 'matchs'; afficherParis(); };
 $('o-louf').onclick = function () { ongletParis = 'louf'; afficherParis(); };
