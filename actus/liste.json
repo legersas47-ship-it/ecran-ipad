@@ -138,6 +138,14 @@
  ],
  "local": [
   {
+   "t": "Prison de Gradignan : 14 parlementaires girondins demandent à l’État de tenir ses engagements et de fermer le bâtiment A",
+   "d": "Députés et sénateurs de Gironde, de différentes sensibilités politiques, ont adressé un courrier à Gérald Darmanin pour lui demander de revenir sur sa décision de maintenir en activité le bâtiment A de la prison de Bordeaux-Gradignan. Ils dénoncent une décision qui aggraverait les nuisances pour les riverains, les conditions de travail des personnels et celles de détention, sans apporter de réponse durable à la…",
+   "date": "2026-12-22T12:30:15.000Z",
+   "l": "https://rue89bordeaux.com/2026/12/prison-de-gradignan-14-parlementaires-girondins-demandent-a-letat-de-tenir-ses-engagements-et-de-fermer-le-batiment-a/",
+   "img": "https://rue89bordeaux.com/wp-content/uploads/2022/03/fenetre_cellule_gradignan.jpeg__rs?x=50&y=50",
+   "src": "Rue89 Bordeaux"
+  },
+  {
    "t": "Une jeune femme de 25 ans meurt percutée par un bus à Bordeaux",
    "d": "Un accident de la circulation s'est produit ce matin à la barrière Saint-Augustin à Bordeaux, en Gironde. Une femme de 25 ans est décédée après avoir été percutée par un bus.",
    "date": "2026-12-22T11:12:24.000Z",
@@ -226,14 +234,6 @@
    "src": "Rue89 Bordeaux"
   },
   {
-   "t": "Les syndicats contestent en justice l’interdiction de manifester samedi 19 décembre à Bordeaux",
-   "d": "L'intersyndicale a saisi le tribunal administratif pour faire annuler l'arrêté de la préfète de la Gironde interdisant les manifestations et les regroupements dans une large partie du centre-ville de Bordeaux, ce samedi 19 décembre. La décision est attendue quelques heures avant la mobilisation. The post Les syndicats contestent en justice l’interdiction de manifester samedi 19 décembre à Bordeaux appeared first on…",
-   "date": "2026-12-18T16:55:09.000Z",
-   "l": "https://rue89bordeaux.com/2026/12/a-bordeaux-les-syndicats-contestent-en-justice-linterdiction-de-manifester-samedi-19-decembre/",
-   "img": "https://rue89bordeaux.com/wp-content/uploads/2026/12/perimetre-interdiction-manifester.jpg__rs?x=50&y=50",
-   "src": "Rue89 Bordeaux"
-  },
-  {
    "t": "\"On peut dégoupiller et exploser en plein vol\" : devenue indispensable, la préparation mentale aide les jeunes sportifs à ne plus craquer",
    "d": "Longtemps occultée au détriment des sportifs, la santé mentale s'impose désormais comme une priorité incontournable. Au niveau amateur comme professionnel, la question est prise au sérieux à travers des ateliers préventifs notamment, et l'envie de faire tomber un tabou.",
    "date": "2026-12-16T15:55:50.000Z",
@@ -255,6 +255,8 @@
   "https://www.franceinfo.fr/economie/c-est-une-vraie-opportunite-se-rejouit-le-conseil-du-commerce-de-france-apres-la-prolongation-des-soldes-d-hiver-d-une-semaine_8339537.html": 1,
   "https://www.franceinfo.fr/economie/la-federation-francaise-du-pret-a-porter-feminin-salue-la-prolongation-des-soldes-d-hiver-et-propose-d-en-mesurer-les-effets_8339918.html": 1,
   "https://www.franceinfo.fr/economie/transports/prix-des-carburants/le-gouvernement-demande-aux-distributeurs-de-poursuivre-la-baisse-des-prix-a-la-pompe-jusqu-a-fin-fevrier_8339762.html": 1,
+  "https://www.franceinfo.fr/elections/bruno-le-maire-renonce-a-la-presidentielle-et-defend-les-positions-de-david-lisnard_8339750.html": 1,
+  "https://www.franceinfo.fr/elections/la-decision-sur-les-dates-de-l-election-presidentielle-sera-rendue-dans-les-prochains-jours-martele-le-porte-parole-du-gouvernement_8339735.html": 1,
   "https://www.franceinfo.fr/environnement/crise-climatique/el-nino/le-phenomene-el-nino-devrait-rester-tres-intense-de-janvier-a-mars-selon-l-onu_8339864.html": 1,
   "https://www.franceinfo.fr/environnement/meteo/neige/c-est-magique-tout-est-blanc-la-station-alpine-de-chamrousse-se-pare-de-neige-pour-le-debut-des-vacances_8338745.html": 1,
   "https://www.franceinfo.fr/faits-divers/a-bordeaux-un-homme-de-58-ans-meurt-apres-avoir-ete-poignarde-une-femme-interpellee_8339825.html": 1,
@@ -262,8 +264,8 @@
   "https://www.franceinfo.fr/faits-divers/terrorisme/le-parquet-antiterroriste-requiert-le-renvoi-en-proces-de-margaux-dubreuil-l-une-des-figures-des-revenantes-de-l-etat-islamique_8339996.html": 1,
   "https://www.franceinfo.fr/france/nouvelle-caledonie-iles-loyaute/le-congres-de-nouvelle-caledonie-vote-des-reformes-pour-sauver-les-comptes-sociaux_8339891.html": 1,
   "https://www.franceinfo.fr/france/outremer/jusqu-a-3-700-euros-d-allocation-pour-faciliter-la-mobilite-des-travailleurs-ultramarins_8340053.html": 1,
+  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/je-mettrai-de-l-argent-sous-le-matelas-avec-la-multiplication-des-cyberattaques-dans-les-banques-faut-il-stocker-de-l-argent-liquide_8339036.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/la-cnil-rappelle-les-bonnes-pratiques-a-adopter-en-cas-de-fuite-de-donnees-personnelles_8340017.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-groupe-fnac-darty-vise-par-une-cyberattaque-des-coordonnees-susceptibles-d-etre-compromises_8338748.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-psg-victime-d-une-cyberattaque-des-donnees-d-abonnes-potentiellement-exposees-en-ligne_8339114.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-syndicat-national-des-journalistes-va-saisir-la-justice-apres-la-cyberattaque-contre-la-commission-de-la-carte-de-presse_8340035.html": 1,
   "https://www.franceinfo.fr/l-actu-pour-les-jeunes/arefeh-azimi-cette-iranienne-de-13-ans-est-devenue-virale-apres-avoir-enleve-son-voile-au-foot_8338850.html": 0,
@@ -276,16 +278,17 @@
   "https://www.franceinfo.fr/monde/usa/le-congres-americain-restreint-l-exportation-de-puces-informatiques-l-ue-regrette-cette-decision-et-la-chine-promet-une-reponse-vigoureuse_8339198.html": 1,
   "https://www.franceinfo.fr/societe/drogue/video-les-saisies-de-cocaine-restent-a-un-niveau-completement-inedit-depuis-2025-indique-le-chef-de-l-office-antistupefiants_8339792.html": 1,
   "https://www.franceinfo.fr/societe/harcelement-sexuel/plus-d-une-vingtaine-de-victimes-de-violences-physiques-et-sexuelles-recensees-dans-deux-etablissements-catholiques-lasalliens-de-reims_8340011.html": 1,
+  "https://www.franceinfo.fr/societe/immigration/reportage-trois-operations-de-sauvetage-l-une-derriere-l-autre-l-italie-face-a-un-afflux-inhabituel-de-migrants-en-fin-d-annee_8339828.html": 1,
   "https://www.franceinfo.fr/sports/athletisme/des-milliers-de-peres-noel-sortent-en-avance-pour-une-course-urbaine_8339963.html": 0,
   "https://www.franceinfo.fr/sports/athletisme/la-federation-francaise-d-athletisme-reconnait-des-dysfonctionnements-importants-lors-des-championnats-de-france-et-presente-ses-excuses_8338616.html": 1,
   "https://www.franceinfo.fr/sports/celia-gery-moise-kouame-mary-ambre-moluh-les-revelations-francaises-de-l-annee-2026_8306979.html": 1,
   "https://www.franceinfo.fr/sports/cyclisme/remco-evenepoel/un-jour-je-serai-au-depart-de-paris-roubaix-c-est-sur-remco-evenepoel-revient-sur-sa-premiere-saison-chez-red-bull-et-se-projette-sur-2027_8333556.html": 1,
   "https://www.franceinfo.fr/sports/deserts-sportifs-quand-le-sport-se-deplace-pour-irriguer-les-territoires-demunis-d-equipements_8338910.html": 0,
+  "https://www.franceinfo.fr/sports/escrime/l-annulation-de-la-coupe-du-monde-de-fleuret-masculin-a-paris-est-une-deflagration-pour-le-president-de-la-federation-francaise-d-escrime_8340113.html": 1,
   "https://www.franceinfo.fr/sports/escrime/la-france-se-voit-retirer-l-organisation-d-une-etape-de-la-coupe-du-monde-de-fleuret-pour-avoir-refuse-les-athletes-russes-et-bielorusses_8339903.html": 1,
   "https://www.franceinfo.fr/sports/foot/l-ancien-president-de-la-federation-espagnole-de-football-luis-rubiales-definitivement-condamne-pour-avoir-embrasse-une-joueuse-de-force_8340056.html": 1,
   "https://www.franceinfo.fr/sports/foot/ligue-1/a-la-decouverte-des-coulisses-de-la-var_8338901.html": 0,
   "https://www.franceinfo.fr/sports/foot/ligue-europa/apres-les-sanctions-visant-l-om-en-ligue-europa-le-collectif-generation-marseille-estime-que-l-uefa-est-complaisante-avec-les-nazis_8339783.html": 1,
-  "https://www.franceinfo.fr/sports/foot/reportage-c-etait-une-piscine-les-matchs-de-foot-amateurs-reportes-a-cause-des-pluies-hivernales_8338463.html": 1,
   "https://www.franceinfo.fr/sports/foot/un-nuage-d-abeilles-interrompt-un-match-de-foot-au-benin_8338847.html": 0,
   "https://www.franceinfo.fr/sports/handball/championnat-d-europe/les-bleues-encore-sur-un-petit-nuage-apres-leur-sacre-face-a-l-allemagne-a-l-euro-de-handball_8339744.html": 1,
   "https://www.franceinfo.fr/sports/sports-d-hiver/ski-alpin/coupe-du-monde/le-francais-clement-noel-s-empare-de-la-2e-place-sur-le-slalom-d-alta-badia-simplement-battu-par-le-suisse-loic-meillard_8339153.html": 1,
