@@ -20,7 +20,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 body.nuit #scene { opacity: 0.32; }
 .couche { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; visibility: hidden; }
 .cadre { position: absolute; overflow: hidden; }
-.cadre img { display: block; width: 100%; height: 100%; pointer-events: none; }
+.cadre img, .cadre video { display: block; width: 100%; height: 100%; pointer-events: none; }
 .cadre i { position: absolute; }
 
 /* Commandes : invisibles tant qu'on ne touche pas l'écran */
@@ -29,13 +29,14 @@ body.visible .cmd { opacity: 1; pointer-events: auto; }
 #retour { position: absolute; left: 18px; top: 18px; top: calc(18px + env(safe-area-inset-top)); width: 48px; height: 48px; border-radius: 50%; background: rgba(18,18,22,0.72); }
 #bas { position: absolute; left: 0; right: 0; bottom: 22px; bottom: calc(22px + env(safe-area-inset-bottom)); text-align: center; pointer-events: none !important; }
 #titre { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 12px; text-shadow: 0 1px 5px #000; }
+#titre div { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 4px; }
 #titre span { color: rgba(255,255,255,0.55); margin-left: 8px; }
 .barre { display: inline-block; background: rgba(18,18,22,0.78); border-radius: 30px; padding: 5px 8px; white-space: nowrap; }
 body.visible .barre { pointer-events: auto; }
 .barre button { width: 52px; height: 50px; vertical-align: middle; color: rgba(255,255,255,0.8); }
 svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
 #coeur.actif { color: #ff5a6e; } #coeur.actif svg { fill: currentColor; }
-#favoris { width: auto !important; padding: 0 14px; font-size: 14px; border-radius: 22px; height: 38px !important; }
+#favoris, #mode { width: auto !important; padding: 0 14px; font-size: 14px; border-radius: 22px; height: 38px !important; }
 #favoris.actif { background: #fff; color: #111; }
 #panneau { display: none; margin: 0 auto 10px; background: rgba(18,18,22,0.88); border-radius: 22px; padding: 12px 14px; }
 #panneau.ouvert { display: inline-block; }
@@ -63,12 +64,13 @@ body.visible #panneau { pointer-events: auto; }
     <button id="lecture" type="button"></button>
     <button id="suiv" type="button" aria-label="Suivante"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
     <button id="coeur" type="button" aria-label="Favori"><svg viewBox="0 0 24 24"><path d="M12 20S4 15.200 4 9.500A4.300 4.300 0 0 1 12 7.300 4.300 4.300 0 0 1 20 9.500C20 15.200 12 20 12 20z"/></svg></button>
+    <button id="mode" type="button"></button>
     <button id="favoris" type="button">Favoris</button>
     <button id="reglages" type="button" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.500" cy="8" r="2.300"/><circle cx="8.500" cy="16" r="2.300"/></svg></button>
   </div>
 </div>
 <div id="mot"><span></span></div>
-<script src="liste.js?v=1"></script>
-<script src="diapo.js?v=1"></script>
+<script src="liste.js?v=2"></script>
+<script src="diapo.js?v=2"></script>
 </body>
 </html>

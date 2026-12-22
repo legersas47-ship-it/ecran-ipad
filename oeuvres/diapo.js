@@ -15,7 +15,9 @@
   var parId = {}, i;
   for (i = 0; i < OEUVRES.length; i++) { parId[OEUVRES[i][0]] = OEUVRES[i]; }
   var favoris = lire('favoris', []).filter(function (id) { return !!parId[id]; });
-  var seulFav = lire('seul-favoris', false) && favoris.length > 0;
+  var MODES = [['tout', 'Tout'], ['video', 'Vidéos'], ['photo', 'Photos']]; // une œuvre est soit une vidéo, soit une photo
+  var mode = valide(lire('mode', 'tout'), MODES);
+  var seulFav = lire('seul-favoris', false) && nbFav() > 0;
   var enLecture = lire('lecture', true);
   var trans = valide(lire('transition', 'melange'), TRANS);
   var duree = valide(lire('duree', 20), DUREES);
@@ -25,14 +27,16 @@
   var ordre = melanger(OEUVRES.map(function (o) { return o[0]; }));
   function melanger(t) { for (var k = t.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), x = t[k]; t[k] = t[j]; t[j] = x; } return t; }
   function estFav(id) { return favoris.indexOf(id) >= 0; }
+  function duMode(id) { return mode === 'tout' || (mode === 'video') === !!parId[id][3]; }
+  function nbFav() { return favoris.filter(duMode).length; }
   function voisin(id, sens) { // prochaine œuvre visible, en respectant « favoris »
     var n = ordre.length, p = ordre.indexOf(id);
-    for (var k = 1; k <= n; k++) { var c = ordre[(p + sens * k + n * 2) % n]; if (!seulFav || estFav(c)) { return c; } }
+    for (var k = 1; k <= n; k++) { var c = ordre[(p + sens * k + n * 2) % n]; if (duMode(c) && (!seulFav || estFav(c))) { return c; } }
     return id;
   }
 
   /* ---------- couches ---------- */
-  var couches = document.querySelectorAll('.couche'), dessus = 0, courant = null, demande = 0, enTrans = false, finTrans = 0, minuteur = 0, tour = 0;
+  var couches = document.querySelectorAll('.couche'), dessus = 0, courant = null, demande = 0, film = null, attente = 0, enTrans = false, finTrans = 0, minuteur = 0, tour = 0;
   function rgba(h, a) { return 'rgba(' + parseInt(h.substr(1, 2), 16) + ',' + parseInt(h.substr(3, 2), 16) + ',' + parseInt(h.substr(5, 2), 16) + ',' + a + ')'; }
   function placer(c) {
     var W = window.innerWidth, H = window.innerHeight, t = cadre === 'plein' ? Math.max(W, H) : Math.min(W, H), z = c.firstChild;
@@ -46,8 +50,13 @@
       b[k].style.background = 'linear-gradient(' + (paysage ? (k ? 'to left' : 'to right') : (k ? 'to top' : 'to bottom')) + ',' + rgba(f, 1) + ',' + rgba(f, 0) + ')';
     }
   }
-  function remplir(c, o, img) {
+  function vider(v) { v.oncanplay = v.onerror = v.onended = null; v.pause(); v.removeAttribute('src'); v.load(); } // libère le décodeur
+  function nettoyer(c) { // libère la mémoire de l'iPad
+    var v = c.getElementsByTagName('video')[0]; if (v) { vider(v); }
     while (c.firstChild) { c.removeChild(c.firstChild); }
+  }
+  function remplir(c, o, img) {
+    nettoyer(c);
     var z = document.createElement('div'); z.className = 'cadre'; z.appendChild(img);
     z.appendChild(document.createElement('i')); z.appendChild(document.createElement('i'));
     c.style.backgroundColor = o[2]; c.setAttribute('data-fond', o[2]); c.appendChild(z); placer(c);
@@ -79,37 +88,57 @@
   }
 
   function montrer(id, sens, rapide, echecs) {
-    if (id === courant) { armer(); return; }
-    var num = ++demande, o = parId[id], img = new Image();
-    clearTimeout(minuteur);
-    img.onerror = function () {
+    if (id === courant && !echecs) { if (film && film.ended && enLecture) { film.currentTime = 0; } armer(); return; }
+    var num = ++demande, o = parId[id], estVideo = !!o[3], img = estVideo ? document.createElement('video') : new Image();
+    clearTimeout(minuteur); clearTimeout(attente);
+    function rate() {
       if (num !== demande) { return; }
+      clearTimeout(attente);
       echecs = (echecs || 0) + 1;
       if (echecs < 4) { montrer(voisin(id, sens), sens, rapide, echecs); } else { minuteur = setTimeout(function () { montrer(voisin(id, sens), sens, rapide, 0); }, 15000); }
-    };
-    img.onload = function () {
+    }
+    function prete() {
       if (num !== demande) { return; }
+      clearTimeout(attente); img.oncanplay = null; if (film) { film.pause(); film.onended = null; } film = estVideo ? img : null;
       if (enTrans) { terminer(); }
       var entre = couches[1 - dessus], sort = couches[dessus], premier = courant === null;
-      remplir(entre, o, img); courant = id; dessus = 1 - dessus; enTrans = true;
+      if (!estVideo) { remplir(entre, o, img); }
+      courant = id; dessus = 1 - dessus; enTrans = true;
       var nom = trans;
       if (nom === 'melange') { nom = TRANS[tour++ % 4][0]; }
       if (rapide && nom !== 'glisse') { nom = 'fondu'; }
-      if (premier) { nom = 'fondu'; }
+      if (premier || (estVideo && nom === 'zoom')) { nom = 'fondu'; } // une vidéo bouge déjà
       finTrans = setTimeout(terminer, animer(entre, sort, nom, sens) + 60);
+      if (film) { film.onended = armer; }
       commandes(); armer();
-    };
-    img.src = 'img/' + id + '.jpg';
+    }
+    img.onerror = rate;
+    if (!estVideo) { img.onload = prete; img.src = 'img/' + id + '.jpg'; return; }
+    img.muted = true; img.setAttribute('muted', ''); img.setAttribute('playsinline', ''); img.setAttribute('webkit-playsinline', '');
+    img.preload = 'auto'; img.oncanplay = prete; img.src = 'video/' + id + '.mp4';
+    if (enTrans) { terminer(); }
+    remplir(couches[1 - dessus], o, img); img.load(); // iOS ne charge une vidéo que placée dans la page et lancée
+    var p = img.play(); if (p && p.catch) { p.catch(function (e) { if (e && e.name === 'NotAllowedError') { prete(); } }); }
+    attente = setTimeout(rate, 40000);
   }
   function terminer() {
     clearTimeout(finTrans); enTrans = false;
     var haut = couches[dessus], bas = couches[1 - dessus];
     poser(haut, NEUTRE); bas.style.visibility = 'hidden'; poser(bas, NEUTRE);
-    while (bas.firstChild) { bas.removeChild(bas.firstChild); } // libère la mémoire de l'iPad
-    if (courant) { var p = new Image(); p.src = 'img/' + voisin(courant, 1) + '.jpg'; } // précharge la suivante
+    nettoyer(bas);
+    var n = courant && voisin(courant, 1);
+    if (n && !parId[n][3]) { var p = new Image(); p.src = 'img/' + n + '.jpg'; } // précharge la suivante
   }
   function armer() {
     clearTimeout(minuteur);
+    if (film) { // la vidéo va jusqu'au bout, puis l'œuvre achevée reste le temps du rythme choisi
+      if (!enLecture) { film.pause(); return; }
+      if (!film.ended) {
+        var p = film.play(), f = film;
+        if (p && p.catch) { p.catch(function (e) { if (f === film && e && e.name === 'NotAllowedError') { enLecture = false; commandes(); visible(true); mot('Touchez lecture pour lancer la vidéo'); } }); }
+        return;
+      }
+    }
     if (enLecture) { minuteur = setTimeout(function () { montrer(voisin(courant, 1), 1); }, duree * 1000); }
   }
   function aller(sens) { montrer(voisin(courant, sens), sens, true); }
@@ -127,10 +156,12 @@
     $('lecture').setAttribute('aria-label', enLecture ? 'Pause' : 'Lecture');
     $('coeur').className = courant && estFav(courant) ? 'actif' : '';
     $('favoris').className = seulFav ? 'actif' : '';
+    $('mode').textContent = MODES.filter(function (m) { return m[0] === mode; })[0][1];
     if (courant) {
-      var l = seulFav ? ordre.filter(estFav) : ordre, p = l.indexOf(courant);
+      var l = ordre.filter(function (id) { return duMode(id) && (!seulFav || estFav(id)); }), p = l.indexOf(courant);
       $('titre').textContent = parId[courant][1];
-      var s = document.createElement('span'); s.textContent = p >= 0 ? (p + 1) + ' / ' + l.length : ''; $('titre').appendChild(s);
+      var d = document.createElement('div'); d.textContent = parId[courant][4] || '';
+      var s = document.createElement('span'); s.textContent = p >= 0 ? (p + 1) + ' / ' + l.length : ''; $('titre').appendChild(s); $('titre').appendChild(d);
     }
   }
   function mot(t) { var m = $('mot'); m.firstChild.textContent = t; m.style.opacity = 1; clearTimeout(mot.h); mot.h = setTimeout(function () { m.style.opacity = 0; }, 2200); }
@@ -154,13 +185,19 @@
     var p = favoris.indexOf(courant);
     if (p >= 0) { favoris.splice(p, 1); } else { favoris.push(courant); }
     ecrire('favoris', favoris);
-    if (!favoris.length && seulFav) { seulFav = false; ecrire('seul-favoris', false); mot('Plus de favoris : toutes les œuvres défilent'); }
+    if (!nbFav() && seulFav) { seulFav = false; ecrire('seul-favoris', false); mot('Plus de favoris : toutes les œuvres défilent'); }
     commandes();
   };
   $('favoris').onclick = function () {
-    if (!seulFav && !favoris.length) { mot('Touchez d\'abord le cœur sur une œuvre'); return; }
+    if (!seulFav && !nbFav()) { mot('Touchez d\'abord le cœur sur une œuvre'); return; }
     seulFav = !seulFav; ecrire('seul-favoris', seulFav); commandes();
     if (seulFav && !estFav(courant)) { montrer(voisin(courant, 1), 1, true); }
+  };
+  $('mode').onclick = function () { // tout, puis vidéos, puis photos ; l'œuvre affichée reste si elle convient
+    mode = MODES[(MODES.map(function (m) { return m[0]; }).indexOf(mode) + 1) % 3][0]; ecrire('mode', mode);
+    if (seulFav && !nbFav()) { seulFav = false; ecrire('seul-favoris', false); mot('Aucun favori ici : toutes les œuvres défilent'); }
+    commandes(); if (!courant) { return; }
+    if (!duMode(courant) || (seulFav && !estFav(courant))) { montrer(voisin(courant, 1), 1, true); }
   };
   $('reglages').onclick = function () { $('panneau').className = $('panneau').className ? '' : 'ouvert'; };
   $('retour').onclick = function () { window.location.href = '../'; };
@@ -195,5 +232,6 @@
   setInterval(nuit, 30000); nuit();
 
   commandes();
-  montrer(seulFav ? voisin(ordre[0], 1) : ordre[0], 1);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && film && !film.ended) { armer(); } }, false); // iOS met la vidéo en pause en arrière-plan
+  montrer(voisin(ordre[0], 1), 1);
 })();
