@@ -8,7 +8,7 @@
    "l": "https://theconversation.com/europes-love-hate-relationship-with-foie-gras-and-why-its-still-on-the-christmas-menu-298083",
    "aut": [
     "Dr. Sonia Siraz, Assistant Professor of Entrepreneurship and Organizations, EM Lyon Business School",
-    "Dr. Björn Claes, Senior Lecturer in Management"
+    "Dr. Björn Claes, Senior Lecturer in Management, The Open University Business School"
    ],
    "img": ""
   },
@@ -140,6 +140,14 @@
  ],
  "local": [
   {
+   "t": "\"Les gens ne portent plus de masques\" : les virus de la grippe, Covid-19 et bronchiolite circulent activement en Aquitaine",
+   "d": "Les données sont en hausse constantes depuis plusieurs semaines en Nouvelle-Aquitaine, et la tendance se confirme. La grippe est bien installée, la bronchiolite est en phase de pré-épidémie, et le Covid-19 fait un bond. Les professionnels en appellent à la vigilance de tous pour limiter la propagation des virus.",
+   "date": "2026-12-22T17:08:51.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/les-gens-ne-portent-plus-de-masques-les-virus-de-la-grippe-covid-19-et-bronchiolite-circulent-activement-en-aquitaine-3469982.html",
+   "img": "https://france3-regions.franceinfo.fr/image/qkLLB4HWRPtCwbsVwl4kT0Pgrbw/930x620/regions/2025/11/28/maxstockworld447865-6929a9108564b423291432.jpg",
+   "src": "France 3"
+  },
+  {
    "t": "Un homme de 58 ans meurt après une agression à Bordeaux, son ex-compagne en garde à vue",
    "d": "Un homme de 58 ans est décédé lundi soir des suites de son agression à Bordeaux en Gironde. Son ancienne compagne a été interpellée. Elle avait l'interdiction de l'approcher depuis une précédente agression.",
    "date": "2026-12-22T16:18:59.000Z",
@@ -242,46 +250,36 @@
    "l": "https://rue89bordeaux.com/2026/12/pas-de-bollore-dans-nos-cines-extinction-rebellion-bordeaux-cible-lugc/",
    "img": "https://rue89bordeaux.com/wp-content/uploads/2026/12/bollore-ugc-792x594.jpg__rs?x=50&y=50",
    "src": "Rue89 Bordeaux"
-  },
-  {
-   "t": "Le Meilleur du magret de canard : le secret de la rose de Julie Dos-Reis Buquet",
-   "d": "Au marché de Noël de Sarlat, c'est une rose qui a fait la différence. Julie Dos-Reis Buquet, cheffe du Boïdicou, à Thonac, a été sacrée meilleur magret de canard de Le Meilleur de… grâce à un mille-feuille délicat, aussi beau à regarder que bon à manger.",
-   "date": "2026-12-16T14:23:33.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/dordogne/sarlat-caneda/le-meilleur-du-magret-de-canard-le-secret-de-la-rose-de-julie-dos-reis-buquet-3467081.html",
-   "img": "https://france3-regions.franceinfo.fr/image/CFicfIx7zI1QUo56YzKg6f3SSFM/930x620/regions/2026/12/16/6b22659b4b6f2242166871.png",
-   "src": "France 3"
   }
  ],
  "franceinfo": {
-  "https://www.franceinfo.fr/culture/arts-expos/peinture/reportage-une-aventure-de-la-peinture-a-travers-le-voyage-a-lille-une-exposition-consacree-au-peintre-anglais-william-turner-et-au-grand-tour_8339993.html": 1,
   "https://www.franceinfo.fr/culture/cinema/sorties-de-films/roma-elastica-une-hallucination-filmique-autour-de-marion-cotillard-orchestree-par-bertrand-mandico_8338700.html": 1,
   "https://www.franceinfo.fr/culture/livres/roman/un-auteur-mexicain-arrete-pour-un-crime-inspire-de-son-roman-de-vampires_8340110.html": 1,
   "https://www.franceinfo.fr/economie/commerce/la-prolongation-des-soldes-d-hivers-est-elle-vraiment-utile_8340158.html": 1,
   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html": 1,
   "https://www.franceinfo.fr/elections/bruno-le-maire-renonce-a-la-presidentielle-et-defend-les-positions-de-david-lisnard_8339750.html": 1,
   "https://www.franceinfo.fr/elections/video-le-militant-marseillais-anti-narcotrafic-amine-kessaci-apporte-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_8340191.html": 1,
-  "https://www.franceinfo.fr/environnement/crise-climatique/reportage-le-bulot-c-est-vraiment-une-sentinelle-climat-face-a-la-rarefaction-du-coquillage-les-pecheurs-normands-contraints-de-reduire-leur-flotte_8338940.html": 1,
   "https://www.franceinfo.fr/environnement/energie/les-demandes-de-financement-aupres-du-fonds-chaleur-reprendront-d-ici-fin-janvier-2027-annonce-le-gouvernement_8340416.html": 1,
   "https://www.franceinfo.fr/environnement/meteo/neige/c-est-magique-tout-est-blanc-la-station-alpine-de-chamrousse-se-pare-de-neige-pour-le-debut-des-vacances_8338745.html": 1,
   "https://www.franceinfo.fr/faits-divers/police/violences-policieres/la-famille-de-mael-lyceen-eborgne-a-tours-denonce-l-attitude-inhumaine-des-policiers-presents-lors-des-faits_8340413.html": 1,
+  "https://www.franceinfo.fr/internet/intelligence-artificielle/intelligence-artificielle-puces-electroniques-comment-la-guerre-entre-washington-et-pekin-menace-les-interets-europeens_8340320.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/je-mettrai-de-l-argent-sous-le-matelas-avec-la-multiplication-des-cyberattaques-dans-les-banques-faut-il-stocker-de-l-argent-liquide_8339036.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/la-cnil-met-en-demeure-le-ministere-de-l-action-et-des-comptes-publics-pour-manquements-apres-le-piratage-du-fisc-cet-ete_8323149.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-psg-victime-d-une-cyberattaque-des-donnees-d-abonnes-potentiellement-exposees-en-ligne_8339114.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-syndicat-national-des-journalistes-va-saisir-la-justice-apres-la-cyberattaque-contre-la-commission-de-la-carte-de-presse_8340035.html": 1,
   "https://www.franceinfo.fr/l-actu-pour-les-jeunes/arefeh-azimi-cette-iranienne-de-13-ans-est-devenue-virale-apres-avoir-enleve-son-voile-au-foot_8338850.html": 0,
+  "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html": 1,
   "https://www.franceinfo.fr/monde/europe/allemagne/deux-ressortissants-lettons-arretes-en-allemagne-pour-un-projet-d-attentat-contre-un-fabricant-de-drones_8340329.html": 1,
   "https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/le-bilan-de-l-explosion-meurtriere-dans-une-usine-en-serbie-a-20-morts_8340323.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-avoir-discute-avec-donald-trump-avant-les-treves-de-fin-d-annee-en-ukraine_8340308.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-annonce-avoir-cible-une-base-militaire-russe-a-l-aide-d-un-missile-balistique_8340071.html": 1,
   "https://www.franceinfo.fr/monde/onu/qui-est-catherine-pollard-choisie-par-le-conseil-de-securite-de-l-onu-comme-secretaire-generale-par-interim_8339789.html": 1,
-  "https://www.franceinfo.fr/monde/proche-orient/guerre/il-ne-faut-pas-sous-estimer-le-risque-de-vide-securitaire-que-va-t-il-se-passer-dans-le-sud-du-liban-avec-le-depart-progressif-de-la-finul_8338634.html": 1,
   "https://www.franceinfo.fr/monde/proche-orient/liban/explosions-a-beyrouth/plusieurs-hauts-responsables-libanais-dont-un-ancien-premier-ministre-vises-par-des-mandats-d-arret-apres-l-explosion-au-port-de-beyrouth_8339681.html": 1,
   "https://www.franceinfo.fr/monde/usa/le-congres-americain-restreint-l-exportation-de-puces-informatiques-l-ue-regrette-cette-decision-et-la-chine-promet-une-reponse-vigoureuse_8339198.html": 1,
   "https://www.franceinfo.fr/sante/plus-de-70-personnes-atteintes-de-la-rougeole-placees-en-quarantaine-en-suisse-des-cas-contacts-en-france-et-allemagne_8340365.html": 1,
   "https://www.franceinfo.fr/sciences/espace/spacex-reussira-t-il-a-creer-la-premiere-fusee-100-reutilisable_8340092.html": 1,
   "https://www.franceinfo.fr/societe/drogue/video-les-saisies-de-cocaine-restent-a-un-niveau-completement-inedit-depuis-2025-indique-le-chef-de-l-office-antistupefiants_8339792.html": 1,
   "https://www.franceinfo.fr/societe/harcelement-sexuel/ce-que-l-on-sait-de-la-plainte-pour-viol-du-createur-de-contenus-samy-messaoud-contre-l-animateur-jordan-de-luxe_8339816.html": 1,
-  "https://www.franceinfo.fr/societe/immigration/reportage-trois-operations-de-sauvetage-l-une-derriere-l-autre-l-italie-face-a-un-afflux-inhabituel-de-migrants-en-fin-d-annee_8339828.html": 1,
   "https://www.franceinfo.fr/societe/justice/raymond-mihiere-figure-historique-de-la-criminalite-marseillaise-mis-en-examen-a-75-ans-pour-tentative-d-assassinat-en-bande-organisee_8340281.html": 1,
   "https://www.franceinfo.fr/sports/athletisme/des-milliers-de-peres-noel-sortent-en-avance-pour-une-course-urbaine_8339963.html": 0,
   "https://www.franceinfo.fr/sports/celia-gery-moise-kouame-mary-ambre-moluh-les-revelations-francaises-de-l-annee-2026_8306979.html": 1,
