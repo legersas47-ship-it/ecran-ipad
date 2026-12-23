@@ -18,9 +18,8 @@ body {
   background-image: radial-gradient(circle at 18% 12%, rgba(160,72,24,0.35) 0%, rgba(20,11,6,0) 45%), radial-gradient(circle at 85% 90%, rgba(130,52,14,0.32) 0%, rgba(20,11,6,0) 50%);
   color: #f4e7da; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
-  overflow: hidden; transition: opacity 3s;
+  overflow: hidden;
 }
-body.nuit { opacity: 0.32; }
 button { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; background: none; border: 0; }
 .app { display: -webkit-flex; display: flex; height: 100%;
   padding: 14px 16px 10px 10px; padding-top: calc(14px + env(safe-area-inset-top)); padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
@@ -164,9 +163,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .actu .cat { display: block; font-size: 12px; font-weight: 600; color: #ffa565; }
 .actu .cat small { font-size: 11px; font-weight: 400; color: #d9c2ae; margin-left: 6px; }
 .actu .tit { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin-top: 3px; font-size: 15px; font-weight: 600; line-height: 1.27; color: #fff4e8; }
-#actu-une { position: absolute; left: 0; top: 0; height: 100%; opacity: 0; transition: opacity 0.6s; }
-#actu-une .bas { left: 16px; right: 16px; bottom: 30px; }
-#actu-une .tit { font-size: 19px; }
+#actu-une { cursor: pointer; }
 .points { position: absolute; left: 50%; bottom: 4px; z-index: 4; -webkit-transform: translateX(-50%); transform: translateX(-50%); white-space: nowrap; }
 .points button { width: 20px; height: 24px; }
 .points button:after { content: ""; display: block; width: 6px; height: 6px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.4); }
@@ -303,6 +300,126 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .m-bande span { position: absolute; top: 54px; width: 80px; margin-left: -40px; text-align: center; font-size: 14px; color: #e7cdb7; }
 .tl-d { width: 270px; -webkit-flex: none; flex: none; }
 
+/* ===== Nouvel accueil : disposition, diapos qui défilent, transports, sport en images, veille ===== */
+.grille { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) minmax(0, 1.06fr); }
+.t-actu { grid-column: 1 / 6; grid-row: 1; }
+.t-tm { grid-column: 6 / 10; grid-row: 1; }
+.t-radio { grid-column: 10 / 13; grid-row: 1; }
+.t-event { grid-column: 1 / 6; grid-row: 2; }
+.t-sport { grid-column: 6 / 13; grid-row: 2; }
+.scene { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.diapo { z-index: 0; position: absolute; left: 0; top: 0; right: 0; bottom: 0; width: 100%; height: 100%; overflow: hidden; text-align: left; opacity: 0; transition: opacity 0.8s; }
+.diapo.la { opacity: 1; }
+.fondimg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; background-position: center; }
+.diapo.la .zoom { -webkit-animation: zoomlent 14s linear both; animation: zoomlent 14s linear both; }
+.immobile .zoom, .immobile .f-r { -webkit-animation-play-state: paused !important; animation-play-state: paused !important; }
+@-webkit-keyframes zoomlent { from { -webkit-transform: scale(1); } to { -webkit-transform: scale(1.12); } }
+@keyframes zoomlent { from { transform: scale(1); } to { transform: scale(1.12); } }
+.ombre { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(14,7,3,0.94) 0%, rgba(14,7,3,0.55) 40%, rgba(14,7,3,0) 72%); }
+.une { background: linear-gradient(150deg, #7a3a18 0%, #2a160c 75%); }
+.une .tx { position: absolute; left: 18px; right: 18px; bottom: 32px; }
+.une .k { display: block; font-size: 12px; font-weight: 600; color: #ff9a55; margin-bottom: 5px; }
+.une .k small { font-size: 11px; font-weight: 400; color: #d9c2ae; margin-left: 7px; }
+.une .t { display: block; font-size: 20px; font-weight: 600; line-height: 1.22; text-shadow: 0 1px 8px rgba(0,0,0,0.7); }
+.une .t.long { font-size: 16px; }
+.soiree { background: #2e1b10; background: linear-gradient(160deg, #3a2214 0%, #21130b 100%); }
+.trois { position: absolute; left: 14px; right: 14px; top: 44px; bottom: 32px; display: -webkit-flex; display: flex; }
+.emi { position: relative; -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; margin-right: 9px; border-radius: 14px; overflow: hidden; background: #4a2a18; }
+.emi:last-child { margin-right: 0; }
+.emi .ombre { background: linear-gradient(0deg, rgba(14,7,3,0.97) 0%, rgba(14,7,3,0.86) 40%, rgba(14,7,3,0) 72%); }
+.etiq { position: absolute; left: 9px; top: 9px; z-index: 3; max-width: 90%; background: rgba(14,7,3,0.8); border-radius: 8px; padding: 3px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.emi .b { position: absolute; left: 10px; right: 8px; bottom: 9px; }
+.emi .b i { display: block; font-style: normal; font-size: 19px; font-weight: 300; color: #ffb37a; }
+.emi .b b { display: block; font-size: 13px; font-weight: 600; line-height: 1.2; margin: 2px 0 3px; max-height: 63px; overflow: hidden; }
+.emi .b small { display: block; font-size: 11px; color: #d0b7a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Transports et météo : deux volets */
+.t-tm .volet + .volet { background: none; }
+.trajets { position: absolute; left: 14px; right: 14px; top: 42px; bottom: 26px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.trajet { -webkit-flex: 1; flex: 1; min-height: 0; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; border-top: 1px solid rgba(255,190,130,0.09); }
+.trajet:first-child { border-top: 0; }
+.trajet .n { width: 33px; height: 33px; -webkit-flex: none; flex: none; border-radius: 9px; background: #00a0d6; color: #fff; font-weight: 700; font-size: 15px; line-height: 33px; text-align: center; }
+.trajet .n.tram { border-radius: 50%; background: #d35098; }
+.trajet .v { -webkit-flex: 1; flex: 1; min-width: 0; margin-left: 11px; font-size: 14px; font-weight: 500; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trajet .v small { display: block; font-size: 11px; font-weight: 400; color: #b79b86; overflow: hidden; text-overflow: ellipsis; }
+.trajet .v small.court { color: #ffb37a; }
+.trajet .h { -webkit-flex: none; flex: none; text-align: right; line-height: 1.05; white-space: nowrap; }
+.trajet .h b { font-size: 24px; font-weight: 300; color: #fff4e8; }
+.trajet .h i { font-style: normal; font-size: 12px; color: #c9ad97; margin-left: 3px; }
+.trajet .h small { display: block; font-size: 11px; color: #a98f7b; margin-top: 2px; }
+.pastille.off .pt { background: #ff8a3c; }
+.t-tm .barres { bottom: 26px; }
+
+/* Sport en images */
+.carte { position: absolute; top: 44px; bottom: 68px; width: calc(50% - 18px); border-radius: 15px; overflow: hidden; background: #1a0e07; }
+.carte.g { left: 14px; } .carte.d { right: 14px; }
+.carte .vide { font-size: 13px; }
+.res2 .jo, .duel .jo { position: absolute; height: auto; }
+.res2 .jo { width: 218px; left: 50%; margin-left: -109px; top: 14px; }
+.res2 .bas { position: absolute; left: 12px; right: 10px; bottom: 10px; }
+.res2 .sc { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; font-size: 27px; font-weight: 600; white-space: nowrap; }
+.res2 .sc img { width: 32px; height: 32px; } .res2 .sc span { margin: 0 9px; }
+.res2 .q { font-size: 12px; color: #e2cbb8; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.res2 .q .live { background: #d33; color: #fff; border-radius: 5px; padding: 0 5px; margin-right: 6px; font-weight: 700; }
+.moitie { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.duel .lg { position: absolute; width: 88px; height: 88px; top: 36px; padding: 13px; border-radius: 50%; background: rgba(255,255,255,0.93); box-shadow: 0 4px 14px rgba(0,0,0,0.3); }
+.duel .lg.g { left: 9%; } .duel .lg.d { right: 9%; }
+.duel .jo { width: 154px; top: 26px; } .duel .jo.g { left: -14px; } .duel .jo.d { right: -14px; }
+.duel .dn { position: absolute; left: 0; right: 0; bottom: 0; padding: 7px 9px 9px; background: linear-gradient(0deg, rgba(12,6,3,0.96) 70%, rgba(12,6,3,0.62) 100%); }
+.duel .m { font-size: 13px; font-weight: 600; text-align: center; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.duel .m em { font-style: normal; font-weight: 400; color: #ffb37a; margin-left: 4px; }
+.duel .cote { background: rgba(60,32,16,0.9); padding: 3px 2px; } .duel .cote.choisi { background: #ff8a3c; }
+.fil { position: absolute; left: 14px; right: 14px; bottom: 11px; height: 46px; border-radius: 13px; overflow: hidden; background: rgba(0,0,0,0.28); }
+.f-r { position: absolute; left: 0; top: 0; height: 100%; white-space: nowrap; -webkit-animation: defile 60s linear infinite; animation: defile 60s linear infinite; }
+.f-r > span { display: inline-block; height: 100%; vertical-align: top; }
+.f-m { display: inline-block; height: 100%; padding: 0 14px; font-size: 12px; line-height: 46px; vertical-align: top; border-right: 1px solid rgba(255,190,130,0.14); }
+.f-m img { width: 24px; height: 24px; margin: 0 4px; vertical-align: middle; } .f-m b { color: #ffb37a; font-weight: 500; margin-right: 6px; }
+@-webkit-keyframes defile { from { -webkit-transform: translate3d(0,0,0); } to { -webkit-transform: translate3d(-50%,0,0); } }
+@keyframes defile { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+
+/* Programme complet du soir */
+.pg-d { width: 400px; }
+.pg-img { position: relative; width: 100%; height: 300px; border-radius: 22px; overflow: hidden; background: linear-gradient(150deg, #7a3a18 0%, #2a160c 75%); }
+.pg-t { padding: 14px 6px 0; } .pg-t b { display: block; font-size: 23px; font-weight: 600; line-height: 1.2; }
+.pg-t small { display: block; margin: 4px 0 8px; font-size: 13px; color: #ffb37a; } .pg-t p { font-size: 14px; line-height: 1.45; color: #e7cdb7; }
+.pg-s { margin-top: 10px; font-size: 13px; color: #c9ad97; line-height: 1.6; }
+.pg-l { cursor: pointer; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 9px 10px; border-radius: 13px; font-size: 14px; }
+.pg-l.actif { background: rgba(255,138,60,0.2); }
+.pg-l .c { width: 104px; -webkit-flex: none; flex: none; font-size: 12px; font-weight: 700; color: #ffb37a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-l .h { width: 48px; -webkit-flex: none; flex: none; color: #c9ad97; font-size: 13px; }
+.pg-l .t { -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Spotify */
+.sp-j { display: -webkit-flex; display: flex; }
+.sp-j img { width: 280px; height: 280px; border-radius: 8px; -webkit-flex: none; flex: none; margin-right: 22px; background: #1d110a; }
+.sp-x { -webkit-flex: 1; flex: 1; min-width: 0; -webkit-align-self: flex-end; align-self: flex-end; padding-bottom: 6px; }
+.sp-x b { display: block; font-size: 28px; font-weight: 600; line-height: 1.2; } .sp-x span { display: block; margin-top: 8px; font-size: 17px; color: #e7cdb7; } .sp-x small { display: block; margin-top: 12px; font-size: 13px; color: #c9ad97; }
+.sp-barre { height: 5px; margin: 22px 0 6px; border-radius: 3px; background: rgba(255,255,255,0.14); overflow: hidden; } .sp-barre i { display: block; height: 100%; width: 0; background: #ff8a3c; }
+.sp-t { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; font-size: 12px; color: #c9ad97; }
+.sp-c { text-align: center; margin-top: 10px; } .sp-c button { width: 62px; height: 62px; margin: 0 10px; border-radius: 50%; color: #f2e2d2; vertical-align: middle; }
+.sp-c svg { width: 28px; height: 28px; fill: currentColor; vertical-align: middle; } .sp-c .gros { width: 76px; height: 76px; color: #fff; background: linear-gradient(135deg, #ff9440, #e2581c); }
+.sp-c .vol { width: 50px; height: 50px; font-size: 24px; border: 1px solid rgba(255,168,100,0.25); }
+.sp-m { height: 100%; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; text-align: center; font-size: 17px; line-height: 1.5; color: #e7cdb7; }
+.sp-m p { max-width: 440px; margin: 0 0 18px; } .sp-b { padding: 12px 20px; border-radius: 22px; font-size: 15px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #ff9440, #e2581c); }
+.sp-logo { width: 24px; height: 24px; margin-right: 9px; fill: #fff; }
+.sp-pl { width: 38px; height: 38px; border-radius: 4px; margin-right: 11px; -webkit-flex: none; flex: none; background: #1d110a; }
+#v-spotify .tl-d { width: 310px; } #v-spotify .nm { white-space: normal; }
+.t-tete .lien2 { font-size: 12px; color: #ffb37a; padding: 6px 0 6px 12px; }
+
+/* Veille : horloge sur les œuvres le soir, heure seule la nuit */
+#veille { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 40; background: #000; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }
+#veille.soir, #veille.nuit { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 1.5s, visibility 0s; }
+#v-art { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+#v-art .diapo { transition: opacity 2.5s; }
+#v-art .fondimg { left: auto; right: -11%; top: -9%; bottom: auto; width: 88vw; height: 88vw; background-size: contain; background-repeat: no-repeat; }
+#v-art .ombre { background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 40%); }
+#v-heure { position: absolute; left: 46px; bottom: 104px; font-size: 200px; font-weight: 200; letter-spacing: -9px; line-height: 0.95; color: #fff4e8; }
+#v-date { position: absolute; left: 56px; bottom: 56px; font-size: 27px; font-weight: 300; color: #ffb37a; }
+#v-date span { color: #d9cfc6; margin-left: 20px; }
+#v-info { position: absolute; right: 36px; bottom: 56px; text-align: right; font-size: 13px; line-height: 1.5; color: #a9a2ad; } #v-info b { display: block; font-weight: 500; color: #ddd6e2; }
+#veille.nuit #v-art, #veille.nuit #v-info, #veille.nuit #v-date span { display: none; }
+#veille.nuit #v-heure { left: 0; right: 0; bottom: auto; top: 50%; margin-top: -150px; text-align: center; font-size: 240px; color: #6b3412; }
+#veille.nuit #v-date { left: 0; right: 0; bottom: auto; top: 50%; margin-top: 110px; text-align: center; font-size: 22px; color: #4a2510; }
+
 /* Portrait et iPhone : une colonne qui défile */
 @media (orientation: portrait), (max-width: 760px) {
   body { overflow: auto; -webkit-overflow-scrolling: touch; }
@@ -313,15 +430,20 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   .nav .espace { display: none; }
   .avatar { margin-left: auto; }
   .grille { display: block; height: auto; }
-  .grille > .tuile, .t-meteo { height: 300px; margin-bottom: 12px; }
-  .t-kessa, .t-actu { height: 340px !important; }
+  .grille > .tuile { height: 300px; margin-bottom: 12px; }
+  .t-sport, .t-actu { height: 340px !important; }
+  .pg-d { width: auto; }
+  .carte .jo, .res2 .jo { width: 120px; } .res2 .jo { margin-left: -60px; top: 40px; } .duel .jo { top: 50px; } .duel .lg { width: 56px; height: 56px; }
+  #v-heure { left: 24px; font-size: 27vw; letter-spacing: -4px; } #v-date { left: 28px; font-size: 20px; }
+  #veille.nuit #v-heure { font-size: 30vw; margin-top: -20vw; } #veille.nuit #v-date { margin-top: 14vw; }
   .a-tete { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
   .a-tete h1 { width: 100%; margin-bottom: 6px; }
   .a-grille { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #lecture { display: block; height: auto; }
   .tele { display: block; height: auto; }
   .tl-g { margin: 0 0 14px; }
-  .tl-d { width: auto; height: 480px; }
+  .tl-d, #v-spotify .tl-d { width: auto; height: 480px; }
+  .sp-j img { width: 130px; height: 130px; margin-right: 14px; } .sp-x b { font-size: 20px; } .sp-c button { margin: 0 3px; }
   .l-img { width: 100%; height: 260px; }
   .l-txt, .l-txt.seul { padding: 20px 20px 28px; }
   .paris { height: calc(100vh - 140px); min-height: 520px; }
@@ -349,6 +471,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <button id="n-paris" type="button" title="Paris"><svg viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span class="badge cache" id="n-badge"></span></button>
     <button id="n-musique" type="button" title="Musique / radio"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
     <button id="n-tele" type="button" title="Télé"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4M8 22h8"/></svg></button>
+    <button id="n-spotify" type="button" title="Spotify"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></button>
     <button id="n-kessa" type="button" title="Plan&#232;te Kessa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M7.200 9.300C3.5 11 2 13 2.800 14.400c1.100 1.900 6.200 1 11.400-2s8.100-6.700 7-8.600c-.800-1.300-3.400-1.300-6.400-.3"/></svg></button>
     <button id="n-oeuvres" type="button" title="Mes &#339;uvres"><svg viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M4 16l4.500-4.500 3.500 3.500 3-3 5 5"/><circle cx="15.500" cy="8.800" r="1.300"/></svg></button>
     <button id="n-notif" type="button" title="M'envoyer une notification"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></button>
@@ -362,15 +485,24 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <div class="vue" id="v-accueil">
       <div class="grille">
         <section class="tuile t-actu" id="t-actu">
-          <button class="actu nue" id="actu-une" type="button"></button>
           <div class="t-tete" style="pointer-events:none">Actualités<span class="droite" id="actu-etat">Chargement…</span></div>
+          <div class="scene" id="actu-une" style="z-index:3"></div>
           <div class="points" id="actu-points"></div>
         </section>
 
-        <section class="tuile t-meteo">
-          <div class="t-tete"><span class="ico">&#9728;&#65039;</span>Météo<span class="droite" id="soleil"></span></div>
-          <div class="actuel"><div class="gt" id="temp">--°</div><div class="det"><b id="temp-desc"></b><span id="temp-sous"></span><div class="air" id="air"></div></div></div>
-          <div class="barres" id="barres"></div>
+        <section class="tuile t-tm" id="t-tm">
+          <div class="volets" id="volets">
+            <div class="volet">
+              <div class="t-tete"><span class="ico">&#9728;&#65039;</span>Météo<span class="droite" id="soleil"></span></div>
+              <div class="actuel"><div class="gt" id="temp">--°</div><div class="det"><b id="temp-desc"></b><span id="temp-sous"></span><div class="air" id="air"></div></div></div>
+              <div class="barres" id="barres"></div>
+            </div>
+            <div class="volet">
+              <div class="t-tete"><span class="ico">&#128651;</span>Transports<span class="droite"><span class="pastille off" id="tbm-etat"><span class="pt"></span><span id="tbm-txt">chargement</span></span></span></div>
+              <div class="trajets" id="trajets"></div>
+            </div>
+          </div>
+          <div class="points" id="volet-points"><button type="button" title="Météo"></button><button type="button" title="Transports"></button></div>
         </section>
 
         <section class="tuile t-radio">
@@ -381,21 +513,10 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
         <section class="tuile t-event" id="event"><div class="vide">Chargement…</div></section>
 
         <section class="tuile t-sport" id="sport">
-          <div class="t-tete"><span class="ico">&#127936;</span><span id="sport-titre">Sport</span><span class="droite" id="sport-solde"></span></div>
-          <div class="res" id="resultat"><div class="st">Chargement…</div></div>
-          <div class="prochain cache" id="prochain"></div>
-        </section>
-
-        <section class="tuile t-kessa" id="t-kessa">
-          <div class="volets" id="volets">
-            <div class="volet">
-              <iframe src="kessa/?embed=1&amp;v=10" title="Planète Kessa en direct" scrolling="no"></iframe>
-              <div class="bas-g"><b>Planète Kessa</b></div>
-            </div>
-            <div class="volet" id="oeuvre"><div class="bas-g"><b id="oeuvre-nom">Mes œuvres</b><small id="oeuvre-info"></small></div></div>
-          </div>
-          <div class="capte" id="kessa-capte"></div>
-          <div class="points" id="volet-points"><button class="on" type="button" title="Planète Kessa"></button><button type="button" title="Mes œuvres"></button></div>
+          <div class="t-tete"><span class="ico">&#127936;</span>Sport<span class="droite" id="sport-solde"></span></div>
+          <div class="carte g"><div class="etiq">Derniers résultats</div><div class="scene" id="resultat"><div class="vide">Chargement…</div></div></div>
+          <div class="carte d"><div class="etiq">À parier</div><div class="scene" id="prochain"><div class="vide">Chargement…</div></div></div>
+          <div class="fil" id="fil"></div>
         </section>
       </div>
     </div>
@@ -436,13 +557,30 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
             <div class="m-d"><div class="m-roue" id="m-roue"><div class="m-long" id="m-long"><div class="m-bande" id="m-bande"></div></div></div></div>
           </div>
         </div>
-        <section class="tuile tl-d"><div class="t-tete">Chaînes</div><div class="liste" id="tl-liste"></div></section>
+        <section class="tuile tl-d"><div class="t-tete">Chaînes<button class="droite lien2" id="tl-prog" type="button">Ce soir &rsaquo;</button></div><div class="liste" id="tl-liste"></div></section>
+      </div>
+    </div>
+
+    <!-- SPOTIFY : télécommande de l'appli Spotify, séparée des radios (règles Spotify) -->
+    <div class="vue cache" id="v-spotify">
+      <div class="tele">
+        <div class="tl-g" id="sp-g"></div>
+        <section class="tuile tl-d"><div class="t-tete"><svg class="sp-logo" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify<a class="droite lien2" href="spotify:">OUVRIR SPOTIFY</a></div><div class="liste" id="sp-liste"></div></section>
+      </div>
+    </div>
+
+    <!-- PROGRAMME DU SOIR -->
+    <div class="vue cache" id="v-prog">
+      <div class="tele">
+        <div class="tl-g"><div class="pg-img" id="pg-img"></div><div class="pg-t" id="pg-t"></div></div>
+        <section class="tuile tl-d pg-d"><div class="t-tete"><span class="ico">&#128250;</span>Ce soir à la télé<button class="droite lien2" id="pg-fermer" type="button">Fermer &#10005;</button></div><div class="liste" id="pg-liste"></div></section>
       </div>
     </div>
 
   </div>
 </div>
 <div id="toast"></div>
+<div id="veille"><div id="v-art"></div><div id="v-heure"></div><div id="v-date"></div><div id="v-info"></div></div>
 
 <script src="oeuvres/liste.js?v=3"></script>
 <script>
@@ -453,7 +591,18 @@ var JOUEUR_VEDETTE = 'Wembanyama';
 var EVENTS_URL = 'events.json';
 var MUSIQUE_URL = 'musique.json';
 var NTFY_URL = 'https://ntfy.sh/ecran-simon-21ff5db4fc00163d';
-var NUIT_DEBUT = 1, NUIT_FIN = 7, EVEIL_MINUTES = 5;
+var NUIT_DEBUT = 1, NUIT_FIN = 7, NUIT_APRES = 5;        // heure seule, très sombre, après 5 min sans toucher
+var SOIR_DEBUT = 22, SOIR_APRES = 15;                     // horloge sur les œuvres, après 15 min sans toucher
+var DEFILE = 10;                                          // secondes par actualité
+var CHAINES_SOIR = ['TF1', 'France 2', 'France 3', 'M6', 'Arte', 'TMC'];   // chaînes montrées sur l'accueil, trois à la fois
+// Trajets TBM : arrêt et ligne de l'open data, destination attendue
+var TRAJETS = [
+  { ligne: 'C', tram: true, ref: '61', arret: '5396', vers: 'Parc des Expos', de: 'de Paul Doumer', but: /expo/i },
+  { ligne: 'C', tram: true, ref: '61', arret: '7326', vers: 'Pyrénées', de: 'de Palais des Congrès', but: /pyr/i },
+  { ligne: '5', ref: '05', arret: '1606', vers: 'Paul Doumer', de: 'de Bourse du Travail' },
+  { ligne: '15', ref: '15', arret: '1606', vers: 'Paul Doumer', de: 'de Bourse du Travail' }
+];
+var TBM = 'https://bdx.mecatran.com/utw/ws/siri/2.0/bordeaux/stop-monitoring.json?AccountKey=opendata-bordeaux-metropole-flux-gtfs-rt';
 var SOLDE_DEPART = 100;
 var RADIOS = [
   { g: 'France', nom: 'Radio Nova',     c: '#7a3cc9', url: 'https://novazz.ice.infomaniak.ch/novazz-128.mp3' },
@@ -565,15 +714,65 @@ function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch
 function jourCourt(d) { return JC[d.getDay()] + '. ' + d.getDate() + ' ' + MC[d.getMonth()]; }
 
 /* ---------------- Horloge, nuit, citation ---------------- */
-var eveilJusqua = 0;
-function reveiller() { eveilJusqua = new Date().getTime() + EVEIL_MINUTES * 60000; horloge(); }
+function visible(vue) { return !$(vue).className.match(/cache/) && !document.hidden && !veille; }
 function horloge() {
   var d = new Date();
-  $('heure').textContent = hhmm(d);
+  $('heure').textContent = $('v-heure').textContent = hhmm(d);
   var jn = JOURS[d.getDay()]; $('date').textContent = jn.charAt(0).toUpperCase() + jn.substr(1) + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()];
-  var h = d.getHours(), nuit = NUIT_DEBUT > NUIT_FIN ? (h >= NUIT_DEBUT || h < NUIT_FIN) : (h >= NUIT_DEBUT && h < NUIT_FIN);
-  var cl = (nuit && new Date().getTime() > eveilJusqua && !teleJoue()) ? 'nuit' : '';
-  if (document.body.className !== cl) { document.body.className = cl; }
+  var vd = $('v-date'); vider(vd); vd.appendChild(document.createTextNode($('date').textContent));
+  if (meteoActuelle && meteoActuelle.temp !== undefined) { vd.appendChild(el('span', null, meteoActuelle.temp + '°')); }
+  majVeille();
+}
+
+/* ---------------- Veille ---------------- */
+// '' = appli normale, 'soir' = horloge sur les œuvres, 'nuit' = heure seule. Un appui ramène l'appli, qui se rendort après un temps sans toucher.
+var veille = '', dernierAppui = new Date().getTime(), numArt = -1, artQuand = 0;
+try { if (sessionStorage.getItem('nuit')) { sessionStorage.removeItem('nuit'); dernierAppui = 0; } } catch (e) {} // après le rechargement de 4 h, rester endormi
+function entre(h, a, b) { return a > b ? (h >= a || h < b) : (h >= a && h < b); }
+function majVeille() {
+  var t = new Date(), h = t.getHours(), calme = (t.getTime() - dernierAppui) / 60000, v = '';
+  if (!teleJoue()) {
+    if (entre(h, NUIT_DEBUT, NUIT_FIN)) { v = calme >= NUIT_APRES ? 'nuit' : ''; }
+    else if (entre(h, SOIR_DEBUT, NUIT_DEBUT)) { v = calme >= SOIR_APRES ? 'soir' : ''; }
+  }
+  if (v !== veille) {
+    veille = v; $('veille').className = v; document.body.className = v ? 'immobile' : '';
+    if (v !== 'soir') { artQuand = 0; setTimeout(function () { if (veille !== 'soir') { vider($('v-art')); } }, 1600); }
+    if (!v) { reprendre(); }
+  }
+  if (v === 'soir' && t.getTime() - artQuand > 120000) { artQuand = t.getTime(); artSuivant(); }
+}
+function artSuivant() {
+  if (!photosOeuvres.length) { return; }
+  numArt = numArt < 0 ? Math.floor(Math.random() * photosOeuvres.length) : (numArt + 1) % photosOeuvres.length;
+  var o = photosOeuvres[numArt], url = 'oeuvres/img/' + o[0] + '.jpg', img = new Image();
+  img.onload = function () {
+    if (veille !== 'soir') { return; }
+    var n = el('div'); n.style.background = o[2]; n.appendChild(fondImage(url)); n.appendChild(el('div', 'ombre'));
+    fondu($('v-art'), n, 2600);
+    var z = $('v-info'); vider(z); z.appendChild(el('b', null, o[1])); z.appendChild(document.createTextNode(o[4] || ''));
+  };
+  img.src = url;
+}
+function noterAppui() { dernierAppui = new Date().getTime(); }
+function sortirVeille(e) { e.preventDefault(); e.stopPropagation(); noterAppui(); majVeille(); } // l'appui réveille, sans toucher l'appli dessous
+$('veille').addEventListener('touchend', sortirVeille, false);
+$('veille').addEventListener('click', sortirVeille, false);
+
+/* ---------------- Diapos en fondu ---------------- */
+function fondImage(url, zoom) { var f = el('div', 'fondimg' + (zoom ? ' zoom' : '')); if (url) { f.style.backgroundImage = 'url("' + url.replace(/"/g, '%22') + '")'; } return f; }
+function image(url, cls) { var i = el('img', cls); i.alt = ''; i.onerror = function () { this.style.visibility = 'hidden'; }; i.src = url || ''; return i; }
+// Pose la nouvelle diapo par-dessus l'ancienne, puis retire l'ancienne pour libérer la mémoire de l'iPad
+function fondu(z, n, duree) {
+  var vieux = [], i; for (i = 0; i < z.childNodes.length; i++) { vieux.push(z.childNodes[i]); }
+  n.className += ' diapo'; z.appendChild(n); void n.offsetWidth; n.className += ' la';
+  setTimeout(function () { for (var k = 0; k < vieux.length; k++) { if (vieux[k].parentNode === z) { z.removeChild(vieux[k]); } } }, duree || 900);
+}
+function precharger(urls, fait) {
+  var reste = urls.length, fini = false, clore = function () { if (!fini) { fini = true; fait(); } };
+  if (!reste) { clore(); return; }
+  setTimeout(clore, 8000); // une image lente ne bloque pas le défilement
+  urls.forEach(function (u) { var i = new Image(); i.onload = i.onerror = function () { if (--reste <= 0) { clore(); } }; i.src = u; });
 }
 var numCit = Math.floor(new Date().getTime() / 3600000) % CITATIONS.length;
 function citation() {
@@ -588,17 +787,24 @@ function montrer(vue) {
   $('v-paris').className = vue === 'paris' ? 'vue' : 'vue cache';
   $('v-actus').className = vue === 'actus' ? 'vue' : 'vue cache';
   $('v-tele').className = vue === 'tele' ? 'vue' : 'vue cache';
+  $('v-prog').className = vue === 'prog' ? 'vue' : 'vue cache';
+  $('v-spotify').className = vue === 'spotify' ? 'vue' : 'vue cache';
+  $('n-spotify').className = vue === 'spotify' ? 'actif' : '';
   $('n-accueil').className = vue === 'accueil' ? 'actif' : '';
   $('n-actus').className = vue === 'actus' ? 'actif' : '';
   $('n-paris').className = vue === 'paris' ? 'actif' : '';
   $('n-tele').className = vue === 'tele' ? 'actif' : '';
   if (vue === 'paris') { afficherParis(); }
+  if (vue === 'prog') { dessinerProg(); }
+  if (vue === 'spotify') { ouvrirSpotify(); }
+  if (vue === 'accueil') { chargerTBM(); }
   if (vue === 'tele') { dessinerTele(); } else { arreterTele(); }
 }
 $('n-accueil').onclick = function () { montrer('accueil'); };
 $('n-actus').onclick = function () { ouvrirActus(); };
 $('n-paris').onclick = function () { montrer('paris'); };
 $('n-tele').onclick = function () { montrer('tele'); };
+$('n-spotify').onclick = function () { montrer('spotify'); };
 function ouvrirKessa() { window.location.href = 'kessa/?retour=1'; }
 $('n-kessa').onclick = ouvrirKessa;
 $('n-oeuvres').onclick = function () { window.location.href = 'oeuvres/'; };
@@ -616,27 +822,59 @@ function glisser(zone, aller) {
   return function () { return new Date().getTime() - fin < 500; };
 }
 
-/* ---------------- Tuile Kessa / œuvres ---------------- */
-var volet = 0, numOeuvre = -1, photosOeuvres = (window.OEUVRES || []).filter(function (o) { return !o[3]; }); // les vidéos restent dans le diaporama
-function oeuvreSuivante() {
-  if (!photosOeuvres.length) { return; }
-  numOeuvre = numOeuvre < 0 ? Math.floor(Math.random() * photosOeuvres.length) : (numOeuvre + 1) % photosOeuvres.length;
-  var o = photosOeuvres[numOeuvre], url = 'oeuvres/img/' + o[0] + '.jpg', img = new Image();
-  img.onload = function () { $('oeuvre').style.backgroundImage = 'url("' + url + '")'; $('oeuvre').style.backgroundColor = o[2]; $('oeuvre-nom').textContent = o[1]; $('oeuvre-info').textContent = o[4] || ''; };
-  img.src = url;
-}
+/* ---------------- Tuile transports / météo ---------------- */
+var photosOeuvres = (window.OEUVRES || []).filter(function (o) { return !o[3]; }); // les vidéos restent dans le diaporama
+var volet = lsGet('volet-tm', 1);
 function montrerVolet(n) {
-  volet = n; $('volets').className = n ? 'volets oeuvre' : 'volets';
+  volet = n; lsSet('volet-tm', n); $('volets').className = n ? 'volets oeuvre' : 'volets';
   var b = $('volet-points').children; b[0].className = n ? '' : 'on'; b[1].className = n ? 'on' : '';
-  if (n) { oeuvreSuivante(); }
+  if (n) { chargerTBM(); }
 }
 $('volet-points').children[0].onclick = function () { montrerVolet(0); };
 $('volet-points').children[1].onclick = function () { montrerVolet(1); };
-var voletGlisse = glisser($('kessa-capte'), function (sens) { if ((sens > 0) !== (volet === 1)) { montrerVolet(sens > 0 ? 1 : 0); } });
-$('kessa-capte').onclick = function () {
-  if (voletGlisse()) { return; }
-  if (volet) { window.location.href = 'oeuvres/'; } else { ouvrirKessa(); }
-};
+glisser($('t-tm'), function (sens) { montrerVolet(sens > 0 ? 1 : 0); });
+
+/* Prochains passages TBM, en direct (open data Bordeaux Métropole) */
+var passages = [], ecartTBM = 0, tbmQuand = 0;
+function chargerTBM() {
+  var t = new Date().getTime();
+  if (!volet || !visible('v-accueil') || t - tbmQuand < 20000) { return; }
+  tbmQuand = t; TRAJETS.forEach(chargerTrajet);
+}
+function chargerTrajet(T, n) {
+  getJSON(TBM + '&MonitoringRef=bordeaux:StopPoint:BP:' + T.arret + ':LOC&LineRef=bordeaux:Line:' + T.ref + ':LOC&MaximumStopVisits=6', function (r) {
+    var s = r.Siri && r.Siri.ServiceDelivery, d = s && s.StopMonitoringDelivery && s.StopMonitoringDelivery[0], l = [];
+    if (!d) { return; }
+    var serveur = lireISO(s.ResponseTimestamp); if (serveur) { ecartTBM = serveur.getTime() - new Date().getTime(); } // l'horloge de l'iPad peut dériver
+    (d.MonitoredStopVisit || []).forEach(function (v) {
+      var j = v.MonitoredVehicleJourney || {}, c = j.MonitoredCall || {}, q = lireISO(c.ExpectedDepartureTime || c.AimedDepartureTime), dest = j.DestinationName && j.DestinationName[0];
+      if (q && !/cancel/i.test(c.DepartureStatus || '')) { l.push({ q: q.getTime(), dest: dest ? dest.value : '' }); }
+    });
+    l.sort(function (a, b) { return a.q - b.q; });
+    passages[n] = { l: l, maj: new Date().getTime() }; dessinerTBM();
+  }, function () { if (!passages[n]) { passages[n] = { l: [], maj: 0 }; } dessinerTBM(); });
+}
+function joli(t) { return t.toLowerCase().replace(/(^|[\s\-'])([a-zà-ÿ])/g, function (x, a, b) { return a + b.toUpperCase(); }); }
+function dessinerTBM() {
+  var z = $('trajets'), t = new Date().getTime(), frais = 0; vider(z);
+  TRAJETS.forEach(function (T, n) {
+    var p = passages[n], l = [], ok = p && t - p.maj < 180000; // au-delà de 3 min sans nouvelles, ne plus afficher un horaire peut-être faux
+    if (ok) { frais++; l = p.l.filter(function (x) { return x.q - t - ecartTBM > -20000; }).slice(0, 3); }
+    var mn = l.map(function (x) { return Math.max(0, Math.floor((x.q - t - ecartTBM) / 60000)); });
+    var li = el('div', 'trajet'), v = el('div', 'v', T.vers), h = el('div', 'h');
+    li.appendChild(el('div', T.tram ? 'n tram' : 'n', T.ligne));
+    var court = l.length && T.but && l[0].dest && !T.but.test(l[0].dest); // ce tram s'arrête avant
+    v.appendChild(el('small', court ? 'court' : null, court ? 'terminus ' + joli(l[0].dest) : T.de)); li.appendChild(v);
+    if (mn.length) {
+      h.appendChild(el('b', null, mn[0] ? String(mn[0]) : '<1')); h.appendChild(el('i', null, 'min'));
+      if (mn.length > 1) { h.appendChild(el('small', null, 'puis ' + mn.slice(1).join(' · '))); }
+    } else { h.appendChild(el('small', null, ok ? 'pas de passage' : (p ? 'pas de direct' : '…'))); }
+    li.appendChild(h); z.appendChild(li);
+  });
+  $('tbm-etat').className = frais === TRAJETS.length ? 'pastille' : 'pastille off';
+  $('tbm-txt').textContent = frais ? 'direct' : (passages.length ? 'hors ligne' : 'chargement');
+}
+
 $('n-notif').onclick = function () {
   var x = new XMLHttpRequest(); x.open('POST', NTFY_URL, true);
   x.onload = function () { toast(x.status < 300 ? 'Notification envoyée' : 'Échec de l\'envoi'); };
@@ -669,7 +907,7 @@ function chargerMeteo() {
     '&current=temperature_2m,apparent_temperature,weather_code,is_day,relative_humidity_2m,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=Europe%2FParis&forecast_days=7',
   function (m) {
     var c = m.current || {}, d = m.daily || {}, cm = codeMeteo(c.weather_code);
-    meteoActuelle = { pluie: (c.weather_code >= 51 && c.weather_code <= 67) || (c.weather_code >= 80 && c.weather_code <= 99), nuit: c.is_day === 0, code: c.weather_code };
+    meteoActuelle = { pluie: (c.weather_code >= 51 && c.weather_code <= 67) || (c.weather_code >= 80 && c.weather_code <= 99), nuit: c.is_day === 0, code: c.weather_code, temp: Math.round(c.temperature_2m) };
     $('temp').innerHTML = Math.round(c.temperature_2m) + '°' + iconeMeteo(c.weather_code);
     $('temp-desc').textContent = cm[0];
     $('temp-sous').textContent = 'ressenti ' + Math.round(c.apparent_temperature) + '° · vent ' + Math.round(c.wind_speed_10m) + ' km/h · ' + Math.round(c.relative_humidity_2m) + ' %';
@@ -979,42 +1217,77 @@ function chargerResultat(idx) {
     for (i = 0; i < cs.length; i++) { if (cs[i].team.abbreviation === abbr) { nous = cs[i]; } else { eux = cs[i]; } }
     var st = cible.competitions[0].status, live = st.type.state === 'in';
     var mod = { nom: eq.nom, eux: eux.team.shortDisplayName || eux.team.displayName, sn: +scoreDe(nous), se: +scoreDe(eux), live: live,
-      quand: live ? 'Q' + st.period + ' ' + (st.displayClock || '') : jourCourt(lireISO(cible.date)), logos: [nous.team.logos && nous.team.logos[0] ? nous.team.logos[0].href : nous.team.logo, eux.team.logos && eux.team.logos[0] ? eux.team.logos[0].href : eux.team.logo], ligne: '' };
-    derniers[idx] = mod; afficherResultat();
+      eqs: [nous.team, eux.team], ev: 'nba-' + cible.id, date: lireISO(cible.date), quand: live ? 'Q' + st.period + ' ' + (st.displayClock || '') : jourCourt(lireISO(cible.date)), logos: [nous.team.logos && nous.team.logos[0] ? nous.team.logos[0].href : nous.team.logo, eux.team.logos && eux.team.logos[0] ? eux.team.logos[0].href : eux.team.logo], ligne: '' };
+    derniers[idx] = mod; afficherResultat(true);
     getJSON(ESPN + 'basketball/nba/summary?event=' + cible.id, function (m) {
       var ps = (m.boxscore && m.boxscore.players) || [], best = null, star = null;
+      for (var c0 = 0; c0 < ps.length; c0++) { if (ps[c0].team && ps[c0].team.abbreviation === abbr) { mod.couleur = ps[c0].team.color; } }
       for (var a = 0; a < ps.length; a++) {
         var stt = ps[a].statistics && ps[a].statistics[0]; if (!stt) { continue; }
         var L = stt.labels || [], ip = L.indexOf('PTS'), ir = L.indexOf('REB'), ia = L.indexOf('AST'), ath = stt.athletes || [];
         for (var b = 0; b < ath.length; b++) {
           var s = ath[b].stats || [], nm = (ath[b].athlete && ath[b].athlete.displayName) || '';
           if (!s.length) { continue; }
-          var j = { nom: nm, pts: +s[ip] || 0, reb: +s[ir] || 0, ast: +s[ia] || 0, nous: ps[a].team && ps[a].team.abbreviation === abbr };
+          var j = { photo: ath[b].athlete && ath[b].athlete.headshot && ath[b].athlete.headshot.href, nom: nm, pts: +s[ip] || 0, reb: +s[ir] || 0, ast: +s[ia] || 0, nous: ps[a].team && ps[a].team.abbreviation === abbr };
           if (nm.indexOf(JOUEUR_VEDETTE) >= 0) { star = j; }
           if (j.nous && (!best || j.pts > best.pts)) { best = j; }
         }
       }
       var f = function (j) { return j.nom.split(' ').slice(-1)[0] + ' ' + j.pts + ' pts · ' + j.reb + ' reb · ' + j.ast + ' pds'; };
-      mod.ligne = star ? f(star) : (best ? f(best) : '');
+      mod.ligne = star ? f(star) : (best ? f(best) : ''); mod.jo = star || best;
       if (star && best && best.nom !== star.nom) { mod.ligne2 = 'Meilleur ' + eq.nom + ' : ' + f(best); }
-      afficherResultat();
+      afficherResultat(true);
     });
   });
 }
-function afficherResultat() {
-  var liste = []; for (var k = 0; k < derniers.length; k++) { if (derniers[k]) { liste.push(derniers[k]); } }
-  if (!liste.length) { return; }
-  var m = liste[numRes % liste.length], z = $('resultat'); vider(z);
-  var et = el('div', 'etat'); if (m.live) { et.appendChild(el('span', 'live', 'LIVE')); }
-  et.appendChild(document.createTextNode(m.nom + ' · ' + (m.live ? m.quand : (m.sn > m.se ? 'victoire' : 'défaite') + ' · ' + m.quand))); z.appendChild(et);
-  var l = el('div', 'ligne');
-  var i1 = el('img'); i1.src = m.logos[0] || ''; i1.onerror = function () { this.style.display = 'none'; }; l.appendChild(i1);
-  l.appendChild(el('span', 'sc', m.sn + ' – ' + m.se));
-  var i2 = el('img'); i2.src = m.logos[1] || ''; i2.onerror = function () { this.style.display = 'none'; }; l.appendChild(i2);
-  l.appendChild(el('span', 'eq', m.eux)); z.appendChild(l);
-  if (m.ligne) { var st = el('div', 'st'); st.appendChild(el('div', null, m.ligne)); if (m.ligne2) { st.appendChild(el('div', null, m.ligne2)); } z.appendChild(st); }
+// Résultats montrés : le dernier match de chaque équipe NBA, puis les derniers matchs de foot des grands clubs
+var MAX_FOOT = 4, resultatVu = '', photosMatch = {};
+function listeResultats() {
+  var l = derniers.filter(function (m) { return !!m; }), f = [], k, m;
+  for (k in matchs) { if (matchs.hasOwnProperty(k)) {
+    m = matchs[k];
+    if (estFoot(m.lig) && m.etat !== 'pre' && m.score && new Date() - m.date < 10 * 864e5 && (m.choc || TOP.indexOf(m.dom) >= 0 || TOP.indexOf(m.ext) >= 0 || m.dom === 'Marseille' || m.ext === 'Marseille')) { f.push(m); }
+  } }
+  f.sort(function (a, b) { return b.date - a.date; });
+  return l.concat(f.slice(0, MAX_FOOT));
 }
-$('resultat').onclick = function () { numRes++; afficherResultat(); };
+function couleur(c) { return /^[0-9a-f]{6}$/i.test(c || '') ? '#' + c : '#5a3a26'; }
+function petite(u, w) { return /^https:\/\/a\.espncdn\.com\/i\//.test(u || '') ? u.replace('https://a.espncdn.com/i/', 'https://a.espncdn.com/combiner/i?img=/i/') + '&w=' + w + '&h=' + Math.round(w * (/headshots/.test(u) ? 0.727 : 1)) : (u || ''); }
+function afficherResultat(garder) {
+  var liste = listeResultats(); if (!liste.length) { return; }
+  numRes = numRes % liste.length;
+  var m = liste[numRes], foot = !!m.lig, cle = (foot ? m.id + m.score : m.ev + m.sn + m.se + m.ligne + m.quand);
+  if (garder === true && cle === resultatVu) { return; }
+  if (!foot) { poserResultat(m, cle, ''); return; }
+  if (photosMatch[m.id] !== undefined) { poserResultat(m, cle, photosMatch[m.id]); return; }
+  // vraie photo de presse du match quand ESPN en a une ; sinon les logos sur les couleurs des clubs
+  getJSON(ESPN + LIGUES[m.lig].espn + '/summary?event=' + m.ev, function (s) {
+    var im = (s.article && s.article.images) || [], u = ''; for (var i = 0; i < im.length; i++) { if (/^https:\/\/a\.espncdn\.com\/photo\//.test(im[i].url || '')) { u = im[i].url; break; } }
+    if (m.etat === 'post') { photosMatch[m.id] = u; } poserResultat(m, cle, u);
+  }, function () { poserResultat(m, cle, ''); });
+}
+function poserResultat(m, cle, photo) {
+  resultatVu = cle;
+  if (photo) { photo = photo.replace('https://a.espncdn.com/', 'https://a.espncdn.com/combiner/i?img=/') + '&w=640&h=360'; }
+  var foot = !!m.lig, jo = !foot && m.jo && m.jo.photo ? petite(m.jo.photo, 440) : '';
+  var logos = foot ? [m.logoD, m.logoE] : m.logos;
+  precharger([photo || jo, petite(logos[0], 170), petite(logos[1], 170)].filter(function (u) { return !!u; }), function () {
+    if (resultatVu !== cle) { return; }
+    var n = el('div', 'res2 duel');
+    if (photo) { var f = fondImage(photo, true); f.style.backgroundPosition = '30% center'; n.appendChild(f); }
+    else if (jo) { n.style.background = 'linear-gradient(150deg, ' + couleur(m.couleur === '000000' ? '8a949c' : m.couleur) + ' 0%, #120a06 100%)'; n.appendChild(image(jo, 'jo')); }
+    else { moities(n, foot ? m.coulD : '', foot ? m.coulE : ''); n.appendChild(image(petite(logos[0], 170), 'lg g')); n.appendChild(image(petite(logos[1], 170), 'lg d')); }
+    n.appendChild(el('div', 'ombre'));
+    var b = el('div', 'bas'), sc = el('div', 'sc'), q = el('div', 'q'), live = foot ? m.etat === 'in' : m.live;
+    sc.appendChild(image(petite(logos[0], 64))); sc.appendChild(el('span', null, foot ? m.score : m.sn + ' – ' + m.se)); sc.appendChild(image(petite(logos[1], 64)));
+    if (live) { q.appendChild(el('span', 'live', 'LIVE')); }
+    q.appendChild(document.createTextNode(foot ? m.domC + ' – ' + m.extC + ' · ' + (live ? 'en cours' : jourCourt(m.date)) : m.nom + ' · ' + (m.ligne || m.quand)));
+    b.appendChild(sc); b.appendChild(q); n.appendChild(b); fondu($('resultat'), n);
+  });
+}
+function resultatSuivant(sens) { var n = listeResultats().length; if (n > 1) { numRes = (numRes + sens + n) % n; afficherResultat(); } }
+var resGlisse = glisser($('resultat'), resultatSuivant);
+$('resultat').onclick = function () { if (!resGlisse()) { resultatSuivant(1); } };
 
 /* ---------------- Paris (argent fictif, enregistré sur cet appareil) ---------------- */
 var compte = lsGet('paris-compte', null);
@@ -1034,6 +1307,7 @@ function estFoot(lig) { return !!(LIGUES[lig] && LIGUES[lig].foot); }
 function decimale(am) { var v = parseFloat(am); if (!v) { return 0; } var d = v > 0 ? 1 + v / 100 : 1 + 100 / Math.abs(v); return Math.round(d * 100) / 100; }
 function ouvert(m) { return m.etat === 'pre' && !!m.cotes && new Date() < m.date; }
 function dateUS(d) { var u = new Date(d.getTime() - 6 * 3600000); return '' + u.getUTCFullYear() + pad(u.getUTCMonth() + 1) + pad(u.getUTCDate()); }
+function portrait(c) { var l = c.leaders && c.leaders[0], a = l && l.leaders && l.leaders[0] && l.leaders[0].athlete; return a && typeof a.headshot === 'string' ? a.headshot : ''; }
 function lireMatch(ev, lig) {
   var c = ev.competitions[0], h = null, a = null, i, foot = estFoot(lig);
   for (i = 0; i < c.competitors.length; i++) { if (c.competitors[i].homeAway === 'home') { h = c.competitors[i]; } else { a = c.competitors[i]; } }
@@ -1048,12 +1322,12 @@ function lireMatch(ev, lig) {
   var res = null;
   if (c.status.type.completed) { var sh = +scoreDe(h), sa = +scoreDe(a); res = sh > sa ? '1' : (sh < sa ? '2' : 'N'); }
   return { id: lig + '-' + ev.id, ev: ev.id, lig: lig, date: lireISO(ev.date), etat: c.status.type.state, dom: nh, ext: na,
-    domC: h.team.shortDisplayName || nh, extC: a.team.shortDisplayName || na, logoD: h.team.logo, logoE: a.team.logo, cotes: cotes, res: res,
+    domC: h.team.shortDisplayName || nh, extC: a.team.shortDisplayName || na, logoD: h.team.logo, logoE: a.team.logo, coulD: h.team.color, coulE: a.team.color, coulE2: a.team.alternateColor, joD: portrait(h), joE: portrait(a), cotes: cotes, res: res,
     choc: foot && GROS.indexOf(nh) >= 0 && GROS.indexOf(na) >= 0, score: c.status.type.state !== 'pre' ? scoreDe(h) + ' – ' + scoreDe(a) : '' };
 }
 function retenirUCL(m) { var t = TOP.indexOf(m.dom) >= 0 || TOP.indexOf(m.ext) >= 0; return m.choc || t; }
 var aCharger = 0;
-function finCharge() { aCharger--; if (aCharger <= 0) { afficherProchain(); if (!$('v-paris').className.match(/cache/)) { afficherParis(); } regler(); } }
+function finCharge() { aCharger--; if (aCharger <= 0) { afficherProchain(); afficherResultat(true); if (!$('v-paris').className.match(/cache/)) { afficherParis(); } regler(); } }
 function chargerLigue(lig, dates, garder) {
   aCharger++;
   getJSON(ESPN + LIGUES[lig].espn + '/scoreboard?dates=' + dates, function (r) {
@@ -1129,24 +1403,66 @@ function boutonsCotes(m, petit) {
   }
   return z;
 }
-function afficherProchain() {
-  var m0;
-  var l = [], k; for (k in matchs) { if (matchs.hasOwnProperty(k) && ouvert(matchs[k])) { l.push(matchs[k]); } }
-  l.sort(function (a, b) { return a.date - b.date; });
-  var vedette = null, choc = null;
-  for (var i = 0; i < l.length; i++) {
-    var m = l[i];
-    for (var e = 0; e < EQUIPES.length; e++) { if (!vedette && m.lig === 'nba' && (m.domC === EQUIPES[e].nom || m.extC === EQUIPES[e].nom)) { vedette = m; } }
-    if (!choc && m.choc) { choc = m; }
-  }
-  m0 = vedette || choc || l[0];
-  var z = $('prochain');
-  if (!m0) { z.className = 'prochain cache'; return; }
-  z.className = 'prochain'; vider(z);
-  z.appendChild(el('div', 'q', LIGUES[m0.lig].nom + ' · ' + jourCourt(m0.date) + ' ' + hhmm(m0.date) + (m0.choc ? ' · CHOC' : '')));
-  z.appendChild(el('div', 'm', m0.domC + ' – ' + m0.extC));
-  z.appendChild(boutonsCotes(m0, true));
+// Matchs mis en avant : les équipes NBA de Simon, les chocs, les grands clubs, puis les plus proches
+var numPari = 0, pariVu = '', MAX_PARIS = 6;
+function interet(m) {
+  for (var e = 0; e < EQUIPES.length; e++) { if (m.lig === 'nba' && (m.domC === EQUIPES[e].nom || m.extC === EQUIPES[e].nom)) { return 0; } }
+  if (m.date - new Date() > 8 * 864e5) { return 4; } // un choc dans un mois passe après les matchs de la semaine
+  if (m.choc) { return 1; }
+  return TOP.indexOf(m.dom) >= 0 || TOP.indexOf(m.ext) >= 0 || m.dom === 'Marseille' || m.ext === 'Marseille' ? 2 : 3;
 }
+function choisirMatchs(garder, max) {
+  var l = [], k; for (k in matchs) { if (matchs.hasOwnProperty(k) && garder(matchs[k])) { l.push(matchs[k]); } }
+  l.sort(function (a, b) { return interet(a) - interet(b) || a.date - b.date; });
+  return l.slice(0, max).sort(function (a, b) { return a.date - b.date; });
+}
+function quandMatch(d) {
+  var n = new Date(), t = new Date(n.getTime() + 864e5), h = hhmm(d);
+  if (d.getHours() < 7 && d - n < 20 * 3600000) { return 'cette nuit ' + h; }
+  return (memeJour(d, n) ? 'auj.' : memeJour(d, t) ? 'demain' : d - n < 6 * 864e5 ? JC[d.getDay()].toLowerCase() + '.' : d.getDate() + ' ' + MC[d.getMonth()]) + ' ' + h;
+}
+function rvb(c) { var n = parseInt(c, 16); return [n >> 16, (n >> 8) & 255, n & 255]; }
+function proches(a, b) { if (!/^[0-9a-f]{6}$/i.test(a || '') || !/^[0-9a-f]{6}$/i.test(b || '')) { return false; } var x = rvb(a), y = rvb(b); return Math.abs(x[0] - y[0]) + Math.abs(x[1] - y[1]) + Math.abs(x[2] - y[2]) < 110; }
+function moities(n, c1, c2) { var f = el('div', 'moitie'); f.style.background = 'linear-gradient(115deg, ' + couleur(c1) + ' 49.7%, ' + couleur(c2) + ' 50.2%)'; n.appendChild(f); }
+function afficherProchain(suite) {
+  dessinerFil();
+  var l = choisirMatchs(ouvert, MAX_PARIS), z = $('prochain');
+  if (!l.length) { pariVu = ''; vider(z); z.appendChild(el('div', 'vide', aCharger > 0 ? 'Chargement…' : 'Cotes à venir')); return; }
+  numPari = numPari % l.length;
+  if (suite !== true) { for (var i = 0; i < l.length; i++) { if (l[i].id === pariVu) { numPari = i; } } } // garder le match affiché
+  var m = l[numPari], c2 = proches(m.coulD, m.coulE) ? m.coulE2 : m.coulE, jo = m.joD && m.joE, a = jo ? petite(m.joD, 320) : petite(m.logoD, 170), b = jo ? petite(m.joE, 320) : petite(m.logoE, 170);
+  var meme = m.id === pariVu; pariVu = m.id;
+  precharger([a, b].filter(function (u) { return !!u; }), function () {
+    if (pariVu !== m.id) { return; }
+    var n = el('div', 'duel'); moities(n, m.coulD, c2);
+    n.appendChild(image(a, jo ? 'jo g' : 'lg g')); n.appendChild(image(b, jo ? 'jo d' : 'lg d'));
+    var dn = el('div', 'dn'), t = el('div', 'm', m.domC + ' – ' + m.extC); t.appendChild(el('em', null, quandMatch(m.date))); dn.appendChild(t); dn.appendChild(boutonsCotes(m, true)); n.appendChild(dn);
+    fondu(z, n, meme ? 300 : 900);
+  });
+}
+function pariSuivant(sens) { var n = choisirMatchs(ouvert, MAX_PARIS).length; if (n > 1) { numPari = (numPari + sens + n) % n; afficherProchain(true); } }
+var pariGlisse = glisser($('prochain'), pariSuivant);
+$('prochain').addEventListener('click', function (e) { if (pariGlisse()) { e.stopPropagation(); } }, true); // un glissement ne choisit pas une cote
+
+/* Programme des prochains matchs, en bandeau */
+var filVu = '';
+function dessinerFil() {
+  var l = choisirMatchs(function (m) { return m.etat !== 'post' && m.date - new Date() < 15 * 864e5 && (m.etat === 'in' || m.date > new Date()); }, 12), z = $('fil');
+  var cle = l.map(function (m) { return m.id + m.score + quandMatch(m.date); }).join('|');
+  if (cle === filVu) { return; }
+  filVu = cle; vider(z); if (!l.length) { return; }
+  var r = el('div', 'f-r');
+  for (var k = 0; k < 2; k++) { // deux copies à la suite, pour boucler sans saut
+    var s = el('span');
+    l.forEach(function (m) {
+      var c = el('span', 'f-m'); c.appendChild(el('b', null, m.etat === 'in' ? 'En cours ' + m.score : quandMatch(m.date)));
+      c.appendChild(image(petite(m.logoD, 64))); c.appendChild(document.createTextNode(m.domC + ' – ' + m.extC)); c.appendChild(image(petite(m.logoE, 64))); s.appendChild(c);
+    });
+    r.appendChild(s);
+  }
+  var d = Math.max(20, l.length * 8) + 's'; r.style.webkitAnimationDuration = d; r.style.animationDuration = d; z.appendChild(r);
+}
+$('fil').onclick = function () { montrer('paris'); };
 function majSolde() {
   $('p-solde').textContent = eur(compte.solde);
   $('sport-solde').textContent = '🎟 ' + eur(compte.solde);
@@ -1391,10 +1707,11 @@ function remplirCarte(b, a, note) {
 
 /* Tuile de l'accueil : un titre à la fois, toujours lisible en entier */
 function majActus() {
-  unes = listeActus('tout').filter(complet).slice(0, UNES);
+  unes = avecTele(imagesDabord(listeActus('tout').filter(complet)).slice(0, UNES));
   if (numUne >= unes.length) { numUne = 0; }
-  // le titre affiché ne bouge pas : la nouvelle liste prend la suite au prochain fondu
-  if (!uneAffichee && unes.length) { afficherUne(0); } else { dessinerPoints(); }
+  // la diapo affichée ne bouge pas : la nouvelle liste prend la suite au prochain fondu
+  for (var v = 0; v < unes.length; v++) { if (cleUne(unes[v]) === uneVue) { numUne = v; } }
+  if (!uneVue && unes.length) { afficherUne(0); } else { dessinerPoints(); }
   if (!unes.length) { $('actu-etat').textContent = 'Indisponible'; }
   // jamais de changement sous les yeux du lecteur
   if ($('v-actus').className.match(/cache/)) { dessinerActus(); }
@@ -1403,24 +1720,75 @@ function dessinerPoints() {
   var z = $('actu-points'); vider(z);
   unes.forEach(function (a, i) { var b = el('button', i === numUne ? 'on' : ''); b.type = 'button'; b.onclick = function () { afficherUne(i); }; z.appendChild(b); });
 }
-var minuteurUne = 0;
-function afficherUne(i) {
-  var a = unes[i], z = $('actu-une'); if (!a) { return; }
-  numUne = i; dessinerPoints(); clearTimeout(minuteurUne);
-  var poser = function () {
-    clearTimeout(minuteurUne); poser = function () {};
-    z.style.opacity = 0;
-    minuteurUne = setTimeout(function () { uneAffichee = a; remplirCarte(z, a); $('actu-etat').textContent = quand(a.q); z.style.opacity = 1; }, uneAffichee ? 600 : 0);
-  };
-  if (!a.img) { poser(); return; }
-  var img = new Image(), no = i;
-  img.onload = function () { if (numUne === no) { poser(); } };
-  img.onerror = function () { a.img = ''; if (numUne === no) { poser(); } };
-  img.src = a.img;
+var uneVue = '';
+function imagesDabord(l) { return l.filter(function (a) { return a.img; }).concat(l.filter(function (a) { return !a.img; })); }
+function cleUne(a) { return a.soir ? 'tv' + a.soir.map(function (c) { return c.nom + c.p.h + c.p.t; }).join() : a.t; }
+function afficherUne(i, garder) {
+  var a = unes[i]; if (!a) { return; }
+  numUne = i; dessinerPoints();
+  var cle = cleUne(a); if (garder && cle === uneVue) { return; } uneVue = cle;
+  if (a.img) { // photo disparue du site : passer à l'actualité suivante
+    var im = new Image(); im.onload = function () { if (uneVue === cle) { poserUne(a); } };
+    im.onerror = function () { a.img = ''; if (uneVue !== cle) { return; } uneVue = ''; if (unes.some(function (x) { return x.img; })) { majActus(); if (!uneVue) { afficherUne(i % unes.length); } } else { poserUne(a); } };
+    im.src = a.img; return;
+  }
+  precharger(a.soir ? a.soir.map(function (c) { return vignette(c.p.i, 480); }).filter(function (u) { return !!u; }) : [], function () { if (uneVue === cle) { poserUne(a); } });
+}
+function poserUne(a) { uneAffichee = a; fondu($('actu-une'), a.soir ? diapoTele(a.soir) : diapoUne(a)); }
+function diapoUne(a) {
+  var n = el('div', 'une'); if (a.img) { n.appendChild(fondImage(a.img, true)); } n.appendChild(el('div', 'ombre'));
+  var x = el('div', 'tx'), k = el('span', 'k', NOM_RUB[a.r]); k.appendChild(el('small', null, quand(a.q))); x.appendChild(k);
+  x.appendChild(el('span', a.t.length > 110 ? 't long' : 't', a.t)); n.appendChild(x); return n;
 }
 function uneSuivante(sens) { if (unes.length > 1) { afficherUne((numUne + sens + unes.length) % unes.length); } }
-var uneGlisse = glisser($('t-actu'), uneSuivante);
-$('actu-une').onclick = function () { if (!uneGlisse() && uneAffichee) { dUneTuile = true; montrer('actus'); lireArticle(uneAffichee); } };
+var uneQuand = 0, uneGlisse = glisser($('t-actu'), function (s) { uneQuand = new Date().getTime(); uneSuivante(s); });
+$('actu-une').onclick = function () {
+  if (uneGlisse() || !uneAffichee) { return; }
+  if (uneAffichee.soir) { montrer('prog'); return; }
+  dUneTuile = true; montrer('actus'); lireArticle(uneAffichee);
+};
+
+/* ---------------- Programme TV du soir (tele/soiree.json, préparé par GitHub Actions) ---------------- */
+var soirees = [], chainePg = '';
+function chargerSoiree() { getJSON(antiCache('tele/soiree.json'), function (d) { soirees = (d && d.soirs) || []; majActus(); if (!$('v-prog').className.match(/cache/)) { dessinerProg(); } }, function () {}); }
+function soireeDuJour() { // jusqu'à 5 h du matin, c'est encore la soirée de la veille
+  var d = new Date(new Date().getTime() - 5 * 3600000), j = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  for (var i = 0; i < soirees.length; i++) { if (soirees[i].jour === j) { return soirees[i].chaines; } } return [];
+}
+function vignette(u, w) { return /^https:\/\/static-cdn\.tv\.sfr\.net\//.test(u || '') ? u + '?w=' + w : ''; } // version réduite : l'original fait 1920 px
+// Une diapo télé après deux actualités ; chaque diapo montre trois chaînes
+function avecTele(l) {
+  var ch = soireeDuJour(), t = [], groupes = [], r = [], i;
+  CHAINES_SOIR.forEach(function (n) { for (var k = 0; k < ch.length; k++) { if (ch[k].nom === n && ch[k].prog.length) { t.push({ nom: n, p: ch[k].prog[0] }); } } });
+  for (i = 0; i < t.length; i += 3) { groupes.push({ soir: t.slice(i, i + 3) }); }
+  for (i = 0; i < l.length; i++) { r.push(l[i]); if (i % 2 === 1 && groupes.length) { r.push(groupes.shift()); } }
+  return r.concat(groupes);
+}
+function diapoTele(l) {
+  var n = el('div', 'soiree'), h = el('div', 't-tete'), z = el('div', 'trois'); h.innerHTML = '<span class="ico">&#128250;</span>Ce soir à la télé<span class="droite">tout le programme &rsaquo;</span>'; n.appendChild(h);
+  l.forEach(function (c) {
+    var e = el('div', 'emi'), b = el('div', 'b'), u = vignette(c.p.i, 480); if (u) { e.appendChild(fondImage(u, true)); } e.appendChild(el('div', 'ombre')); e.appendChild(el('div', 'etiq', c.nom));
+    b.appendChild(el('i', null, c.p.h)); b.appendChild(el('b', null, c.p.t)); b.appendChild(el('small', null, c.p.c || '')); e.appendChild(b); z.appendChild(e);
+  });
+  n.appendChild(z); return n;
+}
+function dessinerProg() {
+  var z = $('pg-liste'), top = z.scrollTop, ch = soireeDuJour(), choix = null; vider(z);
+  if (!ch.length) { z.appendChild(el('div', 'vide', 'Programme indisponible')); vider($('pg-t')); $('pg-img').style.backgroundImage = ''; return; }
+  ch.forEach(function (c) { if (c.nom === chainePg) { choix = c; } }); choix = choix || ch[0];
+  ch.forEach(function (c) {
+    var l = el('div', 'pg-l' + (c === choix ? ' actif' : '')); l.appendChild(el('span', 'c', c.nom)); l.appendChild(el('span', 'h', c.prog[0].h)); l.appendChild(el('span', 't', c.prog[0].t));
+    l.onclick = function () { chainePg = c.nom; dessinerProg(); }; z.appendChild(l);
+  });
+  z.scrollTop = top;
+  var p = choix.prog[0], t = $('pg-t'), u = vignette(p.i, 960); vider(t);
+  $('pg-img').style.backgroundSize = 'cover'; $('pg-img').style.backgroundPosition = 'center'; $('pg-img').style.backgroundImage = u ? 'url("' + u + '")' : '';
+  t.appendChild(el('b', null, p.t)); t.appendChild(el('small', null, [choix.nom, p.h, p.n + ' min', p.c, p.s].filter(function (x) { return !!x; }).join(' · ')));
+  if (p.d) { t.appendChild(el('p', null, p.d)); }
+  if (choix.prog.length > 1) { t.appendChild(el('div', 'pg-s', 'Ensuite : ' + choix.prog.slice(1).map(function (x) { return x.h + ' ' + x.t; }).join('  ·  '))); }
+}
+$('pg-fermer').onclick = function () { montrer('accueil'); };
+$('tl-prog').onclick = function () { montrer('prog'); };
 
 /* Page Actualités */
 RUBRIQUES.forEach(function (r) {
@@ -1503,12 +1871,186 @@ function articleFranceinfo(h) {
 }
 if (fluxActus.general || fluxActus.idees) { majActus(); }
 
+/* ---------------- Spotify ---------------- */
+// Télécommande : la musique sort de l'appli Spotify (iPad, téléphone, Freebox). Client ID public, connexion PKCE sans secret.
+var SP_ID = '4ccf0474533a4f17a5ec5f52c259fcb5';
+var SP_RETOUR = 'https://legersas47-ship-it.github.io/ecran-ipad/';
+var SP_DROITS = 'user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative';
+var SP_LECTURE = 'M8 5v14l11-7z', SP_PAUSE = 'M7 5h4v14H7zM13 5h4v14h-4z', SP_AVANT = 'M6 5h2v14H6zM20 5v14L9 12z', SP_APRES = 'M16 5h2v14h-2zM4 5v14l11-7z';
+var spLu = null, spQuand = 0, spAppareils = [], spListes = [], spEtat = 'attente', spPause = 0, spFile = null, spClef = '';
+function spJeton() { return lsGet('spotify', null); } // relu à chaque fois : la connexion peut se faire dans une autre fenêtre
+function spHasard(n) {
+  var a = new Uint8Array(n), c = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', s = '', i;
+  window.crypto.getRandomValues(a); for (i = 0; i < n; i++) { s += c.charAt(a[i] % 64); } return s;
+}
+function spForm(o) { var l = [], k; for (k in o) { if (o.hasOwnProperty(k)) { l.push(k + '=' + encodeURIComponent(o[k])); } } return l.join('&'); }
+function spConnecter() {
+  var verif = spHasard(64), etat = spHasard(16), brut = new Uint8Array(64), i;
+  for (i = 0; i < 64; i++) { brut[i] = verif.charCodeAt(i); }
+  window.crypto.subtle.digest('SHA-256', brut).then(function (h) {
+    var b = btoa(String.fromCharCode.apply(null, new Uint8Array(h))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    lsSet('spotify-attente', { verif: verif, etat: etat });
+    window.location.href = 'https://accounts.spotify.com/authorize?' + spForm({ client_id: SP_ID, response_type: 'code', redirect_uri: SP_RETOUR, state: etat, scope: SP_DROITS, code_challenge_method: 'S256', code_challenge: b });
+  });
+}
+// Retour de la page de connexion Spotify, avec un code à échanger
+function retourSpotify() {
+  var q = window.location.search, code = /[?&]code=([^&]+)/.exec(q), etat = /[?&]state=([^&]+)/.exec(q), a = lsGet('spotify-attente', null);
+  if (!etat || (!code && !/[?&]error=/.test(q))) { return; }
+  window.history.replaceState(null, '', window.location.pathname);
+  try { localStorage.removeItem('spotify-attente'); } catch (e) {}
+  if (!code || !a || a.etat !== etat[1]) { montrer('spotify'); toast('Connexion Spotify annulée'); return; }
+  spDemander({ grant_type: 'authorization_code', code: decodeURIComponent(code[1]), redirect_uri: SP_RETOUR, client_id: SP_ID, code_verifier: a.verif }, null,
+    function () { montrer('spotify'); }, function () { montrer('spotify'); toast('Connexion Spotify refusée'); });
+}
+function spDemander(corps, ancien, ok, ko) {
+  var x = new XMLHttpRequest();
+  x.open('POST', 'https://accounts.spotify.com/api/token', true); x.timeout = 20000;
+  x.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+  x.onload = function () {
+    var d = {}; try { d = JSON.parse(x.responseText); } catch (e) {}
+    if (x.status === 200 && d.access_token) {
+      lsSet('spotify', { acces: d.access_token, relance: d.refresh_token || ancien, fin: new Date().getTime() + (d.expires_in - 60) * 1000 }); ok();
+    } else { ko(d.error); }
+  };
+  x.onerror = x.ontimeout = function () { ko('reseau'); };
+  x.send(spForm(corps));
+}
+// Un seul renouvellement à la fois : l'ancien jeton cesse de marcher dès qu'un nouveau est donné
+function spRenouveler(suite) {
+  if (spFile) { spFile.push(suite); return; }
+  spFile = [suite];
+  var j = spJeton(), finir = function (e) { var f = spFile, i; spFile = null; for (i = 0; i < f.length; i++) { f[i](e); } };
+  spDemander({ grant_type: 'refresh_token', refresh_token: j.relance, client_id: SP_ID }, j.relance, function () { finir(''); }, function (e) {
+    var k = spJeton();
+    if (e === 'invalid_grant' && k && k.relance === j.relance) { spOublier(); }
+    finir(e || 'reseau');
+  });
+}
+function spOublier() { try { localStorage.removeItem('spotify'); } catch (e) {} spLu = null; spAppareils = []; spListes = []; spEtat = 'attente'; dessinerSpotify(); }
+function spApi(methode, chemin, corps, ok, ko, encore) {
+  var j = spJeton(), x; ko = ko || function () {};
+  if (!j) { return; }
+  if (new Date().getTime() < spPause) { ko(429, ''); return; }
+  if (j.fin < new Date().getTime()) { spRenouveler(function (e) { if (e) { ko(0, ''); } else { spApi(methode, chemin, corps, ok, ko, encore); } }); return; }
+  x = new XMLHttpRequest(); x.open(methode, 'https://api.spotify.com/v1/me/' + chemin, true); x.timeout = 15000;
+  x.setRequestHeader('Authorization', 'Bearer ' + j.acces);
+  if (corps) { x.setRequestHeader('Content-Type', 'application/json'); }
+  x.onload = function () {
+    var d = null; try { d = JSON.parse(x.responseText); } catch (e) {}
+    if (x.status >= 200 && x.status < 300) { ok(d); return; }
+    if (x.status === 401 && !encore) { j.fin = 0; lsSet('spotify', j); spApi(methode, chemin, corps, ok, ko, true); return; }
+    if (x.status === 429) { spPause = new Date().getTime() + (parseInt(x.getResponseHeader('Retry-After'), 10) || 30) * 1000; }
+    ko(x.status, d && d.error && d.error.reason || '');
+  };
+  x.onerror = x.ontimeout = function () { ko(0, ''); };
+  x.send(corps ? JSON.stringify(corps) : null);
+}
+function ouvrirSpotify() {
+  dessinerSpotify(); if (!SP_ID || !spJeton()) { return; }
+  lireSpotify(); spLireAppareils();
+  spApi('GET', 'playlists?limit=20', null, function (d) { spListes = (d && d.items || []).filter(function (p) { return p; }); dessinerListeSp(); });
+}
+function spLireAppareils() { spApi('GET', 'player/devices', null, function (d) { spAppareils = d && d.devices || []; dessinerListeSp(); }); }
+function lireSpotify() {
+  if (!SP_ID || !visible('v-spotify') || !spJeton()) { return; }
+  spApi('GET', 'player', null, function (d) {
+    var avant = spLu && spLu.device && spLu.device.id;
+    spLu = d; spQuand = new Date().getTime(); spEtat = 'ok'; dessinerSpotify();
+    if (!d || (d.device && d.device.id !== avant)) { spLireAppareils(); }
+  }, function (n) { spEtat = n === 403 ? 'refus' : 'panne'; if (!spLu) { dessinerSpotify(); } });
+}
+function spOrdre(methode, chemin, corps) {
+  spApi(methode, 'player' + chemin, corps, function () { setTimeout(lireSpotify, 700); }, function (n, raison) {
+    toast(raison === 'PREMIUM_REQUIRED' ? 'Spotify Premium est nécessaire' : n === 404 ? 'Lance d’abord Spotify sur un appareil' : n === 429 ? 'Spotify demande d’attendre un peu' : n === 403 ? 'Spotify refuse cette action' : 'Spotify ne répond pas');
+    lireSpotify();
+  });
+}
+function spSilence() { if (enLecture) { arreter(); } } // couper la radio avant de lancer Spotify
+function spBasculer() {
+  if (spLu && spLu.is_playing) { spOrdre('PUT', '/pause'); } else { spSilence(); spOrdre('PUT', '/play'); }
+}
+function spVolume(pas) {
+  var a = spLu && spLu.device; if (!a) { return; }
+  a.volume_percent = Math.max(0, Math.min(100, (a.volume_percent || 0) + pas));
+  toast('Volume ' + a.volume_percent + ' %'); spOrdre('PUT', '/volume?volume_percent=' + a.volume_percent);
+}
+function spJouerListe(p) {
+  var cible = spLu && spLu.device && spLu.device.id, i;
+  for (i = 0; !cible && i < spAppareils.length; i++) { if (/ipad/i.test(spAppareils[i].name)) { cible = spAppareils[i].id; } }
+  if (!cible && spAppareils.length) { toast('Choisis d’abord un appareil'); return; } // ne pas allumer la télé par surprise
+  spSilence(); spOrdre('PUT', '/play' + (cible ? '?device_id=' + encodeURIComponent(cible) : ''), { context_uri: p.uri });
+}
+function spBouton(chemin, titre, cls, fn) {
+  var b = el('button', cls), n = 'http://www.w3.org/2000/svg', s = document.createElementNS(n, 'svg'), p = document.createElementNS(n, 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); p.setAttribute('d', chemin); s.appendChild(p); b.appendChild(s); b.type = 'button'; b.title = titre; b.onclick = fn; return b;
+}
+function spMessage(texte, bouton, fn) {
+  var z = $('sp-g'), m = el('div', 'sp-m'), b; vider(z); m.appendChild(el('p', null, texte));
+  if (bouton) { b = el('button', 'sp-b', bouton); b.type = 'button'; b.onclick = fn; m.appendChild(b); } z.appendChild(m);
+}
+function spDuree(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + pad(s % 60); }
+function dessinerSpotify() {
+  var z = $('sp-g'), t = spLu && spLu.item, a = spLu && spLu.device, clef, im, j, x, c, b, art;
+  dessinerListeSp();
+  clef = [!!SP_ID, !!spJeton(), spEtat, t && (t.uri || t.id), spLu && spLu.is_playing, a && a.id, a && a.supports_volume].join('|');
+  if (clef === spClef && z.firstChild) { avancerSpotify(); return; } // rien de neuf : ne pas recharger la pochette
+  spClef = clef;
+  if (!SP_ID) { spMessage('Spotify n’est pas encore relié à ton écran.'); return; }
+  if (!spJeton()) { spMessage('Connecte ton compte Spotify pour piloter la musique depuis ici.', 'Se connecter à Spotify', spConnecter); return; }
+  if (!t) {
+    if (spEtat === 'attente') { spMessage('Chargement…'); }
+    else if (spEtat === 'ok') { spMessage('Rien en lecture. Choisis un appareil et une playlist à droite. Si l’iPad n’apparaît pas, ouvre Spotify, lance un morceau, puis reviens ici.', 'OUVRIR SPOTIFY', function () { window.location.href = 'spotify:'; }); }
+    else { spMessage(spEtat === 'refus' ? 'Spotify refuse l’accès. Vérifie que ton compte est Premium et autorisé.' : 'Spotify ne répond pas. Nouvel essai dans un instant.'); }
+    return;
+  }
+  vider(z);
+  im = (t.album && t.album.images) || t.images || []; art = t.artists ? t.artists.map(function (r) { return r.name; }).join(', ') : (t.show && t.show.name) || '';
+  j = el('div', 'sp-j'); j.appendChild(image(im.length ? (im[1] || im[0]).url : '', null));
+  x = el('div', 'sp-x'); x.appendChild(el('b', null, t.name)); x.appendChild(el('span', null, art));
+  x.appendChild(el('small', null, (spLu.is_playing ? 'En lecture sur ' : 'En pause sur ') + (a ? a.name : 'Spotify'))); j.appendChild(x); z.appendChild(j);
+  b = el('div', 'sp-barre'); x = el('i'); x.id = 'sp-av'; b.appendChild(x); z.appendChild(b);
+  c = el('div', 'sp-t'); x = el('span'); x.id = 'sp-ici'; c.appendChild(x); c.appendChild(el('span', null, spDuree(t.duration_ms || 0))); z.appendChild(c);
+  c = el('div', 'sp-c');
+  if (a && a.supports_volume) { x = el('button', 'vol', '−'); x.type = 'button'; x.onclick = function () { spVolume(-10); }; c.appendChild(x); }
+  c.appendChild(spBouton(SP_AVANT, 'Précédent', '', function () { spOrdre('POST', '/previous'); }));
+  c.appendChild(spBouton(spLu.is_playing ? SP_PAUSE : SP_LECTURE, 'Lecture ou pause', 'gros', spBasculer));
+  c.appendChild(spBouton(SP_APRES, 'Suivant', '', function () { spOrdre('POST', '/next'); }));
+  if (a && a.supports_volume) { x = el('button', 'vol', '+'); x.type = 'button'; x.onclick = function () { spVolume(10); }; c.appendChild(x); }
+  z.appendChild(c); avancerSpotify();
+}
+function avancerSpotify() {
+  if (!spLu || !spLu.item || !$('sp-av')) { return; }
+  var d = spLu.item.duration_ms || 1, p = Math.min(d, (spLu.progress_ms || 0) + (spLu.is_playing ? new Date().getTime() - spQuand : 0));
+  $('sp-av').style.width = (p / d * 100) + '%'; $('sp-ici').textContent = spDuree(p);
+}
+var spListeClef = '';
+function dessinerListeSp() {
+  var z = $('sp-liste'), actif = spLu && spLu.device && spLu.device.id, ctx = spLu && spLu.context && spLu.context.uri, haut = z.scrollTop, b;
+  var clef = JSON.stringify([!!spJeton(), actif, ctx, spAppareils, spListes.map(function (p) { return p.uri; })]);
+  if (clef === spListeClef) { return; }
+  spListeClef = clef; vider(z); if (!SP_ID || !spJeton()) { return; }
+  z.appendChild(el('div', 'groupe', 'Appareils'));
+  if (!spAppareils.length) { z.appendChild(el('div', 'station', 'Aucun appareil visible')); }
+  spAppareils.forEach(function (a) {
+    var l = el('div', 'station' + (a.id === actif ? ' actif' : '')); l.appendChild(el('span', 'nm', a.name));
+    l.onclick = function () { if (a.id !== actif && a.id) { spSilence(); spOrdre('PUT', '', { device_ids: [a.id], play: true }); } }; z.appendChild(l);
+  });
+  if (spListes.length) { z.appendChild(el('div', 'groupe', 'Tes playlists')); }
+  spListes.forEach(function (p) {
+    var l = el('div', 'station' + (p.uri === ctx ? ' actif' : '')), im = p.images || [];
+    l.appendChild(image(im.length ? im[im.length - 1].url : '', 'sp-pl')); l.appendChild(el('span', 'nm', p.name)); l.onclick = function () { spJouerListe(p); }; z.appendChild(l);
+  });
+  b = el('button', 'station', 'Déconnecter Spotify'); b.type = 'button'; b.style.color = '#a98f7b'; b.onclick = spOublier; z.appendChild(b);
+  z.scrollTop = haut;
+}
+
 /* ---------------- Démarrage ---------------- */
 function rechargerChaqueNuit() {
   var d = new Date(), c = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 4, 0, 0);
   if (c <= d) { c = new Date(c.getTime() + 864e5); }
   // si la télé est allumée, attendre qu'elle soit éteinte
-  var recharger = function () { if (teleJoue()) { setTimeout(recharger, 10 * 60000); } else { window.location.reload(); } };
+  var recharger = function () { if (teleJoue()) { setTimeout(recharger, 10 * 60000); } else { try { sessionStorage.setItem('nuit', '1'); } catch (e) {} window.location.reload(); } };
   setTimeout(recharger, c - d);
 }
 
@@ -1526,8 +2068,9 @@ $('avatar').onclick = function () {
   x.onload = function () { if (x.status === 200) { window.location.replace(antiCache(window.location.pathname)); } else { rate(); } };
   x.onerror = x.ontimeout = rate; x.send();
 };
-document.addEventListener('touchstart', reveiller, false);
-document.addEventListener('click', reveiller, false);
+document.addEventListener('touchstart', noterAppui, true);
+document.addEventListener('touchend', noterAppui, true);
+document.addEventListener('click', noterAppui, true);
 horloge(); citation(); majSolde(); dessinerStations();
 chargerMeteo(); chargerAir(); chargerAgenda(); chargerMusique(); chargerActus();
 for (var e0 = 0; e0 < EQUIPES.length; e0++) { chargerResultat(e0); }
@@ -1538,14 +2081,31 @@ setInterval(chargerMeteo, 15 * 60000);
 chargerLoufoques();
 setInterval(chargerLoufoques, 15 * 60000);
 setInterval(chargerActus, 60 * 60000);
-setInterval(function () { if (!$('v-accueil').className.match(/cache/)) { uneSuivante(1); if (volet) { oeuvreSuivante(); } } }, 20000);
+// Défilement de l'accueil : actus, puis résultats et paris en décalé, pour qu'il se passe toujours quelque chose
+var battement = 0;
+setInterval(function () {
+  if (!visible('v-accueil')) { return; }
+  battement++;
+  if (battement % DEFILE === 0 && new Date().getTime() - uneQuand > DEFILE * 1000) { uneSuivante(1); }
+  if (battement % 9 === 4) { resultatSuivant(1); }
+  if (battement % 9 === 8 && !ticket.length) { pariSuivant(1); } // ne pas bouger pendant un pari en cours
+}, 1000);
+function reprendre() { chargerTBM(); if (volet) { dessinerTBM(); } }
+montrerVolet(volet);
+chargerSoiree();
+setInterval(chargerSoiree, 60 * 60000);
+setInterval(chargerTBM, 45000);
+setInterval(function () { if (volet && visible('v-accueil')) { dessinerTBM(); } }, 10000);
+document.addEventListener('visibilitychange', function () { if (!document.hidden) { horloge(); reprendre(); } }, false);
 setInterval(chargerAir, 60 * 60000);
 setInterval(chargerAgenda, 2 * 60000);
 setInterval(function () { for (var k = 0; k < EQUIPES.length; k++) { chargerResultat(k); } }, 5 * 60000);
-setInterval(function () { numRes++; afficherResultat(); }, 40000);
 setInterval(chargerMatchs, 20 * 60000);
 setInterval(regler, 10 * 60000);
 rechargerChaqueNuit();
+setInterval(lireSpotify, 5000);
+setInterval(avancerSpotify, 1000);
+retourSpotify();
 </script>
 </body>
 </html>
