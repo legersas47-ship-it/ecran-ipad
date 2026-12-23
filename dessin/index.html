@@ -36,6 +36,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .echange p { margin-top: 10px; font: 21px/1.35 "Bradley Hand", "Noteworthy", cursive; color: #ffe3c7; white-space: pre-wrap; word-wrap: break-word; }
 .echange small { display: block; margin-top: 8px; color: #b79b86; font-size: 13px; }
 .rien { color: #b79b86; }
+#fil .adr { margin: 6px 0 12px; color: #ffb37a; word-break: break-all; }
+#fil .code { margin-top: 8px; font: 600 25px Menlo, monospace; color: #fff; }
+#changer { height: 40px; font-size: 13px; color: #b79b86; text-align: left; }
 #etat { min-height: 38px; padding-top: 10px; font-size: 13px; color: #b79b86; }
 #etat.erreur { color: #ffb37a; }
 @media (orientation: portrait) {
@@ -64,6 +67,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     <div id="titre"><b>Claude</b><button class="outil" id="retour" type="button" style="height:40px;border-radius:20px">Retour</button></div>
     <div id="fil"></div>
     <div id="etat" role="status"></div>
+    <button id="changer" type="button">Changer la clé</button>
   </div>
 </div>
 <script src="dessin.js"></script>

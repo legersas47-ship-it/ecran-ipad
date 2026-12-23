@@ -1,11 +1,10 @@
-/* Écrire à Claude : dessin au doigt, dépôt en ligne, réponses relues toutes les 20 s (ES5 / iOS 12)
-   Dépôt textdb.dev, clés dérivées d'un code propre à l'iPad (jamais dans le dépôt GitHub) :
-     ecran-dessin-<code>-d<N>  {n, le, image}         un dessin (JPEG en data URL)
-     ecran-dessin-<code>-etat  {dernier, le}          numéro du dernier dessin envoyé
-     ecran-dessin-<code>-rep   {reponses: [{n, texte}]}  écrit par Claude */
+/* Écrire à Claude : dessin au doigt envoyé à l'API Claude, réponse affichée à côté (ES5 / iOS 12)
+   La clé API ne vit que dans la mémoire de l'iPad (localStorage « claude-cle »), jamais dans le dépôt.
+   Elle arrive depuis le PC par la page cle/, chiffrée avec le code affiché ici. */
 (function () {
   'use strict';
-  var BASE = 'https://textdb.dev/api/data/ecran-dessin-', PAPIER = '#fbf5ea', GARDES = 20;
+  var API = 'https://api.anthropic.com/v1/messages', MODELE = 'claude-haiku-5-5';
+  var RELAIS = 'https://textdb.dev/api/data/ecran-cle-', PAPIER = '#fbf5ea', GARDES = 20, MEMOIRE = 6;
   var $ = function (i) { return document.getElementById(i); };
   var toile = $('toile'), g = toile.getContext('2d'), L = 0, H = 0;
   var traits = [], trait = null, doigt = null, couleur = '#2a2320', gomme = false, envoi = false;
@@ -13,14 +12,7 @@
   function lire(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v === null ? d : v; } catch (e) { return d; } }
   function garder(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 
-  // Code au hasard, sans lettres ambiguës, créé une seule fois
-  var code = lire('dessin-code', '');
-  if (!code) {
-    var abc = 'abcdefghjkmnpqrstuvwxyz23456789', alea = new Uint8Array(12), i;
-    window.crypto.getRandomValues(alea);
-    for (i = 0; i < 12; i++) { code += abc.charAt(alea[i] % abc.length); }
-    garder('dessin-code', code);
-  }
+  var cle = lire('claude-cle', ''), liaison = null;
   var fil = lire('dessin-fil', []); // [{n, le, mini, texte}]
   var suivant = lire('dessin-suivant', 1);
 
@@ -41,7 +33,7 @@
   }
   function boutons() {
     $('invite').style.display = traits.length ? 'none' : '';
-    $('envoyer').disabled = envoi || !traits.length;
+    $('envoyer').disabled = envoi || !cle || !traits.length;
     $('gomme').className = gomme ? 'outil actif' : 'outil';
     var e = document.querySelectorAll('.encre'), k;
     for (k = 0; k < e.length; k++) { e[k].className = !gomme && e[k].getAttribute('data-c') === couleur ? 'encre actif' : 'encre'; }
@@ -97,53 +89,120 @@
   }
 
   /* --- Échanges --- */
-  function dire(t, erreur) { $('etat').textContent = t || 'Code de cet iPad : ' + code; $('etat').className = erreur ? 'erreur' : ''; }
-  function requete(methode, cle, corps, ok, ko) {
+  function dire(t, erreur) { $('etat').textContent = t; $('etat').className = erreur ? 'erreur' : ''; }
+  function consigne() {
+    var j = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], d = new Date();
+    return 'Tu es Claude. On t’écrit ou te dessine au doigt sur une tablette. Lis le texte manuscrit ou regarde le dessin, puis réponds en français, en tutoyant, ' +
+      'comme dans une conversation. Trois à cinq phrases courtes au plus, sans mise en forme (ni astérisques, ni listes, ni liens). ' +
+      'Si un mot est illisible, dis ce que tu as cru lire. Cherche sur le web seulement si la réponse dépend de l’actualité. ' +
+      'Nous sommes le ' + j[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() + '.';
+  }
+  function panne(x) {
+    var m = ''; try { m = JSON.parse(x.responseText).error.message; } catch (e) {}
+    if (/credit balance/i.test(m)) { return 'Tes crédits Claude sont épuisés.'; }
+    if (x.status === 401 || x.status === 403) { return 'Ta clé Claude est refusée. Touche « Changer la clé ».'; }
+    if (x.status === 429 || x.status >= 500) { return 'Claude est très demandé, réessaie dans un instant.'; }
+    return x.status ? 'Claude n’a pas pu répondre (erreur ' + x.status + ').' : 'Pas de connexion, réessaie.';
+  }
+  // messages : conversation envoyée ; reprises : une recherche web longue rend la main avant la fin
+  function demander(messages, reprises, debutTexte, ok, ko) {
     var x = new XMLHttpRequest();
-    x.open(methode, BASE + code + '-' + cle + (methode === 'GET' ? '?_=' + Date.now() : '')); x.timeout = 30000;
-    if (corps) { x.setRequestHeader('Content-Type', 'text/plain'); }
-    x.onload = function () { if (x.status >= 200 && x.status < 300) { ok(x.responseText); } else { ko(); } };
-    x.onerror = x.ontimeout = ko; x.send(corps || null);
+    x.open('POST', API); x.timeout = 90000;
+    x.setRequestHeader('content-type', 'application/json');
+    x.setRequestHeader('x-api-key', cle);
+    x.setRequestHeader('anthropic-version', '2026-10-21');
+    x.setRequestHeader('anthropic-dangerous-direct-browser-access', 'true');
+    x.onload = function () {
+      var r = null, t = debutTexte;
+      if (x.status !== 200) { ko(panne(x)); return; }
+      try { r = JSON.parse(x.responseText); } catch (e) {}
+      if (!r || !r.content) { ko('Réponse illisible, réessaie.'); return; }
+      r.content.forEach(function (b) { if (b.type === 'text') { t += b.text; } });
+      if (r.stop_reason === 'pause_turn' && reprises > 0) { demander(messages.concat([{ role: 'assistant', content: r.content }]), reprises - 1, t, ok, ko); return; }
+      if (r.stop_reason === 'refusal') { ko('Claude préfère ne pas répondre à ce dessin.'); return; }
+      t = t.replace(/\*\*/g, '').trim();
+      if (t) { ok(t); } else { ko('Réponse vide, réessaie.'); }
+    };
+    x.onerror = function () { ko(panne(x)); };
+    x.ontimeout = function () { ko('Claude met trop de temps à répondre, réessaie.'); };
+    x.send(JSON.stringify({
+      model: MODELE, max_tokens: 8000, output_config: { effort: 'low' }, system: consigne(), messages: messages,
+      tools: [{ type: 'web_search_20260318', name: 'web_search', max_uses: 2 }]
+    }));
   }
   $('envoyer').onclick = function () {
-    var img = image(1400, 0.75), mini, n = suivant, le = Date.now();
-    if (envoi) { return; }
+    var img, mini, messages = [];
+    if (envoi || !cle) { return; }
+    img = image(1000, 0.75);
     if (!img) { dire('La page est vide.', true); return; }
-    mini = image(300, 0.6); envoi = true; boutons(); dire('Envoi…');
-    // Le dessin reste sur la page tant que l'envoi n'est pas confirmé
-    var rate = function () { envoi = false; boutons(); dire('Envoi impossible, réessaie. Ton dessin est toujours là.', true); };
-    requete('POST', 'd' + n, JSON.stringify({ n: n, le: le, image: img }), function () {
-      requete('POST', 'etat', JSON.stringify({ dernier: n, le: le }), function () {
-        suivant = n + 1; garder('dessin-suivant', suivant);
-        fil.push({ n: n, le: le, mini: mini, texte: '' }); fil = fil.slice(-GARDES); garder('dessin-fil', fil);
-        envoi = false; traits = []; redessiner(); afficher(); dire('');
-      }, rate);
-    }, rate);
+    mini = image(300, 0.6); envoi = true; boutons(); dire('Claude lit ta page…');
+    // Mémoire courte : les réponses précédentes, sans renvoyer les images
+    fil.filter(function (f) { return f.texte; }).slice(-MEMOIRE).forEach(function (f) {
+      messages.push({ role: 'user', content: '(page manuscrite précédente, image non renvoyée)' }, { role: 'assistant', content: f.texte });
+    });
+    messages.push({ role: 'user', content: [
+      { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } },
+      { type: 'text', text: 'Voici ma page.' }] });
+    demander(messages, 2, '', function (t) {
+      fil.push({ n: suivant, le: Date.now(), mini: mini, texte: t }); fil = fil.slice(-GARDES); suivant++;
+      garder('dessin-suivant', suivant); garder('dessin-fil', fil);
+      envoi = false; traits = []; redessiner(); afficher(); dire('');
+    }, function (m) { envoi = false; boutons(); dire(m + ' Ton dessin est toujours là.', true); }); // le dessin reste tant qu'il n'a pas de réponse
   };
+
+  /* --- Clé : reçue du PC, chiffrée avec le code (4 signes d'adresse + 10 de secret) --- */
+  function octets(b64) { var s = atob(b64), u = new Uint8Array(s.length), k; for (k = 0; k < s.length; k++) { u[k] = s.charCodeAt(k); } return u; }
+  function lier() {
+    var abc = 'abcdefghjkmnpqrstuvwxyz23456789', alea = new Uint8Array(64), c = '', k;
+    window.crypto.getRandomValues(alea);
+    for (k = 0; k < 64 && c.length < 14; k++) { if (alea[k] < 248) { c += abc.charAt(alea[k] % 31); } }
+    liaison = { code: c, fin: Date.now() + 1800000, occupe: false }; afficher(); dire('');
+  }
+  function guetter() {
+    var l = liaison, x;
+    if (!l || l.occupe || document.hidden) { return; }
+    if (Date.now() > l.fin) { lier(); return; }
+    l.occupe = true; x = new XMLHttpRequest();
+    x.open('GET', RELAIS + l.code.slice(0, 4) + '?_=' + Date.now()); x.timeout = 15000;
+    x.onload = function () {
+      var d = null; try { d = JSON.parse(x.responseText); } catch (e) {}
+      if (!d || !d.sel || l !== liaison) { l.occupe = false; return; }
+      var S = window.crypto.subtle;
+      S.importKey('raw', octets(btoa(l.code)), 'PBKDF2', false, ['deriveKey']).then(function (m) {
+        return S.deriveKey({ name: 'PBKDF2', salt: octets(d.sel), iterations: 300000, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (k) { return S.decrypt({ name: 'AES-GCM', iv: octets(d.iv) }, k, octets(d.boite)); }).then(function (o) {
+        var t = String.fromCharCode.apply(null, new Uint8Array(o)), v = new XMLHttpRequest();
+        if (l !== liaison || !/^sk-ant-/.test(t)) { throw 0; }
+        v.open('POST', RELAIS + l.code.slice(0, 4)); v.setRequestHeader('Content-Type', 'text/plain'); v.send('{}'); // la boîte est vidée
+        cle = t; liaison = null; afficher(); boutons();
+        if (garder('claude-cle', cle)) { dire('Claude est relié !'); } else { dire('Clé reçue, mais l’iPad n’a pas pu la garder.', true); }
+      })['catch'](function () { l.occupe = false; });
+    };
+    x.onerror = x.ontimeout = function () { l.occupe = false; };
+    x.send();
+  }
+  $('changer').onclick = function () { if (envoi) { return; } if (liaison && cle) { liaison = null; afficher(); } else { lier(); } };
   function heure(t) { var d = new Date(t), m = d.getMinutes(); return d.getDate() + '/' + (d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + (m < 10 ? '0' : '') + m; }
   function afficher() {
     var z = $('fil'), k, b, i, p, s; z.innerHTML = '';
+    $('changer').style.display = cle ? '' : 'none'; $('changer').textContent = liaison ? 'Annuler' : 'Changer la clé';
+    if (liaison) {
+      b = document.createElement('div'); b.className = 'echange'; b.innerHTML = '<div>Pour relier Claude, ouvre cette adresse sur ton PC :</div><div class="adr"></div><div>puis tape ce code :</div><div class="code"></div>';
+      b.querySelector('.adr').textContent = window.location.host + window.location.pathname.replace(/index\.html$/, '') + 'cle/';
+      b.querySelector('.code').textContent = liaison.code.slice(0, 4) + '-' + liaison.code.slice(4, 9) + '-' + liaison.code.slice(9);
+      z.appendChild(b); z.scrollTop = 0; return;
+    }
     if (!fil.length) { p = document.createElement('div'); p.className = 'rien'; p.textContent = 'Tes dessins et mes réponses s’afficheront ici.'; z.appendChild(p); }
     for (k = 0; k < fil.length; k++) {
       b = document.createElement('div'); b.className = 'echange';
       i = document.createElement('img'); i.src = fil[k].mini; i.alt = 'Dessin ' + fil[k].n; b.appendChild(i);
       if (fil[k].texte) { p = document.createElement('p'); p.textContent = fil[k].texte; b.appendChild(p); }
-      s = document.createElement('small'); s.textContent = heure(fil[k].le) + (fil[k].texte ? '' : ' · en attente de réponse'); b.appendChild(s);
+      s = document.createElement('small'); s.textContent = heure(fil[k].le) + (fil[k].texte ? '' : ' · sans réponse'); b.appendChild(s);
       z.appendChild(b);
     }
     z.scrollTop = z.scrollHeight;
   }
-  function relever() {
-    if (document.hidden || envoi || !fil.some(function (f) { return !f.texte; })) { return; }
-    requete('GET', 'rep', null, function (t) {
-      var d = null, neuf = false; try { d = JSON.parse(t); } catch (e) {}
-      if (!d || !d.reponses) { return; }
-      d.reponses.forEach(function (r) { fil.forEach(function (f) { if (f.n === r.n && !f.texte && r.texte) { f.texte = String(r.texte); neuf = true; } }); });
-      if (neuf) { garder('dessin-fil', fil); afficher(); }
-    }, function () {});
-  }
   window.addEventListener('resize', taille);
-  document.addEventListener('visibilitychange', relever);
-  setInterval(relever, 20000);
-  taille(); afficher(); dire(''); relever();
+  setInterval(guetter, 3000);
+  taille(); if (cle) { afficher(); dire(''); } else { lier(); }
 })();
