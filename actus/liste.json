@@ -1,6 +1,104 @@
 {
  "idees": [
   {
+   "id": "298902",
+   "t": "Immigration politics in Europe are entering a new era",
+   "d": "Europe’s political landscape is becoming more anti-immigration, but with no tangible, major shift in public opinion supporting it.",
+   "date": "2026-12-23T13:50:45.000Z",
+   "l": "https://theconversation.com/immigration-politics-in-europe-are-entering-a-new-era-298902",
+   "aut": [
+    "Andrew Geddes, Professor, European University Institute",
+    "James Dennison, Professor, European University Institute"
+   ],
+   "img": ""
+  },
+  {
+   "id": "298390",
+   "t": "La gastronomie chromatique : adopter la stratégie de l’« assiette arc-en-ciel » pour une alimentation saine tout en se régalant",
+   "d": "La stratégie de l’« assiette arc-en-ciel » encourage la consommation d’aliments végétaux de différentes couleurs, qui correspondent chacun à des bienfaits pour la santé.",
+   "date": "2026-12-23T13:50:13.000Z",
+   "l": "https://theconversation.com/la-gastronomie-chromatique-adopter-la-strategie-de-l-assiette-arc-en-ciel-pour-une-alimentation-saine-tout-en-se-regalant-298390",
+   "aut": [
+    "José Miguel Soriano del Castillo, Catedrático de Nutrición y Bromatología del Departamento de Medicina Preventiva y Salud Pública, Universitat de València",
+    "Carla Soler Quiles, Profesora de Tecnologìa de los Alimentos, Universitat de València"
+   ],
+   "img": ""
+  },
+  {
+   "id": "299478",
+   "t": "L’hospitalité, une valeur à réaffirmer face aux « entrepreneurs de la peur »",
+   "d": "Publié en octobre 2026, le dernier ouvrage du philosophe Souleymane Bachir Diagne souligne combien les politiques anti-empathie et les dispositifs d’inhospitalité vont à l’encontre de la nature humaine. Extrait.",
+   "date": "2026-12-23T13:49:57.000Z",
+   "l": "https://theconversation.com/lhospitalite-une-valeur-a-reaffirmer-face-aux-entrepreneurs-de-la-peur-299478",
+   "aut": [
+    "Souleymane Bachir Diagne, Professeur dans les départements d’Études francophones et de Philosophie, directeur de l'Institut d’Études africaines (IAS), Columbia University"
+   ],
+   "img": ""
+  },
+  {
+   "id": "297247",
+   "t": "Catholicisme : ces métissages qui transforment l’Église de France",
+   "d": "Loin de l’image d’une confession figée, le catholicisme se réinvente au contact des migrations et de la mondialisation, entre emprunts, circulations et nouvelles tensions.",
+   "date": "2026-12-23T13:49:38.000Z",
+   "l": "https://theconversation.com/catholicisme-ces-metissages-qui-transforment-leglise-de-france-297247",
+   "aut": [
+    "Valérie Aubourg, UCLy (Lyon Catholic University)"
+   ],
+   "img": ""
+  },
+  {
+   "id": "299495",
+   "t": "De Nigel Farage à David Lisnard, l’écologie au cœur des guerres culturelles",
+   "d": "David Lisnard fait de l’écologie un enjeu de « guerre culturelle », un peu à la manière de Nigel Farage, leader du parti britannique Reform UK.",
+   "date": "2026-12-23T13:49:19.000Z",
+   "l": "https://theconversation.com/de-nigel-farage-a-david-lisnard-lecologie-au-coeur-des-guerres-culturelles-299495",
+   "aut": [
+    "Alma-Pierre Bonnet, Senior Lecturer in British Studies, Université Jean Moulin Lyon 3",
+    "Damien Tschantré, Chercheur en analyse du discours – Doctorant contractuel, Université Jean Moulin Lyon 3"
+   ],
+   "img": ""
+  },
+  {
+   "id": "298556",
+   "t": "Des compagnies pétrolières aux marques de biscuits : comment les publicitaires investissent les livres pour enfants depuis un siècle",
+   "d": "En Australie, des années 1920 à 1930, Shell a publié quatre petits livres pour enfants, distribués gratuitement dans les stations-service. La publicité agressive destinée aux enfants n’est pas un phénomène contemporain.",
+   "date": "2026-12-23T13:49:04.000Z",
+   "l": "https://theconversation.com/des-compagnies-petrolieres-aux-marques-de-biscuits-comment-les-publicitaires-investissent-les-livres-pour-enfants-depuis-un-siecle-298556",
+   "aut": [
+    "Michelle Smith, Associate Professor in Literary Studies, Monash University"
+   ],
+   "img": ""
+  },
+  {
+   "id": "299303",
+   "t": "Que reste-t-il du paysage du « Lion », le roman de Joseph Kessel, au pied du Kilimandjaro ?",
+   "d": "Depuis le roman de Kessel, le paysage d’Amboseli, au Kenya, a subi de profonds bouleversements.",
+   "date": "2026-12-23T13:48:15.000Z",
+   "l": "https://theconversation.com/que-reste-t-il-du-paysage-du-lion-le-roman-de-joseph-kessel-au-pied-du-kilimandjaro-299303",
+   "aut": [
+    "Christopher Carcaillet, Directeur d'Études, École pratique des hautes études (EPHE)",
+    "Arthur Bostvironnois, Chercheur associé, Université Lumière Lyon 2",
+    "Frédérique Carcaillet, Université de Montpellier"
+   ],
+   "img": ""
+  },
+  {
+   "id": "297697",
+   "t": "Comment la loi d’urgence agricole déstabilise la gouvernance participative de l’eau en France",
+   "d": "Sur le plan de la gouvernance de l’eau, cette loi introduit des modifications qui risquent de modifier les rapports de force, en accordant notamment davantage de pouvoir aux préfets.",
+   "date": "2026-12-23T13:47:56.000Z",
+   "l": "https://theconversation.com/comment-la-loi-durgence-agricole-destabilise-la-gouvernance-participative-de-leau-en-france-297697",
+   "aut": [
+    "Emeline Hassenforder, Researcher - Engineering & evaluation of participatory water governance, Cirad",
+    "Caroline Lejars, Agro-économiste, UMR « Gestion de l’eau, acteurs, usages », Cirad",
+    "Laura Seguin, Post-doctorante en sociologie, Inrae",
+    "Noah Dagron, Chargé d'enquête sur les Projets de Territoire pour la Gestion de l'Eau (PTGE), Inrae",
+    "Romain Valadaud, Postdoctoral research fellow, Institut de recherche pour le développement (IRD)",
+    "Sylvain Barone, Directeur de recherche en science politique, Inrae"
+   ],
+   "img": ""
+  },
+  {
    "id": "299010",
    "t": "Comment les mathématiciens vérifient-ils une preuve ? L’IA bouleverse un processus vieux de plusieurs siècles",
    "d": "Le 20 novembre 2026, le mathématicien Levent Alpöge a annoncé avoir prouvé, avec le chatbot Claude, une généralisation de l’hypothèse de Riemann. Une annonce qui bouscule la manière dont les mathématiciens vérifient les preuves.",
@@ -42,95 +140,6 @@
    "aut": [
     "Dr. Sonia Siraz, Assistant Professor of Entrepreneurship and Organizations, EM Lyon Business School",
     "Dr. Björn Claes, Senior Lecturer in Management, The Open University Business School"
-   ],
-   "img": ""
-  },
-  {
-   "id": "298776",
-   "t": "Selon que vous êtes de gauche ou de droite, vous n’avez pas (toujours) le même regard sur les sciences",
-   "d": "Depuis 1972, une enquête suit le regard des Français sur la science. Elle montre que les opinions politiques pèsent, mais pas sur tous les sujets ni de la même façon.",
-   "date": "2026-12-22T14:44:03.000Z",
-   "l": "https://theconversation.com/selon-que-vous-etes-de-gauche-ou-de-droite-vous-navez-pas-toujours-le-meme-regard-sur-les-sciences-298776",
-   "aut": [
-    "Michel Dubois, Sociologue, Directeur de recherche CNRS, Sorbonne Université",
-    "Daniel Boy, Directeur de recherches émérite - CEVIPOF, Sciences Po"
-   ],
-   "img": "https://images.theconversation.com/files/778338/original/file-20261214-62-19nvfd.jpg?ixlib=rb-4.1.1&rect=300%2C0%2C3240%2C2160&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "298648",
-   "t": "Lunettes connectées : vers une judiciarisation du quotidien ?",
-   "d": "Avec les lunettes connectées, chacun peut archiver le quotidien de son entourage ou de parfaits anonymes, souvent à leur insu, ce qui génère de plus en plus de suspicions et de tensions.",
-   "date": "2026-12-22T14:43:00.000Z",
-   "l": "https://theconversation.com/lunettes-connectees-vers-une-judiciarisation-du-quotidien-298648",
-   "aut": [
-    "Yann Bruna, Maître de conférences en sociologie, Université Paris Nanterre"
-   ],
-   "img": ""
-  },
-  {
-   "id": "299039",
-   "t": "Les papes et le capitalisme : une critique plus ancienne qu’on ne le croit",
-   "d": "De Léon XIII à Léon XIV, les papes se méfient du capitalisme depuis plus d’un siècle. Retour sur une critique longtemps restée discrète.",
-   "date": "2026-12-22T14:42:43.000Z",
-   "l": "https://theconversation.com/les-papes-et-le-capitalisme-une-critique-plus-ancienne-quon-ne-le-croit-299039",
-   "aut": [
-    "Jacques-Benoît Rauscher, Enseignant-chercheur en théologie morale sociale, UCLy (Lyon Catholic University)"
-   ],
-   "img": ""
-  },
-  {
-   "id": "299116",
-   "t": "Armes dans l’espace : le tabou est-il en train de tomber ?",
-   "d": "L’arsenalisation de l’espace progresse, révélant les limites du droit spatial et les risques d’une nouvelle course aux armements entre grandes puissances.",
-   "date": "2026-12-22T14:42:29.000Z",
-   "l": "https://theconversation.com/armes-dans-lespace-le-tabou-est-il-en-train-de-tomber-299116",
-   "aut": [
-    "Hugo Peter, Enseignant-chercheur en droit et relations internationales, École de l’air et de l’espace; Université Jean Moulin Lyon 3"
-   ],
-   "img": ""
-  },
-  {
-   "id": "298555",
-   "t": "Le mystérieux meurtre à l’origine des premières enquêtes policières dans le Londres du début du XIXᵉ siècle",
-   "d": "Le livre « Blood on the Thames » s'intéresse au meurtre d’Isaac Blight, commis à Londres en 1805, à l’époque des rois George, du XVIIIᵉ au début du XIXᵉ siècle, et à l’enquête menée par un magistrat.",
-   "date": "2026-12-22T14:42:14.000Z",
-   "l": "https://theconversation.com/le-mysterieux-meurtre-a-lorigine-des-premieres-enquetes-policieres-dans-le-londres-du-debut-du-xix-siecle-298555",
-   "aut": [
-    "Robert Shoemaker, Emeritus Professor of 18th-Century British History, University of Sheffield"
-   ],
-   "img": ""
-  },
-  {
-   "id": "296959",
-   "t": "Le télétravail réduit les déplacements, mais n’améliore pas toujours la qualité de l’air",
-   "d": "Une étude menée en France révèle que la progression du télétravail s’accompagne d’une hausse des concentrations en particules fines dans l’air.",
-   "date": "2026-12-22T14:41:54.000Z",
-   "l": "https://theconversation.com/le-teletravail-reduit-les-deplacements-mais-nameliore-pas-toujours-la-qualite-de-lair-296959",
-   "aut": [
-    "Emmanuelle Lavaine, Economiste de l'Environnement, Université de Montpellier"
-   ],
-   "img": ""
-  },
-  {
-   "id": "298935",
-   "t": "La série controversée de Netflix, « The Body », mêle nostalgie des années 2000, satire du catholicisme et désir queer",
-   "d": "Sur Netflix, la série « The Body » met en scène des lycéennes catholiques rebelles et leur désir lesbien.",
-   "date": "2026-12-22T14:40:35.000Z",
-   "l": "https://theconversation.com/la-serie-controversee-de-netflix-the-body-mele-nostalgie-des-annees-2000-satire-du-catholicisme-et-desir-queer-298935",
-   "aut": [
-    "Ellie Smith, PhD Candidate, French and US Screen Studies, University of Warwick"
-   ],
-   "img": ""
-  },
-  {
-   "id": "299526",
-   "t": "Quiz Santé – Jouez avec The Conversation pour vous informer sur le poivre et le piment, ces épices tendance",
-   "d": "Retrouvez le « Quiz Santé The Conversation » de la semaine. Il est consacré au poivre et au piment, ces épices souvent piquantes, voire irritantes, qui sont très à la mode.",
-   "date": "2026-12-22T11:02:23.000Z",
-   "l": "https://theconversation.com/quiz-sante-jouez-avec-the-conversation-pour-vous-informer-sur-le-poivre-et-le-piment-ces-epices-tendance-299526",
-   "aut": [
-    "Victoire N’Sondé, Cheffe de rubrique santé, The Conversation"
    ],
    "img": ""
   }
@@ -255,35 +264,35 @@
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/mort-de-clint-eastwood-onze-films-culte-de-la-carriere-de-l-acteur-et-du-realisateur_8341196.html": 1,
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/on-vous-revele-96-anecdotes-que-vous-ignorez-sans-doute-sur-clint-eastwood-geant-d-hollywood-mort-a-96-ans_8341205.html": 1,
   "https://www.franceinfo.fr/culture/coups-de-coeur-culture/il-y-a-des-signaux-qui-font-peur-cette-annee-le-createur-de-la-comedie-musicale-black-legends-valery-rodriguez-ne-cache-pas-son-inquietude-pour-le-spectacle-vivant_8335002.html": 1,
+  "https://www.franceinfo.fr/culture/musique/eurovision/l-espagne-va-boycotter-l-eurovision-pour-la-seconde-annee-consecutive-pour-denoncer-la-participation-d-israel_8341541.html": 1,
+  "https://www.franceinfo.fr/culture/noel-fetes-de-fin-annees/noel-deux-jours-avant-le-reveillon-dans-les-coulisses-du-deuxieme-plus-grand-marche-de-gros-de-france_8340155.html": 1,
+  "https://www.franceinfo.fr/decouverte/noel/temoignages-les-temps-sont-durs-quand-les-appels-a-la-solidarite-familiale-remplacent-les-listes-de-cadeaux-pour-noel_8325303.html": 1,
   "https://www.franceinfo.fr/decouverte/vacances/la-journee-de-mercredi-classee-rouge-dans-le-sens-des-departs-en-auvergne-rhone-alpes-et-en-ile-de-france_8340557.html": 1,
   "https://www.franceinfo.fr/economie/budget/dans-son-budget-2027-le-gouvernement-impose-un-gel-de-pres-de-deux-milliards-d-euros-supplementaires-aux-ministeres_8341271.html": 1,
   "https://www.franceinfo.fr/economie/budget/gel-de-pres-de-deux-milliards-d-euros-supplementaires-pour-les-ministeres-eric-coquerel-denonce-un-coup-de-rabot-dans-le-dos_8341127.html": 1,
   "https://www.franceinfo.fr/economie/commerce/la-prolongation-des-soldes-d-hivers-est-elle-vraiment-utile_8340158.html": 1,
+  "https://www.franceinfo.fr/economie/fraude/reportage-qu-est-ce-qui-vous-fait-dire-que-le-nougat-est-fabrique-a-montelimar-sur-les-marches-de-noel-la-repression-des-fraudes-traque-les-arnaques_8341289.html": 1,
   "https://www.franceinfo.fr/economie/votre-argent/livret-a/la-fuite-des-depots-sur-le-livret-a-s-est-poursuivie-en-novembre-a-cause-de-son-taux-juge-moins-attractif-que-d-autres-placements_8341241.html": 1,
   "https://www.franceinfo.fr/elections/la-dynamique-est-de-notre-cote-la-campagne-de-raphael-glucksmann-peut-elle-decoller-apres-les-ralliements-d-amine-kessaci-et-bernard-cazeneuve_8340086.html": 1,
   "https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html": 1,
+  "https://www.franceinfo.fr/environnement/meteo/neige/reportage-on-est-heureux-de-pouvoir-proposer-du-ski-a-nos-vacanciers-la-station-de-l-alpe-du-grand-serre-ouvre-plus-tot-que-prevu-grace-aux-chutes-de-neige_8341433.html": 1,
   "https://www.franceinfo.fr/faits-divers/sur-le-marche-de-noel-des-champs-elysees-une-employee-grievement-blessee-aux-mains-par-une-machine-a-beignets_8341331.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-psg-victime-d-une-cyberattaque-des-donnees-d-abonnes-potentiellement-exposees-en-ligne_8339114.html": 1,
   "https://www.franceinfo.fr/internet/spacex/spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship-reussissant-un-double-historique_8340656.html": 1,
   "https://www.franceinfo.fr/monde/afrique/nigeria/des-hommes-armes-tuent-25-personnes-dans-le-nord-du-nigeria_8341412.html": 1,
   "https://www.franceinfo.fr/monde/chine/hong-kong/les-etats-unis-demandent-la-liberation-humanitaire-de-l-ex-magnat-des-medias-jimmy-lai-hospitalise-apres-avoir-ete-condamne-a-20-ans-de-prison-a-hong-kong_8340989.html": 1,
-  "https://www.franceinfo.fr/monde/cuba/les-etats-unis-annoncent-mener-des-exercices-militaires-pres-de-cuba_8340509.html": 1,
   "https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/des-drones-tires-sur-ordre-de-moscou-probablement-a-l-origine-de-l-explosion-dans-l-usine-d-armement-en-serbie-selon-le-new-york-times_8340740.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/comment-l-ukraine-tente-de-transformer-en-ile-la-crimee-principal-trophee-de-vladimir-poutine_8338392.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/la-russie-a-abattu-852-drones-ukrainiens-a-quelques-heures-de-l-entree-en-vigueur-de-la-treve-de-noel_8341088.html": 1,
+  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/les-treves-ont-elles-ete-respectees-entre-l-ukraine-et-la-russie-depuis-le-debut-de-la-guerre_8341274.html": 1,
   "https://www.franceinfo.fr/monde/israel/donald-trump-est-le-meilleur-ami-d-israel-lance-le-nouveau-premier-ministre-israelien-gadi-eisenkot-a-l-issue-de-leur-premiere-rencontre_8340998.html": 1,
-  "https://www.franceinfo.fr/monde/israel/le-nouveau-premier-ministre-israelien-gadi-eisenkot-rencontre-donald-trump-pour-un-premier-echange_8340749.html": 1,
   "https://www.franceinfo.fr/monde/proche-orient/irak/l-iran-promet-une-reponse-decisive-et-severe-apres-une-attaque-meurtriere-attribuee-aux-etats-unis-en-irak_8341031.html": 1,
   "https://www.franceinfo.fr/monde/russie/en-russie-la-mefiance-avant-le-debut-de-la-treve-de-noel-avec-l-ukraine_8341292.html": 1,
   "https://www.franceinfo.fr/monde/usa/le-congres-americain-restreint-l-exportation-de-puces-informatiques-l-ue-regrette-cette-decision-et-la-chine-promet-une-reponse-vigoureuse_8339198.html": 1,
-  "https://www.franceinfo.fr/monde/usa/presidentielle/donald-trump/donald-trump-annonce-qu-un-batiment-hebergeant-la-croix-rouge-va-etre-integre-a-la-maison-blanche-pour-en-faire-son-musee_8340572.html": 1,
   "https://www.franceinfo.fr/politique/hamza-la-douane-ne-fera-pas-de-stage-a-l-elysee-car-il-ne-remplit-pas-les-conditions-d-exemplarite-requises_8340710.html": 1,
   "https://www.franceinfo.fr/politique/melenchon/le-directeur-general-de-reporters-sans-frontieres-estime-que-jean-luc-melenchon-a-declare-la-guerre-aux-medias_8340686.html": 1,
   "https://www.franceinfo.fr/politique/ump/nadine-morano/la-cour-d-appel-ecarte-l-immunite-parlementaire-de-nadine-morano-et-relance-l-instruction-dans-l-affaire-d-un-tweet-contre-la-marche-des-fiertes_8341178.html": 1,
+  "https://www.franceinfo.fr/sante/handicap/un-risque-majeur-de-discrimination-de-nouvelles-exigences-pour-les-eleves-en-situation-de-handicap-qui-passent-les-concours-aux-ecoles-d-ingenieurs_8341493.html": 1,
   "https://www.franceinfo.fr/sante/maladie/grippe/la-grippe-le-covid-19-et-la-bronchiolite-continuent-de-monter-avant-les-fetes-a-des-niveaux-similaires-qu-en-2025_8340983.html": 1,
   "https://www.franceinfo.fr/societe/education/blocage-des-lycees/le-conseil-d-etat-rejette-un-recours-contre-les-placements-en-garde-a-vue-massifs-de-lyceens_8340746.html": 1,
-  "https://www.franceinfo.fr/societe/education/blocage-des-lycees/reportage-ca-nous-permet-de-retrouver-un-rythme-des-etudiants-de-l-ens-proposent-des-cours-gratuits-aux-lyceens_8341223.html": 1,
   "https://www.franceinfo.fr/sports/athletisme/des-milliers-de-peres-noel-sortent-en-avance-pour-une-course-urbaine_8339963.html": 0,
   "https://www.franceinfo.fr/sports/basket/nba/la-nba-approuve-la-creation-d-une-nouvelle-franchise-a-las-vegas_8341172.html": 1,
   "https://www.franceinfo.fr/sports/celia-gery-moise-kouame-mary-ambre-moluh-les-revelations-francaises-de-l-annee-2026_8306979.html": 1,
