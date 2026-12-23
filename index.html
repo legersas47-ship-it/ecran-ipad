@@ -400,6 +400,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .sp-c .vol { width: 50px; height: 50px; font-size: 24px; border: 1px solid rgba(255,168,100,0.25); }
 .sp-m { height: 100%; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; text-align: center; font-size: 17px; line-height: 1.5; color: #e7cdb7; }
 .sp-m p { max-width: 440px; margin: 0 0 18px; } .sp-b { padding: 12px 20px; border-radius: 22px; font-size: 15px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #ff9440, #e2581c); }
+.sp-adr { display: block; margin: 8px 0 18px; color: #ffb37a; font-size: 19px; } .sp-code { display: block; margin: 6px 0 18px; font-size: 52px; letter-spacing: 5px; color: #fff; } .sp-ici { margin-top: 20px; font-size: 14px; color: #c9ad97; }
 .sp-logo { width: 24px; height: 24px; margin-right: 9px; fill: #fff; }
 .sp-pl { width: 38px; height: 38px; border-radius: 4px; margin-right: 11px; -webkit-flex: none; flex: none; background: #1d110a; }
 #v-spotify .tl-d { width: 310px; } #v-spotify .nm { white-space: normal; }
@@ -1884,20 +1885,61 @@ function spHasard(n) {
   window.crypto.getRandomValues(a); for (i = 0; i < n; i++) { s += c.charAt(a[i] % 64); } return s;
 }
 function spForm(o) { var l = [], k; for (k in o) { if (o.hasOwnProperty(k)) { l.push(k + '=' + encodeURIComponent(o[k])); } } return l.join('&'); }
-function spConnecter() {
-  var verif = spHasard(64), etat = spHasard(16), brut = new Uint8Array(64), i;
+// Donne à suite() la preuve secrète, gardée ici, et le défi public qui en découle
+function spPreuve(suite) {
+  var verif = spHasard(64), brut = new Uint8Array(64), i;
   for (i = 0; i < 64; i++) { brut[i] = verif.charCodeAt(i); }
   window.crypto.subtle.digest('SHA-256', brut).then(function (h) {
-    var b = btoa(String.fromCharCode.apply(null, new Uint8Array(h))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    lsSet('spotify-attente', { verif: verif, etat: etat });
-    window.location.href = 'https://accounts.spotify.com/authorize?' + spForm({ client_id: SP_ID, response_type: 'code', redirect_uri: SP_RETOUR, state: etat, scope: SP_DROITS, code_challenge_method: 'S256', code_challenge: b });
+    suite(verif, btoa(String.fromCharCode.apply(null, new Uint8Array(h))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''));
   });
+}
+function spConnecter() {
+  spPreuve(function (verif, defi) {
+    var etat = spHasard(16); lsSet('spotify-attente', { verif: verif, etat: etat });
+    window.location.href = 'https://accounts.spotify.com/authorize?' + spForm({ client_id: SP_ID, response_type: 'code', redirect_uri: SP_RETOUR, state: etat, scope: SP_DROITS, code_challenge_method: 'S256', code_challenge: defi });
+  });
+}
+// La page de connexion Spotify tourne en rond sur iOS 12 : on se connecte sur un PC (page relier/) et l'autorisation revient ici.
+// Elle passe par une boîte publique, mais ne sert à rien sans la preuve, qui ne quitte pas l'iPad.
+var SP_BOITE = 'https://textdb.dev/api/data/ecran-sp-', spRelais = null;
+function spBoite(cle, texte, ok, ko) {
+  var x = new XMLHttpRequest(); x.open(texte === null ? 'GET' : 'POST', SP_BOITE + cle + (texte === null ? '?_=' + new Date().getTime() : ''), true); x.timeout = 15000;
+  if (texte !== null) { x.setRequestHeader('Content-Type', 'text/plain'); }
+  x.onload = function () { if (x.status === 200) { ok(x.responseText); } else { ko(); } };
+  x.onerror = x.ontimeout = ko; x.send(texte);
+}
+function spRelier() {
+  spMessage('Préparation du code…');
+  spPreuve(function (verif, defi) {
+    var lettres = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', a = new Uint8Array(8), c = '', i, r = { verif: verif, etat: 'relais-' + spHasard(24), fin: new Date().getTime() + 10 * 60000 };
+    window.crypto.getRandomValues(a); for (i = 0; i < 8; i++) { c += lettres.charAt(a[i] % 32); }
+    spBoite(c, JSON.stringify({ defi: defi, etat: r.etat, fin: r.fin }), function () {
+      spRelais = r; r.code = c; spClef = ''; dessinerSpotify(); setTimeout(spGuetter, 4000);
+    }, function () { spClef = ''; dessinerSpotify(); toast('Pas de connexion, réessaie'); });
+  });
+}
+function spGuetter() {
+  var r = spRelais, fini = function (m) { spRelais = null; spClef = ''; montrer('spotify'); if (m) { toast(m); } }; if (!r) { return; }
+  if (new Date().getTime() > r.fin) { fini('Code expiré'); return; }
+  spBoite(r.etat, null, function (code) {
+    if (spRelais !== r) { return; }
+    if (!code) { setTimeout(spGuetter, 4000); return; }
+    spRelais = null; spBoite(r.etat, '-', function () {}, function () {});
+    if (code === 'refus' || code === '-') { fini('Connexion Spotify annulée'); return; }
+    spDemander({ grant_type: 'authorization_code', code: code, redirect_uri: SP_RETOUR, client_id: SP_ID, code_verifier: r.verif }, null,
+      function () { fini('Spotify est relié'); }, function () { fini('Connexion Spotify refusée'); });
+  }, function () { setTimeout(spGuetter, 4000); });
 }
 // Retour de la page de connexion Spotify, avec un code à échanger
 function retourSpotify() {
   var q = window.location.search, code = /[?&]code=([^&]+)/.exec(q), etat = /[?&]state=([^&]+)/.exec(q), a = lsGet('spotify-attente', null);
   if (!etat || (!code && !/[?&]error=/.test(q))) { return; }
   window.history.replaceState(null, '', window.location.pathname);
+  if (/^relais-[\w-]{24}$/.test(etat[1])) { // connexion faite ici pour le compte de l'iPad
+    montrer('spotify');
+    spBoite(etat[1], code ? decodeURIComponent(code[1]) : 'refus', function () { spMessage(code ? 'C’est bon ! Regarde ton iPad, Spotify s’y connecte. Tu peux fermer cette page.' : 'Connexion annulée.'); }, function () { spMessage('L’iPad n’a pas pu être prévenu. Recommence avec un nouveau code.'); });
+    return;
+  }
   try { localStorage.removeItem('spotify-attente'); } catch (e) {}
   if (!code || !a || a.etat !== etat[1]) { montrer('spotify'); toast('Connexion Spotify annulée'); return; }
   spDemander({ grant_type: 'authorization_code', code: decodeURIComponent(code[1]), redirect_uri: SP_RETOUR, client_id: SP_ID, code_verifier: a.verif }, null,
@@ -1993,11 +2035,19 @@ function spDuree(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) 
 function dessinerSpotify() {
   var z = $('sp-g'), t = spLu && spLu.item, a = spLu && spLu.device, clef, im, j, x, c, b, art;
   dessinerListeSp();
-  clef = [!!SP_ID, !!spJeton(), spEtat, t && (t.uri || t.id), spLu && spLu.is_playing, a && a.id, a && a.supports_volume].join('|');
+  clef = [!!SP_ID, !!spJeton(), spRelais && spRelais.code, spEtat, t && (t.uri || t.id), spLu && spLu.is_playing, a && a.id, a && a.supports_volume].join('|');
   if (clef === spClef && z.firstChild) { avancerSpotify(); return; } // rien de neuf : ne pas recharger la pochette
   spClef = clef;
   if (!SP_ID) { spMessage('Spotify n’est pas encore relié à ton écran.'); return; }
-  if (!spJeton()) { spMessage('Connecte ton compte Spotify pour piloter la musique depuis ici.', 'Se connecter à Spotify', spConnecter); return; }
+  if (!spJeton() && spRelais) {
+    spMessage('Sur ton PC, ouvre cette adresse :', 'Annuler', function () { spRelais = null; dessinerSpotify(); });
+    x = z.querySelector('p'); x.appendChild(el('strong', 'sp-adr', 'legersas47-ship-it.github.io/ecran-ipad/relier')); x.appendChild(document.createTextNode('et tape ce code :')); x.appendChild(el('strong', 'sp-code', spRelais.code.substr(0, 4) + ' ' + spRelais.code.substr(4)));
+    x.appendChild(document.createTextNode('Laisse cet écran ouvert : il se connectera tout seul.')); return;
+  }
+  if (!spJeton()) {
+    spMessage('Connecte ton compte Spotify pour piloter la musique depuis ici.', 'Se connecter avec mon PC', spRelier);
+    x = el('button', 'lien2 sp-ici', 'ou se connecter sur cet appareil'); x.type = 'button'; x.onclick = spConnecter; z.firstChild.appendChild(x); return;
+  }
   if (!t) {
     if (spEtat === 'attente') { spMessage('Chargement…'); }
     else if (spEtat === 'ok') { spMessage('Rien en lecture. Choisis un appareil et une playlist à droite. Si l’iPad n’apparaît pas, ouvre Spotify, lance un morceau, puis reviens ici.', 'OUVRIR SPOTIFY', function () { window.location.href = 'spotify:'; }); }
