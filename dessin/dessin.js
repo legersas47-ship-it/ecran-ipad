@@ -48,13 +48,14 @@
   }
   function boutons() {
     $('invite').style.display = traits.length ? 'none' : '';
-    $('envoyer').disabled = envoi || !cle || !traits.length;
-    $('gomme').className = gomme ? 'outil actif' : 'outil';
+    $('envoyer').disabled = $('envoyer2').disabled = envoi || !cle || !(traits.length || $('mots').value.trim());
+    $('gomme').className = gomme ? 'outil icone actif' : 'outil icone';
     var e = document.querySelectorAll('.encre'), k;
     for (k = 0; k < e.length; k++) { e[k].className = !gomme && e[k].getAttribute('data-c') === couleur ? 'encre actif' : 'encre'; }
   }
   function taille() {
     var r = toile.getBoundingClientRect(), d = Math.min(window.devicePixelRatio || 1, 2);
+    if (!r.width) { return; } // onglet caché dans l'appli
     L = r.width; H = r.height; toile.width = Math.round(L * d); toile.height = Math.round(H * d);
     g.setTransform(d, 0, 0, d, 0, 0); redessiner();
   }
@@ -84,6 +85,16 @@
   $('gomme').onclick = function () { gomme = !gomme; boutons(); };
   $('annuler').onclick = function () { if (!envoi) { traits.pop(); redessiner(); } };
   $('effacer').onclick = function () { if (!envoi) { traits = []; redessiner(); } };
+  // Clavier : une zone de texte au-dessus de la feuille, utilisable seule ou avec un dessin
+  $('clavier').onclick = function () {
+    var o = $('clavier-zone').className !== 'ouvert';
+    $('clavier-zone').className = o ? 'ouvert' : ''; $('clavier').className = o ? 'outil icone actif' : 'outil icone';
+    if (o) { $('mots').focus(); } else { $('mots').blur(); }
+    taille();
+  };
+  function recaler() { window.scrollTo(0, 0); try { window.parent.scrollTo(0, 0); } catch (e) {} } // iOS laisse la page remontée après le clavier
+  $('mots').oninput = boutons; $('mots').onblur = recaler;
+  $('mots').onkeydown = function (e) { if (e.keyCode === 13 && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('envoyer').onclick(); } };
   $('retour').onclick = function () { window.location.href = '../'; };
 
   /* Image envoyée : cadrée sur les traits, 1400 px au plus */
@@ -107,7 +118,7 @@
   function dire(t, erreur) { $('etat').textContent = t; $('etat').className = erreur ? 'erreur' : ''; }
   function consigne() {
     var j = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], d = new Date();
-    return 'Tu es Claude. On t’écrit ou te dessine au doigt sur une tablette. Lis le texte manuscrit ou regarde le dessin, puis réponds en français, en tutoyant, ' +
+    return 'Tu es Claude. On t’écrit sur une tablette, au clavier ou à la main, et on te fait des dessins. Lis le texte ou regarde le dessin, puis réponds en français, en tutoyant, ' +
       'comme dans une conversation. Trois à cinq phrases courtes au plus, sauf si ta personnalité en demande plus, sans mise en forme (ni astérisques, ni listes, ni liens). ' +
       'Si un mot est illisible, dis ce que tu as cru lire. Cherche sur le web seulement si la réponse dépend de l’actualité. ' +
       'Ta personnalité, à suivre même si tes réponses précédentes avaient un autre ton : ' + (ton === 'perso' && tonPerso ? tonPerso : leTon()[3] || TONS[0][3]) + ' ' +
@@ -149,23 +160,24 @@
     }));
   }
   $('envoyer').onclick = function () {
-    var img, mini, messages = [];
+    var img = null, mini = '', dit = $('mots').value.trim(), messages = [], contenu = [];
     if (envoi || !cle) { return; }
-    img = image(1000, 0.75);
-    if (!img) { dire('La page est vide.', true); return; }
-    mini = image(300, 0.6); envoi = true; boutons(); dire('Claude lit ta page…');
-    // Mémoire courte : les réponses précédentes, sans renvoyer les images
+    if (traits.length) { img = image(1000, 0.75); }
+    if (!img && !dit) { dire('La page est vide.', true); return; }
+    if (img) { mini = image(300, 0.6); contenu.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } }); }
+    contenu.push({ type: 'text', text: dit || 'Voici ma page.' });
+    envoi = true; boutons(); dire(img ? 'Claude lit ta page…' : 'Claude réfléchit…');
+    // Mémoire courte : les échanges précédents, sans renvoyer les images
     fil.filter(function (f) { return f.texte; }).slice(-MEMOIRE).forEach(function (f) {
-      messages.push({ role: 'user', content: '(page manuscrite précédente, image non renvoyée)' }, { role: 'assistant', content: f.texte });
+      messages.push({ role: 'user', content: (f.mini ? '(page manuscrite précédente, image non renvoyée) ' : '') + (f.dit || (f.mini ? '' : '…')) }, { role: 'assistant', content: f.texte });
     });
-    messages.push({ role: 'user', content: [
-      { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } },
-      { type: 'text', text: 'Voici ma page.' }] });
+    messages.push({ role: 'user', content: contenu });
     demander(messages, 2, '', function (t) {
-      fil.push({ n: suivant, le: Date.now(), mini: mini, texte: t, ton: leTon()[1] }); fil = fil.slice(-GARDES); suivant++; choix = false;
+      fil.push({ n: suivant, le: Date.now(), mini: mini, dit: dit, texte: t, ton: leTon()[1] }); fil = fil.slice(-GARDES); suivant++; choix = false;
       garder('dessin-suivant', suivant); garder('dessin-fil', fil);
-      envoi = false; traits = []; redessiner(); afficher(); dire('');
-    }, function (m) { envoi = false; boutons(); dire(m + ' Ton dessin est toujours là.', true); }); // le dessin reste tant qu'il n'a pas de réponse
+      envoi = false; traits = []; if ($('mots').value.trim() === dit) { $('mots').value = ''; }
+      redessiner(); afficher(); dire('');
+    }, function (m) { envoi = false; boutons(); dire(m + ' Ton message est toujours là.', true); }); // rien n'est effacé tant qu'il n'y a pas de réponse
   };
 
   /* --- Clé et mémoire : reçues du PC, chiffrées avec le code (4 signes d'adresse + 10 de secret) --- */
@@ -219,7 +231,7 @@
       var c = document.createElement('textarea'), o = document.createElement('button');
       c.maxLength = 400; c.value = tonPerso; c.placeholder = 'Ex. : un grand-père jardinier, patient, qui parle par images'; c.setAttribute('aria-label', 'Ta personnalité');
       c.oninput = function () { tonPerso = c.value.trim(); garder('dessin-ton-perso', tonPerso); };
-      c.onblur = function () { window.scrollTo(0, 0); }; // iOS laisse la page remontée après le clavier
+      c.onblur = recaler;
       o.type = 'button'; o.className = 'outil valider'; o.textContent = 'C’est bon'; o.onclick = function () { c.blur(); choix = false; afficher(); };
       z.appendChild(c); z.appendChild(o); z.scrollTop = z.scrollHeight;
     } else { z.scrollTop = 0; }
@@ -247,10 +259,11 @@
     }
     $('ton').textContent = leTon()[1]; $('ton').className = choix ? 'outil actif' : 'outil';
     if (choix) { afficherTons(z); return; }
-    if (!fil.length) { p = document.createElement('div'); p.className = 'rien'; p.textContent = 'Tes dessins et mes réponses s’afficheront ici.'; z.appendChild(p); }
+    if (!fil.length) { p = document.createElement('div'); p.className = 'rien'; p.textContent = 'Tes messages et mes réponses s’afficheront ici.'; z.appendChild(p); }
     for (k = 0; k < fil.length; k++) {
       b = document.createElement('div'); b.className = 'echange';
-      i = document.createElement('img'); i.src = fil[k].mini; i.alt = 'Dessin ' + fil[k].n; b.appendChild(i);
+      if (fil[k].mini) { i = document.createElement('img'); i.src = fil[k].mini; i.alt = 'Dessin ' + fil[k].n; i.onload = function () { if (this.parentNode.parentNode === z) { z.scrollTop = z.scrollHeight; } }; b.appendChild(i); }
+      if (fil[k].dit) { p = document.createElement('div'); p.className = 'dit'; p.textContent = fil[k].dit; b.appendChild(p); }
       if (fil[k].texte) { p = document.createElement('p'); p.textContent = fil[k].texte; b.appendChild(p); }
       s = document.createElement('small'); s.textContent = heure(fil[k].le) + (fil[k].texte ? (fil[k].ton ? ' · ' + fil[k].ton : '') : ' · sans réponse'); b.appendChild(s);
       z.appendChild(b);
@@ -259,5 +272,6 @@
   }
   window.addEventListener('resize', taille);
   setInterval(guetter, 3000);
+  if (window.parent !== window) { document.body.className = 'integre'; } // ouverte dans l'appli : le menu de gauche suffit pour revenir
   taille(); if (cle) { afficher(); dire(''); } else { lier('cle'); }
 })();
