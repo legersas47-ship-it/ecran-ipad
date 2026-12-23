@@ -25,13 +25,42 @@ h1 { font-size: 29px; color: #fff4e8; line-height: 1.15; }
 svg { display: block; }
 svg text { font-family: Georgia, serif; }
 
-/* Sommaire */
-.sujets { -webkit-flex: 1; flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 1fr; margin-top: 18px; }
-.sujet { border-left: 1px solid rgba(255,168,100,0.15); padding: 10px 14px; display: block; }
-.sujet:nth-child(5n+1) { border-left: 0; }
-.sujet svg { width: 100%; height: 104px; }
-.sujet b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.2; margin-top: 16px; color: #fff4e8; }
-.sujet span { display: block; font-size: 13px; line-height: 1.4; color: #c9ad97; margin-top: 6px; }
+/* Sommaire : cinq parcours de quatre leçons */
+.parcours { -webkit-flex: none; flex: none; margin-top: 26px; }
+.parcours h2 { font-family: Georgia, serif; font-weight: 400; font-size: 21px; color: #ff9a4a; }
+.sujets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 10px; padding-bottom: 8px; }
+.sujet { border-left: 1px solid rgba(255,168,100,0.15); padding: 8px 14px; display: block; }
+.sujet:first-child { border-left: 0; }
+.sujet svg { width: 100%; height: 100px; }
+.sujet b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.2; margin-top: 12px; color: #fff4e8; }
+.sujet span { display: block; font-size: 13px; line-height: 1.4; color: #c9ad97; margin-top: 5px; }
+.sujet em { display: block; font-style: normal; font-size: 13px; color: #ffb37a; margin-top: 7px; }
+.plein { background: #ff9a4a; border-color: #ff9a4a; color: #2a1408; font-weight: 500; }
+
+/* Leçon : un texte à faire défiler, un dessin par chapitre */
+#barre { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: #ff9a4a; z-index: 5; }
+.lecon { -webkit-flex: none; flex: none; max-width: 900px; width: 100%; margin: 0 auto; }
+.intro { font-family: Georgia, serif; font-size: 22px; line-height: 1.45; color: #ffc08a; margin: 24px 0 6px; }
+.chap { display: -webkit-flex; display: flex; padding: 30px 0; border-top: 1px solid rgba(255,168,100,0.15); margin-top: 24px; }
+.chap + .chap { margin-top: 0; }
+.image { width: 220px; margin-right: 32px; -webkit-flex: none; flex: none; }
+.image svg { width: 100%; height: 132px; }
+.image i { display: block; font-style: normal; text-align: center; font-size: 13px; color: #c9ad97; margin-top: 8px; }
+.morceau { height: 170px; border-radius: 14px; background: rgba(0,0,0,0.25) url(aion.png?v=1) no-repeat 50% 0; background-size: 230px auto; }
+.texte { -webkit-flex: 1; flex: 1; min-width: 0; }
+.lecon h2 { font-family: Georgia, serif; font-weight: 400; font-size: 25px; line-height: 1.2; color: #fff4e8; margin-bottom: 12px; }
+.texte p, .carton p { font-size: 17px; line-height: 1.6; color: #f0dfce; margin-bottom: 12px; }
+.vie { border-radius: 14px; background: rgba(255,140,60,0.10); padding: 14px 18px; margin: 16px 0 4px; }
+.vie strong, .carton strong { display: block; font-weight: 500; font-size: 13px; color: #ffb37a; margin-bottom: 5px; }
+.vie p { margin: 0; font-size: 16px; }
+.texte .bouton { margin: 14px 0 0; }
+.carton { border-radius: 16px; background: rgba(0,0,0,0.22); padding: 20px 24px; margin-top: 18px; }
+.carton p:last-child { margin-bottom: 0; }
+.mots p { margin-bottom: 8px; } .mots b { font-family: Georgia, serif; font-weight: 400; color: #ffc08a; }
+.choix { display: block; width: 100%; min-height: 48px; border: 1px solid rgba(255,168,100,0.25); border-radius: 12px; padding: 11px 16px; margin-top: 9px; font-size: 16px; line-height: 1.35; }
+.choix.bon { background: rgba(120,200,120,0.18); border-color: #8fd08f; } .choix.faux { opacity: 0.55; border-color: #d98a6a; }
+.expl { font-size: 15px !important; color: #ffc98f !important; margin: 11px 0 0 !important; }
+.fin { text-align: center; padding: 28px 0 34px; } .fin .bouton { margin: 0 6px 10px; max-width: 100%; white-space: normal; }
 
 /* Schémas */
 .schema { -webkit-flex: 1 0 auto; flex: 1 0 auto; display: -webkit-flex; display: flex; margin-top: 18px; }
@@ -86,6 +115,7 @@ svg text { font-family: Georgia, serif; }
   #page { display: block; padding: 18px; }
   .tete { -webkit-flex-wrap: wrap; flex-wrap: wrap; } .tete > div { -webkit-flex: none; flex: none; width: 100%; } .tete .bouton { margin: 12px 10px 0 0; }
   .sujets { grid-template-columns: 1fr 1fr; } .sujet { border-left: 0; }
+  .chap { display: block; } .image { width: 200px; margin: 0 auto 18px; } .intro { font-size: 20px; }
   .schema, .bas { display: block; } .c { width: 100%; border-left: 0; padding: 14px 8px; } .schema.fleche .c + .c:before { display: none; }
   #page.grand { padding-left: 18px; } .statue { position: static; width: 100%; height: 420px; margin-top: 16px; } .sept { width: 100%; margin: 0 auto; } .quatre { grid-template-columns: 1fr; } .liste { padding: 0; } .liste button { width: 100%; }
   .phrase { padding: 0; } .quest { padding: 16px 0 0; border: 0; } .pente .bloc { margin-top: 0 !important; }
@@ -93,11 +123,14 @@ svg text { font-family: Georgia, serif; }
 </style>
 </head>
 <body>
+<div id="barre"></div>
 <div id="page"></div>
 <div id="video" class="cache"><button class="bouton" type="button" id="v-fermer">Fermer</button><div id="v-cadre" style="height:100%"></div></div>
-<script src="contenu.js?v=1"></script>
+<script src="contenu.js?v=2"></script>
+<script src="lecons.js?v=1"></script>
 <script>
-var VIDEO = '2xEE8Dd58X0';
+var VIDEOS = { T: '2xEE8Dd58X0', S: '_MUBAUZq3Xg', K: 'k3q4HfoEekE' }; /* les trois conférences */
+var PARCOURS = [['Le temps', ['file', 'temps', 'aion', 'mithra']], ['Le visible et l’invisible', ['reel', 'symbole', 'imagination', 'etages']], ['Se connaître', ['septenaire', 'char', 'desir', 'deuil']], ['Agir et grandir', ['action', 'erreurs', 'cycles', 'immortel']], ['D’où viennent ces idées', ['hermes', 'lois', 'nature', 'salles']]];
 var O = '#ff9a4a', P = '#ffc98f', G = '#c9ad97', S = '#8a4a24';
 function trait(d, c, l, plus) { return '<path d="' + d + '" fill="none" stroke="' + (c || G) + '" stroke-width="' + (l || 2) + '" stroke-linecap="round" stroke-linejoin="round" ' + (plus || '') + '/>'; }
 function rond(x, y, r, c, plus) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (c || O) + '" ' + (plus || '') + '/>'; }
@@ -140,7 +173,60 @@ var DESSINS = {
     repete(5, function (i) { var y = 26 + i * 17; return trait('M14 ' + y + 'q21 -14 43 0t43 0t43 0t43 0', i % 2 ? O : G, 2 + i % 3); }),
     trait('M10 100H190', S) + '<ellipse cx="36" cy="92" rx="7" ry="9" fill="' + O + '"/>' + trait('M86 100V70M86 80l-9 -8M86 74l9 -8', G, 3) + trait('M152 100V54', G, 6) + rond(152, 38, 23, O) + rond(134, 50, 14, O) + rond(170, 50, 14, O) + trait('M54 92h14M108 92h14', S, 2),
     anneau(100, 60, 46, O, 3) + repete(7, function (i) { var a = i * 0.898; return rond(100 + 27 * Math.cos(a), 60 + 27 * Math.sin(a), 6, P) + trait('M100 60L' + (100 + 27 * Math.cos(a)) + ' ' + (60 + 27 * Math.sin(a)), O, 1.5); }) + rond(100, 60, 6, P),
-    trait('M100 108V56', G, 3) + '<path d="M100 66C70 66 62 44 62 30C88 30 100 46 100 66z" fill="' + O + '"/><path d="M100 56C100 36 112 20 138 20C138 44 124 56 100 56z" fill="' + P + '"/>' + trait('M44 92C60 118 140 118 156 92', G, 4)]
+    trait('M100 108V56', G, 3) + '<path d="M100 66C70 66 62 44 62 30C88 30 100 46 100 66z" fill="' + O + '"/><path d="M100 56C100 36 112 20 138 20C138 44 124 56 100 56z" fill="' + P + '"/>' + trait('M44 92C60 118 140 118 156 92', G, 4)],
+  file: [
+    repete(9, function (i) { return trait('M' + (20 + i * i * 2.3) + ' ' + (30 + (i % 3) * 30) + 'h' + (14 + i * 2), i % 2 ? O : S, 3); }) + anneau(168, 60, 22, P, 3) + trait('M168 46V60L178 66', P, 3),
+    repete(12, function (i) { var a = i * 2.4, d = 16 + i * 3.2; return '<rect x="' + (100 + Math.cos(a) * d * 1.6 - 5) + '" y="' + (60 + Math.sin(a) * d - 5) + '" width="' + (7 + i % 3 * 4) + '" height="' + (7 + i % 2 * 4) + '" fill="' + (i % 3 ? S : O) + '" transform="rotate(' + i * 25 + ' ' + (100 + Math.cos(a) * d * 1.6) + ' ' + (60 + Math.sin(a) * d) + ')"/>'; }),
+    trait('M10 104H190') + trait('M52 104V34H82V104', G, 3) + trait('M126 104V34H156V104', G, 3) + trait('M20 88H176', O, 3, 'stroke-dasharray="3 8"') + trait('M168 80L180 88L168 96', O, 3),
+    trait('M14 86H92', G, 3) + trait('M100 24V108', S, 9) + trait('M112 86C130 86 134 50 156 46', O, 3, 'stroke-dasharray="4 7"') + rond(166, 40, 11, O) + lueur(166, 40, 22) + rond(40, 86, 7, P)],
+  reel: [
+    trait('M14 40H186', G, 2) + '<path d="M84 40L100 14L118 40z" fill="' + P + '"/><path d="M74 46H128L160 78L124 112H78L42 80z" fill="' + O + '" fill-opacity="0.28" stroke="' + O + '" stroke-width="2" stroke-dasharray="4 5"/>',
+    silhouette(48, 104, 62, G) + silhouette(152, 104, 62, G) + trait('M66 62C86 40 114 40 134 62', O, 3, 'stroke-dasharray="2 8"') + lueur(100, 48, 22) + rond(100, 47, 6, P),
+    trait('M10 104H190') + silhouette(100, 104, 34, G) + repete(16, function (i) { return rond(14 + (i * 47) % 176, 10 + (i * 29) % 52, 1.4 + i % 3, i % 4 ? P : O); }),
+    trait('M20 96V56L50 32L80 56V96z', O, 2.5, 'stroke-dasharray="4 6"') + trait('M92 66H112M106 59L113 66L106 73', G, 2) + '<path d="M122 96V56L152 32L182 56V96z" fill="' + O + '"/><rect x="144" y="72" width="16" height="24" fill="#3a1a0a"/>'],
+  symbole: [
+    '<path d="M22 60A40 40 0 0 1 82 26L74 44L88 56L72 72L84 94A40 40 0 0 1 22 60z" fill="' + O + '"/><path d="M178 60A40 40 0 0 0 114 26L106 44L120 56L104 72L116 94A40 40 0 0 0 178 60z" fill="' + S + '"/>',
+    trait('M34 60Q100 6 166 60Q100 114 34 60z', G, 3) + rond(100, 60, 20, O) + trait('M100 74V52M100 62L91 54M100 58L109 50', '#3a1a0a', 3),
+    '<path d="M54 12C80 46 84 60 84 76A30 30 0 0 1 24 76C24 60 28 46 54 12z" fill="' + G + '"/><path d="M146 10C150 38 178 48 176 78A30 32 0 0 1 116 78C116 60 130 58 130 38C138 44 140 50 142 56C148 42 148 28 146 10z" fill="' + O + '"/><path d="M147 66C156 78 160 84 158 92A12 13 0 0 1 134 92C134 82 144 80 147 66z" fill="' + P + '"/>',
+    repete(4, function (i) { return trait('M' + (24 + i * 38) + ' ' + (104 - i * 22) + 'h38v-22', i > 2 ? O : G, 3) + rond(43 + i * 38, 92 - i * 22, 3 + i * 2.4, P); })],
+  imagination: [
+    silhouette(50, 108, 62, G) + trait('M78 46l8 -4M92 38l8 -3', G, 3) + trait('M112 70C94 66 98 38 116 40C120 18 152 16 158 34C182 32 188 62 168 70z', G, 2.5, 'stroke-dasharray="4 5"') + '<path d="M140 64C124 52 126 38 134 38C138 38 140 42 140 44C140 42 142 38 146 38C154 38 156 52 140 64z" fill="' + O + '"/>',
+    trait('M14 88q14 -10 28 0t28 0t28 0t28 0t28 0t28 0', S, 3) + '<ellipse cx="100" cy="80" rx="38" ry="9" fill="' + G + '"/>' + trait('M100 78C98 60 100 50 106 38', S, 5) + trait('M106 38C92 30 82 34 76 42M106 38C104 24 92 20 86 22M106 38C118 28 130 32 134 42M106 38C112 24 122 20 130 22', O, 5),
+    trait('M20 104H72V80H112V56H150V32H184', G, 3) + rond(166, 18, 9, O) + lueur(166, 18, 17) + silhouette(46, 102, 36, P),
+    trait('M94 78L78 112M94 78L112 112', G, 4) + '<path d="M58 84L128 44L136 58L66 98z" fill="' + O + '"/>' + trait('M126 40L140 64', P, 5) + rond(172, 24, 4, P) + repete(4, function (i) { return trait('M172 14V6', P, 2, 'transform="rotate(' + i * 90 + ' 172 24)"'); })],
+  etages: [0, 1, 2, 3].map(function (n) {
+    return repete(3, function (i) { var y = 86 - i * 24; return '<rect x="60" y="' + y + '" width="80" height="22" fill="' + O + '" fill-opacity="' + (i === n ? 0.95 : 0.16) + '"/>' + repete(3, function (k) { return '<rect x="' + (70 + k * 24) + '" y="' + (y + 6) + '" width="12" height="10" fill="' + (i === n ? '#3a1a0a' : S) + '"/>'; }); }) + trait('M20 108H180') + trait('M54 36H146', n === 3 ? O : S, 4) +
+      (n === 3 ? silhouette(100, 34, 24, P) + repete(5, function (i) { return rond(24 + i * 38, 10 + (i % 2) * 10, 2, P); }) : ''); }),
+  deuil: [
+    repete(6, function (i) { var a = i * 1.047; return '<path d="M0 -13L12 8L-10 10z" fill="' + (i % 2 ? O : S) + '" transform="translate(' + (100 + 62 * Math.cos(a)) + ' ' + (60 + 38 * Math.sin(a)) + ') rotate(' + i * 70 + ')"/>'; }),
+    trait('M70 108C70 74 82 70 92 52', G, 5) + trait('M92 52C98 40 96 32 90 24M92 52C106 46 112 40 116 30M80 74C66 66 60 58 58 46', G, 3) + '<path d="M140 74C150 62 166 64 172 72C164 84 150 84 140 74z" fill="' + O + '"/>' + trait('M112 48C124 50 132 58 138 70', O, 2, 'stroke-dasharray="2 6"') + trait('M20 108H180'),
+    '<path d="M54 34H146C150 74 128 100 112 102H88C72 100 50 74 54 34z" fill="' + S + '"/>' + trait('M84 34L96 56L82 74L98 101M96 56L126 64L142 58', '#ffc04a', 4) + trait('M80 108H120', G, 4),
+    silhouette(100, 108, 80, G) + trait('M100 88V36', O, 3) + lueur(100, 36, 20) + rond(100, 38, 7, O) + rond(100, 88, 5, O)],
+  hermes: [
+    trait('M62 108C60 78 78 72 84 60', G, 8) + rond(92, 44, 15, G) + trait('M104 42C128 42 142 54 150 72', O, 5) + rond(95, 40, 2.6, '#3a1a0a') + trait('M126 100L172 84', P, 4) + '<path d="M118 104L126 96L130 102z" fill="' + P + '"/>',
+    trait('M100 112V16', G, 4) + trait('M100 100C70 92 70 78 100 72C130 66 130 52 100 46C82 42 84 32 92 28', O, 4) + trait('M100 100C130 92 130 78 100 72C70 66 70 52 100 46C118 42 116 32 108 28', S, 4) + rond(100, 14, 7, P) + '<path d="M96 24C76 8 58 10 46 18C58 32 78 32 96 28zM104 24C124 8 142 10 154 18C142 32 122 32 104 28z" fill="' + P + '"/>',
+    anneau(100, 60, 50, O, 2.5) + '<rect x="56" y="22" width="88" height="86" fill="none" stroke="' + G + '" stroke-width="2"/>' + rond(100, 32, 8, P) + trait('M100 42V74M58 50H142M100 74L82 106M100 74L118 106', P, 5),
+    '<rect x="66" y="14" width="68" height="94" rx="4" fill="' + O + '"/><rect x="66" y="14" width="11" height="94" fill="' + S + '"/><path d="M106 38L120 64H92z" fill="none" stroke="#3a1a0a" stroke-width="3"/>' + trait('M88 84H124M94 93H118', '#3a1a0a', 3)],
+  lois: [
+    anneau(100, 60, 46, G, 3) + repete(8, function (i) { return trait('M100 60V16', i % 2 ? O : P, 3, 'transform="rotate(' + i * 45 + ' 100 60)"'); }) + rond(100, 60, 9, O),
+    trait('M20 100H180', S) + rond(158, 26, 13, O) + lueur(158, 26, 24) + trait('M66 100C66 78 70 62 92 50', G, 4) + '<path d="M92 50C92 36 104 30 118 32C118 46 106 54 92 50zM74 72C62 72 54 64 52 54C64 52 74 60 74 72z" fill="' + P + '"/>',
+    repete(5, function (i) { return trait('M16 ' + (28 + i * 15) + 'H184', S, 1.5); }) + repete(3, function (i) { return '<ellipse cx="' + (62 + i * 4) + '" cy="' + (88 - i * 15) + '" rx="10" ry="7" fill="' + [O, P, G][i] + '"/>'; }) + trait('M76 86V26', P, 2.5) + '<ellipse cx="136" cy="80" rx="10" ry="7" fill="' + O + '"/>' + trait('M145 80V30', O, 2.5),
+    trait('M100 60C104 54 112 60 108 68C102 80 84 74 84 60C84 40 110 34 122 48C138 68 118 92 98 92C66 92 56 60 68 40C82 14 122 12 142 34', O, 4) + trait('M132 34L143 35L144 23', O, 4),
+    /* les quatre suivants ne servent que dans la leçon */
+    rond(34, 60, 16, O) + rond(34, 60, 5, '#3a1a0a') + trait('M58 60H80M74 53L81 60L74 67', G, 2) + '<circle cx="106" cy="32" r="13" fill="' + P + '"/><rect x="138" y="20" width="44" height="22" rx="11" fill="' + S + '"/><path d="M106 72L122 100H90z" fill="' + G + '"/><path d="M160 66L166 80L182 82L170 92L174 107L160 98L146 107L150 92L138 82L154 80z" fill="' + O + '"/>',
+    trait('M14 104H186', S) + rond(26, 40, 8, P) + trait('M38 46L50 54', P, 3) + repete(5, function (i) { return '<rect x="' + (58 + i * 26) + '" y="50" width="9" height="54" fill="' + (i ? O : P) + '" fill-opacity="' + (1 - i * 0.13) + '" transform="rotate(' + (24 - i * 6) + ' ' + (67 + i * 26) + ' 104)"/>'; }),
+    trait('M12 92H188', S) + '<ellipse cx="34" cy="80" rx="8" ry="12" fill="' + P + '"/>' + trait('M52 78H72M66 71L73 78L66 85', G, 2) + repete(4, function (i) { var x = 96 + i * 26; return trait('M' + x + ' 92V30', G, 3) + repete(4, function (k) { return '<ellipse cx="' + (x - 6) + '" cy="' + (24 + k * 11) + '" rx="4" ry="7" fill="' + O + '" transform="rotate(-25 ' + (x - 6) + ' ' + (24 + k * 11) + ')"/><ellipse cx="' + (x + 6) + '" cy="' + (24 + k * 11) + '" rx="4" ry="7" fill="' + O + '" transform="rotate(25 ' + (x + 6) + ' ' + (24 + k * 11) + ')"/>'; }); }),
+    anneau(66, 62, 28, O, 5) + anneau(134, 62, 28, O, 5) + trait('M94 58Q100 50 106 58M38 56L20 44M162 56L180 44', O, 5) + repete(7, function (i) { return rond(28 + i * 24, 108, 4, i % 2 ? O : P); })],
+  erreurs: [
+    anneau(100, 60, 42, S, 4) + trait('M136 38L143 22M136 38L120 32', S, 4) + repete(3, function (i) { var a = 0.6 + i * 2.1; return silhouette(100 + 42 * Math.cos(a), 72 + 42 * Math.sin(a) * 0.9, 28, i ? G : O); }),
+    trait('M100 40V14M100 26L84 12M100 28L116 14', G, 3) + trait('M16 54H184', S, 2) + trait('M100 40V68M100 68C80 76 76 86 58 90M100 68V104M100 68C120 76 128 84 146 86', O, 4) + rond(146, 88, 9, P) + anneau(146, 88, 15, P, 2),
+    '<rect x="16" y="38" width="58" height="46" rx="3" fill="' + G + '"/>' + trait('M45 38V84M24 50H38M24 60H38M52 50H66M52 60H66', '#3a1a0a', 2) + trait('M88 60H104M98 54L105 60L98 66', P, 2.5) + anneau(132, 82, 17, O, 3) + anneau(172, 82, 17, O, 3) + trait('M132 82L144 54H164L172 82M144 54L154 82H132M154 82L164 54M140 50H150', O, 3),
+    trait('M40 104C100 112 160 100 152 82C146 68 60 74 58 58C56 44 136 48 134 34C132 26 110 24 100 24', O, 4) + trait('M110 15L99 24L110 32', O, 4) + rond(152, 84, 6, P) + rond(58, 58, 6, P)],
+  cycles: [0, 1, 2, 3].map(function (n) {
+    var bouts = [[62, 40], [80, 24], [100, 16], [120, 24], [138, 40], [74, 52], [126, 52]];
+    return trait('M30 108H170', S) + trait('M100 108V44M100 74L74 52M100 74L126 52M100 58L80 24M100 58L120 24M100 44V18M74 52L62 40M126 52L138 40', G, 4) +
+      bouts.map(function (b, i) { return n === 0 ? rond(b[0], b[1], 4.5, P) : n === 1 ? rond(b[0], b[1], 14, i % 2 ? O : '#d9772e') : n === 2 ? (i % 2 ? '' : rond(b[0], b[1], 8, O)) + rond(40 + i * 20, 96 + (i % 2) * 7, 3.5, O) : ''; }).join('') +
+      (n === 3 ? trait('M100 108C92 114 84 114 74 118M100 108C108 114 116 114 126 118', O, 4) + repete(9, function (i) { return rond(20 + i * 20, 16 + (i * 31) % 66, 2, P); }) : ''); })
 };
 function pyramide(on, petit) {
   var k = PHILO[3].etapes, y = [96, 132, 168, 212, 246, 280, 314], s = '<svg class="' + (petit ? '' : 'sept') + '" viewBox="0 0 320 336">';
@@ -149,30 +235,67 @@ function pyramide(on, petit) {
   return s + '</svg>';
 }
 function cadre(s) { return '<svg viewBox="0 0 200 120">' + s + '</svg>'; }
-var VIGNETTES = {
-  temps: function () { return cadre(DESSINS.temps[1]); },
-  aion: function () { return '<svg viewBox="0 0 200 120">' + trait('M100 112V14', G, 5) + trait('M78 100Q100 116 122 92Q100 100 78 76Q100 92 122 68Q100 76 78 52Q100 68 122 44Q108 44 104 30', O, 6) + rond(104, 27, 6, P) + '</svg>'; },
-  mithra: function () { return cadre(DESSINS.mithra[0]); },
-  septenaire: function () { return pyramide(-1, true); },
-  'char': function () { return cadre(DESSINS['char'][1]); },
-  desir: function () { return cadre(trait('M24 20H56V42H88V64H120V86H152V106H180', O, 4)); },
-  action: function () { return cadre(DESSINS.action[2]); },
-  immortel: function () { return cadre(DESSINS.immortel[1]); },
-  salles: function () { return cadre(DESSINS.salles[1]); },
-  nature: function () { return cadre(DESSINS.nature[3]); }
-};
+/* La vignette du sommaire : un des dessins du sujet, sauf pour trois sujets */
+var VIGNETTE = { temps: 1, 'char': 1, action: 2, immortel: 1, salles: 1, nature: 3, imagination: 3, etages: 3, deuil: 2, hermes: 1, erreurs: 3, cycles: 1 };
+function pente(on) { var i, d = 'M18 14', t = ''; for (i = 0; i < 8; i++) { d += 'h21v12'; if (i === on) { t = rond(28 + i * 21, 5 + i * 12, 6, P); } } return cadre(trait(d, O, 4) + t); }
+function vignette(id) {
+  if (id === 'aion') { return cadre(trait('M100 112V14', G, 5) + trait('M78 100Q100 116 122 92Q100 100 78 76Q100 92 122 68Q100 76 78 52Q100 68 122 44Q108 44 104 30', O, 6) + rond(104, 27, 6, P)); }
+  if (id === 'septenaire') { return pyramide(-1, true); }
+  if (id === 'desir') { return pente(-1); }
+  return cadre(DESSINS[id][VIGNETTE[id] || 0]);
+}
+/* Le dessin placé à côté d'un chapitre de leçon */
+function image(s, n) {
+  if (s.id === 'aion') { return '<div class="morceau" style="background-position:50% ' + [2, 45, 22, 62][n] + '%"></div>'; }
+  if (s.id === 'septenaire') { return '<svg viewBox="0 0 320 336" style="height:220px">' + pyramide(n).replace(/^<svg[^>]*>/, ''); }
+  return s.id === 'desir' ? pente(n) : cadre(DESSINS[s.id][n]);
+}
 
 function $(id) { return document.getElementById(id); }
 function h(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/ ([;:!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
 function minutage(s) { var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
 var sujet = null, etape = -1, numero = 0;
 
+var lecon = false, lus = {};
+try { lus = JSON.parse(localStorage.getItem('philo-lecons')) || {}; } catch (e) {} /* { sujet: { lu: 1, ou: position } } */
+function retenir(cle, v) { lus[sujet.id] = lus[sujet.id] || {}; lus[sujet.id][cle] = v; try { localStorage.setItem('philo-lecons', JSON.stringify(lus)); } catch (e) {} }
+function etat(s) { var l = lus[s.id] || {}; return l.lu ? '✓ Lue' : (l.ou > 200 ? 'En cours' : s.min + ' min de lecture'); }
+function rang(id) { var i; for (i = 0; i < PHILO.length; i++) { if (PHILO[i].id === id) { return i; } } }
+function suivante() { var t = []; PARCOURS.forEach(function (p) { t = t.concat(p[1]); }); return rang(t[(t.indexOf(sujet.id) + 1) % t.length]); }
 function sommaire() {
-  sujet = null; $('page').className = '';
-  $('page').innerHTML = '<div class="tete"><div><h1>Philo</h1><div class="sous">Dix schémas pour comprendre, d’après tes cours</div></div></div><div class="sujets">' + PHILO.map(function (s, i) {
-    return '<div role="button" class="sujet" data-s="' + i + '">' + VIGNETTES[s.id]() + '<b>' + h(s.nom) + '</b><span>' + h(s.sous) + '</span></div>'; }).join('') + '</div>';
+  var n = PHILO.filter(function (s) { return lus[s.id] && lus[s.id].lu; }).length;
+  sujet = null; lecon = false; $('barre').style.width = 0; $('page').className = '';
+  $('page').innerHTML = '<div class="tete"><div><h1>Philo</h1><div class="sous">' + PHILO.length + ' leçons d’après tes cours' + (n ? ' · ' + n + (n > 1 ? ' lues' : ' lue') : '') + '</div></div></div>' + PARCOURS.map(function (p) {
+    return '<div class="parcours"><h2>' + h(p[0]) + '</h2><div class="sujets">' + p[1].map(function (id) { var i = rang(id), s = PHILO[i];
+      return '<div role="button" class="sujet" data-s="' + i + '">' + vignette(id) + '<b>' + h(s.nom) + '</b><span>' + h(s.sous) + '</span><em>' + etat(s) + '</em></div>'; }).join('') + '</div></div>'; }).join('');
   $('page').scrollTop = 0;
 }
+/* La leçon complète : chapitres, mots difficiles, exercice et trois questions */
+function ouvrirLecon() {
+  var s = sujet, l = LECONS[s.id], ou = (lus[s.id] || {}).ou || 0;
+  lecon = true; $('page').className = '';
+  function p(t) { return '<p>' + h(t) + '</p>'; }
+  $('page').innerHTML = '<div class="lecon"><div class="tete"><div><h1>' + h(s.nom) + '</h1><div class="sous">' + h(s.sous) + ' · ' + s.min + ' min</div></div><button type="button" class="bouton" data-a="schema">Le schéma</button><button type="button" class="bouton" data-a="sommaire">Toutes les leçons</button></div>' +
+    '<div class="intro">' + h(l.intro) + '</div>' + l.ch.map(function (c) {
+      return '<div class="chap"><div class="image">' + image(s, c.d) + '<i>' + h(c.l || s.etapes[c.d][0]) + '</i></div><div class="texte"><h2>' + h(c.t) + '</h2>' + c.p.map(p).join('') +
+        (c.x ? '<div class="vie"><strong>Dans la vie</strong>' + p(c.x) + '</div>' : '') +
+        (c.v ? '<button type="button" class="bouton" data-v="' + c.v[1] + '" data-f="' + c.v[2] + '" data-k="' + c.v[0] + '">▶ ' + h(c.v[3]) + ' · ' + minutage(c.v[2] - c.v[1]) + '</button>' : '') + '</div></div>'; }).join('') +
+    '<div class="carton"><h2>À retenir</h2>' + p(s.retenir) + '</div>' +
+    '<div class="carton mots"><h2>Les mots difficiles</h2>' + l.mots.map(function (m) { return '<p><b>' + h(m[0]) + '</b> : ' + h(m[1]) + '</p>'; }).join('') + '</div>' +
+    (l.nuance ? '<div class="carton"><h2>À nuancer</h2>' + p(l.nuance) + '</div>' : '') +
+    '<div class="carton"><h2>À essayer cette semaine</h2>' + p(l.faire) + '</div>' +
+    l.q.map(function (q, i) { return '<div class="carton" id="q' + i + '"><strong>Question ' + (i + 1) + ' sur ' + l.q.length + '</strong><h2>' + h(q[0]) + '</h2>' + [0, 1, 2].map(function (k) { var n = 1 + (k + i + s.nom.length) % 3; return '<button type="button" class="choix" data-q="' + i + '" data-r="' + n + '">' + h(q[n]) + '</button>'; }).join('') + '</div>'; }).join('') +
+    '<div class="fin"><button type="button" class="bouton plein" data-a="fini">J’ai terminé cette leçon</button><button type="button" class="bouton" data-a="suite">Suivante : ' + h(PHILO[suivante()].nom) + '</button></div></div>';
+  $('page').scrollTop = ou; avance();
+}
+function repondre(c, q, r) {
+  var l = LECONS[sujet.id].q[q], e = $('q' + q).querySelector('.expl');
+  c.className = 'choix ' + (r === 1 ? 'bon' : 'faux');
+  if (r === 1 && !e) { e = document.createElement('p'); e.className = 'expl'; e.innerHTML = h(l[4]); $('q' + q).appendChild(e); }
+}
+var attente = 0;
+function avance() { var z = $('page'), m = z.scrollHeight - z.clientHeight; $('barre').style.width = (m > 0 ? 100 * z.scrollTop / m : 0) + '%'; }
+$('page').onscroll = function () { if (!lecon) { return; } avance(); clearTimeout(attente); var id = sujet.id; attente = setTimeout(function () { if (lecon && sujet.id === id) { retenir('ou', $('page').scrollTop); } }, 400); };
 function colonne(e, i, dessin) { return '<div role="button" class="c' + (i === etape ? ' on' : '') + '" data-e="' + i + '">' + (dessin || '') + '<b>' + h(e[0]) + '</b><i>' + h(e[1]) + '</i><p>' + h(e[2]) + '</p></div>'; }
 function schema(s) {
   if (s.type === 'statue') { return '<div class="statue"><img src="aion.png?v=1" alt="Statue du dieu à tête de lion, Ostie, an 190"></div><div class="schema"><div class="quatre">' + s.etapes.map(function (e, i) { return colonne(e, i); }).join('') + '</div></div>'; }
@@ -182,14 +305,15 @@ function schema(s) {
 }
 function dessiner() {
   var s = sujet, e = s.etapes[etape], p = s.phrases[numero], film = p[3] !== undefined;
+  lecon = false; $('barre').style.width = 0;
   $('page').className = s.type === 'statue' ? 'grand' : '';
-  $('page').innerHTML = '<div class="tete"><div><h1>' + h(s.nom) + '</h1><div class="sous">' + h(s.sous) + '</div></div><button type="button" class="bouton" data-a="sommaire">Tous les sujets</button></div>' + schema(s) +
-    '<div class="detail"><p>' + (e ? '<strong>' + h(e[0]) + '.</strong> ' + h(e[3]) : '<strong>À retenir.</strong> ' + h(s.retenir)) + '</p>' + (e && e[4] !== undefined ? '<button type="button" class="bouton" data-v="' + e[4] + '">▶ ' + minutage(e[4]) + '</button>' : '') + '</div>' +
+  $('page').innerHTML = '<div class="tete"><div><h1>' + h(s.nom) + '</h1><div class="sous">' + h(s.sous) + '</div></div><button type="button" class="bouton plein" data-a="lecon">Lire la leçon · ' + s.min + ' min</button><button type="button" class="bouton" data-a="sommaire">Toutes les leçons</button></div>' + schema(s) +
+    '<div class="detail"><p>' + (e ? '<strong>' + h(e[0]) + '.</strong> ' + h(e[3]) : '<strong>À retenir.</strong> ' + h(s.retenir)) + '</p>' + (e && e[4] !== undefined ? '<button type="button" class="bouton" data-v="' + e[4] + '" data-k="' + (e[5] || 'T') + '">▶ ' + minutage(e[4]) + '</button>' : '') + '</div>' +
     '<div class="bas"><div class="phrase"><div class="q' + (p[0].length > 150 ? ' long' : '') + '">' + h('« ' + p[0] + ' »') + '</div><div class="aut"><em>' + h(p[1]) + '</em> · ' + h(p[2]) + '</div></div>' +
-    '<div class="quest"><p>' + h(s.question) + '</p><button type="button" class="bouton" data-a="autre">Autre phrase</button>' + (film ? '<button type="button" class="bouton" style="margin-left:10px" data-v="' + p[3] + '">▶ ' + minutage(p[3]) + '</button>' : '') + '</div></div>';
+    '<div class="quest"><p>' + h(s.question) + '</p><button type="button" class="bouton" data-a="autre">Autre phrase</button>' + (film ? '<button type="button" class="bouton" style="margin-left:10px" data-v="' + p[3] + '" data-k="' + (p[4] || 'T') + '">▶ ' + minutage(p[3]) + '</button>' : '') + '</div></div>';
 }
 function ouvrir(i, n) { sujet = PHILO[i]; etape = -1; numero = n || 0; dessiner(); $('page').scrollTop = 0; }
-function lire(s) { $('v-cadre').innerHTML = '<iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube.com/embed/' + VIDEO + '?playsinline=1&rel=0&autoplay=1&start=' + s + '"></iframe>'; $('video').className = ''; }
+function lire(s, k, fin) { $('v-cadre').innerHTML = '<iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube.com/embed/' + VIDEOS[k] + '?playsinline=1&rel=0&autoplay=1&start=' + s + (fin ? '&end=' + fin : '') + '"></iframe>'; $('video').className = ''; }
 function arreterVideo() { $('v-cadre').innerHTML = ''; $('video').className = 'cache'; }
 $('v-fermer').onclick = arreterVideo;
 $('page').onclick = function (ev) {
@@ -199,7 +323,12 @@ $('page').onclick = function (ev) {
   d = function (n) { return c.getAttribute('data-' + n); };
   if (d('s') !== null) { ouvrir(+d('s')); }
   else if (d('e') !== null) { etape = etape === +d('e') ? -1 : +d('e'); dessiner(); if (window.innerWidth < 768) { document.querySelector('.detail').scrollIntoView(); } }
-  else if (d('v') !== null) { lire(+d('v')); }
+  else if (d('v') !== null) { lire(+d('v'), d('k'), +d('f')); }
+  else if (d('q') !== null) { repondre(c, +d('q'), +d('r')); }
+  else if (d('a') === 'lecon') { ouvrirLecon(); }
+  else if (d('a') === 'schema') { ouvrir(rang(sujet.id)); }
+  else if (d('a') === 'fini') { retenir('lu', 1); retenir('ou', 0); sommaire(); }
+  else if (d('a') === 'suite') { retenir('lu', 1); retenir('ou', 0); sujet = PHILO[suivante()]; numero = 0; etape = -1; ouvrirLecon(); }
   else if (d('a') === 'autre') { numero = (numero + 1) % sujet.phrases.length; dessiner(); }
   else { sommaire(); }
 };

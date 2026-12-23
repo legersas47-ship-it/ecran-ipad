@@ -79,7 +79,8 @@ var PHILO = [
     "Jorge Ángel Livraga",
     "Fiche ISAO 1"
    ]
-  ]
+  ],
+  "min": 6
  },
  {
   "id": "aion",
@@ -137,7 +138,8 @@ var PHILO = [
     "Conférence du 14 octobre 2026",
     2261
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "mithra",
@@ -190,7 +192,8 @@ var PHILO = [
     "Conférence du 14 octobre 2026",
     1095
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "septenaire",
@@ -259,7 +262,8 @@ var PHILO = [
     "Krishna",
     "Bhagavad-Gîtâ, verset 257 de l’annexe 4"
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "char",
@@ -337,7 +341,8 @@ var PHILO = [
     "Conférence du 14 octobre 2026",
     2834
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "desir",
@@ -432,7 +437,8 @@ var PHILO = [
     "H. P. Blavatsky",
     "La Voix du Silence, adaptation de l’annexe 5"
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "action",
@@ -603,7 +609,8 @@ var PHILO = [
     "Krishna",
     "Bhagavad-Gîtâ, verset 233 de l’annexe 4"
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "immortel",
@@ -700,7 +707,8 @@ var PHILO = [
     "H. P. Blavatsky",
     "La Voix du Silence, adaptation de l’annexe 5"
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "salles",
@@ -796,7 +804,8 @@ var PHILO = [
     "Krishna",
     "Bhagavad-Gîtâ, verset 255 de l’annexe 4"
    ]
-  ]
+  ],
+  "min": 5
  },
  {
   "id": "nature",
@@ -872,6 +881,591 @@ var PHILO = [
     "Marc Aurèle",
     "Philosophie de la nature"
    ]
-  ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "file",
+  "nom": "Pourquoi le temps file",
+  "sous": "Quatre pièges du quotidien, et comment en sortir",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "L’urgence",
+    "Toujours plus vite",
+    "On gagne du temps partout, et on n’en a jamais.",
+    "Les outils font gagner des minutes, mais chaque minute gagnée est aussitôt remplie. On vit alors en retard permanent sur sa propre liste.",
+    78
+   ],
+   [
+    "La dispersion",
+    "L’attention en miettes",
+    "On passe d’une chose à l’autre sans se poser.",
+    "Une attention coupée toutes les trois minutes ne descend jamais en profondeur. La journée a été pleine, et pourtant il n’en reste rien.",
+    129
+   ],
+   [
+    "Les passages manqués",
+    "Sans seuil",
+    "On change de vie sans s’en rendre compte.",
+    "Déménagement, rupture, nouveau travail, deuil : on traverse des portes sans s’arrêter dessus. Ce qui n’est pas vécu comme un passage n’est pas digéré.",
+    159
+   ],
+   [
+    "La peur de la fin",
+    "L’avenir bouché",
+    "On prend la fin d’un monde pour la fin du monde.",
+    "Quand on voit le temps comme une ligne, toute crise ressemble à un mur. Quand on le voit comme un cycle, elle ressemble à un hiver.",
+    200
+   ]
+  ],
+  "retenir": "On ne manque pas de temps, on manque de présence. Ce qu’on vit en étant là dure plus longtemps, et on s’en souvient.",
+  "question": "Quel moment d’aujourd’hui te restera dans un mois ?",
+  "phrases": [
+   [
+    "Ce n’est que la fin d’un monde.",
+    "Thierry Adda",
+    "Conférence « Le temps est l’espace de la conscience »",
+    227
+   ],
+   [
+    "Le temps file quand nous sommes happés par les circonstances.",
+    "Thierry Adda",
+    "Conférence « Le temps est l’espace de la conscience »",
+    2951
+   ],
+   [
+    "Toute expérience est nouvelle à partir du moment où on est pleinement présent.",
+    "Thierry Adda",
+    "Conférence « Le temps est l’espace de la conscience »",
+    3186
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "reel",
+  "nom": "Plus vaste que le visible",
+  "sous": "Le réel n’est pas seulement ce qu’on touche",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Le concret",
+    "Ce qu’on touche",
+    "La table, le corps, l’argent, la pluie.",
+    "C’est la partie du réel que les sens attrapent. Elle est solide et partagée par tous, et c’est pour cela qu’on la prend souvent pour le tout.",
+    180,
+    "S"
+   ],
+   [
+    "L’invisible",
+    "Ce qui agit",
+    "La confiance, la justice, un souvenir, une promesse.",
+    "On ne peut pas les poser sur une balance. Pourtant une promesse rompue détruit une amitié plus sûrement qu’un coup de poing.",
+    404,
+    "S"
+   ],
+   [
+    "Le passage",
+    "De l’un à l’autre",
+    "Une bague est du métal. Une alliance est un lien.",
+    "Le visible peut ouvrir sur l’invisible. Le ciel étoilé, un visage, une musique nous font passer de l’autre côté sans explication.",
+    528,
+    "S"
+   ],
+   [
+    "L’idée et la forme",
+    "Eidos",
+    "Toute chose faite a d’abord été pensée.",
+    "Le mot grec eidos veut dire à la fois forme et idée. L’architecte voit la maison avant que la première pierre existe.",
+    625,
+    "S"
+   ]
+  ],
+  "retenir": "Le concret est la partie visible du réel. L’essentiel agit sans se montrer, et le visible peut nous y conduire.",
+  "question": "Qu’est-ce qui compte pour toi et que personne ne peut photographier ?",
+  "phrases": [
+   [
+    "Tout est symbole.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    1716,
+    "S"
+   ],
+   [
+    "L’âme devient ce qu’elle contemple.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    3221,
+    "S"
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "symbole",
+  "nom": "Qu’est-ce qu’un symbole ?",
+  "sous": "Un objet cassé en deux, et le pont qui le répare",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Deux moitiés",
+    "Sumbolon",
+    "Un tesson cassé, que deux amis gardent chacun.",
+    "En Grèce, on brisait un objet pour sceller un accord. Quand les deux morceaux s’emboîtaient, le lien était prouvé, même des années plus tard.",
+    1995,
+    "S"
+   ],
+   [
+    "Le regard",
+    "Chose ou signe",
+    "L’objet ne change pas. C’est la façon de le voir.",
+    "Un regard range et passe à la suite. Un autre s’arrête et laisse la chose parler. Tout peut devenir symbole.",
+    1716,
+    "S"
+   ],
+   [
+    "Deux faces",
+    "Ambivalence",
+    "L’eau sauve l’assoiffé et noie le nageur.",
+    "Un signe de circulation a un seul sens. Un symbole en porte plusieurs, parfois opposés. C’est sa richesse.",
+    2369,
+    "S"
+   ],
+   [
+    "Des étages",
+    "Autant que de regards",
+    "Plus tu grandis, plus il t’en dit.",
+    "On relit un conte à trente ans et on y trouve ce que l’enfant n’avait pas vu. Le conte n’a pas bougé.",
+    2413,
+    "S"
+   ]
+  ],
+  "retenir": "Un signe informe, un symbole relie. Il a plusieurs sens, et il grandit avec celui qui le regarde.",
+  "question": "Quel objet de chez toi vaut bien plus que son prix ?",
+  "phrases": [
+   [
+    "Il n’y a pas des choses qui sont des symboles et d’autres qui ne le sont pas.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    1708,
+    "S"
+   ],
+   [
+    "Il y a autant de degrés de compréhension d’un symbole qu’il y a d’états de conscience de celui qui le regarde.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    2413,
+    "S"
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "imagination",
+  "nom": "L’imagination, un vrai pouvoir",
+  "sous": "La différence entre rêver sa vie et la construire",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Rendre présent",
+    "Le pouvoir",
+    "Pense à quelqu’un que tu aimes. Il est là.",
+    "C’est une capacité étonnante : faire exister devant toi ce que tes yeux ne voient pas, avec les sentiments qui vont avec.",
+    757,
+    "S"
+   ],
+   [
+    "La fantaisie",
+    "S’échapper",
+    "Elle t’emmène loin et te laisse au même endroit.",
+    "La fantaisie coupe du réel. Elle soulage un moment, comme une oasis, mais aucune route n’en part.",
+    3084,
+    "S"
+   ],
+   [
+    "L’imagination",
+    "Construire",
+    "Elle voit le but, puis revient tracer le chemin.",
+    "Elle part d’ici, va voir ce qui pourrait être, et rapporte quelque chose à faire demain matin.",
+    3102,
+    "S"
+   ],
+   [
+    "Le télescope",
+    "Choisir où regarder",
+    "Ton âme prend la forme de ce qu’elle fixe.",
+    "La conférence compare l’âme à un télescope. Le monde te propose mille directions. C’est toi qui tiens l’instrument.",
+    3246,
+    "S"
+   ]
+  ],
+  "retenir": "La fantaisie te fait quitter le réel. L’imagination te permet d’y revenir avec un plan. La différence, c’est la volonté.",
+  "question": "Quelle image revient le plus souvent dans ta tête en ce moment ?",
+  "phrases": [
+   [
+    "L’imagination permet de rendre présent ce qui est absent.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    805,
+    "S"
+   ],
+   [
+    "L’imagination est un chemin qui mène quelque part.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    3102,
+    "S"
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "etages",
+  "nom": "Les étages de la conscience",
+  "sous": "Action, émotion, pensée, symbole : où es-tu en ce moment ?",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "L’action",
+    "Rez-de-chaussée",
+    "La liste des choses à faire.",
+    "C’est le plan des faits et des circonstances. Tout y est nombreux, urgent, éparpillé. On en a besoin, mais on y manque d’air.",
+    2700,
+    "S"
+   ],
+   [
+    "L’émotion",
+    "Premier étage",
+    "Ce que je ressens devant ce qui arrive.",
+    "Les émotions donnent la couleur et l’énergie. Elles disent quelque chose de vrai, mais elles voient de près.",
+    2715,
+    "S"
+   ],
+   [
+    "La pensée",
+    "Deuxième étage",
+    "J’analyse, je nomme, je classe.",
+    "La raison met de l’ordre. Seule, elle finit par dessécher : elle explique le bouquet et ne sent plus la fleur.",
+    2725,
+    "S"
+   ],
+   [
+    "Le symbole",
+    "Le toit",
+    "Je vois le sens et l’ensemble.",
+    "Les chercheurs parlent de plan imaginal. On n’y raisonne plus, on saisit un lien d’un seul coup.",
+    2746,
+    "S"
+   ]
+  ],
+  "retenir": "Aucun étage n’est mauvais. Ce qui rend prisonnier, c’est d’oublier l’escalier.",
+  "question": "À quel étage as-tu passé la plus grande partie de ta journée ?",
+  "phrases": [
+   [
+    "L’intellect seul assèche et clarifie.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    3031,
+    "S"
+   ],
+   [
+    "Ce n’est pas les choses qui sont oppressantes, c’est le regard que nous portons sur elles.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    1870,
+    "S"
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "deuil",
+  "nom": "Faire le tri en soi",
+  "sous": "Pourquoi philosopher, c’est apprendre à mourir un peu",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Éparpillé",
+    "Beaucoup de moi",
+    "Un au travail, un autre à la maison, un troisième la nuit.",
+    "On joue des rôles différents, c’est normal. Cela fait souffrir quand plus rien ne les relie.",
+    1262,
+    "S"
+   ],
+   [
+    "Lâcher",
+    "Le deuil",
+    "On accepte que ce qui était là n’y est plus.",
+    "Il s’agit d’une personne, d’un projet, d’une image de soi. Quelque chose qu’on croyait permanent se révèle passager.",
+    1159,
+    "S"
+   ],
+   [
+    "Recomposer",
+    "Une autre forme",
+    "On réorganise ce qui reste.",
+    "La conférence parle de reconfigurer. On ne redevient pas comme avant, on trouve une nouvelle unité.",
+    1206,
+    "S"
+   ],
+   [
+    "Vivre comme on pense",
+    "L’unité",
+    "Ce que je crois se voit dans ce que je fais.",
+    "C’est le contraire de la dissociation. La philosophie devient visible.",
+    1550,
+    "S"
+   ]
+  ],
+  "retenir": "On ne devient pas soi-même en ajoutant, mais en triant. Chaque chose lâchée laisse apparaître ce qui était essentiel.",
+  "question": "Qu’est-ce que tu gardes par habitude et qui ne te ressemble plus ?",
+  "phrases": [
+   [
+    "Être creux, c’est vivre à la surface de soi-même.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    1359,
+    "S"
+   ],
+   [
+    "Être digne, c’est pouvoir exprimer qui on est.",
+    "Thierry Adda",
+    "Conférence « L’Homme et l’invisible »",
+    1349,
+    "S"
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "hermes",
+  "nom": "Hermès et le Kybalion",
+  "sous": "D’où viennent vraiment « les sept lois » ?",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Thot",
+    "L’Égypte",
+    "Le dieu à tête d’ibis, maître de l’écriture.",
+    "Les Égyptiens lui attribuaient l’invention des signes, du calcul et du savoir. Il note aussi le résultat quand on pèse le cœur des morts.",
+    506,
+    "K"
+   ],
+   [
+    "Hermès",
+    "Alexandrie",
+    "Les Grecs reconnaissent en lui leur Hermès, « trois fois grand ».",
+    "Trismégiste veut dire trois fois très grand. Sous ce nom circulent des textes en grec, écrits surtout entre le 1er et le 3e siècle.",
+    538,
+    "K"
+   ],
+   [
+    "Florence",
+    "1463",
+    "Un prince fait traduire les textes en urgence.",
+    "Cosme de Médicis demande à Marsile Ficin de laisser Platon de côté pour traduire Hermès d’abord. L’idée de l’homme comme petit univers enthousiasme la Renaissance.",
+    704,
+    "K"
+   ],
+   [
+    "Chicago",
+    "1908",
+    "Le Kybalion, signé « Trois Initiés ».",
+    "Livre américain, attribué le plus souvent à William Walker Atkinson, un auteur de la pensée positive. Il emprunte quelques idées anciennes et en ajoute de modernes.",
+    336,
+    "K"
+   ]
+  ],
+  "retenir": "Une idée peut être utile sans être ancienne, et ancienne sans être vraie. Connaître son origine permet de la recevoir librement.",
+  "question": "À quelle idée crois-tu surtout parce qu’on t’a dit qu’elle était ancienne ?",
+  "phrases": [
+   [
+    "La progression dans cette connaissance nous transforme.",
+    "Thierry Adda",
+    "Conférence « Les sept lois de la nature »",
+    684,
+    "K"
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "lois",
+  "nom": "Les sept lois de la nature",
+  "sous": "Le cœur de la conférence du Kybalion, une loi à la fois",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Unité",
+    "Tout se tient",
+    "Les rayons sont différents, le centre est le même.",
+    "Le corps a des milliards de cellules et une seule vie. L’unité n’est pas l’uniformité.",
+    735,
+    "K"
+   ],
+   [
+    "Lumière et sens",
+    "Comprendre",
+    "« Ah ! Je vois. » La lumière réveille un mouvement intérieur.",
+    "La conférence l’appelle loi d’illumination. La graine ne pousse pas parce qu’on la tire, mais parce que la lumière l’appelle.",
+    1014,
+    "K"
+   ],
+   [
+    "Différence et accord",
+    "Être soi, ensemble",
+    "Un accord a besoin de notes différentes.",
+    "Différenciation et organisation vont ensemble : devenir singulier, puis trouver sa place parmi les autres.",
+    1389,
+    "K"
+   ],
+   [
+    "Cause, vie et rythme",
+    "Avancer",
+    "Tout a une cause, tout bouge, tout revient.",
+    "Causalité, vitalité et périodicité décrivent le mouvement : d’où il vient, ce qui le porte et comment il se répète.",
+    1739,
+    "K"
+   ]
+  ],
+  "retenir": "Tout est lié, tout s’éclaire, tout se distingue, tout s’accorde, tout a une cause, tout bouge, tout revient. Sept questions à poser à n’importe quelle situation.",
+  "question": "Laquelle des sept manque le plus à ta semaine ?",
+  "phrases": [
+   [
+    "L’unité n’est pas l’uniformité.",
+    "Thierry Adda",
+    "Conférence « Les sept lois de la nature »",
+    805,
+    "K"
+   ],
+   [
+    "La lumière donne la vie.",
+    "Thierry Adda",
+    "Conférence « Les sept lois de la nature »",
+    1014,
+    "K"
+   ]
+  ],
+  "min": 7
+ },
+ {
+  "id": "erreurs",
+  "nom": "Pourquoi refait-on les mêmes erreurs ?",
+  "sous": "La loi de cause, appliquée à soi",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Ça recommence",
+    "L’effet",
+    "On change le décor, la pièce est la même.",
+    "On quitte un emploi à cause d’un chef et on retrouve le même chef ailleurs. L’effet a été traité, pas la cause.",
+    209,
+    "K"
+   ],
+   [
+    "Où est la cause ?",
+    "Le bon étage",
+    "Dans les faits, les émotions ou les idées ?",
+    "Un problème se règle à l’étage où il est né. Une croyance ne se soigne pas en changeant de mobilier.",
+    281,
+    "K"
+   ],
+   [
+    "Savoir ou vivre",
+    "Deux choses",
+    "Comprendre ne suffit pas.",
+    "On peut très bien expliquer son défaut et le garder vingt ans. Il faut une expérience, puis un regard sur elle.",
+    2922,
+    "K"
+   ],
+   [
+    "Un tour plus haut",
+    "Transformer",
+    "Refaire le chemin, en changeant une chose.",
+    "L’erreur devient utile quand on en change un seul élément et qu’on regarde ce qui se passe.",
+    250,
+    "K"
+   ]
+  ],
+  "retenir": "Ce qui se répète a une cause qui n’a pas bougé. Cherche-la au bon étage, change une petite chose, puis regarde.",
+  "question": "Quelle situation revient dans ta vie avec des acteurs différents ?",
+  "phrases": [
+   [
+    "Rien n’est sans cause, tout a été produit par une cause.",
+    "Thierry Adda",
+    "Conférence « Les sept lois de la nature »",
+    161,
+    "K"
+   ],
+   [
+    "Est-ce qu’il y a une différence entre ce que nous avons compris et ce que nous avons vécu ?",
+    "Thierry Adda",
+    "Conférence « Les sept lois de la nature »",
+    2930,
+    "K"
+   ]
+  ],
+  "min": 5
+ },
+ {
+  "id": "cycles",
+  "nom": "Traverser les hivers",
+  "sous": "Les rythmes, la patience et la résilience",
+  "type": "colonnes",
+  "etapes": [
+   [
+    "Printemps",
+    "Commencer",
+    "L’élan, les idées, l’envie.",
+    "Tout paraît possible. C’est la saison pour semer, pas encore pour juger.",
+    2060,
+    "K"
+   ],
+   [
+    "Été",
+    "Donner",
+    "Le travail porte, on agit au grand jour.",
+    "L’énergie est là. Le risque est de croire qu’elle durera toujours et de ne rien mettre de côté.",
+    2090,
+    "K"
+   ],
+   [
+    "Automne",
+    "Récolter, trier",
+    "On garde le fruit, on lâche la feuille.",
+    "L’arbre ne perd pas ses feuilles, il s’en sépare pour passer l’hiver. C’est le moment du bilan.",
+    2115,
+    "K"
+   ],
+   [
+    "Hiver",
+    "Préparer",
+    "Rien ne se voit, tout se prépare.",
+    "Les racines et les bourgeons sont là, sous l’écorce. Beaucoup de vies ont changé pendant une saison qui semblait vide.",
+    2218,
+    "K"
+   ]
+  ],
+  "retenir": "Il y a un temps pour pousser et un temps pour préparer. Ce qui revient régulièrement, et dont on apprend, finit par nous transformer.",
+  "question": "En quelle saison es-tu en ce moment ?",
+  "phrases": [
+   [
+    "Quelque chose n’existe que si c’est périodique.",
+    "Thierry Adda",
+    "Conférence « Les sept lois de la nature »",
+    2106,
+    "K"
+   ],
+   [
+    "Il y a un éternel recommencement.",
+    "Thierry Adda",
+    "Conférence « Les sept lois de la nature »",
+    2094,
+    "K"
+   ]
+  ],
+  "fleche": 1,
+  "min": 5
  }
 ];
