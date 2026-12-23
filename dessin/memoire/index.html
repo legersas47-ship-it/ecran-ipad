@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Donner une mémoire à Claude</title>
+<style>
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #160d08; color: #f6e9dc; font: 17px/1.5 -apple-system, "Segoe UI", sans-serif; }
+form { width: 620px; max-width: 100%; box-sizing: border-box; padding: 24px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; } p { margin: 0 0 22px; color: #d9bfa9; }
+label { display: block; margin: 16px 0 6px; } a { color: #ffb37a; }
+input { width: 100%; box-sizing: border-box; padding: 13px; border-radius: 14px; border: 1px solid #7a4a2a; background: #24140b; color: #fff; font-size: 18px; }
+#code { font-family: Consolas, Menlo, monospace; letter-spacing: 2px; }
+textarea { width: 100%; box-sizing: border-box; padding: 13px; border-radius: 14px; border: 1px solid #7a4a2a; background: #24140b; color: #fff; font: 15px/1.45 inherit; font-family: inherit; resize: vertical; }
+#demande { height: 150px; color: #d9bfa9; } #texte { height: 230px; }
+button.petit { margin-top: 8px; padding: 9px 18px; background: #3a2416; font-size: 15px; }
+#compte { float: right; color: #b79b86; font-size: 14px; }
+button { margin-top: 22px; padding: 13px 28px; border: 0; border-radius: 24px; background: #e2681f; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
+button[disabled] { opacity: 0.5; }
+#msg { min-height: 52px; margin-top: 16px; color: #ffb37a; }
+</style>
+</head>
+<body>
+<form id="f" autocomplete="off">
+  <h1>Donner une mémoire à Claude</h1>
+  <p>Ce texte est chiffré ici avec le code de l'iPad avant d'être envoyé. Une fois sur l'iPad, il est joint à chaque message que tu envoies à Claude.</p>
+  <label for="demande">1. Copie cette demande et envoie-la à Jarvis</label>
+  <textarea id="demande" readonly>Écris un résumé de ce que tu sais de moi, pour qu'un autre Claude, sur mon iPad, puisse me répondre comme toi. Écris en français, en 800 mots au plus, avec des phrases courtes classées par thème : qui je suis, mes projets en cours, mes habitudes et mes goûts, ma santé (tendances utiles et objectifs), ce qui m'attend dans les prochaines semaines, et la façon dont j'aime qu'on me parle.
+Mets la date du jour en tête. Signale ce dont tu n'es pas sûr. N'inclus aucun mot de passe, code, numéro de compte ou de carte, adresse exacte, ni donnée privée sur d'autres personnes. Donne seulement le résumé, sans introduction.</textarea>
+  <button id="copier" class="petit" type="button">Copier la demande</button>
+  <label for="texte">2. Colle sa réponse, puis relis-la et enlève ce que tu veux <span id="compte"></span></label>
+  <textarea id="texte" maxlength="12000" spellcheck="false"></textarea>
+  <label for="code">3. Code affiché sur l'iPad (touche « Ajouter une mémoire »)</label>
+  <input id="code" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx-xxxxx-xxxxx">
+  <button id="ok" type="submit">Envoyer à l'iPad</button>
+  <div id="msg" role="status"></div>
+</form>
+<script src="../coffre.js"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function dire(t, fini) { $('msg').textContent = t; $('ok').disabled = !fini; }
+  function compter() { $('compte').textContent = $('texte').value.length + ' / 12000'; }
+  $('texte').oninput = compter; compter();
+  $('copier').onclick = function () {
+    $('demande').select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    $('copier').textContent = ok ? 'Copié !' : 'Fais Ctrl + C';
+  };
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var texte = $('texte').value.trim(), code = coffre.code($('code').value);
+    if (!texte) { dire('Colle d’abord la réponse de Jarvis.', true); return; }
+    if (/sk-ant-/.test(texte)) { dire('Ce texte contient une clé Claude. Enlève-la d’abord.', true); return; }
+    if (code.length !== 14) { dire('Le code compte 14 signes.', true); return; }
+    dire('Envoi…');
+    coffre.deposer(texte, code).then(function () {
+      $('code').value = '';
+      dire('C’est envoyé. L’iPad doit afficher « Mémoire reçue ! » dans quelques secondes. Sinon, vérifie le code et recommence.', true);
+    }).catch(function (err) { dire(err instanceof TypeError ? 'Pas de connexion, réessaie.' : err.message, true); });
+  };
+})();
+</script>
+</body>
+</html>

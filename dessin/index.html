@@ -44,7 +44,9 @@ textarea { display: block; width: 100%; height: 92px; padding: 10px; border: 1px
 .rien { color: #b79b86; }
 #fil .adr { margin: 6px 0 12px; color: #ffb37a; word-break: break-all; }
 #fil .code { margin-top: 8px; font: 600 25px Menlo, monospace; color: #fff; }
-#changer { height: 40px; font-size: 13px; color: #b79b86; text-align: left; }
+#pied { display: -webkit-flex; display: flex; }
+#pied button { height: 40px; margin-right: 22px; font-size: 13px; color: #b79b86; }
+.extrait { max-height: 230px; overflow-y: auto; -webkit-overflow-scrolling: touch; white-space: pre-wrap; word-wrap: break-word; font-size: 14px; color: #e8d3c0; }
 #etat { min-height: 38px; padding-top: 10px; font-size: 13px; color: #b79b86; }
 #etat.erreur { color: #ffb37a; }
 @media (orientation: portrait) {
@@ -73,7 +75,7 @@ textarea { display: block; width: 100%; height: 92px; padding: 10px; border: 1px
     <div id="titre"><b>Claude</b><button class="outil" id="ton" type="button" aria-label="Personnalité de Claude"></button><button class="outil" id="retour" type="button" style="height:40px;border-radius:20px">Retour</button></div>
     <div id="fil"></div>
     <div id="etat" role="status"></div>
-    <button id="changer" type="button">Changer la clé</button>
+    <div id="pied"><button id="memoire" type="button"></button><button id="changer" type="button"></button></div>
   </div>
 </div>
 <script src="dessin.js"></script>

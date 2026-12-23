@@ -29,29 +29,23 @@ button[disabled] { opacity: 0.5; }
   <button id="ok" type="submit">Envoyer à l'iPad</button>
   <div id="msg" role="status"></div>
 </form>
+<script src="../coffre.js"></script>
 <script>
 // Vérifie la clé (liste des modèles, gratuit), la chiffre avec le code, puis la dépose pour dessin.js (guetter)
 (function () {
   var $ = function (i) { return document.getElementById(i); };
   function dire(t, fini) { $('msg').textContent = t; $('ok').disabled = !fini; }
-  function b64(o) { return btoa(String.fromCharCode.apply(null, new Uint8Array(o))); }
   $('f').onsubmit = function (e) {
     e.preventDefault();
-    var cle = $('cle').value.trim(), code = $('code').value.toLowerCase().replace(/[^a-z0-9]/g, ''), T = new TextEncoder(), S = window.crypto.subtle;
-    var sel = window.crypto.getRandomValues(new Uint8Array(16)), iv = window.crypto.getRandomValues(new Uint8Array(12));
+    var cle = $('cle').value.trim(), code = coffre.code($('code').value);
     if (!/^sk-ant-[\x21-\x7e]+$/.test(cle)) { dire('Une clé Claude commence par sk-ant-.', true); return; }
     if (code.length !== 14) { dire('Le code compte 14 signes.', true); return; }
     dire('Vérification de la clé…');
     fetch('https://api.anthropic.com/v1/models?limit=1', { headers: { 'x-api-key': cle, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' } }).then(function (r) {
       if (r.status === 401 || r.status === 403) { throw new Error('Cette clé est refusée. Vérifie que tu l’as copiée en entier.'); }
       if (!r.ok) { throw new Error('Impossible de vérifier la clé, réessaie.'); }
-      return S.importKey('raw', T.encode(code), 'PBKDF2', false, ['deriveKey']);
-    }).then(function (m) {
-      return S.deriveKey({ name: 'PBKDF2', salt: sel, iterations: 300000, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
-    }).then(function (k) { return S.encrypt({ name: 'AES-GCM', iv: iv }, k, T.encode(cle)); }).then(function (o) {
-      return fetch('https://textdb.dev/api/data/ecran-cle-' + code.slice(0, 4), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ sel: b64(sel), iv: b64(iv), boite: b64(o) }) });
-    }).then(function (r) {
-      if (!r.ok) { throw new Error('Envoi impossible, réessaie.'); }
+      return coffre.deposer(cle, code);
+    }).then(function () {
       $('cle').value = ''; $('code').value = '';
       dire('C’est envoyé. L’iPad doit afficher « Claude est relié ! » dans quelques secondes. Sinon, vérifie le code et recommence.', true);
     }).catch(function (err) { dire(err instanceof TypeError ? 'Pas de connexion, réessaie.' : err.message, true); });
