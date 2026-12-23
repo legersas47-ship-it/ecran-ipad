@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../icone-maison.png">
+<title>Philo</title>
+<style>
+/* Philo : sujets, schémas et phrases (ES5 / iOS 12, iPad mini 2). S'ouvre dans un cadre de l'accueil ou seule. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { color: #f4e7da; background: #1f120a; font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button { -webkit-appearance: none; appearance: none; font: inherit; color: inherit; background: none; border: 0; text-align: left; }
+.cache { display: none !important; }
+#page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 22px 26px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
+  background: linear-gradient(160deg, #3a2214, #1c1009); }
+h1, .q, .c b { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+h1 { font-size: 29px; color: #fff4e8; line-height: 1.15; }
+.sous { font-size: 14px; color: #c9ad97; margin-top: 5px; }
+.tete { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; -webkit-flex: none; flex: none; }
+.tete > div { -webkit-flex: 1; flex: 1; min-width: 0; }
+.bouton { -webkit-flex: none; flex: none; border: 1px solid rgba(255,168,100,0.3); border-radius: 22px; min-height: 44px; padding: 0 17px; font-size: 14px; margin-left: 10px; white-space: nowrap; }
+[role=button] { cursor: pointer; } /* sans quoi l'iPad ignore l'appui sur un div */
+svg { display: block; }
+svg text { font-family: Georgia, serif; }
+
+/* Sommaire */
+.sujets { -webkit-flex: 1; flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 1fr; margin-top: 18px; }
+.sujet { border-left: 1px solid rgba(255,168,100,0.15); padding: 10px 14px; display: block; }
+.sujet:nth-child(5n+1) { border-left: 0; }
+.sujet svg { width: 100%; height: 104px; }
+.sujet b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 19px; line-height: 1.2; margin-top: 16px; color: #fff4e8; }
+.sujet span { display: block; font-size: 13px; line-height: 1.4; color: #c9ad97; margin-top: 6px; }
+
+/* Schémas */
+.schema { -webkit-flex: 1 0 auto; flex: 1 0 auto; display: -webkit-flex; display: flex; margin-top: 18px; }
+.c { -webkit-flex: 1; flex: 1; min-width: 0; padding: 8px 14px 12px; border-left: 1px solid rgba(255,168,100,0.15); position: relative; display: block; vertical-align: top; }
+.c:first-child { border-left: 0; }
+.c svg { width: 100%; height: 112px; margin-bottom: 14px; }
+.c b { display: block; font-size: 23px; line-height: 1.15; color: #fff4e8; }
+.c i { display: block; font-style: normal; font-size: 14px; color: #ff9a4a; margin-top: 4px; }
+.c p { font-size: 15px; line-height: 1.42; color: #e2cfbd; margin-top: 9px; }
+.c.on { background: rgba(255,140,60,0.10); border-radius: 14px; }
+.schema.fleche .c + .c:before { content: ""; position: absolute; left: -5px; top: 60px; width: 8px; height: 8px; border-top: 2px solid #ff9a4a; border-right: 2px solid #ff9a4a; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+
+/* Explication, phrase et question */
+.detail { -webkit-flex: none; flex: none; min-height: 92px; margin-top: 12px; padding: 13px 16px; border-radius: 14px; background: rgba(0,0,0,0.22); display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.detail p { -webkit-flex: 1; flex: 1; font-size: 15px; line-height: 1.45; color: #f0dfce; }
+.detail strong { color: #ffb37a; font-weight: 500; }
+.bas { -webkit-flex: none; flex: none; display: -webkit-flex; display: flex; -webkit-align-items: stretch; align-items: stretch; margin-top: 14px; min-height: 116px; }
+.phrase { -webkit-flex: 1.7; flex: 1.7; min-width: 0; padding-right: 20px; }
+.q { font-size: 19px; line-height: 1.35; color: #fff4e8; }
+.q.long { font-size: 16px; }
+.aut { font-size: 13px; color: #c9ad97; margin-top: 7px; }
+.aut em { font-style: normal; color: #ffb37a; }
+.quest { -webkit-flex: 1; flex: 1; min-width: 0; padding-left: 20px; border-left: 1px solid rgba(255,168,100,0.15); }
+.quest p { font-family: Georgia, serif; font-style: italic; font-size: 17px; line-height: 1.35; color: #ffc08a; }
+.quest .bouton { margin: 12px 0 0; }
+
+/* Statue : sur toute la hauteur à gauche, le reste se décale */
+#page.grand { padding-left: 262px; }
+.statue { position: absolute; left: 30px; bottom: 16px; height: calc(100% - 34px); max-height: 640px; width: 200px; }
+.statue img { display: block; height: 100%; max-width: none; margin: 0 auto; -webkit-filter: drop-shadow(0 0 26px rgba(255,130,50,0.28)); filter: drop-shadow(0 0 26px rgba(255,130,50,0.28)); }
+.quatre { -webkit-flex: 1; flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-gap: 8px; }
+.quatre .c { border: 1px solid rgba(255,168,100,0.13); border-radius: 14px; padding: 13px 16px; }
+.quatre .c:first-child { border-left: 1px solid rgba(255,168,100,0.13); }
+/* Septénaire */
+.sept { width: 320px; -webkit-flex: none; flex: none; height: 292px; }
+.liste { -webkit-flex: 1; flex: 1; padding-left: 26px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.liste button { -webkit-flex: 1; flex: 1; min-height: 41px; line-height: 1.25; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 0 12px; border-top: 1px solid rgba(255,168,100,0.12); font-size: 14px; color: #e2cfbd; }
+.liste button:first-child { border-top: 0; }
+.liste b { width: 134px; -webkit-flex: none; flex: none; font-family: Georgia, serif; font-weight: 400; font-size: 18px; color: #fff4e8; }
+.liste button.mortel b { color: #e0b394; }
+.liste button.on { background: rgba(255,140,60,0.12); border-radius: 12px; }
+/* Pente */
+.pente { position: relative; -webkit-align-items: stretch; align-items: stretch; min-height: 290px; }
+.pente .c { padding: 0 6px 0 9px; border-left: 1px solid rgba(255,168,100,0.2); }
+.pente .c b { font-size: 17px; } .pente .c p { font-size: 13px; }
+.pente .bloc { border-top: 3px solid #ff9a4a; padding-top: 9px; }
+/* Vidéo */
+#video { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 9; background: rgba(10,5,2,0.96); padding: 60px 20px 20px; }
+#video iframe { width: 100%; height: 100%; border: 0; border-radius: 14px; }
+#video .bouton { position: absolute; right: 20px; top: 8px; }
+@media (max-width: 767px) {
+  #page { display: block; padding: 18px; }
+  .tete { -webkit-flex-wrap: wrap; flex-wrap: wrap; } .tete > div { -webkit-flex: none; flex: none; width: 100%; } .tete .bouton { margin: 12px 10px 0 0; }
+  .sujets { grid-template-columns: 1fr 1fr; } .sujet { border-left: 0; }
+  .schema, .bas { display: block; } .c { width: 100%; border-left: 0; padding: 14px 8px; } .schema.fleche .c + .c:before { display: none; }
+  #page.grand { padding-left: 18px; } .statue { position: static; width: 100%; height: 420px; margin-top: 16px; } .sept { width: 100%; margin: 0 auto; } .quatre { grid-template-columns: 1fr; } .liste { padding: 0; } .liste button { width: 100%; }
+  .phrase { padding: 0; } .quest { padding: 16px 0 0; border: 0; } .pente .bloc { margin-top: 0 !important; }
+}
+</style>
+</head>
+<body>
+<div id="page"></div>
+<div id="video" class="cache"><button class="bouton" type="button" id="v-fermer">Fermer</button><div id="v-cadre" style="height:100%"></div></div>
+<script src="contenu.js?v=1"></script>
+<script>
+var VIDEO = '2xEE8Dd58X0';
+var O = '#ff9a4a', P = '#ffc98f', G = '#c9ad97', S = '#8a4a24';
+function trait(d, c, l, plus) { return '<path d="' + d + '" fill="none" stroke="' + (c || G) + '" stroke-width="' + (l || 2) + '" stroke-linecap="round" stroke-linejoin="round" ' + (plus || '') + '/>'; }
+function rond(x, y, r, c, plus) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (c || O) + '" ' + (plus || '') + '/>'; }
+function anneau(x, y, r, c, l, plus) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="' + (c || G) + '" stroke-width="' + (l || 2) + '" ' + (plus || '') + '/>'; }
+function repete(n, f) { var s = '', i; for (i = 0; i < n; i++) { s += f(i); } return s; }
+function lueur(x, y, r) { return rond(x, y, r, O, 'fill-opacity="0.16"'); }
+function silhouette(x, y, h, c) { var r = h * 0.17; return rond(x, y - h + r, r, c) + '<path d="M' + (x - h * 0.24) + ' ' + y + ' Q' + (x - h * 0.24) + ' ' + (y - h * 0.6) + ' ' + x + ' ' + (y - h * 0.6) + ' Q' + (x + h * 0.24) + ' ' + (y - h * 0.6) + ' ' + (x + h * 0.24) + ' ' + y + 'z" fill="' + c + '"/>'; }
+/* Un dessin par étape, dans un cadre de 200 sur 120 : chacun montre l'idée, pas une décoration */
+var DESSINS = {
+  temps: [
+    trait('M20 60H180') + repete(11, function (i) { return trait('M' + (20 + i * 16) + ' 53v14'); }) + rond(132, 60, 7),
+    trait('M127 24A45 45 0 1 1 88 17', O, 10) + rond(88, 17, 9, P) + rond(86, 14, 2, '#3a1a0a'),
+    trait('M20 92Q100 92 100 14Q100 92 180 92') + lueur(100, 18, 18) + rond(100, 18, 9, P),
+    repete(6, function (i) { return anneau(100, 60, 8 + i * 9, '#ffb37a', 1.5, 'stroke-opacity="' + (0.95 - i * 0.17) + '"'); })],
+  mithra: [
+    trait('M40 108V60A60 52 0 0 1 160 60V108', G, 3) + '<path d="M78 108V74A22 22 0 0 1 122 74V108z" fill="#0d0603"/>' + trait('M78 108V74A22 22 0 0 1 122 74V108', O, 2) + trait('M20 108H180') + rond(100, 86, 4, P),
+    trait('M62 104V54', G, 4) + '<path d="M62 50C48 38 60 26 62 10C70 24 78 38 62 50z" fill="' + O + '"/>' + trait('M138 16V66', G, 4) + '<path d="M138 70C124 82 136 94 138 110C146 96 154 82 138 70z" fill="' + S + '"/>',
+    trait('M24 104A76 84 0 0 1 176 104', O, 3) + trait('M24 104H176') + repete(13, function (i) { var a = Math.PI * (0.1 + (i * 0.37) % 0.8), r = 28 + (i * 17) % 40; return rond(100 - Math.cos(a) * r, 104 - Math.sin(a) * r * 1.05, 1.6 + i % 3, P); }),
+    '<path d="M48 84C40 58 66 48 94 50C112 38 124 40 134 46L150 40L146 52C156 58 158 68 150 72C142 74 134 70 128 76L120 88L122 106H112L106 88H76L68 106H58L62 86z" fill="' + O + '"/>' + trait('M146 42C152 34 150 28 144 26', P, 3) + trait('M50 66C34 60 32 40 34 18', P, 2.5) + repete(4, function (i) { return trait('M34 ' + (38 - i * 7) + 'l-7 -6M34 ' + (38 - i * 7) + 'l7 -6', P, 2.5); }) + trait('M104 50L112 22M104 28L118 32', '#fff4e8', 3)],
+  char: [
+    repete(3, function (i) { var y = 28 + i * 32, x = 60 + (i % 2) * 34; return trait('M' + (x - 34) + ' ' + y + 'H' + (x + 62), O, 4) + trait('M' + (x + 50) + ' ' + (y - 10) + 'L' + (x + 64) + ' ' + y + 'L' + (x + 50) + ' ' + (y + 10), O, 4); }),
+    rond(34, 60, 8, P) + trait('M34 60C80 20 120 22 170 26') + trait('M34 60H170') + trait('M34 60C80 100 120 98 170 94') + rond(170, 26, 5) + rond(170, 60, 5) + rond(170, 94, 5),
+    trait('M100 108V74') + trait('M100 74C100 50 60 50 50 22', S, 3) + trait('M100 74C100 50 140 50 150 22', O, 5) + trait('M138 30L151 18L158 34', O, 4) + rond(100, 74, 8, P),
+    lueur(100, 60, 48) + lueur(100, 60, 30) + rond(100, 60, 13, P)],
+  action: [
+    anneau(100, 60, 38, S, 3, 'stroke-dasharray="5 9"') + trait('M88 46V74M112 46V74', G, 5),
+    trait('M34 92C70 20 120 20 150 52', G, 2, 'stroke-dasharray="4 7"') + rond(34, 92, 8, G) + rond(156, 62, 13, O) + trait('M43 97C90 116 140 106 154 78', S, 3),
+    rond(34, 60, 8, P) + trait('M46 60H112', O, 5) + trait('M102 48L116 60L102 72', O, 5) + repete(4, function (i) { return rond(134 + i * 14, 60 - i * i * 2.4, 4 - i * 0.7, P); }),
+    repete(5, function (i) { return i === 2 ? '' : anneau(28 + i * 36, 60, 13, S, 2); }) + lueur(100, 60, 26) + rond(100, 60, 13, O)],
+  immortel: [
+    trait('M10 108H190', S) + silhouette(100, 108, 44, S) + lueur(100, 84, 13) + rond(100, 86, 5, P),
+    trait('M10 108H190', S) + silhouette(100, 108, 92, S) + lueur(100, 70, 16) + rond(100, 72, 5, P),
+    trait('M10 108H190', S) + '<path d="M58 108Q56 88 78 92Q100 80 116 94Q142 90 142 108z" fill="' + S + '"/>' + trait('M100 84V52', P, 1.5, 'stroke-dasharray="2 6"') + lueur(100, 38, 16) + rond(100, 38, 5, P),
+    repete(12, function (i) { return trait('M100 30V12', P, 2, 'transform="rotate(' + i * 30 + ' 100 60)"'); }) + lueur(100, 60, 32) + rond(100, 60, 5, P)],
+  salles: [
+    trait('M24 20V108H176') + silhouette(140, 108, 38, G) + '<path d="M44 108Q44 34 70 34Q96 34 96 108z" fill="#0d0603"/>' + rond(70, 38, 12, '#0d0603') + rond(176, 92, 5, O) + lueur(176, 92, 13),
+    trait('M24 108H176') + silhouette(64, 108, 58, G) + trait('M104 108V40H150V108', O, 3) + '<path d="M104 108V40H150V108z" fill="' + O + '" fill-opacity="0.28"/>' + trait('M104 108L78 108', O, 5),
+    trait('M24 108H176') + silhouette(64, 108, 58, P) + lueur(134, 46, 38) + rond(134, 46, 18, O) + repete(8, function (i) { return trait('M134 20V12', P, 2.5, 'transform="rotate(' + i * 45 + ' 134 46)"'); })],
+  nature: [
+    repete(5, function (i) { var y = 26 + i * 17; return trait('M14 ' + y + 'q21 -14 43 0t43 0t43 0t43 0', i % 2 ? O : G, 2 + i % 3); }),
+    trait('M10 100H190', S) + '<ellipse cx="36" cy="92" rx="7" ry="9" fill="' + O + '"/>' + trait('M86 100V70M86 80l-9 -8M86 74l9 -8', G, 3) + trait('M152 100V54', G, 6) + rond(152, 38, 23, O) + rond(134, 50, 14, O) + rond(170, 50, 14, O) + trait('M54 92h14M108 92h14', S, 2),
+    anneau(100, 60, 46, O, 3) + repete(7, function (i) { var a = i * 0.898; return rond(100 + 27 * Math.cos(a), 60 + 27 * Math.sin(a), 6, P) + trait('M100 60L' + (100 + 27 * Math.cos(a)) + ' ' + (60 + 27 * Math.sin(a)), O, 1.5); }) + rond(100, 60, 6, P),
+    trait('M100 108V56', G, 3) + '<path d="M100 66C70 66 62 44 62 30C88 30 100 46 100 66z" fill="' + O + '"/><path d="M100 56C100 36 112 20 138 20C138 44 124 56 100 56z" fill="' + P + '"/>' + trait('M44 92C60 118 140 118 156 92', G, 4)]
+};
+function pyramide(on, petit) {
+  var k = PHILO[3].etapes, y = [96, 132, 168, 212, 246, 280, 314], s = '<svg class="' + (petit ? '' : 'sept') + '" viewBox="0 0 320 336">';
+  s += '<path d="M160 14L272 184H48z" fill="#ff8a3c" fill-opacity="0.16" stroke="#ff9a4a" stroke-width="2"/><rect x="48" y="194" width="224" height="136" fill="#a0481a" fill-opacity="0.22" stroke="#b0683c" stroke-width="2"/>';
+  if (!petit) { s += repete(7, function (i) { return '<text x="160" y="' + y[i] + '" text-anchor="middle" font-size="18" fill="' + (i === on ? '#ffb067' : '#fff4e8') + '">' + k[i][0] + '</text>'; }); }
+  return s + '</svg>';
+}
+function cadre(s) { return '<svg viewBox="0 0 200 120">' + s + '</svg>'; }
+var VIGNETTES = {
+  temps: function () { return cadre(DESSINS.temps[1]); },
+  aion: function () { return '<svg viewBox="0 0 200 120">' + trait('M100 112V14', G, 5) + trait('M78 100Q100 116 122 92Q100 100 78 76Q100 92 122 68Q100 76 78 52Q100 68 122 44Q108 44 104 30', O, 6) + rond(104, 27, 6, P) + '</svg>'; },
+  mithra: function () { return cadre(DESSINS.mithra[0]); },
+  septenaire: function () { return pyramide(-1, true); },
+  'char': function () { return cadre(DESSINS['char'][1]); },
+  desir: function () { return cadre(trait('M24 20H56V42H88V64H120V86H152V106H180', O, 4)); },
+  action: function () { return cadre(DESSINS.action[2]); },
+  immortel: function () { return cadre(DESSINS.immortel[1]); },
+  salles: function () { return cadre(DESSINS.salles[1]); },
+  nature: function () { return cadre(DESSINS.nature[3]); }
+};
+
+function $(id) { return document.getElementById(id); }
+function h(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/ ([;:!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
+function minutage(s) { var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r; }
+var sujet = null, etape = -1, numero = 0;
+
+function sommaire() {
+  sujet = null; $('page').className = '';
+  $('page').innerHTML = '<div class="tete"><div><h1>Philo</h1><div class="sous">Dix schémas pour comprendre, d’après tes cours</div></div></div><div class="sujets">' + PHILO.map(function (s, i) {
+    return '<div role="button" class="sujet" data-s="' + i + '">' + VIGNETTES[s.id]() + '<b>' + h(s.nom) + '</b><span>' + h(s.sous) + '</span></div>'; }).join('') + '</div>';
+  $('page').scrollTop = 0;
+}
+function colonne(e, i, dessin) { return '<div role="button" class="c' + (i === etape ? ' on' : '') + '" data-e="' + i + '">' + (dessin || '') + '<b>' + h(e[0]) + '</b><i>' + h(e[1]) + '</i><p>' + h(e[2]) + '</p></div>'; }
+function schema(s) {
+  if (s.type === 'statue') { return '<div class="statue"><img src="aion.png?v=1" alt="Statue du dieu à tête de lion, Ostie, an 190"></div><div class="schema"><div class="quatre">' + s.etapes.map(function (e, i) { return colonne(e, i); }).join('') + '</div></div>'; }
+  if (s.type === 'septenaire') { return '<div class="schema">' + pyramide(etape) + '<div class="liste">' + s.etapes.map(function (e, i) { return '<button type="button" data-e="' + i + '" class="' + (i > 2 ? 'mortel' : '') + (i === etape ? ' on' : '') + '"><b>' + h(e[0]) + '</b><span>' + h(e[1] + '. ' + e[2]) + '</span></button>'; }).join('') + '</div></div>'; }
+  if (s.type === 'pente') { return '<div class="schema pente">' + s.etapes.map(function (e, i) { return '<div role="button" class="c' + (i === etape ? ' on' : '') + '" data-e="' + i + '"><div class="bloc" style="margin-top:' + (4 + i * 24) + 'px;border-color:rgb(' + (255 - i * 14) + ',' + (170 - i * 14) + ',' + (90 - i * 8) + ')"><b>' + h(e[0]) + '</b><p>' + h(e[2]) + '</p></div></div>'; }).join('') + '</div>'; }
+  return '<div class="schema' + (s.fleche ? ' fleche' : '') + '">' + s.etapes.map(function (e, i) { return colonne(e, i, cadre(DESSINS[s.id][i])); }).join('') + '</div>';
+}
+function dessiner() {
+  var s = sujet, e = s.etapes[etape], p = s.phrases[numero], film = p[3] !== undefined;
+  $('page').className = s.type === 'statue' ? 'grand' : '';
+  $('page').innerHTML = '<div class="tete"><div><h1>' + h(s.nom) + '</h1><div class="sous">' + h(s.sous) + '</div></div><button type="button" class="bouton" data-a="sommaire">Tous les sujets</button></div>' + schema(s) +
+    '<div class="detail"><p>' + (e ? '<strong>' + h(e[0]) + '.</strong> ' + h(e[3]) : '<strong>À retenir.</strong> ' + h(s.retenir)) + '</p>' + (e && e[4] !== undefined ? '<button type="button" class="bouton" data-v="' + e[4] + '">▶ ' + minutage(e[4]) + '</button>' : '') + '</div>' +
+    '<div class="bas"><div class="phrase"><div class="q' + (p[0].length > 150 ? ' long' : '') + '">' + h('« ' + p[0] + ' »') + '</div><div class="aut"><em>' + h(p[1]) + '</em> · ' + h(p[2]) + '</div></div>' +
+    '<div class="quest"><p>' + h(s.question) + '</p><button type="button" class="bouton" data-a="autre">Autre phrase</button>' + (film ? '<button type="button" class="bouton" style="margin-left:10px" data-v="' + p[3] + '">▶ ' + minutage(p[3]) + '</button>' : '') + '</div></div>';
+}
+function ouvrir(i, n) { sujet = PHILO[i]; etape = -1; numero = n || 0; dessiner(); $('page').scrollTop = 0; }
+function lire(s) { $('v-cadre').innerHTML = '<iframe allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="https://www.youtube.com/embed/' + VIDEO + '?playsinline=1&rel=0&autoplay=1&start=' + s + '"></iframe>'; $('video').className = ''; }
+function arreterVideo() { $('v-cadre').innerHTML = ''; $('video').className = 'cache'; }
+$('v-fermer').onclick = arreterVideo;
+$('page').onclick = function (ev) {
+  var c = ev.target, d;
+  while (c && c !== this && !(c.nodeName.toLowerCase() === 'button' || c.getAttribute('role') === 'button')) { c = c.parentNode; }
+  if (!c || c === this) { return; }
+  d = function (n) { return c.getAttribute('data-' + n); };
+  if (d('s') !== null) { ouvrir(+d('s')); }
+  else if (d('e') !== null) { etape = etape === +d('e') ? -1 : +d('e'); dessiner(); }
+  else if (d('v') !== null) { lire(+d('v')); }
+  else if (d('a') === 'autre') { numero = (numero + 1) % sujet.phrases.length; dessiner(); }
+  else { sommaire(); }
+};
+/* L'accueil ouvre un sujet précis avec #sujet-phrase, par exemple #0-2 */
+function selonAdresse() { var m = /^#(\d+)-(\d+)$/.exec(window.location.hash); arreterVideo(); if (m && PHILO[m[1]] && PHILO[m[1]].phrases[m[2]]) { ouvrir(+m[1], +m[2]); } else { sommaire(); } }
+window.onhashchange = selonAdresse;
+selonAdresse();
+</script>
+</body>
+</html>
