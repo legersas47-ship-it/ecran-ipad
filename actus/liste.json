@@ -1,6 +1,39 @@
 {
  "idees": [
   {
+   "id": "299010",
+   "t": "Comment les mathématiciens vérifient-ils une preuve ? L’IA bouleverse un processus vieux de plusieurs siècles",
+   "d": "Le 20 novembre 2026, le mathématicien Levent Alpöge a annoncé avoir prouvé, avec le chatbot Claude, une généralisation de l’hypothèse de Riemann. Une annonce qui bouscule la manière dont les mathématiciens vérifient les preuves.",
+   "date": "2026-12-23T10:05:25.000Z",
+   "l": "https://theconversation.com/comment-les-mathematiciens-verifient-ils-une-preuve-lia-bouleverse-un-processus-vieux-de-plusieurs-siecles-299010",
+   "aut": [
+    "Courtney Gibbons, Professor of Mathematics, Director of Data Science, Hamilton College"
+   ],
+   "img": "https://images.theconversation.com/files/777960/original/file-20261211-62-9k101j.jpg?ixlib=rb-4.1.1&rect=300%2C0%2C3240%2C2160&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
+   "id": "299334",
+   "t": "« Dune » : le passé, le présent et le futur d’Arrakis selon la science",
+   "d": "Arrakis aurait-elle pu se former ? Pourrait-elle être habitable ? Quelle serait son histoire géologique et climatique ?",
+   "date": "2026-12-23T10:00:10.000Z",
+   "l": "https://theconversation.com/dune-le-passe-le-present-et-le-futur-darrakis-selon-la-science-299334",
+   "aut": [
+    "Hervé Cottin, Astrochimiste, Professeur au Laboratoire Interuniversitaire des Systèmes Atmosphériques (LISA), Université Paris-Est Créteil Val de Marne (UPEC)"
+   ],
+   "img": "https://images.theconversation.com/files/779602/original/file-20261218-76-yivy1x.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=754&fit=clip"
+  },
+  {
+   "id": "290887",
+   "t": "Comme les animaux, les plantes peuvent générer et propager des signaux électriques",
+   "d": "Contrairement aux animaux, les plantes disposent de plusieurs familles de signaux électriques aux mécanismes et aux vitesses de propagation différents.",
+   "date": "2026-12-23T10:00:01.000Z",
+   "l": "https://theconversation.com/comme-les-animaux-les-plantes-peuvent-generer-et-propager-des-signaux-electriques-290887",
+   "aut": [
+    "François Bouteau, Pr Biologie, Université Paris Cité"
+   ],
+   "img": "https://images.theconversation.com/files/777768/original/file-20261210-62-dx8pl7.jpg?ixlib=rb-4.1.1&rect=708%2C0%2C5660%2C3773&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
    "id": "298083",
    "t": "Europe’s love-hate relationship with foie gras and why it’s still on the Christmas menu",
    "d": "The French culinary tradition has a history of being both highly exported and criticised by animal welfare activists, but consumers’ acceptance of foie gras is constantly evolving.",
@@ -98,42 +131,6 @@
    "l": "https://theconversation.com/quiz-sante-jouez-avec-the-conversation-pour-vous-informer-sur-le-poivre-et-le-piment-ces-epices-tendance-299526",
    "aut": [
     "Victoire N’Sondé, Cheffe de rubrique santé, The Conversation"
-   ],
-   "img": ""
-  },
-  {
-   "id": "298818",
-   "t": "Des géologues découvrent les traces d’une ancienne chaîne de montagnes, plus imposante que tout ce qui existe aujourd’hui sur Terre",
-   "d": "Il y a environ 600 millions d’années, une immense chaîne de montagnes coupait en deux le supercontinent du Gondwana. Son érosion a inondé les océans de nutriments et facilité l’évolution des premiers animaux.",
-   "date": "2026-12-21T14:53:49.000Z",
-   "l": "https://theconversation.com/des-geologues-decouvrent-les-traces-dune-ancienne-chaine-de-montagnes-plus-imposante-que-tout-ce-qui-existe-aujourdhui-sur-terre-298818",
-   "aut": [
-    "Alan Collins, Douglas Mawson Professor of Earth Sciences, Adelaide University"
-   ],
-   "img": "https://images.theconversation.com/files/777438/original/file-20261209-62-hw2jn4.jpg?ixlib=rb-4.1.1&rect=0%2C0%2C4032%2C2688&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "298779",
-   "t": "Comment les robots peuvent nous aider à réapprendre les gestes du quotidien",
-   "d": "Une étude récente permet d’améliorer la rééducation motrice assistée par la robotique.",
-   "date": "2026-12-21T14:53:29.000Z",
-   "l": "https://theconversation.com/comment-les-robots-peuvent-nous-aider-a-reapprendre-les-gestes-du-quotidien-298779",
-   "aut": [
-    "Lola Charbonnier, Doctorante, Université de Poitiers",
-    "Antoine Eon, Associate Professor in robotics, Université de Poitiers",
-    "Arnaud Decatoire, Ingénieur de recherche en biomécanique, Université de Poitiers",
-    "Cécile Scotto, Maitre de conférences, Université de Poitiers"
-   ],
-   "img": ""
-  },
-  {
-   "id": "299103",
-   "t": "Moins d’administration, plus de marché : la réforme de l’État-providence selon David Lisnard",
-   "d": "David Lisnard propose une refonte lourde de l’État-providence hérité de l’histoire française. Au programme : suppression de 450 000 postes d’agents publics, ouverture de l’Assurance-maladie au privé, refonte du droit du travail, introduction de la capitalisation dans le régime des retraites…",
-   "date": "2026-12-21T14:52:54.000Z",
-   "l": "https://theconversation.com/moins-dadministration-plus-de-marche-la-reforme-de-letat-providence-selon-david-lisnard-299103",
-   "aut": [
-    "Tommaso Germain, Chercheur en science politique, Sciences Po"
    ],
    "img": ""
   }
@@ -254,17 +251,18 @@
  ],
  "franceinfo": {
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-de-96-ans_4074195.html": 1,
+  "https://www.franceinfo.fr/culture/cinema/clint-eastwood/on-vous-revele-96-anecdotes-que-vous-ignorez-sans-doute-sur-clint-eastwood-geant-d-hollywood-mort-a-96-ans_8341205.html": 1,
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/synonyme-de-cinema-cineaste-legendaire-les-reactions-du-monde-du-cinema-apres-mort-de-clint-eastwood_8340974.html": 1,
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/video-il-n-est-jamais-trop-tard-pour-apprendre-dans-la-vie-clint-eastwood-l-acteur-et-realisateur-avec-plus-de-100-films-au-compteur_8341055.html": 1,
   "https://www.franceinfo.fr/culture/coups-de-coeur-culture/il-y-a-des-signaux-qui-font-peur-cette-annee-le-createur-de-la-comedie-musicale-black-legends-valery-rodriguez-ne-cache-pas-son-inquietude-pour-le-spectacle-vivant_8335002.html": 1,
-  "https://www.franceinfo.fr/decouverte/noel/temoignages-les-temps-sont-durs-quand-les-appels-a-la-solidarite-familiale-remplacent-les-listes-de-cadeaux-pour-noel_8325303.html": 1,
   "https://www.franceinfo.fr/decouverte/vacances/la-journee-de-mercredi-classee-rouge-dans-le-sens-des-departs-en-auvergne-rhone-alpes-et-en-ile-de-france_8340557.html": 1,
+  "https://www.franceinfo.fr/economie/budget/dans-son-budget-2027-le-gouvernement-impose-un-gel-de-pres-de-deux-milliards-d-euros-supplementaires-aux-ministeres_8341271.html": 1,
   "https://www.franceinfo.fr/economie/budget/gel-de-pres-de-deux-milliards-d-euros-supplementaires-pour-les-ministeres-eric-coquerel-denonce-un-coup-de-rabot-dans-le-dos_8341127.html": 1,
   "https://www.franceinfo.fr/economie/commerce/la-prolongation-des-soldes-d-hivers-est-elle-vraiment-utile_8340158.html": 1,
-  "https://www.franceinfo.fr/economie/transports/grand-paris-express-la-ligne-18-devrait-entrer-en-service-au-1er-trimestre-2027_8340683.html": 1,
-  "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html": 1,
+  "https://www.franceinfo.fr/economie/votre-argent/livret-a/la-fuite-des-depots-sur-le-livret-a-s-est-poursuivie-en-novembre-a-cause-de-son-taux-juge-moins-attractif-que-d-autres-placements_8341241.html": 1,
   "https://www.franceinfo.fr/elections/la-dynamique-est-de-notre-cote-la-campagne-de-raphael-glucksmann-peut-elle-decoller-apres-les-ralliements-d-amine-kessaci-et-bernard-cazeneuve_8340086.html": 1,
   "https://www.franceinfo.fr/elections/presidentielle/je-prefere-renoncer-a-une-fonction-qu-a-mes-convictions-amine-kessaci-quitte-ses-fonctions-de-porte-parole-des-ecologistes-apres-l-accord-avec-la-france-insoumise_8338907.html": 1,
+  "https://www.franceinfo.fr/faits-divers/sur-le-marche-de-noel-des-champs-elysees-une-employee-grievement-blessee-aux-mains-par-une-machine-a-beignets_8341331.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-psg-victime-d-une-cyberattaque-des-donnees-d-abonnes-potentiellement-exposees-en-ligne_8339114.html": 1,
   "https://www.franceinfo.fr/internet/spacex/spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship-reussissant-un-double-historique_8340656.html": 1,
   "https://www.franceinfo.fr/monde/chine/hong-kong/les-etats-unis-demandent-la-liberation-humanitaire-de-l-ex-magnat-des-medias-jimmy-lai-hospitalise-apres-avoir-ete-condamne-a-20-ans-de-prison-a-hong-kong_8340989.html": 1,
@@ -279,12 +277,12 @@
   "https://www.franceinfo.fr/monde/proche-orient/irak/l-iran-promet-une-reponse-decisive-et-severe-apres-une-attaque-meurtriere-attribuee-aux-etats-unis-en-irak_8341031.html": 1,
   "https://www.franceinfo.fr/monde/usa/le-congres-americain-restreint-l-exportation-de-puces-informatiques-l-ue-regrette-cette-decision-et-la-chine-promet-une-reponse-vigoureuse_8339198.html": 1,
   "https://www.franceinfo.fr/monde/usa/presidentielle/donald-trump/donald-trump-annonce-qu-un-batiment-hebergeant-la-croix-rouge-va-etre-integre-a-la-maison-blanche-pour-en-faire-son-musee_8340572.html": 1,
-  "https://www.franceinfo.fr/politique/achat-de-seche-cheveux-primes-remunerations-elevees-pres-de-600-000-euros-d-irregularites-pointees-dans-le-fonctionnement-du-centre-de-gestion-de-la-fonction-publique-territoriale-de-corse-du-sud_8340641.html": 1,
   "https://www.franceinfo.fr/politique/hamza-la-douane-ne-fera-pas-de-stage-a-l-elysee-car-il-ne-remplit-pas-les-conditions-d-exemplarite-requises_8340710.html": 1,
   "https://www.franceinfo.fr/politique/melenchon/le-directeur-general-de-reporters-sans-frontieres-estime-que-jean-luc-melenchon-a-declare-la-guerre-aux-medias_8340686.html": 1,
   "https://www.franceinfo.fr/politique/ump/nadine-morano/la-cour-d-appel-ecarte-l-immunite-parlementaire-de-nadine-morano-et-relance-l-instruction-dans-l-affaire-d-un-tweet-contre-la-marche-des-fiertes_8341178.html": 1,
   "https://www.franceinfo.fr/sante/maladie/grippe/la-grippe-le-covid-19-et-la-bronchiolite-continuent-de-monter-avant-les-fetes-a-des-niveaux-similaires-qu-en-2025_8340983.html": 1,
   "https://www.franceinfo.fr/societe/education/blocage-des-lycees/le-conseil-d-etat-rejette-un-recours-contre-les-placements-en-garde-a-vue-massifs-de-lyceens_8340746.html": 1,
+  "https://www.franceinfo.fr/societe/education/blocage-des-lycees/reportage-ca-nous-permet-de-retrouver-un-rythme-des-etudiants-de-l-ens-proposent-des-cours-gratuits-aux-lyceens_8341223.html": 1,
   "https://www.franceinfo.fr/sports/athletisme/des-milliers-de-peres-noel-sortent-en-avance-pour-une-course-urbaine_8339963.html": 0,
   "https://www.franceinfo.fr/sports/basket/nba/la-nba-approuve-la-creation-d-une-nouvelle-franchise-a-las-vegas_8341172.html": 1,
   "https://www.franceinfo.fr/sports/celia-gery-moise-kouame-mary-ambre-moluh-les-revelations-francaises-de-l-annee-2026_8306979.html": 1,
