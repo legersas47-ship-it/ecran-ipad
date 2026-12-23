@@ -30,6 +30,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #droite { width: 312px; margin-left: 16px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
 #titre { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 40px; margin-bottom: 8px; }
 #titre b { -webkit-flex: 1; flex: 1; font-size: 19px; font-weight: 600; }
+#ton { height: 40px; border-radius: 20px; margin-right: 8px; }
+.ton { display: block; width: 100%; margin-bottom: 8px; padding: 10px 14px; border-radius: 14px; background: #24140b; text-align: left; }
+.ton b { display: block; font-weight: 600; } .ton span { font-size: 13px; color: #b79b86; }
+.ton.actif { background: #ff8a3c; color: #1d0f06; } .ton.actif span { color: #4a2509; }
+textarea { display: block; width: 100%; height: 92px; padding: 10px; border: 1px solid #7a4a2a; border-radius: 12px; background: #1d1009; color: #fff; font: inherit; resize: none; -webkit-user-select: text; user-select: text; }
+.valider { height: 42px; margin: 8px 0; border-radius: 21px; }
 #fil { -webkit-flex: 1; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 .echange { margin-bottom: 16px; padding: 12px; border-radius: 16px; background: #24140b; }
 .echange img { display: block; max-width: 100%; max-height: 130px; border-radius: 10px; background: #fbf5ea; }
@@ -64,7 +70,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     </div>
   </div>
   <div id="droite">
-    <div id="titre"><b>Claude</b><button class="outil" id="retour" type="button" style="height:40px;border-radius:20px">Retour</button></div>
+    <div id="titre"><b>Claude</b><button class="outil" id="ton" type="button" aria-label="Personnalité de Claude"></button><button class="outil" id="retour" type="button" style="height:40px;border-radius:20px">Retour</button></div>
     <div id="fil"></div>
     <div id="etat" role="status"></div>
     <button id="changer" type="button">Changer la clé</button>

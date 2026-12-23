@@ -13,6 +13,18 @@
   function garder(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 
   var cle = lire('claude-cle', ''), liaison = null;
+  // Personnalités : [identifiant, nom, résumé affiché, consigne donnée à Claude]
+  var TONS = [
+    ['naturel', 'Naturel', 'Simple et chaleureux', 'Ton simple et chaleureux.'],
+    ['philosophe', 'Philosophe', 'Prend de la hauteur, pose une question', 'Tu es un philosophe accessible : prends de la hauteur, relie le sujet à une idée concrète, et finis par une question qui fait réfléchir. Ne prête jamais à un auteur une citation dont tu n’es pas sûr.'],
+    ['blagueur', 'Blagueur', 'Taquin, jamais méchant', 'Tu es un ami drôle et taquin, jamais méchant. Glisse une vraie blague ou un jeu de mots, mais réponds quand même à la question.'],
+    ['poete', 'Poète', 'Répond en quelques vers', 'Tu es poète : réponds par un court poème de quatre à six vers, qui contient quand même la réponse.'],
+    ['franc', 'Franc', 'Direct, va droit au but', 'Tu es très direct : une à trois phrases, ton avis sans détour ni flatterie, sans être blessant.'],
+    ['pirate', 'Pirate', 'Vieux loup de mer', 'Tu es un vieux capitaine pirate haut en couleur, avec le parler qui va avec, mais tes informations restent exactes.'],
+    ['perso', 'La mienne', 'Écris toi-même la personnalité', '']
+  ];
+  var ton = lire('dessin-ton', 'naturel'), tonPerso = lire('dessin-ton-perso', ''), choix = false;
+  function leTon() { var k; for (k = 0; k < TONS.length; k++) { if (TONS[k][0] === ton) { return TONS[k]; } } return TONS[0]; }
   var fil = lire('dessin-fil', []); // [{n, le, mini, texte}]
   var suivant = lire('dessin-suivant', 1);
 
@@ -95,6 +107,7 @@
     return 'Tu es Claude. On t’écrit ou te dessine au doigt sur une tablette. Lis le texte manuscrit ou regarde le dessin, puis réponds en français, en tutoyant, ' +
       'comme dans une conversation. Trois à cinq phrases courtes au plus, sans mise en forme (ni astérisques, ni listes, ni liens). ' +
       'Si un mot est illisible, dis ce que tu as cru lire. Cherche sur le web seulement si la réponse dépend de l’actualité. ' +
+      'Ta personnalité, à suivre même si tes réponses précédentes avaient un autre ton : ' + (ton === 'perso' && tonPerso ? tonPerso : leTon()[3] || TONS[0][3]) + ' ' +
       'Nous sommes le ' + j[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() + '.';
   }
   function panne(x) {
@@ -144,7 +157,7 @@
       { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } },
       { type: 'text', text: 'Voici ma page.' }] });
     demander(messages, 2, '', function (t) {
-      fil.push({ n: suivant, le: Date.now(), mini: mini, texte: t }); fil = fil.slice(-GARDES); suivant++;
+      fil.push({ n: suivant, le: Date.now(), mini: mini, texte: t, ton: leTon()[1] }); fil = fil.slice(-GARDES); suivant++; choix = false;
       garder('dessin-suivant', suivant); garder('dessin-fil', fil);
       envoi = false; traits = []; redessiner(); afficher(); dire('');
     }, function (m) { envoi = false; boutons(); dire(m + ' Ton dessin est toujours là.', true); }); // le dessin reste tant qu'il n'a pas de réponse
@@ -181,8 +194,25 @@
     x.onerror = x.ontimeout = function () { l.occupe = false; };
     x.send();
   }
-  $('changer').onclick = function () { if (envoi) { return; } if (liaison && cle) { liaison = null; afficher(); } else { lier(); } };
+  $('changer').onclick = function () { if (envoi) { return; } choix = false; if (liaison && cle) { liaison = null; afficher(); } else { lier(); } };
   function heure(t) { var d = new Date(t), m = d.getMinutes(); return d.getDate() + '/' + (d.getMonth() + 1) + ' à ' + d.getHours() + ' h ' + (m < 10 ? '0' : '') + m; }
+  function afficherTons(z) {
+    TONS.forEach(function (t) {
+      var b = document.createElement('button'), n = document.createElement('b'), d = document.createElement('span');
+      b.type = 'button'; b.className = t[0] === ton ? 'ton actif' : 'ton'; n.textContent = t[1]; d.textContent = t[2]; b.appendChild(n); b.appendChild(d);
+      b.onclick = function () { ton = t[0]; garder('dessin-ton', ton); choix = ton === 'perso'; afficher(); };
+      z.appendChild(b);
+    });
+    if (ton === 'perso') {
+      var c = document.createElement('textarea'), o = document.createElement('button');
+      c.maxLength = 400; c.value = tonPerso; c.placeholder = 'Ex. : un grand-père jardinier, patient, qui parle par images'; c.setAttribute('aria-label', 'Ta personnalité');
+      c.oninput = function () { tonPerso = c.value.trim(); garder('dessin-ton-perso', tonPerso); };
+      c.onblur = function () { window.scrollTo(0, 0); }; // iOS laisse la page remontée après le clavier
+      o.type = 'button'; o.className = 'outil valider'; o.textContent = 'C’est bon'; o.onclick = function () { c.blur(); choix = false; afficher(); };
+      z.appendChild(c); z.appendChild(o); z.scrollTop = z.scrollHeight;
+    } else { z.scrollTop = 0; }
+  }
+  $('ton').onclick = function () { if (envoi || liaison) { return; } choix = !choix; afficher(); };
   function afficher() {
     var z = $('fil'), k, b, i, p, s; z.innerHTML = '';
     $('changer').style.display = cle ? '' : 'none'; $('changer').textContent = liaison ? 'Annuler' : 'Changer la clé';
@@ -192,12 +222,14 @@
       b.querySelector('.code').textContent = liaison.code.slice(0, 4) + '-' + liaison.code.slice(4, 9) + '-' + liaison.code.slice(9);
       z.appendChild(b); z.scrollTop = 0; return;
     }
+    $('ton').textContent = leTon()[1]; $('ton').className = choix ? 'outil actif' : 'outil';
+    if (choix) { afficherTons(z); return; }
     if (!fil.length) { p = document.createElement('div'); p.className = 'rien'; p.textContent = 'Tes dessins et mes réponses s’afficheront ici.'; z.appendChild(p); }
     for (k = 0; k < fil.length; k++) {
       b = document.createElement('div'); b.className = 'echange';
       i = document.createElement('img'); i.src = fil[k].mini; i.alt = 'Dessin ' + fil[k].n; b.appendChild(i);
       if (fil[k].texte) { p = document.createElement('p'); p.textContent = fil[k].texte; b.appendChild(p); }
-      s = document.createElement('small'); s.textContent = heure(fil[k].le) + (fil[k].texte ? '' : ' · sans réponse'); b.appendChild(s);
+      s = document.createElement('small'); s.textContent = heure(fil[k].le) + (fil[k].texte ? (fil[k].ton ? ' · ' + fil[k].ton : '') : ' · sans réponse'); b.appendChild(s);
       z.appendChild(b);
     }
     z.scrollTop = z.scrollHeight;
