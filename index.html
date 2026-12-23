@@ -403,6 +403,12 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .sp-adr { display: block; margin: 8px 0 18px; color: #ffb37a; font-size: 19px; } .sp-code { display: block; margin: 6px 0 18px; font-size: 52px; letter-spacing: 5px; color: #fff; } .sp-ici { margin-top: 20px; font-size: 14px; color: #c9ad97; }
 .sp-logo { width: 24px; height: 24px; margin-right: 9px; fill: #fff; }
 .sp-pl { width: 38px; height: 38px; border-radius: 4px; margin-right: 11px; -webkit-flex: none; flex: none; background: #1d110a; }
+#v-spotify .liste { top: 92px; } #v-spotify .liste.cherche { top: 142px; }
+.sp-ong { position: absolute; left: 12px; right: 12px; top: 48px; display: -webkit-flex; display: flex; background: rgba(0,0,0,0.25); border-radius: 18px; z-index: 3; }
+.sp-ong button { -webkit-flex: 1; flex: 1; height: 36px; border-radius: 18px; font-size: 13px; color: #c9ad97; } .sp-ong .on { background: rgba(255,138,60,0.28); color: #fff; }
+#sp-form { position: absolute; left: 12px; right: 12px; top: 94px; margin: 0; z-index: 3; }
+#sp-q { width: 100%; height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,168,100,0.25); background: #1d110a; color: #fff; font-family: inherit; font-size: 16px; -webkit-appearance: none; -webkit-user-select: text; user-select: text; }
+.station .sp-plus { width: 40px; height: 40px; margin: -4px -6px -4px 4px; -webkit-flex: none; flex: none; font-size: 24px; color: #ffb37a; } .sp-note { padding: 12px 10px; font-size: 13px; line-height: 1.45; color: #c9ad97; }
 #v-spotify .tl-d { width: 310px; } #v-spotify .nm { white-space: normal; }
 .t-tete .lien2 { font-size: 12px; color: #ffb37a; padding: 6px 0 6px 12px; }
 
@@ -566,7 +572,9 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <div class="vue cache" id="v-spotify">
       <div class="tele">
         <div class="tl-g" id="sp-g"></div>
-        <section class="tuile tl-d"><div class="t-tete"><svg class="sp-logo" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify<a class="droite lien2" href="spotify:">OUVRIR SPOTIFY</a></div><div class="liste" id="sp-liste"></div></section>
+        <section class="tuile tl-d"><div class="t-tete"><svg class="sp-logo" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify<a class="droite lien2" href="spotify:">OUVRIR SPOTIFY</a></div><div class="sp-ong cache" id="sp-ong"><button type="button">Playlists</button><button type="button">Recherche</button><button type="button">À suivre</button></div>
+          <form class="cache" id="sp-form" action="#"><input id="sp-q" type="search" placeholder="Titre, artiste, album…" autocomplete="off" autocorrect="off" spellcheck="false"></form>
+          <div class="liste" id="sp-liste"></div></section>
       </div>
     </div>
 
@@ -1969,13 +1977,13 @@ function spRenouveler(suite) {
     finir(e || 'reseau');
   });
 }
-function spOublier() { try { localStorage.removeItem('spotify'); } catch (e) {} spLu = null; spAppareils = []; spListes = []; spEtat = 'attente'; dessinerSpotify(); }
+function spOublier() { try { localStorage.removeItem('spotify'); } catch (e) {} spLu = null; spAppareils = []; spListes = []; spSuite = spTrouve = null; spVolet = 0; spEtat = 'attente'; dessinerSpotify(); }
 function spApi(methode, chemin, corps, ok, ko, encore) {
   var j = spJeton(), x; ko = ko || function () {};
   if (!j) { return; }
   if (new Date().getTime() < spPause) { ko(429, ''); return; }
   if (j.fin < new Date().getTime()) { spRenouveler(function (e) { if (e) { ko(0, ''); } else { spApi(methode, chemin, corps, ok, ko, encore); } }); return; }
-  x = new XMLHttpRequest(); x.open(methode, 'https://api.spotify.com/v1/me/' + chemin, true); x.timeout = 15000;
+  x = new XMLHttpRequest(); x.open(methode, 'https://api.spotify.com/v1/' + (chemin.indexOf('search') === 0 ? '' : 'me/') + chemin, true); x.timeout = 15000;
   x.setRequestHeader('Authorization', 'Bearer ' + j.acces);
   if (corps) { x.setRequestHeader('Content-Type', 'application/json'); }
   x.onload = function () {
@@ -1990,23 +1998,24 @@ function spApi(methode, chemin, corps, ok, ko, encore) {
 }
 function ouvrirSpotify() {
   dessinerSpotify(); if (!SP_ID || !spJeton()) { return; }
-  lireSpotify(); spLireAppareils();
+  lireSpotify(); spLireAppareils(); if (spVolet === 2) { spLireFile(); }
   spApi('GET', 'playlists?limit=20', null, function (d) { spListes = (d && d.items || []).filter(function (p) { return p; }); dessinerListeSp(); });
 }
 function spLireAppareils() { spApi('GET', 'player/devices', null, function (d) { spAppareils = d && d.devices || []; dessinerListeSp(); }); }
 function lireSpotify() {
   if (!SP_ID || !visible('v-spotify') || !spJeton()) { return; }
   spApi('GET', 'player', null, function (d) {
-    var avant = spLu && spLu.device && spLu.device.id;
+    var avant = spLu && spLu.device && spLu.device.id, titre = spLu && spLu.item && spLu.item.uri;
     spLu = d; spQuand = new Date().getTime(); spEtat = 'ok'; dessinerSpotify();
     if (!d || (d.device && d.device.id !== avant)) { spLireAppareils(); }
+    if (spVolet === 2 && ((d && d.item && d.item.uri) !== titre || spQuand - spFileQuand > 20000)) { spLireFile(); }
   }, function (n) { spEtat = n === 403 ? 'refus' : 'panne'; if (!spLu) { dessinerSpotify(); } });
 }
+function spErreur(n, raison) {
+  toast(raison === 'PREMIUM_REQUIRED' ? 'Spotify Premium est nécessaire' : n === 404 ? 'Lance d’abord Spotify sur un appareil' : n === 429 ? 'Spotify demande d’attendre un peu' : n === 403 ? 'Spotify refuse cette action' : 'Spotify ne répond pas');
+}
 function spOrdre(methode, chemin, corps) {
-  spApi(methode, 'player' + chemin, corps, function () { setTimeout(lireSpotify, 700); }, function (n, raison) {
-    toast(raison === 'PREMIUM_REQUIRED' ? 'Spotify Premium est nécessaire' : n === 404 ? 'Lance d’abord Spotify sur un appareil' : n === 429 ? 'Spotify demande d’attendre un peu' : n === 403 ? 'Spotify refuse cette action' : 'Spotify ne répond pas');
-    lireSpotify();
-  });
+  spApi(methode, 'player' + chemin, corps, function () { setTimeout(lireSpotify, 700); }, function (n, raison) { spErreur(n, raison); lireSpotify(); });
 }
 function spSilence() { if (enLecture) { arreter(); } } // couper la radio avant de lancer Spotify
 function spBasculer() {
@@ -2017,11 +2026,75 @@ function spVolume(pas) {
   a.volume_percent = Math.max(0, Math.min(100, (a.volume_percent || 0) + pas));
   toast('Volume ' + a.volume_percent + ' %'); spOrdre('PUT', '/volume?volume_percent=' + a.volume_percent);
 }
-function spJouerListe(p) {
+// Appareil visé : celui qui joue, sinon l'iPad ; jamais la télé par surprise
+function spCible() {
   var cible = spLu && spLu.device && spLu.device.id, i;
   for (i = 0; !cible && i < spAppareils.length; i++) { if (/ipad/i.test(spAppareils[i].name)) { cible = spAppareils[i].id; } }
-  if (!cible && spAppareils.length) { toast('Choisis d’abord un appareil'); return; } // ne pas allumer la télé par surprise
-  spSilence(); spOrdre('PUT', '/play' + (cible ? '?device_id=' + encodeURIComponent(cible) : ''), { context_uri: p.uri });
+  if (!cible) { toast(spAppareils.length ? 'Choisis d’abord un appareil' : 'Lance d’abord Spotify sur un appareil'); }
+  return cible;
+}
+function spJouer(corps) { var c = spCible(); if (c) { spSilence(); spOrdre('PUT', '/play?device_id=' + encodeURIComponent(c), corps); } }
+function spJouerListe(p) { spJouer({ context_uri: p.uri }); }
+// Un titre se lance dans son album, pour que la musique continue après lui
+function spJouerTitre(t) { spJouer(t.album && t.album.uri ? { context_uri: t.album.uri, offset: { uri: t.uri } } : { uris: [t.uri] }); }
+
+/* Recherche et file d'attente. Spotify permet de lire la file et d'y ajouter, pas de retirer ni de déplacer. */
+var spVolet = 0, spTrouve = null, spCherche = '', spNumero = 0, spAttend = null, spSuite = null, spFileQuand = 0, spSaute = false;
+function spChoisirVolet(n) { spVolet = n; $('sp-liste').scrollTop = 0; dessinerListeSp(); if (n === 2) { spLireFile(); } }
+[0, 1, 2].forEach(function (n) { $('sp-ong').children[n].onclick = function () { $('sp-q').blur(); spChoisirVolet(n); }; });
+function spChercher() {
+  var q = $('sp-q').value.replace(/^\s+|\s+$/g, ''), n; clearTimeout(spAttend);
+  if (q === spCherche) { return; }
+  spCherche = q; n = ++spNumero; if (!q) { spTrouve = null; dessinerListeSp(); return; }
+  spApi('GET', 'search?type=track,artist,album,playlist&limit=5&q=' + encodeURIComponent(q), null, function (d) {
+    if (n === spNumero) { spTrouve = d || {}; $('sp-liste').scrollTop = 0; dessinerListeSp(); }
+  }, function (c, r) { if (n === spNumero) { spCherche = ''; spErreur(c, r); } });
+}
+$('sp-q').oninput = function () { noterAppui(); clearTimeout(spAttend); spAttend = setTimeout(spChercher, 800); }; // attendre la fin de la frappe : appels Spotify limités
+$('sp-q').onblur = function () { window.scrollTo(0, 0); }; // iOS laisse la page décalée après le clavier
+$('sp-form').onsubmit = function (e) { e.preventDefault(); $('sp-q').blur(); spChercher(); };
+function spLireFile() {
+  spFileQuand = new Date().getTime();
+  spApi('GET', 'player/queue', null, function (d) { spSuite = d && d.queue || []; dessinerListeSp(); }, function () { if (!spSuite) { spSuite = []; dessinerListeSp(); } });
+}
+function spAjouter(t) {
+  var c = spCible(); if (!c) { return; }
+  spApi('POST', 'player/queue?uri=' + encodeURIComponent(t.uri) + '&device_id=' + encodeURIComponent(c), null, function () { toast('Ajouté à la suite : ' + t.name); setTimeout(spLireFile, 700); }, spErreur);
+}
+// Aller à un titre de la file : passer les précédents un par un, pour garder la suite intacte
+function spSauter(n) {
+  if (spSaute) { return; }
+  spSaute = true; spSilence();
+  var pas = function () {
+    spApi('POST', 'player/next', null, function () { if (n-- > 0) { setTimeout(pas, 350); } else { spSaute = false; setTimeout(lireSpotify, 700); } },
+      function (c, r) { spSaute = false; spErreur(c, r); lireSpotify(); });
+  };
+  pas();
+}
+function spArtistes(t) { return t.artists ? t.artists.map(function (r) { return r.name; }).join(', ') : (t.show && t.show.name) || ''; }
+function spLigne(o, sous, images, fn, plus) {
+  var l = el('div', 'station' + (spLu && spLu.item && spLu.item.uri === o.uri ? ' actif' : '')), nm = el('span', 'nm', o.name), im = images || [], b;
+  l.appendChild(image(im.length ? im[im.length - 1].url : '', 'sp-pl')); if (sous) { nm.appendChild(el('small', null, sous)); } l.appendChild(nm); l.onclick = fn;
+  if (plus) { b = el('button', 'sp-plus', '+'); b.type = 'button'; b.title = 'Ajouter à la suite'; b.onclick = function (e) { e.stopPropagation(); spAjouter(o); }; l.appendChild(b); }
+  return l;
+}
+function spDessinerRecherche(z) {
+  var total = 0, bloc = function (titre, r, ligne) {
+    var l = (r && r.items || []).filter(function (o) { return o; }); if (!l.length) { return; }
+    total += l.length; z.appendChild(el('div', 'groupe', titre)); l.forEach(function (o) { z.appendChild(ligne(o)); });
+  }, liste = function (sous) { return function (o) { return spLigne(o, sous(o), o.images, function () { spJouerListe(o); }); }; };
+  if (!spTrouve) { z.appendChild(el('div', 'sp-note', 'Touche un résultat pour l’écouter, ou + pour l’ajouter à la suite.')); return; }
+  bloc('Titres', spTrouve.tracks, function (t) { return spLigne(t, spArtistes(t), t.album && t.album.images, function () { spJouerTitre(t); }, true); });
+  bloc('Artistes', spTrouve.artists, liste(function () { return ''; }));
+  bloc('Albums', spTrouve.albums, liste(spArtistes));
+  bloc('Playlists', spTrouve.playlists, liste(function (p) { return p.owner && p.owner.display_name; }));
+  if (!total) { z.appendChild(el('div', 'sp-note', 'Aucun résultat.')); }
+}
+function spDessinerFile(z) {
+  if (!spSuite) { z.appendChild(el('div', 'sp-note', 'Chargement…')); return; }
+  if (!spSuite.length) { z.appendChild(el('div', 'sp-note', 'Rien à suivre. Ajoute des titres avec le + de la recherche.')); return; }
+  spSuite.slice(0, 12).forEach(function (t, n) { z.appendChild(spLigne(t, spArtistes(t), (t.album && t.album.images) || t.images, function () { spSauter(n); })); });
+  z.appendChild(el('div', 'sp-note', 'Touche un titre pour y aller directement. Pour en retirer ou changer l’ordre, passe par OUVRIR SPOTIFY.'));
 }
 function spBouton(chemin, titre, cls, fn) {
   var b = el('button', cls), n = 'http://www.w3.org/2000/svg', s = document.createElementNS(n, 'svg'), p = document.createElementNS(n, 'path');
@@ -2077,9 +2150,13 @@ function avancerSpotify() {
 var spListeClef = '';
 function dessinerListeSp() {
   var z = $('sp-liste'), actif = spLu && spLu.device && spLu.device.id, ctx = spLu && spLu.context && spLu.context.uri, haut = z.scrollTop, b;
-  var clef = JSON.stringify([!!spJeton(), actif, ctx, spAppareils, spListes.map(function (p) { return p.uri; })]);
+  var relie = !!(SP_ID && spJeton()), i, clef = JSON.stringify([relie, spVolet, spVolet ? spLu && spLu.item && spLu.item.uri : '', spVolet === 1 && spTrouve ? spNumero : !!spTrouve, spVolet === 2 && spSuite ? spSuite.map(function (t) { return t.uri; }) : !!spSuite, actif, ctx, spAppareils, spListes.map(function (p) { return p.uri; })]);
   if (clef === spListeClef) { return; }
-  spListeClef = clef; vider(z); if (!SP_ID || !spJeton()) { return; }
+  spListeClef = clef; vider(z);
+  $('sp-ong').className = relie ? 'sp-ong' : 'sp-ong cache'; $('sp-form').className = relie && spVolet === 1 ? '' : 'cache'; z.className = spVolet === 1 ? 'liste cherche' : 'liste';
+  for (i = 0; i < 3; i++) { $('sp-ong').children[i].className = i === spVolet ? 'on' : ''; }
+  if (!relie) { return; }
+  if (spVolet) { if (spVolet === 1) { spDessinerRecherche(z); } else { spDessinerFile(z); } z.scrollTop = haut; return; }
   z.appendChild(el('div', 'groupe', 'Appareils'));
   if (!spAppareils.length) { z.appendChild(el('div', 'station', 'Aucun appareil visible')); }
   spAppareils.forEach(function (a) {
