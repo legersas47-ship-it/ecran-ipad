@@ -287,6 +287,11 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .tl-bas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 8px 0; }
 .tl-bas b { -webkit-flex: 1; flex: 1; min-width: 0; font-size: 22px; font-weight: 600; }
 .tl-bas button { padding: 9px 15px; border-radius: 19px; font-size: 14px; border: 1px solid rgba(255,168,100,0.25); color: #f2e2d2; }
+.tl-min { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 16px 8px 0; font-size: 14px; color: #c9ad97; }
+.tl-min.cache { display: none; }
+.tl-min span { margin-right: 12px; }
+.tl-min button { padding: 9px 14px; margin-right: 8px; border-radius: 19px; font-size: 14px; border: 1px solid rgba(255,168,100,0.25); color: #f2e2d2; }
+.tl-min button.actif { background: linear-gradient(135deg, #ff9440, #e2581c); color: #fff; }
 .tl-d { width: 270px; -webkit-flex: none; flex: none; }
 
 /* Portrait et iPhone : une colonne qui défile */
@@ -417,6 +422,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
         <div class="tl-g">
           <div class="tl-ecran"><div id="tl-lecteur"></div><div class="tl-msg" id="tl-msg"></div></div>
           <div class="tl-bas"><b id="tl-nom">Télé</b><button class="cache" id="tl-stop" type="button">Arrêter</button></div>
+          <div class="tl-min cache" id="tl-min"><span id="tl-reste"></span></div>
         </div>
         <section class="tuile tl-d"><div class="t-tete">Chaînes</div><div class="liste" id="tl-liste"></div></section>
       </div>
@@ -473,6 +479,10 @@ var CHAINES = [
   { g: 'En français', nom: 'Arte', c: '#d9441e', url: 'https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8' },
   { g: 'En français', nom: 'TV5MONDE Info', c: '#2a63b8', url: 'https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8' },
   { g: 'En français', nom: 'Africanews', c: '#8a5a1c', url: 'https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8' },
+  { g: 'En anglais', nom: 'GB News', c: '#1d2f6f', url: 'https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8' },
+  { g: 'En anglais', nom: 'Al Jazeera', c: '#b97a14', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
+  { g: 'En anglais', nom: 'Bloomberg', c: '#444444', url: 'https://bloomberg.com/media-manifest/streams/eu.m3u8' },
+  { g: 'En anglais', nom: 'DW', c: '#0f6fae', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' },
   { g: 'Clips et musique', nom: 'Deluxe Music', c: '#7a3cc9', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8' },
   { g: 'Clips et musique', nom: 'Deluxe Dance', c: '#a02fa8', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8' },
   { g: 'Clips et musique', nom: 'Deluxe Rap', c: '#4a3a8c', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/65183/65183_264_live.m3u8' },
@@ -480,11 +490,7 @@ var CHAINES = [
   { g: 'Clips et musique', nom: 'RTL 102.5 Disco', c: '#b8860b', sous: 'Italie', url: 'https://dd782ed59e2a4e86aabf6fc508674b59.msvdn.net/live/S51100361/0Fb4R3k82b5Z/playlist_video.m3u8' },
   { g: 'Clips et musique', nom: 'm2o', c: '#d6336c', sous: 'Italie', url: 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S62628868/uhdWBlkC1AoO/playlist.m3u8' },
   { g: 'Clips et musique', nom: 'Deejay TV', c: '#1565c0', sous: 'Italie', url: 'https://4c4b867c89244861ac216426883d1ad0.msvdn.net/live/S85984808/sMO0tz9Sr2Rk/playlist.m3u8' },
-  { g: 'Clips et musique', nom: 'Radio Italia', c: '#2e8b57', sous: 'Italie', url: 'https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8' },
-  { g: 'En anglais', nom: 'GB News', c: '#1d2f6f', url: 'https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8' },
-  { g: 'En anglais', nom: 'Al Jazeera', c: '#b97a14', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
-  { g: 'En anglais', nom: 'Bloomberg', c: '#444444', url: 'https://bloomberg.com/media-manifest/streams/eu.m3u8' },
-  { g: 'En anglais', nom: 'DW', c: '#0f6fae', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' }
+  { g: 'Clips et musique', nom: 'Radio Italia', c: '#2e8b57', sous: 'Italie', url: 'https://radioitaliatv.akamaized.net/hls/live/2093117/RadioitaliaTV/master.m3u8' }
 ];
 /* Ligue des champions : clubs dont les matchs sont proposés */
 var TOP = ['Real Madrid', 'Barcelona', 'Bayern Munich', 'Paris Saint-Germain', 'Manchester City', 'Liverpool', 'Arsenal', 'Internazionale'];
@@ -755,12 +761,12 @@ function viderTele() {
   clearTimeout(minuterieTele);
   var v = videoTele; videoTele = null;
   // couper le flux avant de retirer la vidéo, sinon l'iPad continue de le télécharger
-  if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+  if (v) { if (v.webkitDisplayingFullscreen) { v.webkitExitFullscreen(); } v.pause(); v.removeAttribute('src'); v.load(); }
   vider($('tl-lecteur'));
 }
 function arreterTele() {
   if (numTele < 0) { return; }
-  viderTele(); numTele = -1; enPanneTele = false; dessinerTele();
+  viderTele(); numTele = -1; enPanneTele = false; reglerMinuteur(0); dessinerTele();
 }
 function lancerTele(n) {
   var c = CHAINES[n], v, cadre, pr;
@@ -801,9 +807,31 @@ function dessinerTele() {
   z.scrollTop = haut;
   $('tl-nom').textContent = numTele < 0 ? 'Télé' : CHAINES[numTele].nom;
   $('tl-stop').className = numTele < 0 ? 'cache' : '';
+  $('tl-min').className = numTele < 0 ? 'tl-min cache' : 'tl-min';
   if (numTele < 0) { $('tl-msg').textContent = 'Choisis une chaîne dans la liste.'; }
 }
 $('tl-stop').onclick = arreterTele;
+
+/* Minuteur : arrête la télé et revient à l'accueil. Il continue quand on change de chaîne. */
+var MINUTEURS = [15, 30, 60, 90], dureeMinuteur = 0, finMinuteur = 0;
+function reglerMinuteur(minutes) {
+  dureeMinuteur = minutes; finMinuteur = minutes ? new Date().getTime() + minutes * 60000 : 0;
+  var b = $('tl-min').getElementsByTagName('button'), i;
+  for (i = 0; i < b.length; i++) { b[i].className = MINUTEURS[i] === minutes ? 'actif' : ''; }
+  suivreMinuteur();
+}
+function suivreMinuteur() {
+  var reste = finMinuteur - new Date().getTime();
+  if (finMinuteur && reste <= 0) { montrer('accueil'); return; }
+  $('tl-reste').textContent = finMinuteur ? 'Arrêt dans ' + Math.ceil(reste / 60000) + ' min' : 'Minuteur';
+}
+MINUTEURS.forEach(function (m) {
+  var b = el('button', null, m < 60 ? m + ' min' : m === 60 ? '1 h' : '1 h ' + (m - 60)); b.type = 'button';
+  b.onclick = function () { reglerMinuteur(dureeMinuteur === m ? 0 : m); };
+  $('tl-min').appendChild(b);
+});
+suivreMinuteur();
+setInterval(suivreMinuteur, 1000);
 
 /* ---------------- Prochain évènement (events.json) ---------------- */
 function iconeEvent(e) {
