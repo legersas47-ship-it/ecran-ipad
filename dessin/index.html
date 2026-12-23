@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex">
+<title>Écrire à Claude</title>
+<style>
+/* Page de dessin envoyée à Claude (ES5 / iOS 12, iPad mini 2) */
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; }
+body { position: fixed; top: 0; left: 0; right: 0; bottom: 0; padding: 26px 16px 16px; background: #160d08; color: #f6e9dc; font: 16px/1.4 -apple-system, "Segoe UI", sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+#page { height: 100%; display: -webkit-flex; display: flex; }
+#gauche { -webkit-flex: 1; flex: 1; min-width: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+#feuille { position: relative; -webkit-flex: 1; flex: 1; min-height: 0; border-radius: 18px; overflow: hidden; background: #fbf5ea; }
+#toile { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+#invite { position: absolute; left: 0; right: 0; top: 45%; text-align: center; font: 30px "Bradley Hand", "Noteworthy", cursive; color: #c9b8a2; pointer-events: none; }
+#outils { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding-top: 12px; }
+#outils button { white-space: nowrap; height: 48px; margin-right: 8px; border-radius: 24px; }
+.encre { width: 48px; border: 5px solid #160d08 !important; }
+.encre.actif { box-shadow: 0 0 0 3px #ff8a3c; }
+.outil { padding: 0 16px; background: #2b1a10; color: #e8d3c0; }
+.outil.actif { background: #ff8a3c; color: #1d0f06; }
+.vide { -webkit-flex: 1; flex: 1; }
+#envoyer { padding: 0 26px; margin-right: 0 !important; background: #e2681f; color: #fff; font-weight: 600; }
+#envoyer[disabled] { opacity: 0.4; }
+#droite { width: 312px; margin-left: 16px; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+#titre { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 40px; margin-bottom: 8px; }
+#titre b { -webkit-flex: 1; flex: 1; font-size: 19px; font-weight: 600; }
+#fil { -webkit-flex: 1; flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.echange { margin-bottom: 16px; padding: 12px; border-radius: 16px; background: #24140b; }
+.echange img { display: block; max-width: 100%; max-height: 130px; border-radius: 10px; background: #fbf5ea; }
+.echange p { margin-top: 10px; font: 21px/1.35 "Bradley Hand", "Noteworthy", cursive; color: #ffe3c7; white-space: pre-wrap; word-wrap: break-word; }
+.echange small { display: block; margin-top: 8px; color: #b79b86; font-size: 13px; }
+.rien { color: #b79b86; }
+#etat { min-height: 38px; padding-top: 10px; font-size: 13px; color: #b79b86; }
+#etat.erreur { color: #ffb37a; }
+@media (orientation: portrait) {
+  #page { -webkit-flex-direction: column; flex-direction: column; }
+  #droite { width: auto; height: 300px; margin: 14px 0 0; }
+}
+</style>
+</head>
+<body>
+<div id="page">
+  <div id="gauche">
+    <div id="feuille"><canvas id="toile"></canvas><div id="invite">Écris ou dessine ici…</div></div>
+    <div id="outils">
+      <button class="encre" type="button" data-c="#2a2320" style="background:#2a2320" aria-label="Encre noire"></button>
+      <button class="encre" type="button" data-c="#1f5fbf" style="background:#1f5fbf" aria-label="Encre bleue"></button>
+      <button class="encre" type="button" data-c="#cf3b2b" style="background:#cf3b2b" aria-label="Encre rouge"></button>
+      <button class="encre" type="button" data-c="#2f8a4a" style="background:#2f8a4a" aria-label="Encre verte"></button>
+      <button class="outil" id="gomme" type="button">Gomme</button>
+      <button class="outil" id="annuler" type="button">Annuler</button>
+      <button class="outil" id="effacer" type="button">Effacer</button>
+      <span class="vide"></span>
+      <button id="envoyer" type="button" disabled>Envoyer</button>
+    </div>
+  </div>
+  <div id="droite">
+    <div id="titre"><b>Claude</b><button class="outil" id="retour" type="button" style="height:40px;border-radius:20px">Retour</button></div>
+    <div id="fil"></div>
+    <div id="etat" role="status"></div>
+  </div>
+</div>
+<script src="dessin.js"></script>
+</body>
+</html>
