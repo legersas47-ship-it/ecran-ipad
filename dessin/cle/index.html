@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Relier Claude à mon iPad</title>
+<style>
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #160d08; color: #f6e9dc; font: 17px/1.5 -apple-system, "Segoe UI", sans-serif; }
+form { width: 440px; max-width: 100%; box-sizing: border-box; padding: 24px; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 8px; } p { margin: 0 0 22px; color: #d9bfa9; }
+label { display: block; margin: 16px 0 6px; } a { color: #ffb37a; }
+input { width: 100%; box-sizing: border-box; padding: 13px; border-radius: 14px; border: 1px solid #7a4a2a; background: #24140b; color: #fff; font-size: 18px; }
+#code { font-family: Consolas, Menlo, monospace; letter-spacing: 2px; }
+button { margin-top: 22px; padding: 13px 28px; border: 0; border-radius: 24px; background: #e2681f; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
+button[disabled] { opacity: 0.5; }
+#msg { min-height: 52px; margin-top: 16px; color: #ffb37a; }
+</style>
+</head>
+<body>
+<form id="f" autocomplete="off">
+  <h1>Relier Claude à mon iPad</h1>
+  <p>Ta clé est chiffrée ici avec le code de l'iPad avant d'être envoyée. N'entre jamais un code que quelqu'un d'autre t'envoie.</p>
+  <label for="cle">Clé Claude, créée sur <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">platform.claude.com</a></label>
+  <input id="cle" type="password" placeholder="sk-ant-…" autocomplete="off" spellcheck="false">
+  <label for="code">Code affiché sur l'iPad</label>
+  <input id="code" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="xxxx-xxxxx-xxxxx">
+  <button id="ok" type="submit">Envoyer à l'iPad</button>
+  <div id="msg" role="status"></div>
+</form>
+<script>
+// Vérifie la clé (liste des modèles, gratuit), la chiffre avec le code, puis la dépose pour dessin.js (guetter)
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function dire(t, fini) { $('msg').textContent = t; $('ok').disabled = !fini; }
+  function b64(o) { return btoa(String.fromCharCode.apply(null, new Uint8Array(o))); }
+  $('f').onsubmit = function (e) {
+    e.preventDefault();
+    var cle = $('cle').value.trim(), code = $('code').value.toLowerCase().replace(/[^a-z0-9]/g, ''), T = new TextEncoder(), S = window.crypto.subtle;
+    var sel = window.crypto.getRandomValues(new Uint8Array(16)), iv = window.crypto.getRandomValues(new Uint8Array(12));
+    if (!/^sk-ant-[\x21-\x7e]+$/.test(cle)) { dire('Une clé Claude commence par sk-ant-.', true); return; }
+    if (code.length !== 14) { dire('Le code compte 14 signes.', true); return; }
+    dire('Vérification de la clé…');
+    fetch('https://api.anthropic.com/v1/models?limit=1', { headers: { 'x-api-key': cle, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' } }).then(function (r) {
+      if (r.status === 401 || r.status === 403) { throw new Error('Cette clé est refusée. Vérifie que tu l’as copiée en entier.'); }
+      if (!r.ok) { throw new Error('Impossible de vérifier la clé, réessaie.'); }
+      return S.importKey('raw', T.encode(code), 'PBKDF2', false, ['deriveKey']);
+    }).then(function (m) {
+      return S.deriveKey({ name: 'PBKDF2', salt: sel, iterations: 300000, hash: 'SHA-256' }, m, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+    }).then(function (k) { return S.encrypt({ name: 'AES-GCM', iv: iv }, k, T.encode(cle)); }).then(function (o) {
+      return fetch('https://textdb.dev/api/data/ecran-cle-' + code.slice(0, 4), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ sel: b64(sel), iv: b64(iv), boite: b64(o) }) });
+    }).then(function (r) {
+      if (!r.ok) { throw new Error('Envoi impossible, réessaie.'); }
+      $('cle').value = ''; $('code').value = '';
+      dire('C’est envoyé. L’iPad doit afficher « Claude est relié ! » dans quelques secondes. Sinon, vérifie le code et recommence.', true);
+    }).catch(function (err) { dire(err instanceof TypeError ? 'Pas de connexion, réessaie.' : err.message, true); });
+  };
+})();
+</script>
+</body>
+</html>
