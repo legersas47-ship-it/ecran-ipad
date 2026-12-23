@@ -154,6 +154,14 @@
    "src": "Rue89 Bordeaux"
   },
   {
+   "t": "Un chantier colossal et 12 000 emplois : ce que l'on sait sur l'arrivée confirmée de deux réacteurs nucléaires EPR2 à la centrale du Blayais en Gironde",
+   "d": "Emmanuel Macron a officialisé la construction de deux réacteurs nucléaires EPR2 sur le site de la centrale du Blayais, un projet colossal de 20 milliards d'euros pour la Haute-Gironde. Entre promesses de 12 000 emplois et calendrier des travaux jusqu'en 2030, voici ce que ce chantier historique va changer pour les habitants et les entreprises locales.",
+   "date": "2026-12-23T11:54:09.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/un-chantier-colossal-et-12-000-emplois-ce-que-l-on-sait-sur-l-arrivee-confirmee-de-deux-reacteurs-nucleaires-epr2-a-la-centrale-du-blayais-en-gironde-3470462.html",
+   "img": "https://france3-regions.franceinfo.fr/image/PhGt2P929_VSYnA5peqnfNVUVSg/930x620/regions/2026/12/23/6b2b70ffee14d969751196.jpg",
+   "src": "France 3"
+  },
+  {
    "t": "\"Pas de traitement à moins de 500 mètres des écoles\" : des parents demandent à l'État de modifier la réglementation des pesticides dans les vignes",
    "d": "S'appuyant sur l'étude scientifique PestiRiv qui prouve la surexposition des riverains aux traitements agricoles, les fédérations de parents d’élèves FCPE de Gironde et de Charente viennent d'adresser une mise en demeure à l'État pour interdire l'épandage de pesticides à moins de 500 mètres des écoles. Ce recours juridique inédit bouscule la filière viticole et donne deux mois au gouvernement pour durcir la…",
    "date": "2026-12-23T08:27:11.000Z",
@@ -234,14 +242,6 @@
    "src": "France 3"
   },
   {
-   "t": "Record d'affluence, ferveur retrouvée et retour de Trémoulinas : à Chaban-Delmas, les Girondins de Bordeaux s'offrent une soirée magique en Régional 1",
-   "d": "Pour leur retour au stade Chaban-Delmas après onze ans d'absence, les Girondins de Bordeaux ont dominé Bayonne (3-0) devant 30 310 spectateurs, ce samedi 19 décembre, établissant le nouveau record d'affluence de l'histoire du football amateur français. Dans une ferveur digne des grandes soirées européennes, les supporters bordelais ont savouré ce large succès en Régionale 1, marqué également par la rentrée surprise…",
-   "date": "2026-12-21T07:32:20.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/record-d-affluence-ferveur-retrouvee-et-retour-de-tremoulinas-a-chaban-delmas-les-girondins-de-bordeaux-s-offrent-une-soiree-magique-en-regionale-1-3469295.html",
-   "img": "https://france3-regions.franceinfo.fr/image/Cs_mA0p-4zKQm1SiE15GUB5Vxf0/930x620/regions/2026/12/20/6b27a53b69548379761368.jpg",
-   "src": "France 3"
-  },
-  {
    "t": "« Le piéton de Bordeaux », balade dessinée dans le port de la Lune",
    "d": "Dans \"Le piéton de Bordeaux\" (Glénat, 2026), François Ayroles propose 11 parcours dans la ville de pierre. Du centre historique aux nouveaux quartiers, des monuments incontournables aux curiosités secrètes, l'auteur et dessinateur, flanqué de son chien, donne envie de leur emboiter le pas. Un bon plan cadeau à mettre sous le sapin. The post « Le piéton de Bordeaux », balade dessinée dans le port de la Lune appeared…",
    "date": "2026-12-21T05:00:00.000Z",
@@ -259,7 +259,8 @@
   }
  ],
  "franceinfo": {
-  "https://www.franceinfo.fr/culture/cinema/clint-eastwood/je-me-suis-toujours-considere-comme-libertarien-sur-les-questions-de-societe-quand-clint-eastwood-parlait-de-politique_8341118.html": 1,
+  "https://www.franceinfo.fr/culture/cinema/clint-eastwood/clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-de-96-ans_4074195.html": 1,
+  "https://www.franceinfo.fr/culture/cinema/clint-eastwood/il-y-avait-de-la-mefiance-entre-eux-sergio-leone-a-transforme-clint-eastwood-en-icone-du-cinema-malgre-leurs-frictions_8341586.html": 1,
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/mort-de-clint-eastwood-onze-films-culte-de-la-carriere-de-l-acteur-et-du-realisateur_8341196.html": 1,
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/mort-de-clint-eastwood-ou-voir-ou-revoir-ses-meilleurs-films-a-la-television-et-sur-les-plateformes-de-streaming_8341313.html": 1,
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/on-vous-revele-96-anecdotes-que-vous-ignorez-sans-doute-sur-clint-eastwood-geant-d-hollywood-mort-a-96-ans_8341205.html": 1,
@@ -268,30 +269,27 @@
   "https://www.franceinfo.fr/culture/musique/eurovision/l-espagne-va-boycotter-l-eurovision-pour-la-seconde-annee-consecutive-pour-denoncer-la-participation-d-israel_8341541.html": 1,
   "https://www.franceinfo.fr/culture/noel-fetes-de-fin-annees/noel-deux-jours-avant-le-reveillon-dans-les-coulisses-du-deuxieme-plus-grand-marche-de-gros-de-france_8340155.html": 1,
   "https://www.franceinfo.fr/decouverte/noel/temoignages-les-temps-sont-durs-quand-les-appels-a-la-solidarite-familiale-remplacent-les-listes-de-cadeaux-pour-noel_8325303.html": 1,
-  "https://www.franceinfo.fr/decouverte/vacances/la-journee-de-mercredi-classee-rouge-dans-le-sens-des-departs-en-auvergne-rhone-alpes-et-en-ile-de-france_8340557.html": 1,
   "https://www.franceinfo.fr/economie/budget/dans-son-budget-2027-le-gouvernement-impose-un-gel-de-pres-de-deux-milliards-d-euros-supplementaires-aux-ministeres_8341271.html": 1,
   "https://www.franceinfo.fr/economie/budget/gel-de-pres-de-deux-milliards-d-euros-supplementaires-pour-les-ministeres-eric-coquerel-denonce-un-coup-de-rabot-dans-le-dos_8341127.html": 1,
-  "https://www.franceinfo.fr/economie/commerce/la-prolongation-des-soldes-d-hivers-est-elle-vraiment-utile_8340158.html": 1,
   "https://www.franceinfo.fr/economie/fraude/reportage-qu-est-ce-qui-vous-fait-dire-que-le-nougat-est-fabrique-a-montelimar-sur-les-marches-de-noel-la-repression-des-fraudes-traque-les-arnaques_8341289.html": 1,
   "https://www.franceinfo.fr/economie/les-virements-entre-les-banques-seront-bloques-entre-le-25-et-le-28-decembre-puis-entre-le-1er-et-le-4-janvier_8341646.html": 1,
   "https://www.franceinfo.fr/economie/votre-argent/livret-a/la-fuite-des-depots-sur-le-livret-a-s-est-poursuivie-en-novembre-a-cause-de-son-taux-juge-moins-attractif-que-d-autres-placements_8341241.html": 1,
   "https://www.franceinfo.fr/elections/la-dynamique-est-de-notre-cote-la-campagne-de-raphael-glucksmann-peut-elle-decoller-apres-les-ralliements-d-amine-kessaci-et-bernard-cazeneuve_8340086.html": 1,
   "https://www.franceinfo.fr/elections/les-dates-de-l-election-presidentielle-avancees-d-une-semaine-le-scrutin-aura-lieu-les-11-et-25-avril-annonce-l-elysee_8341496.html": 1,
   "https://www.franceinfo.fr/elections/presidentielle-2027-les-equipes-des-candidats-ont-elles-mise-sur-le-made-in-france-pour-leurs-produits-derives_8341625.html": 1,
+  "https://www.franceinfo.fr/elections/serez-vous-en-vacances-au-moment-du-premier-et-du-second-tour-de-l-election-presidentielle-avances-d-une-semaine_8341673.html": 1,
   "https://www.franceinfo.fr/environnement/meteo/neige/reportage-on-est-heureux-de-pouvoir-proposer-du-ski-a-nos-vacanciers-la-station-de-l-alpe-du-grand-serre-ouvre-plus-tot-que-prevu-grace-aux-chutes-de-neige_8341433.html": 1,
-  "https://www.franceinfo.fr/faits-divers/sur-le-marche-de-noel-des-champs-elysees-une-employee-grievement-blessee-aux-mains-par-une-machine-a-beignets_8341331.html": 1,
   "https://www.franceinfo.fr/faits-divers/terrorisme/attentat-raciste-a-trappes/apres-l-attentat-raciste-dans-les-yvelines-la-marche-marseille-trappes-est-un-moment-formidable-avec-beaucoup-de-fraternite-decrit-l-organisateur_8341523.html": 1,
   "https://www.franceinfo.fr/internet/nvidia/nvidia-fragilise-par-une-enquete-du-new-york-times-sur-la-presence-de-ses-puces-dans-des-drones-iraniens_8341535.html": 1,
-  "https://www.franceinfo.fr/internet/spacex/spacex-a-recupere-le-deuxieme-etage-de-sa-megafusee-starship-reussissant-un-double-historique_8340656.html": 1,
   "https://www.franceinfo.fr/monde/afrique/nigeria/des-hommes-armes-tuent-25-personnes-dans-le-nord-du-nigeria_8341412.html": 1,
   "https://www.franceinfo.fr/monde/chine/hong-kong/les-etats-unis-demandent-la-liberation-humanitaire-de-l-ex-magnat-des-medias-jimmy-lai-hospitalise-apres-avoir-ete-condamne-a-20-ans-de-prison-a-hong-kong_8340989.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/comment-l-ukraine-tente-de-transformer-en-ile-la-crimee-principal-trophee-de-vladimir-poutine_8338392.html": 1,
+  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/la-guerre-fait-rage-a-proximite-de-nos-frontieres-et-nous-en-ressentons-les-effets-un-objet-volant-en-provenance-de-russie-abattu-en-finlande_8341748.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/les-treves-ont-elles-ete-respectees-entre-l-ukraine-et-la-russie-depuis-le-debut-de-la-guerre_8341274.html": 1,
   "https://www.franceinfo.fr/monde/israel/donald-trump-est-le-meilleur-ami-d-israel-lance-le-nouveau-premier-ministre-israelien-gadi-eisenkot-a-l-issue-de-leur-premiere-rencontre_8340998.html": 1,
   "https://www.franceinfo.fr/monde/proche-orient/irak/l-iran-promet-une-reponse-decisive-et-severe-apres-une-attaque-meurtriere-attribuee-aux-etats-unis-en-irak_8341031.html": 1,
+  "https://www.franceinfo.fr/monde/russie/la-russie-consacre-7-milliards-d-euros-pour-des-operations-de-propagande-et-de-desinformation_8341805.html": 1,
   "https://www.franceinfo.fr/monde/usa/le-congres-americain-restreint-l-exportation-de-puces-informatiques-l-ue-regrette-cette-decision-et-la-chine-promet-une-reponse-vigoureuse_8339198.html": 1,
-  "https://www.franceinfo.fr/politique/hamza-la-douane-ne-fera-pas-de-stage-a-l-elysee-car-il-ne-remplit-pas-les-conditions-d-exemplarite-requises_8340710.html": 1,
-  "https://www.franceinfo.fr/politique/ump/nadine-morano/la-cour-d-appel-ecarte-l-immunite-parlementaire-de-nadine-morano-et-relance-l-instruction-dans-l-affaire-d-un-tweet-contre-la-marche-des-fiertes_8341178.html": 1,
   "https://www.franceinfo.fr/sante/handicap/un-risque-majeur-de-discrimination-de-nouvelles-exigences-pour-les-eleves-en-situation-de-handicap-qui-passent-les-concours-aux-ecoles-d-ingenieurs_8341493.html": 1,
   "https://www.franceinfo.fr/sante/maladie/grippe/la-grippe-le-covid-19-et-la-bronchiolite-continuent-de-monter-avant-les-fetes-a-des-niveaux-similaires-qu-en-2025_8340983.html": 1,
   "https://www.franceinfo.fr/sports/athletisme/des-milliers-de-peres-noel-sortent-en-avance-pour-une-course-urbaine_8339963.html": 0,
@@ -308,7 +306,7 @@
   "https://www.franceinfo.fr/sports/foot/mort-de-diego-maradona/des-peines-allant-de-huit-a-dix-ans-de-prison-pour-les-trois-principaux-accuses-dans-le-proces-de-la-mort-de-diego-maradona_8340347.html": 1,
   "https://www.franceinfo.fr/sports/handball/championnat-d-europe/dans-les-coulisses-de-l-equipe-de-france-apres-la-victoire-en-finale-de-l-euro_8341346.html": 0,
   "https://www.franceinfo.fr/sports/handball/championnat-d-europe/les-bleues-encore-sur-un-petit-nuage-apres-leur-sacre-face-a-l-allemagne-a-l-euro-de-handball_8339744.html": 1,
-  "https://www.franceinfo.fr/sports/sports-d-hiver/ski-alpin/coupe-du-monde/le-francais-clement-noel-s-empare-de-la-2e-place-sur-le-slalom-d-alta-badia-simplement-battu-par-le-suisse-loic-meillard_8339153.html": 1,
+  "https://www.franceinfo.fr/sports/la-boxe-le-rugby-et-le-golfeur-clint-eastwood-et-la-passion-du-sport_8341718.html": 1,
   "https://www.franceinfo.fr/sports/voile/vendee-globe/rencontre-avec-charlotte-yven-la-nouvelle-perle-de-la-voile-francaise-en-route-vers-le-vendee-globe_8334885.html": 0
  }
 }
