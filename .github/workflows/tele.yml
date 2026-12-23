@@ -1,0 +1,40 @@
+name: Programme TV
+
+on:
+  schedule:
+    - cron: '25 5,11,16 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/tele.js'
+      - '.github/workflows/tele.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tele
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Récupérer le programme du soir
+        run: node scripts/tele.js
+      - name: Publier si changé
+        if: github.ref == 'refs/heads/main'
+        run: |
+          if [ -n "$(git status --porcelain tele)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add tele
+            git commit -m "Programme TV"
+            git pull --rebase -q origin main
+            git push -q
+          fi
