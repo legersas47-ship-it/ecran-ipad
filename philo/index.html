@@ -198,7 +198,7 @@ $('page').onclick = function (ev) {
   if (!c || c === this) { return; }
   d = function (n) { return c.getAttribute('data-' + n); };
   if (d('s') !== null) { ouvrir(+d('s')); }
-  else if (d('e') !== null) { etape = etape === +d('e') ? -1 : +d('e'); dessiner(); }
+  else if (d('e') !== null) { etape = etape === +d('e') ? -1 : +d('e'); dessiner(); if (window.innerWidth < 768) { document.querySelector('.detail').scrollIntoView(); } }
   else if (d('v') !== null) { lire(+d('v')); }
   else if (d('a') === 'autre') { numero = (numero + 1) % sujet.phrases.length; dessiner(); }
   else { sommaire(); }
