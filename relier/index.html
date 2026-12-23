@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Relier Spotify à mon écran</title>
+<style>
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #160d08; color: #f6e9dc; font: 18px/1.5 -apple-system, "Segoe UI", sans-serif; text-align: center; }
+form { padding: 24px; } h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; } p { margin: 0 0 22px; color: #d9bfa9; }
+input { width: 300px; max-width: 100%; box-sizing: border-box; padding: 14px; border-radius: 16px; border: 1px solid #7a4a2a; background: #24140b; color: #fff; font-size: 32px; letter-spacing: 4px; text-align: center; text-transform: uppercase; }
+button { display: block; margin: 20px auto 0; padding: 14px 28px; border: 0; border-radius: 24px; background: #e2681f; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
+#msg { min-height: 27px; margin: 18px 0 0; color: #ffb37a; }
+</style>
+</head>
+<body>
+<form id="f">
+  <h1>Relier Spotify à mon écran</h1>
+  <p>Tape le code affiché sur l'iPad.<br>N'entre jamais un code que quelqu'un d'autre t'envoie.</p>
+  <input id="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Code affiché sur l'iPad" autofocus>
+  <button type="submit">Continuer vers Spotify</button>
+  <div id="msg" role="status"></div>
+</form>
+<script>
+// Reprend le défi préparé par l'iPad et ouvre la page d'autorisation Spotify. Le retour est traité par la page principale (retourSpotify).
+document.getElementById('f').onsubmit = function (e) {
+  e.preventDefault();
+  var dire = function (t) { document.getElementById('msg').textContent = t; };
+  var c = document.getElementById('code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), x = new XMLHttpRequest();
+  if (c.length !== 8) { dire('Le code compte 8 caractères.'); return; }
+  dire('Vérification…');
+  x.open('GET', 'https://textdb.dev/api/data/ecran-sp-' + c + '?_=' + Date.now()); x.timeout = 15000;
+  x.onload = function () {
+    var d = null; try { d = JSON.parse(x.responseText); } catch (err) {}
+    if (!d || !/^[\w-]{43}$/.test(d.defi) || !/^relais-[\w-]{24}$/.test(d.etat)) { dire('Code inconnu. Vérifie-le sur l’iPad.'); return; }
+    if (d.fin < Date.now()) { dire('Code expiré. Demandes-en un nouveau sur l’iPad.'); return; }
+    window.location.href = 'https://accounts.spotify.com/authorize?client_id=4ccf0474533a4f17a5ec5f52c259fcb5&response_type=code&code_challenge_method=S256' +
+      '&redirect_uri=' + encodeURIComponent('https://legersas47-ship-it.github.io/ecran-ipad/') + '&state=' + d.etat + '&code_challenge=' + d.defi +
+      '&scope=' + encodeURIComponent('user-read-playback-state user-modify-playback-state playlist-read-private playlist-read-collaborative');
+  };
+  x.onerror = x.ontimeout = function () { dire('Pas de connexion, réessaie.'); };
+  x.send();
+};
+</script>
+</body>
+</html>
