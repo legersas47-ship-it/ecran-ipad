@@ -140,6 +140,14 @@
  ],
  "local": [
   {
+   "t": "Révoqué de la fonction publique pour enfreinte au devoir de réserve, un militant du RN préside toujours une association régionale de parents d’élèves",
+   "d": "En mai 2025, Jean-François Trapy a été révoqué de la fonction publique hospitalière pour plusieurs manquements, notamment au devoir de réserve. Ce militant du Rassemblement national affichait ses opinions à l’hôpital, et aurait proféré des injures racistes et menacé des collègues. Depuis, il a été élu vice-président délégué du CCAS de la mairie RN de Saint-Savin et préside toujours l'Unaape Aquitaine, une…",
+   "date": "2026-12-23T05:00:00.000Z",
+   "l": "https://rue89bordeaux.com/2026/12/revoque-de-la-fonction-publique-pour-avoir-enfreint-le-devoir-de-reserve-un-militant-du-rn-preside-toujours-une-association-regionale-de-parents-deleves/",
+   "img": "https://rue89bordeaux.com/wp-content/uploads/2026/12/facebook-trapy.jpg__rs?x=50&y=50",
+   "src": "Rue89 Bordeaux"
+  },
+  {
    "t": "\"Les gens ne portent plus de masques\" : les virus de la grippe, Covid-19 et bronchiolite circulent activement en Aquitaine",
    "d": "Les données sont en hausse constantes depuis plusieurs semaines en Nouvelle-Aquitaine, et la tendance se confirme. La grippe est bien installée, la bronchiolite est en phase de pré-épidémie, et le Covid-19 fait un bond. Les professionnels en appellent à la vigilance de tous pour limiter la propagation des virus.",
    "date": "2026-12-22T17:08:51.000Z",
@@ -242,18 +250,13 @@
    "l": "https://rue89bordeaux.com/2026/12/grievement-blesse-par-la-police-lors-de-la-manifestation-du-17-octobre-a-bordeaux-un-photographe-temoigne/",
    "img": "https://rue89bordeaux.com/wp-content/uploads/2026/12/photo-martial-scaled.jpeg__rs?x=50&y=50",
    "src": "Rue89 Bordeaux"
-  },
-  {
-   "t": "« Pas de Bolloré dans nos cinés ! » : Extinction Rebellion Bordeaux cible l’UGC",
-   "d": "Vendredi 18 décembre, des militants d’Extinction Rebellion Bordeaux et de collectifs alliés ont mené une action à l’UGC Bordeaux centre pour dénoncer la concentration des industries culturelles dans l’empire de Vincent Bolloré. Une opération qui intervient alors que Canal+ a pris le contrôle du réseau de cinémas et que le milliardaire vient de comparaître dans un procès pour corruption présumée. The post « Pas de…",
-   "date": "2026-12-19T01:04:08.000Z",
-   "l": "https://rue89bordeaux.com/2026/12/pas-de-bollore-dans-nos-cines-extinction-rebellion-bordeaux-cible-lugc/",
-   "img": "https://rue89bordeaux.com/wp-content/uploads/2026/12/bollore-ugc-792x594.jpg__rs?x=50&y=50",
-   "src": "Rue89 Bordeaux"
   }
  ],
  "franceinfo": {
   "https://www.franceinfo.fr/culture/cinema/clint-eastwood/clint-eastwood-legende-du-cinema-americain-est-mort-a-l-age-de-96-ans_4074195.html": 1,
+  "https://www.franceinfo.fr/culture/cinema/clint-eastwood/il-a-signe-certains-des-meilleurs-films-de-ces-55-dernieres-annees-salue-steven-spielberg-apres-la-mort-de-clint-eastwood_8340944.html": 1,
+  "https://www.franceinfo.fr/culture/cinema/clint-eastwood/synonyme-de-cinema-cineaste-legendaire-les-reactions-du-monde-du-cinema-apres-mort-de-clint-eastwood_8340974.html": 1,
+  "https://www.franceinfo.fr/culture/coups-de-coeur-culture/il-y-a-des-signaux-qui-font-peur-cette-annee-le-createur-de-la-comedie-musicale-black-legends-valery-rodriguez-ne-cache-pas-son-inquietude-pour-le-spectacle-vivant_8335002.html": 1,
   "https://www.franceinfo.fr/decouverte/noel/temoignages-les-temps-sont-durs-quand-les-appels-a-la-solidarite-familiale-remplacent-les-listes-de-cadeaux-pour-noel_8325303.html": 1,
   "https://www.franceinfo.fr/decouverte/vacances/la-journee-de-mercredi-classee-rouge-dans-le-sens-des-departs-en-auvergne-rhone-alpes-et-en-ile-de-france_8340557.html": 1,
   "https://www.franceinfo.fr/economie/commerce/la-prolongation-des-soldes-d-hivers-est-elle-vraiment-utile_8340158.html": 1,
@@ -261,7 +264,6 @@
   "https://www.franceinfo.fr/economie/votre-argent/une-mesure-de-bon-sens-on-vous-explique-pourquoi-il-est-recommande-de-garder-un-peu-d-argent-liquide-chez-soi-pas-seulement-face-aux-cyberattaques_8340020.html": 1,
   "https://www.franceinfo.fr/elections/la-dynamique-est-de-notre-cote-la-campagne-de-raphael-glucksmann-peut-elle-decoller-apres-les-ralliements-d-amine-kessaci-et-bernard-cazeneuve_8340086.html": 1,
   "https://www.franceinfo.fr/elections/video-le-militant-marseillais-anti-narcotrafic-amine-kessaci-apporte-son-soutien-a-raphael-glucksmann-et-quitte-les-ecologistes_8340191.html": 1,
-  "https://www.franceinfo.fr/environnement/meteo/neige/c-est-magique-tout-est-blanc-la-station-alpine-de-chamrousse-se-pare-de-neige-pour-le-debut-des-vacances_8338745.html": 1,
   "https://www.franceinfo.fr/faits-divers/police/violences-policieres/la-famille-de-mael-lyceen-eborgne-a-tours-denonce-l-attitude-inhumaine-des-policiers-presents-lors-des-faits_8340413.html": 1,
   "https://www.franceinfo.fr/internet/intelligence-artificielle/intelligence-artificielle-puces-electroniques-comment-la-guerre-entre-washington-et-pekin-menace-les-interets-europeens_8340320.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-psg-victime-d-une-cyberattaque-des-donnees-d-abonnes-potentiellement-exposees-en-ligne_8339114.html": 1,
@@ -271,7 +273,8 @@
   "https://www.franceinfo.fr/monde/europe/explosion-meurtriere-dans-une-usine-en-serbie/des-drones-tires-sur-ordre-de-moscou-probablement-a-l-origine-de-l-explosion-dans-l-usine-d-armement-en-serbie-selon-le-new-york-times_8340740.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/comment-l-ukraine-tente-de-transformer-en-ile-la-crimee-principal-trophee-de-vladimir-poutine_8338392.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-des-frappes-russes-font-six-morts-et-neuf-blesses-a-zaporijjia_8340653.html": 1,
-  "https://www.franceinfo.fr/monde/israel/le-nouveau-premier-ministre-israelien-gadi-eisenkot-rencontre-donald-trump-pour-un-premier-echange_8340749.html": 1,
+  "https://www.franceinfo.fr/monde/israel/donald-trump-est-le-meilleur-ami-d-israel-lance-le-nouveau-premier-ministre-israelien-gadi-eisenkot-a-l-issue-de-leur-premiere-rencontre_8340998.html": 1,
+  "https://www.franceinfo.fr/monde/proche-orient/irak/l-iran-promet-une-reponse-decisive-et-severe-apres-une-attaque-meurtriere-attribuee-aux-etats-unis-en-irak_8341031.html": 1,
   "https://www.franceinfo.fr/monde/usa/le-congres-americain-restreint-l-exportation-de-puces-informatiques-l-ue-regrette-cette-decision-et-la-chine-promet-une-reponse-vigoureuse_8339198.html": 1,
   "https://www.franceinfo.fr/monde/usa/presidentielle/donald-trump/donald-trump-annonce-qu-un-batiment-hebergeant-la-croix-rouge-va-etre-integre-a-la-maison-blanche-pour-en-faire-son-musee_8340572.html": 1,
   "https://www.franceinfo.fr/politique/achat-de-seche-cheveux-primes-remunerations-elevees-pres-de-600-000-euros-d-irregularites-pointees-dans-le-fonctionnement-du-centre-de-gestion-de-la-fonction-publique-territoriale-de-corse-du-sud_8340641.html": 1,
@@ -279,7 +282,6 @@
   "https://www.franceinfo.fr/politique/melenchon/le-directeur-general-de-reporters-sans-frontieres-estime-que-jean-luc-melenchon-a-declare-la-guerre-aux-medias_8340686.html": 1,
   "https://www.franceinfo.fr/sante/alimentation/la-prefecture-de-l-herault-prolonge-l-interdiction-de-la-vente-des-coquillages-de-l-etang-de-thau_8340587.html": 1,
   "https://www.franceinfo.fr/societe/education/blocage-des-lycees/le-conseil-d-etat-rejette-un-recours-contre-les-placements-en-garde-a-vue-massifs-de-lyceens_8340746.html": 1,
-  "https://www.franceinfo.fr/societe/prisons/deux-detenus-retrouves-pendus-chacun-dans-leur-cellule-a-villefranche-sur-saone-dans-le-rhone_8340635.html": 1,
   "https://www.franceinfo.fr/sports/athletisme/des-milliers-de-peres-noel-sortent-en-avance-pour-une-course-urbaine_8339963.html": 0,
   "https://www.franceinfo.fr/sports/celia-gery-moise-kouame-mary-ambre-moluh-les-revelations-francaises-de-l-annee-2026_8306979.html": 1,
   "https://www.franceinfo.fr/sports/cyclisme/remco-evenepoel/pendant-les-dix-premiers-kilometres-j-etais-avec-les-premiers-remco-evenepoel-raconte-son-premier-semi-marathon-a-16-ans_8340311.html": 0,
