@@ -287,11 +287,20 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .tl-bas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 8px 0; }
 .tl-bas b { -webkit-flex: 1; flex: 1; min-width: 0; font-size: 22px; font-weight: 600; }
 .tl-bas button { padding: 9px 15px; border-radius: 19px; font-size: 14px; border: 1px solid rgba(255,168,100,0.25); color: #f2e2d2; }
-.tl-min { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 16px 8px 0; font-size: 14px; color: #c9ad97; }
+.tl-min { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 124px; margin-top: 14px; padding: 0 18px; }
 .tl-min.cache { display: none; }
-.tl-min span { margin-right: 12px; }
-.tl-min button { padding: 9px 14px; margin-right: 8px; border-radius: 19px; font-size: 14px; border: 1px solid rgba(255,168,100,0.25); color: #f2e2d2; }
-.tl-min button.actif { background: linear-gradient(135deg, #ff9440, #e2581c); color: #fff; }
+.m-g { width: 186px; -webkit-flex: none; flex: none; }
+.m-g small { display: block; font-size: 13px; color: #c9ad97; }
+.m-g b { display: block; margin: 2px 0; font-size: 26px; font-weight: 300; line-height: 1.15; color: #c9ad97; }
+.m-g b.on { font-size: 46px; line-height: 1.05; letter-spacing: -1px; color: #ffb37a; }
+.m-d { position: relative; -webkit-flex: 1; flex: 1; min-width: 0; height: 84px; margin-left: 14px; border-radius: 16px; overflow: hidden; background: rgba(0,0,0,0.28); }
+.m-d:after { content: ""; position: absolute; left: 50%; top: 0; width: 4px; height: 50px; margin-left: -2px; border-radius: 0 0 3px 3px; background: #ff8a3c; pointer-events: none; }
+.m-roue { height: 104px; overflow-x: scroll; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.m-long { height: 84px; }
+.m-bande { position: relative; height: 84px; }
+.m-bande i { position: absolute; top: 12px; width: 2px; height: 20px; margin-left: -1px; background: rgba(255,200,150,0.35); }
+.m-bande i.gr { height: 32px; background: rgba(255,200,150,0.75); }
+.m-bande span { position: absolute; top: 54px; width: 80px; margin-left: -40px; text-align: center; font-size: 14px; color: #e7cdb7; }
 .tl-d { width: 270px; -webkit-flex: none; flex: none; }
 
 /* Portrait et iPhone : une colonne qui défile */
@@ -422,7 +431,10 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
         <div class="tl-g">
           <div class="tl-ecran"><div id="tl-lecteur"></div><div class="tl-msg" id="tl-msg"></div></div>
           <div class="tl-bas"><b id="tl-nom">Télé</b><button class="cache" id="tl-stop" type="button">Arrêter</button></div>
-          <div class="tl-min cache" id="tl-min"><span id="tl-reste"></span></div>
+          <div class="tuile tl-min cache" id="tl-min">
+            <div class="m-g"><small id="m-titre"></small><b id="m-reste"></b><small id="m-sous"></small></div>
+            <div class="m-d"><div class="m-roue" id="m-roue"><div class="m-long" id="m-long"><div class="m-bande" id="m-bande"></div></div></div></div>
+          </div>
         </div>
         <section class="tuile tl-d"><div class="t-tete">Chaînes</div><div class="liste" id="tl-liste"></div></section>
       </div>
@@ -807,29 +819,63 @@ function dessinerTele() {
   z.scrollTop = haut;
   $('tl-nom').textContent = numTele < 0 ? 'Télé' : CHAINES[numTele].nom;
   $('tl-stop').className = numTele < 0 ? 'cache' : '';
-  $('tl-min').className = numTele < 0 ? 'tl-min cache' : 'tl-min';
+  $('tl-min').className = numTele < 0 ? 'tuile tl-min cache' : 'tuile tl-min';
   if (numTele < 0) { $('tl-msg').textContent = 'Choisis une chaîne dans la liste.'; }
+  suivreMinuteur();
 }
 $('tl-stop').onclick = arreterTele;
 
-/* Minuteur : arrête la télé et revient à l'accueil. Il continue quand on change de chaîne. */
-var MINUTEURS = [15, 30, 60, 90], dureeMinuteur = 0, finMinuteur = 0;
+/* Minuteur : une molette que l'on fait glisser sous un repère fixe. À la fin, la télé s'arrête et l'accueil revient.
+   Il continue quand on change de chaîne, et la molette avance avec le temps qui reste. */
+var MINUTEUR_MAX = 180, PAS_MINUTEUR = 5, PX_MINUTE = 8;
+var finMinuteur = 0, roueTenue = false, roueManuelle = false, roueBougee = false, poseRoue = null;
+function dureeTexte(m) { return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + pad(m % 60) : ''); }
+function minutesRoue() { return Math.max(0, Math.min(MINUTEUR_MAX, Math.round($('m-roue').scrollLeft / PX_MINUTE / PAS_MINUTEUR) * PAS_MINUTEUR)); }
 function reglerMinuteur(minutes) {
-  dureeMinuteur = minutes; finMinuteur = minutes ? new Date().getTime() + minutes * 60000 : 0;
-  var b = $('tl-min').getElementsByTagName('button'), i;
-  for (i = 0; i < b.length; i++) { b[i].className = MINUTEURS[i] === minutes ? 'actif' : ''; }
+  clearTimeout(poseRoue); roueManuelle = roueBougee = false;
+  finMinuteur = minutes ? new Date().getTime() + minutes * 60000 : 0;
   suivreMinuteur();
 }
-function suivreMinuteur() {
-  var reste = finMinuteur - new Date().getTime();
-  if (finMinuteur && reste <= 0) { montrer('accueil'); return; }
-  $('tl-reste').textContent = finMinuteur ? 'Arrêt dans ' + Math.ceil(reste / 60000) + ' min' : 'Minuteur';
+function ecrireMinuteur(titre, valeur, sous, actif) {
+  $('m-titre').textContent = titre; $('m-reste').textContent = valeur; $('m-sous').textContent = sous; $('m-reste').className = actif ? 'on' : '';
 }
-MINUTEURS.forEach(function (m) {
-  var b = el('button', null, m < 60 ? m + ' min' : m === 60 ? '1 h' : '1 h ' + (m - 60)); b.type = 'button';
-  b.onclick = function () { reglerMinuteur(dureeMinuteur === m ? 0 : m); };
-  $('tl-min').appendChild(b);
-});
+function suivreMinuteur() {
+  var reste = Math.max(0, Math.ceil((finMinuteur - new Date().getTime()) / 1000)), h = Math.floor(reste / 3600), m = Math.floor(reste / 60) % 60;
+  if (finMinuteur && !reste) { montrer('accueil'); return; }
+  if (roueManuelle) { return; }
+  if (finMinuteur) { ecrireMinuteur('Temps restant', (h ? h + ':' + pad(m) : m) + ':' + pad(reste % 60), 'Arrêt à ' + hhmm(new Date(finMinuteur)), true); }
+  else { ecrireMinuteur('Minuteur', 'Désactivé', 'Fais glisser la molette', false); }
+  $('m-roue').scrollLeft = Math.round(reste / 60 * PX_MINUTE);
+}
+function poserRoue() {
+  clearTimeout(poseRoue);
+  poseRoue = setTimeout(function () {
+    if (roueTenue || !roueManuelle) { return; }
+    if (roueBougee) { reglerMinuteur(minutesRoue()); } else { roueManuelle = false; suivreMinuteur(); }
+  }, 250);
+}
+(function () {
+  var roue = $('m-roue'), bande = $('m-bande'), m, t;
+  $('m-long').style.width = 'calc(100% + ' + MINUTEUR_MAX * PX_MINUTE + 'px)';
+  bande.style.width = MINUTEUR_MAX * PX_MINUTE + 'px';
+  bande.style.marginLeft = 'calc(50% - ' + MINUTEUR_MAX * PX_MINUTE / 2 + 'px)';
+  for (m = 0; m <= MINUTEUR_MAX; m += PAS_MINUTEUR) {
+    t = el('i', m % 15 ? '' : 'gr'); t.style.left = m * PX_MINUTE + 'px'; bande.appendChild(t);
+    if (m % 15 === 0) { t = el('span', null, m ? dureeTexte(m) : 'Non'); t.style.left = m * PX_MINUTE + 'px'; bande.appendChild(t); }
+  }
+  var prendre = function () { roueTenue = roueManuelle = true; roueBougee = false; clearTimeout(poseRoue); };
+  var lacher = function () { roueTenue = false; poserRoue(); };
+  roue.addEventListener('touchstart', prendre, false);
+  roue.addEventListener('touchend', lacher, false);
+  roue.addEventListener('touchcancel', lacher, false);
+  roue.addEventListener('wheel', function () { roueManuelle = true; }, false);
+  roue.addEventListener('scroll', function () {
+    if (!roueManuelle) { return; }
+    roueBougee = true; var n = minutesRoue();
+    ecrireMinuteur('Arrêt dans', n ? dureeTexte(n) : 'Désactivé', 'Lâche pour valider', n > 0);
+    poserRoue();
+  }, false);
+})();
 suivreMinuteur();
 setInterval(suivreMinuteur, 1000);
 
