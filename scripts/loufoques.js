@@ -1,6 +1,6 @@
 // Récupère les paris « loufoques » de Polymarket (pop culture, célébrités, Noël, OVNI, YouTube, GTA VI…)
 // et les écrit dans loufoques.json, lu par index.html pour des paris fictifs.
-// Lancé toutes les 30 min par GitHub Actions : Polymarket refuse les appels depuis un navigateur
+// Lancé toutes les 2 h par GitHub Actions : Polymarket refuse les appels depuis un navigateur
 // (et le site est bloqué en France), on passe donc par ce script côté serveur.
 // Le fichier garde aussi le résultat des marchés terminés pour régler les paris en cours sur l'iPad.
 'use strict';
