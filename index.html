@@ -205,8 +205,8 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 #citation { margin-top: 6px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14px; color: #c9ad97; line-height: 1.3; max-height: 2.6em; overflow: hidden; }
 #citation span { font-style: normal; font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; color: #8f7663; margin-left: 6px; }
 
-#v-philo { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,168,100,0.13); }
-#v-philo iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+#v-philo, #v-dessin { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,168,100,0.13); }
+#v-philo iframe, #v-dessin iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
 
 /* Vue Paris */
 .paris { position: relative; height: 100%; border-radius: 22px; overflow: hidden; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
@@ -495,6 +495,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <div class="entete"><div id="heure">--:--</div><div class="ent-d"><div id="date"></div><div id="citation"></div></div></div>
     <!-- PHILO : dans un cadre, pour que la radio continue -->
     <div class="vue cache" id="v-philo"><iframe id="ph-cadre" title="Philo" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+    <div class="vue cache" id="v-dessin"><iframe id="ds-cadre" title="Écrire à Claude"></iframe></div>
     <!-- ACCUEIL -->
     <div class="vue" id="v-accueil">
       <div class="grille">
@@ -794,6 +795,8 @@ function montrer(vue) {
   $('n-tele').className = vue === 'tele' ? 'actif' : '';
   $('v-philo').className = vue === 'philo' ? 'vue' : 'vue cache';
   $('n-philo').className = vue === 'philo' ? 'actif' : '';
+  $('v-dessin').className = vue === 'dessin' ? 'vue' : 'vue cache';
+  $('n-dessin').className = vue === 'dessin' ? 'actif' : '';
   if (vue !== 'philo') { $('ph-cadre').src = 'about:blank'; }
   if (vue === 'paris') { afficherParis(); }
   if (vue === 'prog') { dessinerProg(); }
@@ -810,7 +813,15 @@ $('n-philo').onclick = function () { ouvrirPhilo(); };
 $('n-spotify').onclick = function () { montrer('spotify'); };
 function ouvrirKessa() { window.location.href = 'kessa/?retour=1'; }
 $('n-kessa').onclick = ouvrirKessa;
-$('n-dessin').onclick = function () { window.location.href = 'dessin/'; };
+// Chargée une seule fois : le dessin en cours survit quand on change d'onglet
+$('n-dessin').onclick = function () { montrer('dessin'); if (!$('ds-cadre').getAttribute('src')) { $('ds-cadre').src = 'dessin/'; } };
+// Un appui dans un cadre ne remonte pas jusqu'ici : sans ce relais, la veille se lancerait pendant qu'on s'en sert
+['ph-cadre', 'ds-cadre'].forEach(function (id) {
+  $(id).addEventListener('load', function () {
+    var d = null; try { d = $(id).contentDocument; } catch (e) {}
+    if (d) { ['touchstart', 'touchend', 'click', 'keydown'].forEach(function (t) { d.addEventListener(t, noterAppui, true); }); }
+  }, false);
+});
 $('n-oeuvres').onclick = function () { window.location.href = 'oeuvres/'; };
 
 /* Glissement au doigt : aller(+1) vers la gauche, aller(-1) vers la droite. Renvoie une fonction qui dit si l'appui qui se termine était un glissement. */
