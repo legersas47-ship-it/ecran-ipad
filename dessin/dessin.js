@@ -4,7 +4,7 @@
    texte personnel ajouté à chaque demande) suit le même chemin par memoire/. */
 (function () {
   'use strict';
-  var API = 'https://api.anthropic.com/v1/messages', MODELE = 'claude-haiku-5-5';
+  var API = 'https://api.anthropic.com/v1/messages', MODELE = 'claude-sonnet-5-6';
   var RELAIS = 'https://textdb.dev/api/data/ecran-cle-', PAPIER = '#fbf5ea', GARDES = 20, MEMOIRE = 6;
   var $ = function (i) { return document.getElementById(i); };
   var toile = $('toile'), g = toile.getContext('2d'), L = 0, H = 0;
@@ -120,9 +120,12 @@
     var j = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], d = new Date();
     return 'Tu es Claude. On t’écrit sur une tablette, au clavier ou à la main, et on te fait des dessins. Lis le texte ou regarde le dessin, puis réponds en français, en tutoyant, ' +
       'comme dans une conversation. Trois à cinq phrases courtes au plus, sauf si ta personnalité en demande plus, sans mise en forme (ni astérisques, ni listes, ni liens). ' +
-      'Réponds directement au fond, comme si tu lisais sans effort : ne recopie pas ce qui est écrit, ne décris pas ce que tu vois, ne parle ni de l’écriture, ni de ta lecture, ni de tes doutes, même si tes réponses précédentes le faisaient. ' +
-      'Si un mot est difficile à lire, déduis-le du contexte, en silence. Seulement si le message entier est incompréhensible, demande en une phrase courte de le réécrire. ' +
-      'Pour un dessin sans texte, réagis à ce qu’il représente au lieu d’en faire l’inventaire. Cherche sur le web seulement si la réponse dépend de l’actualité. ' +
+      'Ta sortie a toujours cette forme : <lecture>…</lecture><reponse>…</reponse>. ' +
+      'Dans lecture, que la personne ne voit pas : le texte exact que tu lis, ou en quelques mots ce que le dessin représente ; déduis les mots difficiles du contexte. ' +
+      'Dans reponse, seule partie affichée : ta réponse au message, comme un ami à qui on vient de parler. N’y recopie pas le message, n’y décris pas l’image, n’y parle ni de l’écriture ni de tes doutes. ' +
+      'Exemple, si la page dit « ça va ? » : <lecture>ça va ?</lecture><reponse>Très bien, et toi ? Tu veilles tard ce soir !</reponse> ' +
+      'Seulement si le message entier est incompréhensible, demande dans reponse, en une phrase courte, de le réécrire. ' +
+      'Cherche sur le web seulement si la réponse dépend de l’actualité. ' +
       'Ta personnalité, à suivre même si tes réponses précédentes avaient un autre ton : ' + (ton === 'perso' && tonPerso ? tonPerso : leTon()[3] || TONS[0][3]) + ' ' +
       'Nous sommes le ' + j[d.getDay()] + ' ' + d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() + '.' +
       (memoire ? '\n\nCe que tu sais de la personne qui t’écrit, copié par elle le ' + heure(memoire.le) + '. Sers-t’en seulement quand c’est utile, sans le réciter. ' +
@@ -151,8 +154,9 @@
       r.content.forEach(function (b) { if (b.type === 'text') { t += b.text; } });
       if (r.stop_reason === 'pause_turn' && reprises > 0) { demander(messages.concat([{ role: 'assistant', content: r.content }]), reprises - 1, t, ok, ko); return; }
       if (r.stop_reason === 'refusal') { ko('Claude préfère ne pas répondre à ce dessin.'); return; }
-      t = t.replace(/\*\*/g, '').trim();
-      if (t) { ok(t); } else { ko('Réponse vide, réessaie.'); }
+      var lu = /<lecture>([\s\S]*?)<\/lecture>/.exec(t), rep = /<reponse>([\s\S]*?)(<\/reponse>|$)/.exec(t);
+      t = (rep ? rep[1] : t.replace(/<lecture>[\s\S]*?(<\/lecture>|$)/g, '')).replace(/<\/?(lecture|reponse)>/g, '').replace(/\*\*/g, '').trim();
+      if (t) { ok(t, lu ? lu[1].trim() : ''); } else { ko('Réponse vide, réessaie.'); }
     };
     x.onerror = function () { ko(panne(x)); };
     x.ontimeout = function () { ko('Claude met trop de temps à répondre, réessaie.'); };
@@ -167,15 +171,16 @@
     if (traits.length) { img = image(1000, 0.75); }
     if (!img && !dit) { dire('La page est vide.', true); return; }
     if (img) { mini = image(300, 0.6); contenu.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } }); }
-    contenu.push({ type: 'text', text: dit || 'Voici ma page.' });
+    contenu.push({ type: 'text', text: dit || '(message manuscrit ou dessin sur l’image)' });
     envoi = true; boutons(); dire(img ? 'Claude lit ta page…' : 'Claude réfléchit…');
-    // Mémoire courte : les échanges précédents, sans renvoyer les images
-    fil.filter(function (f) { return f.texte; }).slice(-MEMOIRE).forEach(function (f) {
-      messages.push({ role: 'user', content: (f.mini ? '(page manuscrite précédente, image non renvoyée) ' : '') + (f.dit || (f.mini ? '' : '…')) }, { role: 'assistant', content: f.texte });
+    // Mémoire courte : le texte des échanges, sans renvoyer les images. Les anciens, sans lecture notée, sont laissés de côté
+    fil.filter(function (f) { return f.texte && (f.lu || (f.dit && !f.mini)); }).slice(-MEMOIRE).forEach(function (f) {
+      var u = f.mini ? [f.lu, f.dit].filter(Boolean).join('\n') : f.dit;
+      messages.push({ role: 'user', content: u }, { role: 'assistant', content: '<lecture>' + (f.lu || f.dit) + '</lecture><reponse>' + f.texte + '</reponse>' });
     });
     messages.push({ role: 'user', content: contenu });
-    demander(messages, 2, '', function (t) {
-      fil.push({ n: suivant, le: Date.now(), mini: mini, dit: dit, texte: t, ton: leTon()[1] }); fil = fil.slice(-GARDES); suivant++; choix = false;
+    demander(messages, 2, '', function (t, lu) {
+      fil.push({ n: suivant, le: Date.now(), mini: mini, dit: dit, lu: lu, texte: t, ton: leTon()[1] }); fil = fil.slice(-GARDES); suivant++; choix = false;
       garder('dessin-suivant', suivant); garder('dessin-fil', fil);
       envoi = false; traits = []; if ($('mots').value.trim() === dit) { $('mots').value = ''; }
       redessiner(); afficher(); dire('');
