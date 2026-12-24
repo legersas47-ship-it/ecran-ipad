@@ -814,7 +814,7 @@ $('n-spotify').onclick = function () { montrer('spotify'); };
 function ouvrirKessa() { window.location.href = 'kessa/?retour=1'; }
 $('n-kessa').onclick = ouvrirKessa;
 // Chargée une seule fois : le dessin en cours survit quand on change d'onglet
-$('n-dessin').onclick = function () { montrer('dessin'); if (!$('ds-cadre').getAttribute('src')) { $('ds-cadre').src = 'dessin/'; } };
+$('n-dessin').onclick = function () { montrer('dessin'); if (!$('ds-cadre').getAttribute('src')) { $('ds-cadre').src = 'dessin/?v=' + new Date().getTime(); } };
 // Un appui dans un cadre ne remonte pas jusqu'ici : sans ce relais, la veille se lancerait pendant qu'on s'en sert
 ['ph-cadre', 'ds-cadre'].forEach(function (id) {
   $(id).addEventListener('load', function () {
