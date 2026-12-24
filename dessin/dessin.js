@@ -4,7 +4,7 @@
    texte personnel ajouté à chaque demande) suit le même chemin par memoire/. */
 (function () {
   'use strict';
-  var API = 'https://api.anthropic.com/v1/messages', MODELE = 'claude-haiku-5-5';
+  var API = 'https://api.anthropic.com/v1/messages', MODELE = 'claude-sonnet-5-6';
   var RELAIS = 'https://textdb.dev/api/data/ecran-cle-', PAPIER = '#fbf5ea', GARDES = 20, MEMOIRE = 6;
   var $ = function (i) { return document.getElementById(i); };
   var toile = $('toile'), g = toile.getContext('2d'), L = 0, H = 0;
