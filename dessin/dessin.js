@@ -7,6 +7,9 @@
   var API = 'https://api.anthropic.com/v1/messages', MODELE = 'claude-sonnet-5-6';
   var RELAIS = 'https://textdb.dev/api/data/ecran-cle-', PAPIER = '#fbf5ea', GARDES = 20, MEMOIRE = 6;
   var $ = function (i) { return document.getElementById(i); };
+  // Dans l'appli, le champ de texte est celui de la page principale : iOS n'ouvre pas toujours le clavier dans un cadre
+  var hote = null; try { hote = window.parent !== window ? window.parent.document : null; } catch (e) {}
+  var mots = hote && hote.getElementById('ds-mots') || $('mots'), fleche = hote && hote.getElementById('ds-envoyer') || $('envoyer2');
   var toile = $('toile'), g = toile.getContext('2d'), L = 0, H = 0;
   var traits = [], trait = null, doigt = null, couleur = '#2a2320', gomme = false, envoi = false;
 
@@ -48,7 +51,7 @@
   }
   function boutons() {
     $('invite').style.display = traits.length ? 'none' : '';
-    $('envoyer').disabled = $('envoyer2').disabled = envoi || !cle || !(traits.length || $('mots').value.trim());
+    $('envoyer').disabled = fleche.disabled = envoi || !cle || !(traits.length || mots.value.trim());
     $('gomme').className = gomme ? 'outil icone actif' : 'outil icone';
     var e = document.querySelectorAll('.encre'), k;
     for (k = 0; k < e.length; k++) { e[k].className = !gomme && e[k].getAttribute('data-c') === couleur ? 'encre actif' : 'encre'; }
@@ -89,12 +92,13 @@
   $('clavier').onclick = function () {
     var o = $('clavier-zone').className !== 'ouvert';
     $('clavier-zone').className = o ? 'ouvert' : ''; $('clavier').className = o ? 'outil icone actif' : 'outil icone';
-    if (o) { $('mots').focus(); } else { $('mots').blur(); }
+    if (o) { mots.focus(); } else { mots.blur(); }
     taille();
   };
   function recaler() { window.scrollTo(0, 0); try { window.parent.scrollTo(0, 0); } catch (e) {} } // iOS laisse la page remontée après le clavier
-  $('mots').oninput = boutons; $('mots').onblur = recaler;
-  $('mots').onkeydown = function (e) { if (e.keyCode === 13 && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('envoyer').onclick(); } };
+  fleche.onclick = function () { $('envoyer').onclick(); };
+  mots.oninput = boutons; mots.onblur = recaler;
+  mots.onkeydown = function (e) { if (e.keyCode === 13 && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('envoyer').onclick(); } };
   $('retour').onclick = function () { window.location.href = '../'; };
 
   /* Image envoyée : cadrée sur les traits, 1400 px au plus */
@@ -166,12 +170,13 @@
     }));
   }
   $('envoyer').onclick = function () {
-    var img = null, mini = '', dit = $('mots').value.trim(), messages = [], contenu = [];
+    var img = null, mini = '', dit = mots.value.trim(), messages = [], contenu = [];
     if (envoi || !cle) { return; }
     if (traits.length) { img = image(1000, 0.75); }
     if (!img && !dit) { dire('La page est vide.', true); return; }
     if (img) { mini = image(300, 0.6); contenu.push({ type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: img.split(',')[1] } }); }
     contenu.push({ type: 'text', text: dit || '(message manuscrit ou dessin sur l’image)' });
+    mots.blur(); // le clavier se ferme pour laisser voir la réponse
     envoi = true; boutons(); dire(img ? 'Claude lit ta page…' : 'Claude réfléchit…');
     // Mémoire courte : le texte des échanges, sans renvoyer les images. Les anciens, sans lecture notée, sont laissés de côté
     fil.filter(function (f) { return f.texte && (f.lu || (f.dit && !f.mini)); }).slice(-MEMOIRE).forEach(function (f) {
@@ -182,7 +187,7 @@
     demander(messages, 2, '', function (t, lu) {
       fil.push({ n: suivant, le: Date.now(), mini: mini, dit: dit, lu: lu, texte: t, ton: leTon()[1] }); fil = fil.slice(-GARDES); suivant++; choix = false;
       garder('dessin-suivant', suivant); garder('dessin-fil', fil);
-      envoi = false; traits = []; if ($('mots').value.trim() === dit) { $('mots').value = ''; }
+      envoi = false; traits = []; if (mots.value.trim() === dit) { mots.value = ''; }
       redessiner(); afficher(); dire('');
     }, function (m) { envoi = false; boutons(); dire(m + ' Ton message est toujours là.', true); }); // rien n'est effacé tant qu'il n'y a pas de réponse
   };
@@ -279,6 +284,6 @@
   }
   window.addEventListener('resize', taille);
   setInterval(guetter, 3000);
-  if (window.parent !== window) { document.body.className = 'integre'; } // ouverte dans l'appli : le menu de gauche suffit pour revenir
+  if (window.parent !== window) { document.body.className = 'integre'; } // ouverte dans l'appli : le menu et le champ de texte sont dans la page principale
   taille(); if (cle) { afficher(); dire(''); } else { lier('cle'); }
 })();
