@@ -5,33 +5,62 @@
   var minuteur = null;
   function info(t) { $('info').textContent = t; voir('info', true); clearTimeout(minuteur); minuteur = setTimeout(function () { voir('info', false); }, 5000); }
 
+  // Étape en cours : si l'appli s'arrête brutalement, on saura où au prochain démarrage
+  function lireLocal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function noterLocal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function etape(t) { noterLocal('jeux-gba-etape', t); }
+  function panne(t) { $('panne').textContent = t; voir('panne', !!t); }
+
   /* ---------------- Stockage sur l'iPad (IndexedDB) ----------------
-     jeux : la liste (nom, date) ; donnees : rom:id, sav:id (sauvegarde du jeu), etat:id (reprise instantanée) */
-  var base = null;
-  function ouvrirBase(ok) {
-    var d = indexedDB.open('jeux-gba', 1);
+     jeux : la liste (nom, date, taille) ; donnees : rom:id:n (morceaux de 1 Mo, jamais le jeu entier en mémoire),
+     sav:id (sauvegarde du jeu), etat:id (reprise instantanée).
+     Sur iOS 12 ce stockage peut tomber en panne ou ne plus répondre : base vaut alors null et on joue sans lui. */
+  var base = null, MORCEAU = 1048576;
+  function ouvrir(nom, ok) {   // ok(base) ou ok(null)
+    var fini = false, d, delai;
+    function fin(b) { if (fini) { if (b) { b.close(); } return; } fini = true; clearTimeout(delai); ok(b); }
+    delai = setTimeout(function () { fin(null); }, 6000);
+    try { d = indexedDB.open(nom, 1); } catch (e) { fin(null); return; }
     d.onupgradeneeded = function () { d.result.createObjectStore('jeux', { keyPath: 'id' }); d.result.createObjectStore('donnees'); };
-    d.onsuccess = function () { base = d.result; ok(); };
-    d.onerror = function () { info('Le stockage de l\'iPad est indisponible.'); };
+    d.onsuccess = function () { fin(d.result); };
+    d.onerror = function () { fin(null); };
   }
-  // travail(jeux, donnees) prépare les demandes ; fin(erreur) arrive quand tout est écrit
-  function ecrireBase(travail, fin) {
-    var t = base.transaction(['jeux', 'donnees'], 'readwrite');
-    t.oncomplete = function () { if (fin) { fin(null); } };
-    t.onabort = function () { if (fin) { fin(t.error || true); } };
-    travail(t.objectStore('jeux'), t.objectStore('donnees'));
+  function ouvrirBase(ok) { ouvrir('jeux-gba-2', function (b) { base = b; if (b) { b.onclose = function () { if (base === b) { base = null; } }; } ok(); }); }
+  // travail(jeux, donnees) prépare les demandes ; fin(erreur, transaction) arrive une seule fois, quoi qu'il se passe
+  function transaction(mode, travail, fin, deja) {
+    var t, fini = false, delai;
+    function sortir(e) { if (fini) { return; } fini = true; clearTimeout(delai); if (fin) { fin(e); } }
+    try { t = base.transaction(['jeux', 'donnees'], mode); }
+    catch (e) { if (deja) { sortir(e); } else { ouvrirBase(function () { transaction(mode, travail, fin, true); }); } return; }   // connexion perdue : on rouvre une fois
+    delai = setTimeout(function () { sortir('delai'); }, 10000);
+    t.oncomplete = function () { sortir(null); };
+    t.onabort = function () { sortir(t.error || 'annulé'); };
+    try { travail(t.objectStore('jeux'), t.objectStore('donnees')); } catch (e2) { sortir(e2); }
   }
-  function lireDonnees(cles, ok) {
-    var t = base.transaction('donnees', 'readonly'), s = t.objectStore('donnees'), r = {};
-    cles.forEach(function (c) { var q = s.get(c); q.onsuccess = function () { r[c] = q.result; }; });
-    t.oncomplete = function () { ok(r); };
+  function ecrireBase(travail, fin) { transaction('readwrite', travail, fin); }
+  function lireDonnees(cles, ok) {   // ok(valeurs, erreur)
+    var r = {};
+    transaction('readonly', function (jx, dn) { cles.forEach(function (c) { var q = dn.get(c); q.onsuccess = function () { r[c] = q.result; }; }); }, function (e) { ok(r, e); });
   }
   function lireJeux(ok) {
-    var l = [], q = base.transaction('jeux', 'readonly').objectStore('jeux').openCursor();
-    q.onsuccess = function () {
-      if (q.result) { l.push(q.result.value); q.result['continue'](); return; }
-      l.sort(function (a, b) { return b.quand - a.quand; }); ok(l);
-    };
+    var l = [];
+    transaction('readonly', function (jx) { var q = jx.openCursor(); q.onsuccess = function () { if (q.result) { l.push(q.result.value); q.result['continue'](); } }; },
+      function () { l.sort(function (a, b) { return b.quand - a.quand; }); ok(l); });
+  }
+  // Première version : le jeu y était rangé d'un seul bloc. On n'en garde que les parties, puis on l'efface.
+  function reprendreAncien(ok) {
+    if (lireLocal('jeux-gba-ancien') || !base) { ok(); return; }
+    ouvrir('jeux-gba', function (v) {
+      function fin(efface) { if (v) { v.close(); } if (efface) { noterLocal('jeux-gba-ancien', '1'); try { indexedDB.deleteDatabase('jeux-gba'); } catch (e) {} } ok(); }
+      if (!v) { fin(false); return; }
+      var cles = [], val = {}, t;
+      try {
+        t = v.transaction('donnees', 'readonly'); var s = t.objectStore('donnees'), q = s.getAllKeys();
+        q.onsuccess = function () { cles = q.result.filter(function (c) { return !/^rom:/.test(c); }); cles.forEach(function (c) { var g = s.get(c); g.onsuccess = function () { val[c] = g.result; }; }); };
+        t.oncomplete = function () { ecrireBase(function (jx, dn) { cles.forEach(function (c) { dn.put(val[c], c); }); }, function (e) { fin(!e); }); };
+        t.onabort = function () { fin(false); };
+      } catch (e) { fin(false); }
+    });
   }
 
   /* ---------------- Copies de secours en ligne ----------------
@@ -40,8 +69,6 @@
      Trois emplacements, un par jour à tour de rôle : une mauvaise sauvegarde n'écrase pas celles des jours d'avant.
      Seule la sauvegarde part (128 Ko), jamais le jeu. */
   var EN_LIGNE = 'https://textdb.dev/api/data/gba-847279a66174f2fac31f4647-', JOURS = 3;
-  function lireLocal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function noterLocal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function adresse(cle, place) { return EN_LIGNE + cle + '-' + place; }
   function enTexte(b) { var v = new Uint8Array(b), t = '', i; for (i = 0; i < v.length; i += 8192) { t += String.fromCharCode.apply(null, v.subarray(i, i + 8192)); } return btoa(t); }
   function enOctets(t) { var b = atob(t), v = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) { v[i] = b.charCodeAt(i); } return v.buffer; }
@@ -93,66 +120,106 @@
         o.className = 'oter'; o.textContent = 'Supprimer';
         o.onclick = function () {
           if (o.textContent === 'Supprimer') { o.textContent = 'Jeu et sauvegarde ?'; setTimeout(function () { o.textContent = 'Supprimer'; }, 4000); return; }
-          ecrireBase(function (jx, dn) { jx['delete'](j.id); ['rom:', 'sav:', 'etat:'].forEach(function (p) { dn['delete'](p + j.id); }); }, dessinerChoix);
+          ecrireBase(function (jx, dn) { jx['delete'](j.id); dn['delete']('sav:' + j.id); dn['delete']('etat:' + j.id); oterMorceaux(dn, j); }, dessinerChoix);
         };
         d.appendChild(b); d.appendChild(k); d.appendChild(o); z.appendChild(d);
       });
     });
   }
-  function lireFichier(f, ok) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { info('Fichier illisible.'); }; r.readAsArrayBuffer(f); }
-  $('fichier').onchange = function () {
-    var f = this.files[0], champ = this; if (!f) { return; }
-    if (/\.(sav|srm)$/i.test(f.name)) {
-      lireJeux(function (l) {
-        var j = l[0]; champ.value = '';
-        if (!j) { info('Ajoute d\'abord le jeu, puis sa sauvegarde.'); return; }
-        lireFichier(f, function (o) {
-          // l'ancienne reprise instantanée ne correspond plus : on repart de la sauvegarde importée
-          ecrireBase(function (jx, dn) { dn.put(o, 'sav:' + j.id); dn['delete']('etat:' + j.id); }, function (e) { info(e ? 'La sauvegarde n\'a pas pu être enregistrée.' : 'Sauvegarde ajoutée à « ' + j.nom + ' ».'); });
+  function oterMorceaux(dn, j) { for (var i = 0; i * MORCEAU < j.taille; i++) { dn['delete']('rom:' + j.id + ':' + i); } }
+  function lireFichier(f, ok) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = function () { ok(null); }; r.readAsArrayBuffer(f); }
+  // iOS 12 peut laisser un champ de fichier muet après usage : on en remet un neuf à chaque fois
+  function champNeuf() { var a = $('fichier'), n = a.cloneNode(false); n.value = ''; a.parentNode.replaceChild(n, a); n.onchange = choisi; }
+  function choisi() {
+    var f = this.files[0]; if (!f) { return; }
+    champNeuf(); panne('');
+    if (/\.(sav|srm)$/i.test(f.name)) { ajouterSauvegarde(f); }
+    else if (!/\.(gba|gbc|gb)$/i.test(f.name) || f.size > 33554432) { info('Il faut un fichier .gba, .gbc, .gb ou .sav (pas de .zip).'); }
+    else { ajouterJeu(f); }
+  }
+  function ajouterSauvegarde(f) {
+    lireJeux(function (l) {
+      var j = l[0]; if (!j) { info('Ajoute d\'abord le jeu, puis sa sauvegarde.'); return; }
+      lireFichier(f, function (o) {
+        if (!o) { info('Fichier illisible.'); return; }
+        // l'ancienne reprise instantanée ne correspond plus : on repart de la sauvegarde importée
+        ecrireBase(function (jx, dn) { dn.put(o, 'sav:' + j.id); dn['delete']('etat:' + j.id); }, function (e) { info(e ? 'La sauvegarde n\'a pas pu être enregistrée.' : 'Sauvegarde ajoutée à « ' + j.nom + ' ».'); });
+      });
+    });
+  }
+  function ajouterJeu(f) {
+    var j = { id: f.name + ':' + f.size, nom: f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' '), quand: new Date().getTime(), taille: f.size, cle: 0 }, n = 0, h = 1;
+    if (lance) { return; }
+    lance = true; etape('ajout du jeu');
+    function direct() { lance = false; panne('Le stockage de l\'iPad ne marche pas : tu peux jouer, mais il faudra remettre le jeu la prochaine fois.'); lancer(j, f); }
+    function suite() {
+      if (n * MORCEAU >= f.size) {
+        j.cle = (h >>> 0).toString(36);
+        ecrireBase(function (jx) { jx.put(j); }, function (e) { if (e) { direct(); return; } lance = false; etape(''); voir('info', false); dessinerChoix(); });
+        return;
+      }
+      info('Ajout du jeu… ' + Math.round(n * MORCEAU / f.size * 100) + ' %');
+      lireFichier(f.slice(n * MORCEAU, (n + 1) * MORCEAU), function (o) {
+        if (!o) { lance = false; etape(''); info('Fichier illisible. S\'il est dans iCloud, télécharge-le d\'abord dans Fichiers.'); return; }
+        h = resume(o, h);
+        ecrireBase(function (jx, dn) { dn.put(o, 'rom:' + j.id + ':' + n); }, function (e) {
+          if (e) { j.cle = 0; ecrireBase(function (jx, dn) { oterMorceaux(dn, j); }); direct(); return; }
+          n++; suite();
         });
       });
-      return;
     }
-    if (!/\.(gba|gbc|gb)$/i.test(f.name) || f.size > 33554432) { champ.value = ''; info('Il faut un fichier .gba, .gbc, .gb ou .sav (pas de .zip).'); return; }
-    lireFichier(f, function (o) {
-      champ.value = '';
-      var j = { cle: (resume(o) >>> 0).toString(36), id: f.name + ':' + f.size, nom: f.name.replace(/\.[^.]+$/, '').replace(/_/g, ' '), quand: new Date().getTime() };
-      ecrireBase(function (jx, dn) { jx.put(j); dn.put(o, 'rom:' + j.id); }, function (e) { if (e) { info('Plus assez de place sur l\'iPad pour ce jeu.'); } dessinerChoix(); });
-    });
-  };
+    suite();
+  }
+  $('fichier').onchange = choisi;
 
   /* ---------------- Partie ---------------- */
   var m = null, jeu = null, romP = 0, romN = 0, marche = false, vite = false, son = true, lance = false;
   var ctx = $('ecran').getContext('2d'), image = null, masque = 0, clavier = 0;
-  function lancer(j) {
+  // Le jeu va morceau par morceau du stockage (ou du fichier choisi) à la mémoire de l'émulateur
+  function lancer(j, fichier) {
     if (lance) { return; }
-    lance = true; ouvrirSon(); info('Chargement…');
-    lireDonnees(['rom:' + j.id, 'sav:' + j.id, 'etat:' + j.id], function (d) {
-      j.cle = (resume(d['rom:' + j.id]) >>> 0).toString(36);
-      if (d['sav:' + j.id] || d['etat:' + j.id]) { demarrer(j, d); return; }
-      info('Recherche d\'une partie en ligne…');   // rien sur l'iPad : première fois, ou stockage vidé
-      chercherCopies(j.cle, function (l, rate) {
-        if (rate && !l.length && !sansCopie) { sansCopie = true; lance = false; info('Impossible de vérifier si une partie existe en ligne. Réessaie, ou relance pour jouer sans.'); return; }
-        if (l.length) { d['sav:' + j.id] = l[0].sav; }
-        demarrer(j, d, l[0]);
-      });
-    });
-  }
-  var sansCopie = false;
-  function demarrer(j, d, copie) {
-    creerGBA().then(function (mod) {
-      var rom = new Uint8Array(d['rom:' + j.id]), sav = d['sav:' + j.id], etat = d['etat:' + j.id], sp = 0, p;
-      m = mod; jeu = j; romN = rom.length; romP = m._malloc(romN); m.HEAPU8.set(rom, romP);
+    lance = true; if (!fichier) { panne(''); } ouvrirSon(); info('Chargement…'); etape('chargement du jeu');
+    function echec(t) { lance = false; m = null; etape(''); voir('info', false); panne(t); }
+    creerGBA({ locateFile: function (n, d) { return d + n + '?v=2'; } }).then(function (mod) {
+      var n = 0, h = 1;
+      m = mod; romN = j.taille; romP = m._malloc(romN);
+      function recu(o) {
+        if (!o) { echec('Le stockage de l\'iPad ne répond pas. Ferme complètement l\'appli et rouvre-la, ou remets le jeu.'); return; }
+        m.HEAPU8.set(new Uint8Array(o), romP + n * MORCEAU); h = resume(o, h); n++; suite();
+      }
+      function suite() {
+        if (n * MORCEAU >= romN) { j.cle = (h >>> 0).toString(36); chercherPartie(); return; }
+        if (fichier) { lireFichier(fichier.slice(n * MORCEAU, (n + 1) * MORCEAU), recu); }
+        else { var c = 'rom:' + j.id + ':' + n; lireDonnees([c], function (r) { recu(r[c]); }); }
+      }
+      function chercherPartie() {
+        lireDonnees(['sav:' + j.id, 'etat:' + j.id], function (d, err) {
+          var sav = d['sav:' + j.id], etat = d['etat:' + j.id];
+          if (err && !fichier) { recu(null); return; }
+          if (sav || etat) { demarrer(j, sav, etat); return; }
+          info('Recherche d\'une partie en ligne…');   // rien sur l'iPad : première fois, ou stockage vidé
+          chercherCopies(j.cle, function (l, rate) {
+            if (rate && !l.length && !sansCopie) { sansCopie = true; echec('Impossible de vérifier si une partie existe en ligne. Réessaie, ou relance pour jouer sans.'); return; }
+            demarrer(j, l.length ? l[0].sav : null, null, l[0]);
+          });
+        });
+      }
+      suite();
+    })['catch'](function (e) { echec('Ce jeu ne démarre pas (' + (e && e.message || e) + ').'); });
+    function demarrer(j, sav, etat, copie) {
+      var sp = 0, p;
+      etape('démarrage du jeu'); jeu = j;
       if (sav) { sp = m._malloc(sav.byteLength); m.HEAPU8.set(new Uint8Array(sav), sp); }
-      if (!m._gba_ouvrir(romP, romN, sp, sav ? sav.byteLength : 0, audio ? audio.sampleRate : 44100)) { throw new Error('jeu'); }
+      if (!m._gba_ouvrir(romP, romN, sp, sav ? sav.byteLength : 0, audio ? audio.sampleRate : 44100)) { echec('Ce fichier n\'est pas un jeu reconnu.'); return; }
       if (etat && etat.byteLength === m._gba_etat_taille()) { p = m._malloc(etat.byteLength); m.HEAPU8.set(new Uint8Array(etat), p); m._gba_etat_charger(p); m._free(p); }
       $('ecran').width = m._gba_largeur(); $('ecran').height = m._gba_hauteur(); image = ctx.createImageData($('ecran').width, $('ecran').height);
-      empreinte = resume(copieSauvegarde()); j.quand = new Date().getTime(); ecrireBase(function (jx) { jx.put(j); });
+      empreinte = resume(copieSauvegarde()); j.quand = new Date().getTime(); if (!fichier) { ecrireBase(function (jx) { jx.put(j); }); }
       voir('m-att', ATTAQUES.connu(m.HEAPU8.subarray(romP, romP + romN)));
       voir('info', false); voir('choix', false); voir('partie', true); placer(); reprendre(); garder();
       if (copie) { info('Partie du ' + dateCopie(copie) + ' retrouvée. Choisis « Continue ».'); }
-    })['catch'](function () { lance = false; info('Ce jeu ne démarre pas sur cet appareil.'); });
+    }
   }
+  var sansCopie = false;
 
   /* Le jeu tourne à 59,73 images par seconde. Si l'iPad ne suit pas, on calcule sans dessiner. */
   var IMAGE = 1000 / 59.7275, avant = 0, retard = 0, dernierAppui = 0;
@@ -169,20 +236,20 @@
     recevoirSon();
     if (new Date().getTime() - dernierAppui > 5 * 60000) { pause(); info('En pause. Touche l\'écran pour reprendre.'); }
   }
-  function reprendre() { dernierAppui = new Date().getTime(); if (marche || !m) { return; } marche = true; avant = performance.now(); retard = 0; if (audio && audio.resume) { audio.resume(); } requestAnimationFrame(tour); }
-  function pause() { if (!marche) { return; } marche = false; plein = lu = 0; masque = clavier = 0; montrerTouches(); garder(); }
+  function reprendre() { dernierAppui = new Date().getTime(); if (marche || !jeu) { return; } marche = true; etape('partie en cours'); avant = performance.now(); retard = 0; if (audio && audio.resume) { audio.resume(); } requestAnimationFrame(tour); }
+  function pause() { if (!marche) { return; } marche = false; etape(''); plein = lu = 0; masque = clavier = 0; montrerTouches(); garder(); }
 
   /* ---------------- Sauvegardes ---------------- */
-  var empreinte = 0;
+  var empreinte = 0, prevenu = false;
   function copie(p, n) { return m.HEAPU8.slice(p, p + n).buffer; }
   function copieSauvegarde() { var n = m._gba_sauvegarde(); return n ? copie(m._gba_sauvegarde_ptr(), n) : null; }
-  function resume(b) { if (!b) { return 0; } var v = new Uint32Array(b, 0, b.byteLength >> 2), h = 1, i; for (i = 0; i < v.length; i++) { h = (h * 31 + v[i]) | 0; } return h; }
+  function resume(b, h) { if (!b) { return 0; } var v = new Uint32Array(b, 0, b.byteLength >> 2), i; if (h === undefined) { h = 1; } for (i = 0; i < v.length; i++) { h = (h * 31 + v[i]) | 0; } return h; }
   // La sauvegarde du jeu et la reprise instantanée partent ensemble, pour ne jamais se contredire
   function garder(fin) {
-    if (!m) { if (fin) { fin(); } return; }
+    if (!jeu) { if (fin) { fin(); } return; }
     var n = m._gba_etat_taille(), p = m._malloc(n), e, s = copieSauvegarde();
     m._gba_etat_lire(p); e = copie(p, n); m._free(p); empreinte = resume(s);
-    ecrireBase(function (jx, dn) { dn.put(e, 'etat:' + jeu.id); if (s) { dn.put(s, 'sav:' + jeu.id); } }, function (err) { if (err) { info('Attention : la partie n\'a pas pu être enregistrée sur l\'iPad.'); } else { envoyer(s); } if (fin) { fin(); } });
+    ecrireBase(function (jx, dn) { dn.put(e, 'etat:' + jeu.id); if (s) { dn.put(s, 'sav:' + jeu.id); } }, function (err) { if (err && !prevenu) { prevenu = true; info('La partie n\'a pas pu être enregistrée sur l\'iPad. Les sauvegardes faites dans le jeu partent en ligne.'); } envoyer(s); if (fin) { fin(); } });
   }
   setInterval(function () { if (marche && resume(copieSauvegarde()) !== empreinte) { garder(); } }, 3000);
   setInterval(function () { if (marche) { garder(); } }, 30000);
@@ -248,23 +315,26 @@
   document.addEventListener('mousemove', function (e) { if (souris) { toucher([e]); } }, false);
   document.addEventListener('mouseup', function () { if (souris) { souris = false; toucher([]); } }, false);
   var CODES = { 88: A, 90: B, 87: B, 8: SELECT, 13: START, 39: DROITE, 37: GAUCHE, 38: HAUT, 40: BAS, 83: R, 65: L, 81: L };   // clavier Bluetooth ou PC
-  document.addEventListener('keydown', function (e) { if (m && CODES[e.keyCode]) { e.preventDefault(); reprendre(); clavier |= CODES[e.keyCode]; montrerTouches(); } }, false);
-  document.addEventListener('keyup', function (e) { if (m && CODES[e.keyCode]) { clavier &= ~CODES[e.keyCode]; montrerTouches(); } }, false);
+  document.addEventListener('keydown', function (e) { if (jeu && CODES[e.keyCode]) { e.preventDefault(); reprendre(); clavier |= CODES[e.keyCode]; montrerTouches(); } }, false);
+  document.addEventListener('keyup', function (e) { if (jeu && CODES[e.keyCode]) { clavier &= ~CODES[e.keyCode]; montrerTouches(); } }, false);
 
   /* ---------------- Menu ---------------- */
   function etatMenu() { $('m-son').className = son ? 'actif' : ''; $('m-son').textContent = son ? 'Son activé' : 'Son coupé'; $('m-vite').className = vite ? 'actif' : ''; }
   $('m-son').onclick = function () { son = !son; reprendre(); etatMenu(); };
   $('m-vite').onclick = function () { vite = !vite; reprendre(); etatMenu(); };
-  $('m-quitter').onclick = function () { marche = false; garder(function () { window.location.reload(); }); };   // repart d'une mémoire vide
+  $('m-quitter').onclick = function () { marche = false; etape(''); garder(function () { window.location.reload(); }); };   // repart d'une mémoire vide
   $('m-att').onclick = function () {
     var r = ATTAQUES.ajouter(m.HEAPU8.subarray(romP, romP + romN), m._gba_mem, m._gba_ecrire);
     reprendre();
     if (r.erreur) { info('Commence ou continue d\'abord une partie, puis réessaie.'); return; }
     info(r.mis ? 'Les ' + r.total + ' CT et CS sont dans ton sac. Sauvegarde dans le jeu pour les garder.' : 'Tu as déjà toutes les CT et CS.');
   };
-  window.jeuPause = pause; window.jeuReprendre = function () { if (m) { reprendre(); } };   // appelés par l'accueil au changement d'onglet
+  window.jeuPause = pause; window.jeuReprendre = function () { if (jeu) { reprendre(); } };   // appelés par l'accueil au changement d'onglet
   document.addEventListener('visibilitychange', function () { if (document.hidden) { pause(); } }, false);
   window.addEventListener('pagehide', pause, false);
-  window.addEventListener('resize', function () { if (m) { placer(); } }, false);
-  etatMenu(); ouvrirBase(dessinerChoix);
+  window.addEventListener('resize', function () { if (jeu) { placer(); } }, false);
+  var arret = lireLocal('jeux-gba-etape'); etape('');
+  if (arret) { panne('La dernière fois, l\'appli s\'est arrêtée pendant cette étape : ' + arret + '.'); }
+  etatMenu();
+  ouvrirBase(function () { if (!base) { panne('Le stockage de l\'iPad ne répond pas. Ferme complètement l\'appli et rouvre-la. Tu peux quand même jouer en ajoutant le jeu.'); } reprendreAncien(dessinerChoix); });
 })();
