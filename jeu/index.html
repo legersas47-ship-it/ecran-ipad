@@ -24,13 +24,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .fichier { position: relative; display: inline-block; margin-top: 8px; padding: 13px 22px; border-radius: 26px; background: #e2681f; color: #fff; font-weight: 600; overflow: hidden; }
 .fichier input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; font-size: 40px; }
 
-#code { display: inline-block; color: #ff8a3c; font-size: 19px; letter-spacing: 1px; white-space: nowrap; -webkit-user-select: text; user-select: text; }
 #copies { max-width: 620px; margin-top: 20px; padding: 18px; border-radius: 16px; background: #24140b; }
 #copies h2 { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+#copies-fermer { margin-top: 6px; padding: 12px 18px; border-radius: 12px; background: #2b1a10; color: #e8d3c0; }
 .copie { display: block; width: 100%; margin-bottom: 8px; padding: 14px 16px; border-radius: 12px; background: #3a2214; text-align: left; }
-.champ { display: -webkit-flex; display: flex; margin-top: 12px; }
-.champ input { -webkit-flex: 1; flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #4a2f1f; border-radius: 12px; background: #160d08; color: #f6e9dc; font-size: 17px; -webkit-user-select: text; user-select: text; }
-.champ button { margin-left: 8px; padding: 0 14px; border-radius: 12px; background: #2b1a10; color: #e8d3c0; }
 
 /* Partie */
 #partie { position: relative; height: 100%; touch-action: none; }
@@ -53,11 +50,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   <div id="jeux"></div>
   <label class="fichier">Ajouter un jeu ou une sauvegarde<input id="fichier" type="file"></label>
   <p>Le jeu (.gba) et la sauvegarde (.sav) viennent de l'appli Fichiers de l'iPad. Le jeu reste sur l'iPad.</p>
-  <p>Chaque fois que tu sauvegardes dans le jeu, une copie de ta partie part en ligne. Note ce code, il permet de la récupérer : <b id="code"></b></p>
+  <p>Chaque fois que tu sauvegardes dans le jeu, une copie de ta partie part en ligne. Si l'iPad perd tout, remets le jeu : ta partie revient toute seule.</p>
   <div id="copies" class="cache">
     <h2 id="copies-nom"></h2>
     <div id="copies-liste"></div>
-    <div class="champ"><input id="copies-code" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"><button id="copies-ok" type="button">Utiliser ce code</button><button id="copies-fermer" type="button">Fermer</button></div>
+    <button id="copies-fermer" type="button">Fermer</button>
   </div>
 </div>
 <div id="partie" class="cache">

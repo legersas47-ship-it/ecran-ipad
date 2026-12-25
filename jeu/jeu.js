@@ -35,19 +35,14 @@
   }
 
   /* ---------------- Copies de secours en ligne ----------------
-     À chaque sauvegarde dans le jeu, une copie part sur textdb.dev, sous un code tiré au hasard que Simon garde.
+     À chaque sauvegarde dans le jeu, une copie part sur textdb.dev. Adresse fixe, sans code (choix de Simon) :
+     un iPad vidé retrouve la partie tout seul dès que le jeu est remis.
      Trois emplacements, un par jour à tour de rôle : une mauvaise sauvegarde n'écrase pas celles des jours d'avant.
      Seule la sauvegarde part (128 Ko), jamais le jeu. */
-  var EN_LIGNE = 'https://textdb.dev/api/data/gba-', LETTRES = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', JOURS = 3;
+  var EN_LIGNE = 'https://textdb.dev/api/data/gba-847279a66174f2fac31f4647-', JOURS = 3;
   function lireLocal(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function noterLocal(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function code() {
-    var c = lireLocal('jeux-gba-code'), t, i;
-    if (!c) { t = new Uint8Array(12); crypto.getRandomValues(t); c = ''; for (i = 0; i < 12; i++) { c += LETTRES.charAt(t[i] % LETTRES.length); } noterLocal('jeux-gba-code', c); }
-    return c;
-  }
-  function beau(c) { return c.replace(/(.{4})(?=.)/g, '$1-'); }
-  function adresse(cle, place) { return EN_LIGNE + code() + '-' + cle + '-' + place; }
+  function adresse(cle, place) { return EN_LIGNE + cle + '-' + place; }
   function enTexte(b) { var v = new Uint8Array(b), t = '', i; for (i = 0; i < v.length; i += 8192) { t += String.fromCharCode.apply(null, v.subarray(i, i + 8192)); } return btoa(t); }
   function enOctets(t) { var b = atob(t), v = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) { v[i] = b.charCodeAt(i); } return v.buffer; }
   function vierge(b) { var v = new Uint8Array(b), i; for (i = 0; i < v.length; i++) { if (v[i] !== 255 && v[i] !== 0) { return false; } } return true; }
@@ -55,39 +50,36 @@
   function envoyer(s) {   // s : la sauvegarde ; ne fait rien si cette version est déjà en ligne
     if (envoi || !s || !jeu || vierge(s)) { return; }
     var j = jeu, h = String(resume(s)), t = new Date().getTime();
-    if (lireLocal('jeux-gba-envoye-' + j.cle) === code() + h) { return; }
+    if (lireLocal('jeux-gba-envoye-' + j.cle) === h) { return; }
     envoi = true;
     fetch(adresse(j.cle, Math.floor(t / 864e5) % JOURS), { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ v: 1, quand: t, sav: enTexte(s) }) })
-      .then(function (r) { envoi = false; if (r.ok) { noterLocal('jeux-gba-envoye-' + j.cle, code() + h); } })['catch'](function () { envoi = false; });
+      .then(function (r) { envoi = false; if (r.ok) { noterLocal('jeux-gba-envoye-' + j.cle, h); } })['catch'](function () { envoi = false; });
   }
+  // ok(copies, rate) : copies en ligne de ce jeu, la plus récente d'abord ; rate = au moins une lecture a échoué
+  function chercherCopies(cle, ok) {
+    var reste = JOURS, l = [], rate = false, i, delai = setTimeout(function () { rate = true; reste = 0; ok(l, rate); }, 12000);
+    function fini() { if (reste && !--reste) { clearTimeout(delai); l.sort(function (a, b) { return b.quand - a.quand; }); ok(l, rate); } }
+    for (i = 0; i < JOURS; i++) {
+      fetch(adresse(cle, i) + '?_=' + new Date().getTime(), { cache: 'no-store' }).then(function (r) { if (r.status === 404) { return ''; } if (!r.ok) { throw 0; } return r.text(); })
+        .then(function (t) { var c = null; try { c = JSON.parse(t); c.sav = enOctets(c.sav); } catch (e) { c = null; } if (c && c.v === 1) { l.push(c); } fini(); }, function () { rate = true; fini(); });
+    }
+  }
+  function dateCopie(c) { var d = new Date(c.quand); return d.toLocaleDateString('fr-FR') + ' à ' + d.getHours() + ' h ' + ('0' + d.getMinutes()).slice(-2); }
   function montrerCopies(j) {
-    var z = $('copies-liste'), reste = JOURS, l = [], rate = false, i;
-    voir('copies', true); $('copies-nom').textContent = j.nom; $('copies-code').value = beau(code()); z.textContent = 'Recherche…';
-    function fini() {
-      if (--reste) { return; }
-      z.innerHTML = ''; l.sort(function (a, b) { return b.quand - a.quand; });
-      if (!l.length) { z.textContent = rate ? 'Pas de connexion, réessaie.' : 'Aucune copie en ligne pour ce jeu avec ce code.'; }
+    var z = $('copies-liste'); voir('copies', true); $('copies-nom').textContent = j.nom; z.textContent = 'Recherche…';
+    chercherCopies(j.cle, function (l, rate) {
+      z.innerHTML = ''; if (!l.length) { z.textContent = rate ? 'Pas de connexion, réessaie.' : 'Aucune copie en ligne pour ce jeu.'; }
       l.forEach(function (c) {
-        var b = document.createElement('button'), d = new Date(c.quand), nom = 'Copie du ' + d.toLocaleDateString('fr-FR') + ' à ' + d.getHours() + ' h ' + ('0' + d.getMinutes()).slice(-2);
+        var b = document.createElement('button'), nom = 'Copie du ' + dateCopie(c);
         b.type = 'button'; b.className = 'copie'; b.textContent = nom;
         b.onclick = function () {
           if (b.textContent === nom) { b.textContent = 'Remplacer la partie de l\'iPad par cette copie ?'; setTimeout(function () { b.textContent = nom; }, 5000); return; }
-          ecrireBase(function (jx, dn) { dn.put(enOctets(c.sav), 'sav:' + j.id); dn['delete']('etat:' + j.id); }, function (e) { info(e ? 'La copie n\'a pas pu être enregistrée.' : 'Partie récupérée. Lance le jeu et choisis « Continue ».'); if (!e) { voir('copies', false); } });
+          ecrireBase(function (jx, dn) { dn.put(c.sav, 'sav:' + j.id); dn['delete']('etat:' + j.id); }, function (e) { info(e ? 'La copie n\'a pas pu être enregistrée.' : 'Partie récupérée. Lance le jeu et choisis « Continue ».'); if (!e) { voir('copies', false); } });
         };
         z.appendChild(b);
       });
-    }
-    for (i = 0; i < JOURS; i++) {
-      fetch(adresse(j.cle, i) + '?_=' + new Date().getTime(), { cache: 'no-store' }).then(function (r) { if (r.status === 404) { return ''; } if (!r.ok) { throw 0; } return r.text(); })
-        .then(function (t) { var c = null; try { c = JSON.parse(t); } catch (e) {} if (c && c.v === 1 && c.sav) { l.push(c); } fini(); }, function () { rate = true; fini(); });
-    }
-    $('copies-ok').onclick = function () {
-      var c = $('copies-code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
-      if (c.length !== 12) { info('Le code a 12 lettres et chiffres.'); return; }
-      $('copies-code').blur(); noterLocal('jeux-gba-code', c); montrerCode(); montrerCopies(j);
-    };
+    });
   }
-  function montrerCode() { $('code').textContent = beau(code()); }
   $('copies-fermer').onclick = function () { voir('copies', false); };
 
   /* ---------------- Liste des jeux ---------------- */
@@ -136,18 +128,30 @@
     if (lance) { return; }
     lance = true; ouvrirSon(); info('Chargement…');
     lireDonnees(['rom:' + j.id, 'sav:' + j.id, 'etat:' + j.id], function (d) {
-      creerGBA().then(function (mod) {
-        var rom = new Uint8Array(d['rom:' + j.id]), sav = d['sav:' + j.id], etat = d['etat:' + j.id], sp = 0, p;
-        m = mod; jeu = j; j.cle = (resume(d['rom:' + j.id]) >>> 0).toString(36); romN = rom.length; romP = m._malloc(romN); m.HEAPU8.set(rom, romP);
-        if (sav) { sp = m._malloc(sav.byteLength); m.HEAPU8.set(new Uint8Array(sav), sp); }
-        if (!m._gba_ouvrir(romP, romN, sp, sav ? sav.byteLength : 0, audio ? audio.sampleRate : 44100)) { throw new Error('jeu'); }
-        if (etat && etat.byteLength === m._gba_etat_taille()) { p = m._malloc(etat.byteLength); m.HEAPU8.set(new Uint8Array(etat), p); m._gba_etat_charger(p); m._free(p); }
-        $('ecran').width = m._gba_largeur(); $('ecran').height = m._gba_hauteur(); image = ctx.createImageData($('ecran').width, $('ecran').height);
-        empreinte = resume(copieSauvegarde()); j.quand = new Date().getTime(); ecrireBase(function (jx) { jx.put(j); });
-        voir('m-att', ATTAQUES.connu(m.HEAPU8.subarray(romP, romP + romN)));
-        voir('info', false); voir('choix', false); voir('partie', true); placer(); reprendre();
-      })['catch'](function () { lance = false; info('Ce jeu ne démarre pas sur cet appareil.'); });
+      j.cle = (resume(d['rom:' + j.id]) >>> 0).toString(36);
+      if (d['sav:' + j.id] || d['etat:' + j.id]) { demarrer(j, d); return; }
+      info('Recherche d\'une partie en ligne…');   // rien sur l'iPad : première fois, ou stockage vidé
+      chercherCopies(j.cle, function (l, rate) {
+        if (rate && !l.length && !sansCopie) { sansCopie = true; lance = false; info('Impossible de vérifier si une partie existe en ligne. Réessaie, ou relance pour jouer sans.'); return; }
+        if (l.length) { d['sav:' + j.id] = l[0].sav; }
+        demarrer(j, d, l[0]);
+      });
     });
+  }
+  var sansCopie = false;
+  function demarrer(j, d, copie) {
+    creerGBA().then(function (mod) {
+      var rom = new Uint8Array(d['rom:' + j.id]), sav = d['sav:' + j.id], etat = d['etat:' + j.id], sp = 0, p;
+      m = mod; jeu = j; romN = rom.length; romP = m._malloc(romN); m.HEAPU8.set(rom, romP);
+      if (sav) { sp = m._malloc(sav.byteLength); m.HEAPU8.set(new Uint8Array(sav), sp); }
+      if (!m._gba_ouvrir(romP, romN, sp, sav ? sav.byteLength : 0, audio ? audio.sampleRate : 44100)) { throw new Error('jeu'); }
+      if (etat && etat.byteLength === m._gba_etat_taille()) { p = m._malloc(etat.byteLength); m.HEAPU8.set(new Uint8Array(etat), p); m._gba_etat_charger(p); m._free(p); }
+      $('ecran').width = m._gba_largeur(); $('ecran').height = m._gba_hauteur(); image = ctx.createImageData($('ecran').width, $('ecran').height);
+      empreinte = resume(copieSauvegarde()); j.quand = new Date().getTime(); ecrireBase(function (jx) { jx.put(j); });
+      voir('m-att', ATTAQUES.connu(m.HEAPU8.subarray(romP, romP + romN)));
+      voir('info', false); voir('choix', false); voir('partie', true); placer(); reprendre(); garder();
+      if (copie) { info('Partie du ' + dateCopie(copie) + ' retrouvée. Choisis « Continue ».'); }
+    })['catch'](function () { lance = false; info('Ce jeu ne démarre pas sur cet appareil.'); });
   }
 
   /* Le jeu tourne à 59,73 images par seconde. Si l'iPad ne suit pas, on calcule sans dessiner. */
@@ -262,5 +266,5 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) { pause(); } }, false);
   window.addEventListener('pagehide', pause, false);
   window.addEventListener('resize', function () { if (m) { placer(); } }, false);
-  etatMenu(); montrerCode(); ouvrirBase(dessinerChoix);
+  etatMenu(); ouvrirBase(dessinerChoix);
 })();
