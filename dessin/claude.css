@@ -36,8 +36,15 @@
 .cl-ligne { display: flex; align-items: center; } .cl-ligne b { flex: 1; font-size: 23px; font-weight: 600; } .cl-ligne button { margin-left: 10px; }
 .cl-bas { margin-top: 18px; } .cl-bas button { margin: 0 10px 0 0; }
 #cl-idees { margin-top: 14px; } #cl-idees button { margin: 0 10px 0 0; border: 1px solid rgba(255,168,100,0.3); }
-#cl-fiche label { display: block; margin: 16px 0 7px; font-size: 15px; color: #c9ab94; }
-#cl-nom { width: 100%; height: 52px; } #cl-role { width: 100%; height: 190px; }
+#cl-fiche label, .cl-label { display: block; margin: 16px 0 7px; font-size: 15px; color: #c9ab94; }
+#cl-nom { width: 100%; height: 52px; } #cl-role { width: 100%; height: 130px; }
 .cl-carte { max-width: 620px; margin: 10px auto 16px; padding: 18px 22px; border-radius: 18px; background: #24140b; } .cl-carte button { margin-top: 14px; border: 1px solid rgba(255,168,100,0.3); }
 .cl-adr { margin: 6px 0 12px; color: #ffb37a; word-break: break-all; } .cl-code { margin-top: 8px; font: 600 27px Menlo, monospace; color: #fff; }
 .cl-extrait { max-height: 200px; overflow-y: auto; -webkit-overflow-scrolling: touch; white-space: pre-wrap; word-wrap: break-word; font-size: 15px; }
+#cl-fichier { position: absolute; left: -999px; width: 1px; height: 1px; opacity: 0; }
+#cl-docs { display: flex; flex-wrap: wrap; } #cl-docs button { margin: 0 10px 8px 0; border: 1px solid rgba(255,168,100,0.3); } #cl-docs button[disabled], #cl-garder[disabled] { opacity: 0.4; }
+#cl-docs .cl-doc { max-width: 300px; overflow: hidden; text-overflow: ellipsis; background: #4a2712; color: #fff; }
+#cl-doc-etat { min-height: 22px; font-size: 15px; color: #b79b86; } #cl-doc-etat.cl-erreur { color: #ffb37a; }
+#cl-joint { flex: none; display: flex; align-items: center; margin-top: 10px; padding: 6px 6px 6px 18px; border-radius: 26px; background: #24140b; } #v-dessin #cl-joint.cl-cache { display: none; }
+#cl-joint span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-nomdoc { font-size: 14px; color: #ffdcc0; word-break: break-all; }
