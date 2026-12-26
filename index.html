@@ -206,7 +206,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 #citation span { font-style: normal; font-family: -apple-system, Helvetica, Arial, sans-serif; font-size: 11px; color: #8f7663; margin-left: 6px; }
 
 #v-philo, #v-dessin, #v-jeu { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,168,100,0.13); }
-#v-philo iframe, #v-dessin iframe, #v-jeu iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+#v-philo iframe, #v-jeu iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
 
 /* Vue Paris */
 .paris { position: relative; height: 100%; border-radius: 22px; overflow: hidden; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column;
@@ -483,7 +483,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <button id="n-tele" type="button" title="Télé"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4M8 22h8"/></svg></button>
     <button id="n-spotify" type="button" title="Spotify"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></button>
     <button id="n-philo" type="button" title="Philo"><svg viewBox="0 0 24 24"><path d="M12 6C9.500 4 6.500 3.500 3 4v14c3.500-.5 6.500 0 9 2 2.500-2 5.500-2.500 9-2V4c-3.500-.5-6.500 0-9 2z"/><path d="M12 6v14"/></svg></button>
-    <button id="n-dessin" type="button" title="&#201;crire &#224; Claude"><svg viewBox="0 0 24 24"><path d="M4 20l1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.500.500a2.100 2.100 0 0 1 0 3L8.500 19z"/><path d="M14 6.500l3.500 3.500M13 20h7"/></svg></button>
+    <button id="n-dessin" type="button" title="Parler &#224; Claude"><svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/></svg></button>
     <button id="n-jeu" type="button" title="Jeux GBA"><svg viewBox="0 0 24 24"><rect x="2.500" y="7" width="19" height="11" rx="4"/><path d="M7.500 10.500v4M5.500 12.500h4"/><circle cx="15" cy="13.800" r=".9"/><circle cx="18" cy="11.300" r=".9"/></svg></button>
     <button id="n-kessa" type="button" title="Plan&#232;te Kessa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M7.200 9.300C3.5 11 2 13 2.800 14.400c1.100 1.900 6.200 1 11.400-2s8.100-6.700 7-8.600c-.800-1.300-3.400-1.300-6.400-.3"/></svg></button>
     <button id="n-oeuvres" type="button" title="Mes &#339;uvres"><svg viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M4 16l4.500-4.500 3.500 3.500 3-3 5 5"/><circle cx="15.500" cy="8.800" r="1.300"/></svg></button>
@@ -496,7 +496,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <div class="entete"><div id="heure">--:--</div><div class="ent-d"><div id="date"></div><div id="citation"></div></div></div>
     <!-- PHILO : dans un cadre, pour que la radio continue -->
     <div class="vue cache" id="v-philo"><iframe id="ph-cadre" title="Philo" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
-    <div class="vue cache" id="v-dessin"><iframe id="ds-cadre" title="Écrire à Claude"></iframe></div>
+    <div class="vue cache" id="v-dessin"></div>
     <div class="vue cache" id="v-jeu"><iframe id="jx-cadre" title="Jeux GBA" allow="autoplay"></iframe></div>
     <!-- ACCUEIL -->
     <div class="vue" id="v-accueil">
@@ -820,10 +820,21 @@ $('n-spotify').onclick = function () { montrer('spotify'); };
 function ouvrirKessa() { window.location.href = 'kessa/?retour=1'; }
 $('n-kessa').onclick = ouvrirKessa;
 // Chargée une seule fois : le dessin en cours survit quand on change d'onglet
-$('n-dessin').onclick = function () { montrer('dessin'); if (!$('ds-cadre').getAttribute('src')) { $('ds-cadre').src = 'dessin/?v=' + new Date().getTime(); } };
+$('n-dessin').onclick = function () { montrer('dessin'); chargerClaude(); };
+// Sans cadre, pour que le clavier de l'iPad s'ouvre ; dessin.js remplit v-dessin
+var claudeCharge = false;
+function chargerClaude() {
+  if (claudeCharge) { return; } claudeCharge = true;
+  var v = new Date().getTime(), c = document.createElement('link'), j = document.createElement('script');
+  c.rel = 'stylesheet'; j.src = 'dessin/dessin.js?v=' + v;
+  j.onerror = c.onerror = function () { claudeCharge = false; toast('Pas de connexion, réessaie'); };
+  c.onload = function () { document.body.appendChild(j); };
+  c.href = 'dessin/claude.css?v=' + v; document.head.appendChild(c);
+}
+$('v-dessin').addEventListener('input', noterAppui, true); // le clavier et la dictée de l'iPad n'envoient pas d'appui
 $('n-jeu').onclick = function () { montrer('jeu'); if (!$('jx-cadre').getAttribute('src')) { $('jx-cadre').src = 'jeu/?v=' + new Date().getTime(); } };
 // Un appui dans un cadre ne remonte pas jusqu'ici : sans ce relais, la veille se lancerait pendant qu'on s'en sert
-['ph-cadre', 'ds-cadre', 'jx-cadre'].forEach(function (id) {
+['ph-cadre', 'jx-cadre'].forEach(function (id) {
   $(id).addEventListener('load', function () {
     var d = null; try { d = $(id).contentDocument; } catch (e) {}
     if (d) { ['touchstart', 'touchend', 'click', 'keydown'].forEach(function (t) { d.addEventListener(t, noterAppui, true); }); }

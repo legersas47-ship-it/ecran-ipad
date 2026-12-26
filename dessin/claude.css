@@ -1,0 +1,50 @@
+/* Parler à Claude : styles limités à #v-dessin (ES5 / iOS 12, iPad mini 2) */
+#v-dessin { position: relative; overflow: hidden; background: #160d08; color: #f6e9dc; font-size: 17px; line-height: 1.4; padding: 16px 20px; -webkit-touch-callout: none; }
+#v-dessin:not(.cache) { display: flex; flex-direction: column; }
+#v-dessin button { flex: none; white-space: nowrap; cursor: pointer; }
+#v-dessin svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+#v-dessin .cl-cache { display: none; }
+.cl-pilule { height: 46px; padding: 0 20px; border-radius: 23px; background: #2b1a10; color: #f0d9c4; font-size: 16px; }
+.cl-rond { width: 52px; height: 52px; margin-left: 10px; border-radius: 18px; background: #2b1a10; color: #f0d9c4; }
+.cl-pilule.cl-actif, .cl-rond.cl-actif { background: #ff8a3c; color: #1d0f06; font-weight: 600; }
+#v-dessin .cl-fort { background: #e2681f; color: #fff; font-weight: 600; } #v-dessin .cl-fort[disabled] { opacity: 0.4; }
+.cl-vide { flex: 1; }
+#cl-tete { flex: none; display: flex; align-items: center; }
+#cl-ias { position: relative; flex: 1; min-width: 0; display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#cl-ias button { margin-right: 10px; } .cl-plus { font-size: 24px; }
+#cl-fil { flex: 1; min-height: 0; margin-top: 12px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+#cl-fil small { display: block; margin-top: 4px; font-size: 13px; color: #b79b86; }
+.cl-moi { width: fit-content; width: -webkit-fit-content; max-width: 70%; margin: 14px 4px 14px auto; padding: 11px 18px; border-radius: 22px 22px 6px 22px; background: #a9480f; color: #fff; white-space: pre-wrap; word-wrap: break-word; }
+.cl-moi img { display: block; max-width: 100%; max-height: 150px; margin: 4px 0; border-radius: 12px; background: #fbf5ea; }
+.cl-lui { max-width: 86%; font: 21px/1.45 Georgia, "Liberation Serif", serif; color: #ffeedd; white-space: pre-wrap; word-wrap: break-word; }
+.cl-attente { animation: cl-attente 1.2s ease-in-out infinite alternate; } @keyframes cl-attente { from { opacity: 0.25; } to { opacity: 1; } }
+.cl-rien { padding-top: 13%; text-align: center; font: 26px/1.4 Georgia, "Liberation Serif", serif; color: #e8c9ab; }
+#cl-etat { flex: none; font-size: 14px; color: #b79b86; } #cl-etat.cl-erreur { color: #ffb37a; }
+#cl-barre { flex: none; display: flex; align-items: flex-end; margin-top: 12px; }
+#v-dessin textarea, #v-dessin input { display: block; -webkit-appearance: none; appearance: none; border: 1px solid rgba(255,168,100,0.3); border-radius: 18px; padding: 12px 18px; background: #24140b; color: #fff; font: inherit; font-size: 18px; line-height: 26px; outline: 0; resize: none; -webkit-user-select: text; user-select: text; }
+#v-dessin textarea:focus, #v-dessin input:focus { border-color: #ff8a3c; }
+#v-dessin ::-webkit-input-placeholder { color: #a98f7c; }
+#cl-mots { flex: 1; min-width: 0; height: 52px; }
+.cl-volet { position: absolute; left: 0; top: 0; right: 0; bottom: 0; z-index: 2; padding: 16px 20px; background: #160d08; }
+#cl-dessin:not(.cl-cache) { display: flex; flex-direction: column; }
+#cl-feuille { position: relative; flex: 1; min-height: 0; border-radius: 18px; overflow: hidden; background: #fbf5ea; }
+#cl-toile { position: absolute; left: 0; top: 0; width: 100%; height: 100%; touch-action: none; }
+#cl-outils { flex: none; display: flex; align-items: center; margin-top: 12px; }
+#cl-outils button { margin-right: 8px; } #cl-outils button:last-child { margin-right: 0; }
+.cl-encre { width: 46px; height: 46px; border: 5px solid #160d08 !important; border-radius: 50%; } .cl-encre.cl-actif { box-shadow: 0 0 0 3px #ff8a3c; }
+#cl-fiche { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.cl-ligne { display: flex; align-items: center; } .cl-ligne b { flex: 1; font-size: 23px; font-weight: 600; } .cl-ligne button { margin-left: 10px; }
+.cl-bas { margin-top: 18px; } .cl-bas button { margin: 0 10px 0 0; }
+#cl-idees { margin-top: 14px; } #cl-idees button { margin: 0 10px 0 0; border: 1px solid rgba(255,168,100,0.3); }
+#cl-fiche label, .cl-label { display: block; margin: 16px 0 7px; font-size: 15px; color: #c9ab94; }
+#cl-nom { width: 100%; height: 52px; } #cl-role { width: 100%; height: 130px; }
+.cl-carte { max-width: 620px; margin: 10px auto 16px; padding: 18px 22px; border-radius: 18px; background: #24140b; } .cl-carte button { margin-top: 14px; border: 1px solid rgba(255,168,100,0.3); }
+.cl-adr { margin: 6px 0 12px; color: #ffb37a; word-break: break-all; } .cl-code { margin-top: 8px; font: 600 27px Menlo, monospace; color: #fff; }
+.cl-extrait { max-height: 200px; overflow-y: auto; -webkit-overflow-scrolling: touch; white-space: pre-wrap; word-wrap: break-word; font-size: 15px; }
+#cl-fichier { position: absolute; left: -999px; width: 1px; height: 1px; opacity: 0; }
+#cl-docs { display: flex; flex-wrap: wrap; } #cl-docs button { margin: 0 10px 8px 0; border: 1px solid rgba(255,168,100,0.3); } #cl-docs button[disabled], #cl-garder[disabled] { opacity: 0.4; }
+#cl-docs .cl-doc { max-width: 300px; overflow: hidden; text-overflow: ellipsis; background: #4a2712; color: #fff; }
+#cl-doc-etat { min-height: 22px; font-size: 15px; color: #b79b86; } #cl-doc-etat.cl-erreur { color: #ffb37a; }
+#cl-joint { flex: none; display: flex; align-items: center; margin-top: 10px; padding: 6px 6px 6px 18px; border-radius: 26px; background: #24140b; } #v-dessin #cl-joint.cl-cache { display: none; }
+#cl-joint span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-nomdoc { font-size: 14px; color: #ffdcc0; word-break: break-all; }
