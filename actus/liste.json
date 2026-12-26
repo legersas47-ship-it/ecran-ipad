@@ -1,6 +1,44 @@
 {
  "idees": [
   {
+   "id": "298792",
+   "t": "Forêts du bassin du Congo : comment leur éviter le sort que les incendies ont réservé à l’Amazonie",
+   "d": "En Afrique centrale, le bassin du Congo abrite la deuxième plus grande forêt tropicale de la planète, qui brûle encore rarement. Une étude examine comment lui éviter les incendies qui, en Amazonie, s’aggravent les années de sécheresse.",
+   "date": "2026-12-26T14:58:55.000Z",
+   "l": "https://theconversation.com/forets-du-bassin-du-congo-comment-leur-eviter-le-sort-que-les-incendies-ont-reserve-a-lamazonie-298792",
+   "aut": [
+    "Hannah Stouter, Ph.D. Candidate in Ecology and Evolutionary Biology, University of California, Los Angeles",
+    "Benis Egoh, Professor of Earth Systems Science, University of California, Irvine",
+    "Elsa Ordway, Assistant Professor of Ecology and Co-Director of the Congo Basin Institute, University of California, Los Angeles",
+    "Gabrielle Maréchaux, Editrice, The Conversation France",
+    "Sarah Sermondadaz, Cheffe de rubrique environnement et énergie, The Conversation France"
+   ],
+   "img": "https://images.theconversation.com/files/775130/original/file-20261130-62-rlm7jz.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=754&fit=clip"
+  },
+  {
+   "id": "298789",
+   "t": "Coraux : certaines espèces peuvent évoluer rapidement face au réchauffement de l’océan, mais pas toutes",
+   "d": "Sur la Grande Barrière de corail, au large de l’Australie, une étude génétique montre que certaines populations de coraux peuvent évoluer rapidement face au réchauffement de l’océan. Tous les coraux n’en sont pas capables, ni au même rythme.",
+   "date": "2026-12-26T14:57:21.000Z",
+   "l": "https://theconversation.com/coraux-certaines-especes-peuvent-evoluer-rapidement-face-au-rechauffement-de-locean-mais-pas-toutes-298789",
+   "aut": [
+    "Kate Marie Quigley, DECRA Research Fellow, Molecular Ecology, James Cook University",
+    "Mikhail Matz, Professor, Integrative Biology, The University of Texas at Austin"
+   ],
+   "img": ""
+  },
+  {
+   "id": "297663",
+   "t": "Journalisme et défiance : comment la presse locale peut regagner la confiance des communautés noires aux États-Unis",
+   "d": "Aux États-Unis, des médias généralistes ont longtemps mal représenté les communautés noires. À Minneapolis et Saint Paul, une enquête auprès de 17 journalistes montre comment assiduité et déférence restaurent la confiance.",
+   "date": "2026-12-26T14:56:23.000Z",
+   "l": "https://theconversation.com/journalisme-et-defiance-comment-la-presse-locale-peut-regagner-la-confiance-des-communautes-noires-aux-etats-unis-297663",
+   "aut": [
+    "Danielle K. Brown, Professor of Journalism, Michigan State University"
+   ],
+   "img": "https://images.theconversation.com/files/774501/original/file-20261126-62-g2p5d2.jpg?ixlib=rb-4.1.1&rect=0%2C0%2C3554%2C2369&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
    "id": "295094",
    "t": "Des matériaux plus légers, mais des émissions de CO₂ qui augmentent : le paradoxe au cœur du transport routier et aérien",
    "d": "En automobile comme en aéronautique, les matériaux de fabrication s’allègent, mais les émissions explosent. En cause, l’augmentation du poids des SUV et l’effet rebond pour le secteur aérien.",
@@ -109,43 +147,17 @@
     "Ross Channing Reed, Assistant Teaching Professor of Philosophy, Missouri University of Science and Technology"
    ],
    "img": ""
-  },
-  {
-   "id": "298798",
-   "t": "Pourquoi un même parfum sent-il différemment d’une personne à l’autre ?",
-   "d": "Un même parfum peut sentir merveilleusement bon sur une personne et tout à fait différemment sur une autre. C’est la peau qui décide : hydratation, température, pH et microbiote modifient la façon dont ses molécules s’évaporent.",
-   "date": "2026-12-24T14:26:28.000Z",
-   "l": "https://theconversation.com/pourquoi-un-meme-parfum-sent-il-differemment-dune-personne-a-lautre-298798",
-   "aut": [
-    "Magdalena Wajrak, Senior Lecturer in Chemistry, Edith Cowan University"
-   ],
-   "img": "https://images.theconversation.com/files/777405/original/file-20261209-76-5r8ocq.jpg?ixlib=rb-4.1.1&rect=0%2C2718%2C8160%2C5440&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "299214",
-   "t": "Des contaminants ont été retrouvés dans du gin, du rhum et d’autres spiritueux : faut-il s’en inquiéter ?",
-   "d": "Une étude a mis en évidence la présence de contaminants dans du rhum, du gin et d’autres spiritueux. Un risque potentiel lié aux mélanges de contaminants doit être évalué.",
-   "date": "2026-12-24T13:25:04.000Z",
-   "l": "https://theconversation.com/des-contaminants-ont-ete-retrouves-dans-du-gin-du-rhum-et-dautres-spiritueux-faut-il-sen-inquieter-299214",
-   "aut": [
-    "Alessandro Rozzoni, Chercheur doctorant, Agence nationale de sécurité sanitaire de l’alimentation, de l’environnement et du travail (Anses)"
-   ],
-   "img": ""
-  },
-  {
-   "id": "298902",
-   "t": "Immigration politics in Europe are entering a new era",
-   "d": "Europe’s political landscape is becoming more anti-immigration, but with no tangible, major shift in public opinion supporting it.",
-   "date": "2026-12-23T13:50:45.000Z",
-   "l": "https://theconversation.com/immigration-politics-in-europe-are-entering-a-new-era-298902",
-   "aut": [
-    "Andrew Geddes, Professor, European University Institute",
-    "James Dennison, Professor, European University Institute"
-   ],
-   "img": ""
   }
  ],
  "local": [
+  {
+   "t": "Acrobaties, lancer de couteaux et funambules: le Cirque Infernal s'installe à Bègles en Gironde pour les vacances",
+   "d": "La compagnie du Cirque Infernal s'installe dans la ville de Bègles en Gironde jusqu'au 3 janvier. Ce cirque à l'ancienne plonge ses spectateurs dans un univers rétro pour enchanter petits et grands.",
+   "date": "2026-12-26T14:29:15.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/acrobaties-lancer-de-couteaux-et-funambules-le-cirque-infernal-s-installe-a-begles-en-gironde-pour-les-vacances-3471758.html",
+   "img": "https://france3-regions.franceinfo.fr/image/nMScc55fcHEOWB0kOPNDMXhs4CI/930x620/regions/2026/12/26/6b2f9237916b6342061015.jpg",
+   "src": "France 3"
+  },
   {
    "t": "Hébergement d’urgence en Gironde : une association alerte sur les nouvelles règles du 115",
    "d": "Depuis le 14 décembre 2026, les demandes au 115 en Gironde restent valables sept jours, sans qu’il soit nécessaire de rappeler quotidiennement. Une nouvelle règle que le Collectif d’action des sans-abri de Gironde (CASA 33), porteur de l’initiative Bigup en faveur d’un logement pérenne, dénonce dans une lettre ouverte. L’association réclame davantage de relogements et une politique permettant aux personnes sans…",
@@ -235,14 +247,6 @@
    "src": "Rue89 Bordeaux"
   },
   {
-   "t": "\"Les gens ne portent plus de masques\" : les virus de la grippe, Covid-19 et bronchiolite circulent activement en Aquitaine",
-   "d": "Les données sont en hausse constantes depuis plusieurs semaines en Nouvelle-Aquitaine, et la tendance se confirme. La grippe est bien installée, la bronchiolite est en phase de pré-épidémie, et le Covid-19 fait un bond. Les professionnels en appellent à la vigilance de tous pour limiter la propagation des virus.",
-   "date": "2026-12-22T17:08:51.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/les-gens-ne-portent-plus-de-masques-les-virus-de-la-grippe-covid-19-et-bronchiolite-circulent-activement-en-aquitaine-3469982.html",
-   "img": "https://france3-regions.franceinfo.fr/image/qkLLB4HWRPtCwbsVwl4kT0Pgrbw/930x620/regions/2025/11/28/maxstockworld447865-6929a9108564b423291432.jpg",
-   "src": "France 3"
-  },
-  {
    "t": "Prison de Gradignan : 14 parlementaires girondins demandent à l’État de tenir ses engagements et de fermer le bâtiment A",
    "d": "Députés et sénateurs de Gironde, de différentes sensibilités politiques, ont adressé un courrier à Gérald Darmanin pour lui demander de revenir sur sa décision de maintenir en activité le bâtiment A de la prison de Bordeaux-Gradignan. Ils dénoncent une décision qui aggraverait les nuisances pour les riverains, les conditions de travail des personnels et celles de détention, sans apporter de réponse durable à la…",
    "date": "2026-12-22T12:30:15.000Z",
@@ -261,36 +265,32 @@
  ],
  "franceinfo": {
   "https://www.franceinfo.fr/culture/arts-expos/je-suis-tres-inquiet-a-nice-le-president-du-musee-national-du-sport-vincent-duluc-ne-cache-pas-son-anxiete-concernant-l-avenir-de-l-etablissement_8342948.html": 1,
-  "https://www.franceinfo.fr/culture/musique/chanson-francaise/chanson-francaise-six-jeunes-talents-a-suivre-ou-a-decouvrir-en-2027_8319783.html": 1,
+  "https://www.franceinfo.fr/culture/bd/la-voix-du-diable-le-roman-graphique-qui-raconte-la-genese-et-la-fabrication-de-l-exorciste-un-film-qui-a-terrorise-le-monde_8342090.html": 1,
   "https://www.franceinfo.fr/culture/musique/rock/retour-sur-la-carriere-de-stephane-vilar-a-la-creativite-foisonnante-avec-des-enregistrements-inedits_8333820.html": 1,
   "https://www.franceinfo.fr/culture/noel-fetes-de-fin-annees/a-berlin-un-stade-de-foot-se-transforme-depuis-24-ans-en-chorale-geante-pour-noel_8342849.html": 1,
-  "https://www.franceinfo.fr/culture/series/harry-potter-un-retour-a-l-ecole-des-sorciers-qui-tient-toutes-ses-promesses_8344229.html": 1,
   "https://www.franceinfo.fr/decouverte/noel/je-ne-consomme-pas-du-tout-dans-ce-magasin-le-boom-des-plateformes-de-revente-de-cartes-cadeaux-apres-noel_8344520.html": 1,
-  "https://www.franceinfo.fr/economie/automobile/alpine-lance-un-rappel-des-modeles-a390-a-cause-d-un-risque-incendie_8344988.html": 1,
   "https://www.franceinfo.fr/elections/premier-cercle-cannois-famille-liberale-et-figures-mediatiques-on-vous-presente-la-galaxie-david-lisnard-pour-la-presidentielle_8338409.html": 1,
   "https://www.franceinfo.fr/elections/teddy-riner-organise-son-premier-meeting-de-campagne-pour-la-presidentielle-en-guadeloupe-samedi_8342714.html": 1,
-  "https://www.franceinfo.fr/environnement/crise-climatique/el-nino/au-moins-17-morts-en-equateur-dans-des-glissements-de-terrain-lies-au-phenomene-el-nino_8344994.html": 1,
-  "https://www.franceinfo.fr/environnement/crise-climatique/el-nino/chaleur-secheresse-incendies-le-phenomene-el-nino-provoque-des-records-de-temperature-en-colombie_8345054.html": 1,
   "https://www.franceinfo.fr/environnement/crise-climatique/el-nino/en-images-perou-equateur-paraguay-bolivie-l-amerique-latine-frappee-par-des-intemperies-meurtrieres-aggravees-par-le-phenomene-el-nino_8345024.html": 1,
-  "https://www.franceinfo.fr/environnement/crise-climatique/forets/une-carte-detaillee-et-inedite-de-l-etat-de-nos-forets-anciennes-produite-par-l-inrae-pour-mieux-apprehender-les-zones-a-proteger_8345006.html": 1,
+  "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/secheresse/l-etat-de-catastrophe-naturelle-en-raison-de-la-secheresse-de-2026-reconnu-pour-plus-de-2-000-nouvelles-communes-en-france_8345240.html": 1,
   "https://www.franceinfo.fr/environnement/meteo/cela-fait-60-ans-qu-il-n-avait-pas-fait-aussi-chaud-le-jour-de-noel-note-le-meteorologue-patrick-marliere_8345018.html": 1,
-  "https://www.franceinfo.fr/environnement/meteo/neige/pneus-neige-pour-la-premiere-fois-des-automobilistes-mal-equipes-peuvent-etre-verbalises-dans-deux-departements-des-alpes_8344976.html": 1,
-  "https://www.franceinfo.fr/environnement/meteo/neige/reportage-on-est-heureux-de-pouvoir-proposer-du-ski-a-nos-vacanciers-la-station-de-l-alpe-du-grand-serre-ouvre-plus-tot-que-prevu-grace-aux-chutes-de-neige_8341433.html": 1,
+  "https://www.franceinfo.fr/faits-divers/c-est-impossible-a-imaginer-ce-que-l-on-sait-du-drame-survenu-a-pantin-ou-des-jumelles-de-3-mois-ont-ete-defenestrees_8342564.html": 1,
+  "https://www.franceinfo.fr/faits-divers/dans-la-manche-un-pecheur-amateur-controle-avec-plus-de-200-coquilles-saint-jacques-sept-fois-la-limite-autorisee_8345345.html": 1,
   "https://www.franceinfo.fr/faits-divers/enquete-ouverte-battue-organisee-trottinette-retrouvee-ce-que-l-on-sait-de-la-disparition-de-joy-une-adolescente-de-15-ans-en-meurthe-et-moselle_8345102.html": 1,
-  "https://www.franceinfo.fr/faits-divers/l-homme-suspecte-d-avoir-defenestre-deux-bebes-a-pantin-sera-presente-samedi-a-un-juge-d-instruction-en-vue-de-sa-mise-en-examen_8344682.html": 1,
+  "https://www.franceinfo.fr/faits-divers/l-homme-suspecte-d-avoir-defenestre-deux-bebes-a-pantin-mis-en-examen-pour-meurtre-et-tentatives-de-meurtre_8345135.html": 1,
   "https://www.franceinfo.fr/faits-divers/terrorisme/attentat-raciste-a-trappes/reportage-il-faut-qu-on-s-aime-apres-800-km-parcourus-la-marche-marseille-trappes-contre-le-racisme-touche-a-sa-fin_8345012.html": 1,
   "https://www.franceinfo.fr/faits-divers/une-adolescente-de-15-ans-disparue-en-meurthe-et-moselle-une-battue-organisee-avec-l-aide-de-centaines-de-benevoles_8345015.html": 1,
-  "https://www.franceinfo.fr/monde/afrique/tchad/au-tchad-56-militaires-tues-dans-des-combats-avec-boko-haram-selon-l-armee_8345003.html": 1,
-  "https://www.franceinfo.fr/monde/bresil/au-bresil-au-moins-14-morts-dans-l-incendie-d-une-maison-de-retraite_8345045.html": 1,
+  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suez-vise-par-une-cyberattaque-plusieurs-sites-du-gestionnaire-d-eau-indisponibles-en-france_8345384.html": 1,
+  "https://www.franceinfo.fr/monde/coree-du-nord/kim-jong-un-et-sa-fille-inaugurent-une-nouvelle-station-de-ski-en-coree-du-nord_8345267.html": 0,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/comment-l-ukraine-tente-de-transformer-en-ile-la-crimee-principal-trophee-de-vladimir-poutine_8338392.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/kiev-frappee-par-des-missiles-russes-des-la-fin-de-la-treve-de-noel_8344967.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/un-drone-met-des-heures-a-parcourir-la-meme-distance-pourquoi-le-tir-d-un-missile-balistique-fp-7-est-important-pour-l-ukraine-face-a-la-russie_8341664.html": 1,
   "https://www.franceinfo.fr/monde/iran/le-stade-espace-de-lutte-feministe-en-iran_8341637.html": 0,
-  "https://www.franceinfo.fr/monde/proche-orient/israel-palestine/a-gaza-quatre-personnes-ont-ete-tuees-dans-des-tirs-israeliens-selon-les-secours_8345183.html": 1,
+  "https://www.franceinfo.fr/monde/israel/benyamin-netanyahou-appelle-a-une-nouvelle-manifestation-contre-le-nouveau-gouvernement-israelien_8345264.html": 1,
+  "https://www.franceinfo.fr/monde/proche-orient/liban/le-hezbollah-bloque-les-acces-a-l-aeroport-de-beyrouth-apres-une-treve-a-noel-pour-protester-contre-une-decision-du-gouvernement-libanais_8345276.html": 1,
   "https://www.franceinfo.fr/monde/russie/la-finlande-suspecte-la-russie-d-une-nouvelle-violation-de-son-espace-aerien_8344979.html": 1,
-  "https://www.franceinfo.fr/monde/usa/en-images-tempetes-de-neige-fortes-pluies-et-vents-violents-le-noel-tres-perturbe-des-americains_8344073.html": 1,
-  "https://www.franceinfo.fr/sante/cancer/le-nouveau-traitement-contre-le-cancer-du-pancreas-sera-disponible-debut-janvier-si-la-haute-autorite-de-sante-donne-son-feu-vert-explique-la-ministre-de-la-sante-stephanie-rist_8344568.html": 1,
   "https://www.franceinfo.fr/sciences/astronomie/nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-dimanche-pour-effectuer-une-reparation_8345072.html": 1,
+  "https://www.franceinfo.fr/societe/justice/le-rappeur-maes-interpelle-au-maroc-la-justice-francaise-le-soupconne-d-avoir-commandite-des-assassinats_8345303.html": 1,
   "https://www.franceinfo.fr/societe/racisme/la-justice-demande-le-blocage-du-site-ou-va-ma-france-en-raison-de-son-contenu-provoquant-a-la-haine-et-a-la-discrimination-raciale_8345162.html": 1,
   "https://www.franceinfo.fr/societe/solitude-et-isolement/on-se-fait-de-nouveaux-amis-les-etudiants-isoles-pendant-les-fetes-se-rencontrent-pour-faire-du-sport_8342777.html": 1,
   "https://www.franceinfo.fr/sports/basket/nba/lebron-james-devient-le-premier-pere-a-jouer-contre-son-fils-en-nba-lors-de-la-victoire-des-sixers-contre-les-lakers_8345048.html": 1,
@@ -298,11 +298,11 @@
   "https://www.franceinfo.fr/sports/basket/victor-wembanyama/personne-ne-peut-l-arreter-a-la-nba-le-basketteur-francais-victor-wembanyama-continue-de-battre-des-records_8344064.html": 1,
   "https://www.franceinfo.fr/sports/campus-americains-l-eldorado-des-athletes-francais_8319981.html": 0,
   "https://www.franceinfo.fr/sports/cyclisme/paris-roubaix/avec-l-avancement-de-l-election-presidentielle-paris-roubaix-s-interroge-sur-son-calendrier_8341970.html": 1,
-  "https://www.franceinfo.fr/sports/cyclisme/remco-evenepoel/si-je-suis-a-mon-meilleur-niveau-il-n-y-a-que-lui-qui-me-bat-tadej-pogacar-l-adversaire-ultime-pour-remco-evenepoel_8341877.html": 0,
   "https://www.franceinfo.fr/sports/en-images-gael-monfils-julian-alaphilippe-florent-manaudou-ces-sportifs-qui-ont-pris-leur-retraite-en-2026_8321886.html": 1,
   "https://www.franceinfo.fr/sports/foot/ligue-1/l-om-rennes-lens-et-le-paris-fc-demandent-un-reexamen-des-offres-dans-l-attribution-des-droits-tv-de-la-ligue-1_8342894.html": 1,
+  "https://www.franceinfo.fr/sports/hockey-sur-glace/le-canada-refuse-de-delivrer-des-visas-aux-athletes-russes-pour-le-championnat-du-monde-junior-de-hockey-sur-glace_8345192.html": 1,
   "https://www.franceinfo.fr/sports/judo/on-a-pu-degager-les-voies-respiratoires-le-judoka-francais-dayyan-boulemtafes-et-son-frere-sauvent-deux-skieurs-emportes-par-une-avalanche_8344436.html": 1,
-  "https://www.franceinfo.fr/sports/la-boxe-le-rugby-et-le-golfeur-clint-eastwood-et-la-passion-du-sport_8341718.html": 1,
+  "https://www.franceinfo.fr/sports/judo/teddy-riner/teddy-riner-s-interpose-dans-une-bagarre-a-saint-ouen_8345378.html": 0,
   "https://www.franceinfo.fr/sports/les-elus-de-banlieue-denoncent-un-tour-de-passe-passe-budgetaire-concernant-le-pass-sport_8343104.html": 1,
   "https://www.franceinfo.fr/sports/seixas-monumental-le-duo-fournier-beaudry-cizeron-envoutant-le-xv-de-france-en-roi-du-suspense-les-10-moments-de-sport-les-plus-marquants-de-2026_8327886.html": 1,
   "https://www.franceinfo.fr/sports/sports-d-hiver/ski-alpin/le-francais-paco-rassat-remporte-le-slalom-de-madonna-di-campiglio-clement-noel-au-pied-du-podium_8341931.html": 1
