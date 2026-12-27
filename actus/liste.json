@@ -1,6 +1,30 @@
 {
  "idees": [
   {
+   "id": "299634",
+   "t": "Pendant que le monde regarde l’Ukraine et l’Iran, ces trois conflits frontaliers pourraient éclater en 2027",
+   "d": "À mesure que les normes du droit international perdent leur emprise, la violence militaire directe entre États pourrait devenir plus fréquente.",
+   "date": "2026-12-27T09:35:33.000Z",
+   "l": "https://theconversation.com/pendant-que-le-monde-regarde-lukraine-et-liran-ces-trois-conflits-frontaliers-pourraient-eclater-en-2027-299634",
+   "aut": [
+    "Jessica Genauer, Associate Professor in International Relations, UNSW"
+   ],
+   "img": ""
+  },
+  {
+   "id": "299633",
+   "t": "Une femme enterrée en France il y a 23 000 ans portait de l’ADN sibérien, signe de contacts à longue distance pendant la période glaciaire",
+   "d": "L’analyse ADN d’une femme enterrée dans le sud-ouest de la France il y a 23 000 ans révèle des origines sibériennes : au plus fort de la glaciation, des populations très éloignées se mélangeaient déjà.",
+   "date": "2026-12-27T09:25:22.000Z",
+   "l": "https://theconversation.com/une-femme-enterree-en-france-il-y-a-23-000-ans-portait-de-ladn-siberien-signe-de-contacts-a-longue-distance-pendant-la-periode-glaciaire-299633",
+   "aut": [
+    "Valeria Mattiangeli, Lab Manager/Senior Researcher, Molecular Population Genetics, Smurfit Institute of Genetics, Trinity College Dublin",
+    "Emily Breslin, Postdoctoral Research Associate, Department of Archaeology, University of York",
+    "William Banks, Director of research, CNRS, Université de Bordeaux"
+   ],
+   "img": "https://images.theconversation.com/files/780246/original/file-20261227-62-ymaklk.jpg?ixlib=rb-4.1.1&rect=6%2C0%2C707%2C471&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
    "id": "298792",
    "t": "Forêts du bassin du Congo : comment leur éviter le sort que les incendies ont réservé à l’Amazonie",
    "d": "En Afrique centrale, le bassin du Congo abrite la deuxième plus grande forêt tropicale de la planète, qui brûle encore rarement. Une étude examine comment lui éviter les incendies qui, en Amazonie, s’aggravent les années de sécheresse.",
@@ -122,34 +146,17 @@
     "Hélène Le Forner, Enseignante-chercheuse en économie de la famille , Université de Rennes"
    ],
    "img": "https://images.theconversation.com/files/778662/original/file-20261215-62-8pvj44.jpg?ixlib=rb-4.1.1&rect=0%2C1%2C8192%2C5461&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "298758",
-   "t": "Wallabies en Indonésie : pourquoi des humains les ont-ils transportés par mer il y a 42 000 ans ?",
-   "d": "Sur l’île de Fordata, dans l’est de l’Indonésie, des os de deux espèces de wallabies, incapables d’y arriver seuls, indiquent que des humains les ont transportés vivants par mer, il y a environ 42 000 ans.",
-   "date": "2026-12-24T14:41:09.000Z",
-   "l": "https://theconversation.com/wallabies-en-indonesie-pourquoi-des-humains-les-ont-ils-transportes-par-mer-il-y-a-42-000-ans-298758",
-   "aut": [
-    "Shimona Kealy, Postdoctoral Researcher, College of Asia & the Pacific, Australian National University",
-    "Hendri A. F. Kaharudin, Researcher, Australian National University",
-    "Kristofer M. Helgen, Adjunct professor, University of Technology Sydney",
-    "Marlon Ririmasse, Archaeologist and researcher, Badan Riset dan Inovasi Nasional (BRIN)"
-   ],
-   "img": "https://images.theconversation.com/files/777263/original/file-20261209-62-xm32qv.jpg?ixlib=rb-4.1.1&rect=0%2C0%2C3154%2C2102&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "298021",
-   "t": "Avoir des amis et se connaître soi-même : les clés d’une vie épanouie selon la philosophie d’Aristote",
-   "d": "Cela peut sembler paradoxal, mais c’est en ayant de bons amis qu’on peut parfois vraiment se comprendre soi-même, comme le suggère la philosophie d’Aristote.",
-   "date": "2026-12-24T14:40:39.000Z",
-   "l": "https://theconversation.com/avoir-des-amis-et-se-connaitre-soi-meme-les-cles-dune-vie-epanouie-selon-la-philosophie-daristote-298021",
-   "aut": [
-    "Ross Channing Reed, Assistant Teaching Professor of Philosophy, Missouri University of Science and Technology"
-   ],
-   "img": ""
   }
  ],
  "local": [
+  {
+   "t": "Au lendemain des fêtes : le boom de la revente des cadeaux de Noël",
+   "d": "Noël est à peine terminé que déjà, de nombreux clients se ruent dans les grandes enseignes pour échanger ou se faire rembourser leurs cadeaux. Même si les magasins profitent d'un boom d'après Noël, les sites de revente sur Internet occupent une place de plus en plus importante dans ce secteur d'activité.",
+   "date": "2026-12-27T11:01:25.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/au-lendemain-des-fetes-le-boom-de-la-revente-des-cadeaux-de-noel-3471989.html",
+   "img": "https://france3-regions.franceinfo.fr/image/7CIwaN4fa_EV6-1-Fu4xAlTrRJA/930x620/regions/2026/12/27/6b30dbd5ded6b777664965.jpg",
+   "src": "France 3"
+  },
   {
    "t": "Acrobaties, lancer de couteaux et funambules: le Cirque Infernal s'installe à Bègles en Gironde pour les vacances",
    "d": "La compagnie du Cirque Infernal s'installe dans la ville de Bègles en Gironde jusqu'au 3 janvier. Ce cirque à l'ancienne plonge ses spectateurs dans un univers rétro pour enchanter petits et grands.",
@@ -207,14 +214,6 @@
    "src": "France 3"
   },
   {
-   "t": "Un chantier colossal et 12 000 emplois : ce que l'on sait sur l'arrivée confirmée de deux réacteurs nucléaires EPR2 à la centrale du Blayais en Gironde",
-   "d": "Emmanuel Macron a officialisé la construction de deux réacteurs nucléaires EPR2 sur le site de la centrale du Blayais, un projet colossal de 20 milliards d'euros pour la Haute-Gironde. Entre promesses de 12 000 emplois et calendrier des travaux jusqu'en 2030, voici ce que ce chantier historique va changer pour les habitants et les entreprises locales.",
-   "date": "2026-12-24T09:15:10.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/un-chantier-colossal-et-12-000-emplois-ce-que-l-on-sait-sur-l-arrivee-confirmee-de-deux-reacteurs-nucleaires-epr2-a-la-centrale-du-blayais-en-gironde-3470462.html",
-   "img": "https://france3-regions.franceinfo.fr/image/PhGt2P929_VSYnA5peqnfNVUVSg/930x620/regions/2026/12/23/6b2b70ffee14d969751196.jpg",
-   "src": "France 3"
-  },
-  {
    "t": "Contre vents et marées, quatre mois pour reconstruire cette jetée de 232 mètres de long sur le bassin d'Arcachon",
    "d": "Depuis le mois d'octobre, la commune d'Andernos en Gironde a perdu son emblématique jetée. La construction ne respectait plus les normes de sécurité et a eu dû être démolie. La nouvelle jetée devrait voir le jour en mai 2027 pour le début de la saison touristique.",
    "date": "2026-12-24T07:02:45.000Z",
@@ -265,41 +264,36 @@
  ],
  "franceinfo": {
   "https://www.franceinfo.fr/culture/arts-expos/je-suis-tres-inquiet-a-nice-le-president-du-musee-national-du-sport-vincent-duluc-ne-cache-pas-son-anxiete-concernant-l-avenir-de-l-etablissement_8342948.html": 1,
-  "https://www.franceinfo.fr/culture/bd/la-voix-du-diable-le-roman-graphique-qui-raconte-la-genese-et-la-fabrication-de-l-exorciste-un-film-qui-a-terrorise-le-monde_8342090.html": 1,
   "https://www.franceinfo.fr/culture/musique/rap/au-moins-neuf-morts-au-cameroun-dans-une-bousculade-avant-un-concert-du-rappeur-tiakola_8345810.html": 1,
-  "https://www.franceinfo.fr/culture/noel-fetes-de-fin-annees/a-berlin-un-stade-de-foot-se-transforme-depuis-24-ans-en-chorale-geante-pour-noel_8342849.html": 1,
-  "https://www.franceinfo.fr/economie/commerce/reportage-c-est-la-chute-totale-on-est-tous-tristes-apres-170-ans-d-existence-le-bhv-vit-ses-dernieres-heures_8345768.html": 1,
-  "https://www.franceinfo.fr/elections/teddy-riner-organise-son-premier-meeting-de-campagne-pour-la-presidentielle-en-guadeloupe-samedi_8342714.html": 1,
-  "https://www.franceinfo.fr/faits-divers/dans-la-manche-un-pecheur-amateur-controle-avec-plus-de-200-coquilles-saint-jacques-sept-fois-la-limite-autorisee_8345345.html": 1,
+  "https://www.franceinfo.fr/culture/patrimoine/l-ancienne-maison-du-general-de-gaulle-classee-monument-historique_8345969.html": 1,
+  "https://www.franceinfo.fr/economie/les-parents-d-un-enfant-handicape-vont-pouvoir-debloquer-leur-plan-d-epargne-retraite_8345867.html": 1,
+  "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html": 1,
+  "https://www.franceinfo.fr/environnement/meteo/de-la-neige-s-apparentant-a-des-giboulees-quelles-regions-pourront-etre-concernees-par-des-chutes-de-neige-autour-du-nouvel-an_8345984.html": 1,
+  "https://www.franceinfo.fr/environnement/reportage-il-faut-plusieurs-semaines-pour-eloigner-le-nuage-d-oiseaux-a-rome-l-arrivee-de-centaines-de-milliers-d-etourneaux-pour-l-hiver-exaspere-les-habitants_8345840.html": 1,
+  "https://www.franceinfo.fr/faits-divers/elle-etait-heureuse-pas-depressive-qui-est-joy-valentin-la-lyceenne-de-15-ans-disparue-en-meurthe-et-moselle-la-veille-de-noel_8346071.html": 1,
   "https://www.franceinfo.fr/faits-divers/enquete-ouverte-battue-organisee-trottinette-retrouvee-ce-que-l-on-sait-de-la-disparition-de-joy-une-adolescente-de-15-ans-en-meurthe-et-moselle_8345102.html": 1,
-  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/incendie-de-crans-montana-le-parquet-promet-d-agir-avec-celerite-tout-en-respectant-le-temps-necessaire-pour-elucider-les-circonstances-du-drame_8339957.html": 1,
-  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/la-mere-de-cyane-tuee-dans-l-incendie-de-crans-montana-n-attend-plus-rien-des-gerants-du-constellation-mais-souhaite-une-sanction-exemplaire-de-la-justice_8334831.html": 1,
-  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/reportage-nous-continuerons-d-avancer-sans-jamais-oublier-un-an-apres-l-incendie-de-crans-montana-la-memoire-a-vif-d-une-station-encore-meurtrie_8333997.html": 1,
-  "https://www.franceinfo.fr/faits-divers/l-homme-suspecte-d-avoir-defenestre-deux-bebes-a-pantin-mis-en-examen-pour-meurtre-et-tentatives-de-meurtre_8345135.html": 1,
-  "https://www.franceinfo.fr/faits-divers/terrorisme/attentat-raciste-a-trappes/reportage-il-faut-qu-on-s-aime-apres-800-km-parcourus-la-marche-marseille-trappes-contre-le-racisme-touche-a-sa-fin_8345012.html": 1,
-  "https://www.franceinfo.fr/internet/intelligence-artificielle/une-nouvelle-etude-montre-que-les-derapages-des-intelligences-artificielles-sont-de-plus-en-plus-difficiles-a-detecter_8345222.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-cabinet-d-avocat-de-nicolas-sarkozy-francois-bayrou-ou-pavel-durov-victime-d-une-cyberattaque_8345423.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/suez-vise-par-une-cyberattaque-plusieurs-sites-du-gestionnaire-d-eau-indisponibles-en-france_8345384.html": 1,
+  "https://www.franceinfo.fr/faits-divers/on-sait-que-ce-n-est-pas-une-fugue-affirme-le-pere-de-joy-valentin-l-adolescente-disparue-en-pleine-nuit-en-meurthe-et-moselle_8345906.html": 1,
+  "https://www.franceinfo.fr/faits-divers/un-homme-en-garde-a-vue-a-lisieux-pour-avoir-fait-des-saluts-nazis-et-profere-des-menaces-d-attentat_8346116.html": 1,
   "https://www.franceinfo.fr/monde/coree-du-nord/kim-jong-un-et-sa-fille-inaugurent-une-nouvelle-station-de-ski-en-coree-du-nord_8345267.html": 0,
   "https://www.franceinfo.fr/monde/cuba/les-etats-unis-deploient-des-avions-pres-de-cuba-le-president-cubain-avertit-que-le-pays-ne-se-rendra-pas-en-cas-d-agression-americaine_8345774.html": 1,
-  "https://www.franceinfo.fr/monde/europe/en-serbie-le-mouvement-etudiant-favori-de-la-presidentielle-dans-un-pays-encore-marque-par-les-explosions-meurtrieres-dans-une-usine_8345288.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/comment-la-finlande-en-premiere-ligne-face-a-la-menace-russe-renforce-sa-defense_8345213.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/kiev-frappee-par-des-missiles-russes-des-la-fin-de-la-treve-de-noel_8344967.html": 1,
-  "https://www.franceinfo.fr/monde/israel/plusieurs-milliers-de-manifestants-a-tel-aviv-pour-une-nouvelle-mobilisation-antigouvernementale-a-l-appel-de-benyamin-netanyahou_8345474.html": 1,
-  "https://www.franceinfo.fr/monde/proche-orient/liban/l-armee-israelienne-ordonne-l-evacuation-d-un-secteur-de-l-est-du-liban_8345822.html": 1,
-  "https://www.franceinfo.fr/monde/proche-orient/liban/le-hezbollah-confirme-la-mort-de-son-chef-militaire-dans-une-frappe-israelienne-au-sud-de-beyrouth_8345765.html": 1,
-  "https://www.franceinfo.fr/monde/proche-orient/liban/le-hezbollah-leve-le-blocage-de-l-aeroport-de-beyrouth-apres-la-mort-de-son-chef-militaire_8345771.html": 1,
-  "https://www.franceinfo.fr/societe/justice/le-rappeur-maes-interpelle-au-maroc-la-justice-francaise-le-soupconne-d-avoir-commandite-des-assassinats_8345303.html": 1,
-  "https://www.franceinfo.fr/societe/solitude-et-isolement/on-se-fait-de-nouveaux-amis-les-etudiants-isoles-pendant-les-fetes-se-rencontrent-pour-faire-du-sport_8342777.html": 1,
+  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/trois-drones-detectes-en-moldavie-une-partie-de-l-espace-aerien-brievement-ferme_8345939.html": 1,
+  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html": 1,
+  "https://www.franceinfo.fr/monde/russie/un-drone-tres-probablement-russe-s-est-ecrase-en-pologne_8345831.html": 1,
+  "https://www.franceinfo.fr/sante/hopital/ca-reste-tres-tendu-dans-les-hopitaux-constate-samu-urgences-de-france-qui-attend-toujours-des-mesures-de-la-part-du-gouvernement_8345873.html": 1,
+  "https://www.franceinfo.fr/sante/maladie/grippe-aviaire/un-nouveau-foyer-de-grippe-aviaire-detecte-dans-un-elevage-des-deux-sevres_8345996.html": 1,
+  "https://www.franceinfo.fr/sciences/espace/nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-pour-effectuer-une-reparation-du-systeme-de-refroidissement_8346047.html": 1,
+  "https://www.franceinfo.fr/sciences/l-epopee-du-poulet_8343029.html": 0,
   "https://www.franceinfo.fr/sports/basket/nba/lebron-james-devient-le-premier-pere-a-jouer-contre-son-fils-en-nba-lors-de-la-victoire-des-sixers-contre-les-lakers_8345048.html": 1,
+  "https://www.franceinfo.fr/sports/basket/nba/les-spurs-annoncent-que-victor-wembanyama-souffre-d-une-entorse-de-la-cheville_8345861.html": 1,
   "https://www.franceinfo.fr/sports/basket/nba/les-spurs-de-victor-wembanyama-s-imposent-face-aux-new-york-knicks-dans-le-remake-des-finales-nba_8344646.html": 1,
   "https://www.franceinfo.fr/sports/basket/victor-wembanyama/personne-ne-peut-l-arreter-a-la-nba-le-basketteur-francais-victor-wembanyama-continue-de-battre-des-records_8344064.html": 1,
   "https://www.franceinfo.fr/sports/campus-americains-l-eldorado-des-athletes-francais_8319981.html": 0,
-  "https://www.franceinfo.fr/sports/en-images-gael-monfils-julian-alaphilippe-florent-manaudou-ces-sportifs-qui-ont-pris-leur-retraite-en-2026_8321886.html": 1,
-  "https://www.franceinfo.fr/sports/foot/ligue-1/l-om-rennes-lens-et-le-paris-fc-demandent-un-reexamen-des-offres-dans-l-attribution-des-droits-tv-de-la-ligue-1_8342894.html": 1,
+  "https://www.franceinfo.fr/sports/cyclisme/le-coureur-de-la-groupama-fdj-united-kevin-geniets-violemment-agresse-par-un-automobiliste-lors-d-une-sortie-sur-route_8345987.html": 1,
+  "https://www.franceinfo.fr/sports/foot/premier-league/pas-toujours-exemplaire-dans-les-buts-critique-par-la-presse-anglaise-gianluigi-donnarumma-dans-la-tourmente-avec-manchester-city_8345909.html": 1,
   "https://www.franceinfo.fr/sports/hockey-sur-glace/le-canada-refuse-de-delivrer-des-visas-aux-athletes-russes-pour-le-championnat-du-monde-junior-de-hockey-sur-glace_8345192.html": 1,
   "https://www.franceinfo.fr/sports/il-nage-dans-une-eau-a-0-7-degre-a-3250m-d-altitude_8344370.html": 0,
   "https://www.franceinfo.fr/sports/judo/on-a-pu-degager-les-voies-respiratoires-le-judoka-francais-dayyan-boulemtafes-et-son-frere-sauvent-deux-skieurs-emportes-par-une-avalanche_8344436.html": 1,
+  "https://www.franceinfo.fr/sports/judo/teddy-riner/en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8346110.html": 0,
   "https://www.franceinfo.fr/sports/judo/teddy-riner/je-veux-une-france-qui-n-oublie-aucun-de-ses-territoires-en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8345795.html": 1,
   "https://www.franceinfo.fr/sports/judo/teddy-riner/teddy-riner-s-interpose-dans-une-bagarre-a-saint-ouen_8345378.html": 0,
   "https://www.franceinfo.fr/sports/les-elus-de-banlieue-denoncent-un-tour-de-passe-passe-budgetaire-concernant-le-pass-sport_8343104.html": 1,
