@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d1a33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Livret GBA">
+<link rel="icon" type="image/png" href="../icone-maison.png">
+<title>Livret de montage GBA</title>
+<style>
+/* Livret de montage d'une Game Boy Advance (ES5 / iOS 12 : pas de gap en flex, pas de clamp). */
+:root { --c: #5b4bb0; --sur: #fff; --encre: #1d1a33; --doux: #5d5a75; --fond: #eceef4; --trait: #cdd1e0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--fond); color: var(--encre); font: 500 17px/1.5 "Avenir Next", Avenir, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-appearance: none; appearance: none; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 800; line-height: 1.12; letter-spacing: -0.01em; }
+h1 { font-size: 33px; }
+h2 { font-size: 21px; margin: 30px 0 10px; }
+p + p { margin-top: 12px; }
+#page { padding-bottom: 110px; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+.scene { background: var(--encre); color: #fff; padding: 14px 10px; padding-top: calc(14px + env(safe-area-inset-top)); }
+.scene svg { display: block; width: 100%; max-width: 620px; margin: 0 auto; }
+.scene text { font: 700 14px "Avenir Next", Avenir, "Segoe UI", Roboto, sans-serif; fill: #fff; }
+.texte { max-width: 660px; margin: 0 auto; padding: 24px 20px 0; }
+.rang { font-weight: 700; color: var(--doux); font-size: 15px; margin-bottom: 4px; }
+.but { color: var(--doux); margin-top: 8px; }
+ol.gestes { list-style: none; margin-top: 20px; counter-reset: g; }
+ol.gestes li { counter-increment: g; position: relative; padding: 0 0 15px 44px; }
+ol.gestes li:before { content: counter(g); position: absolute; left: 0; top: -1px; width: 29px; height: 29px; line-height: 29px; border-radius: 50%; background: var(--c); color: var(--sur); text-align: center; font-weight: 800; font-size: 15px; }
+.note { background: #fff; border-radius: 14px; padding: 15px 17px; margin-top: 12px; font-size: 16px; }
+.note b { display: block; }
+.note.alerte { background: #ffe3d8; color: #5a1c08; }
+.fait { display: block; width: 100%; min-height: 54px; margin-top: 22px; border-radius: 27px; background: var(--c); color: var(--sur); font-weight: 800; padding: 0 20px; }
+.fait.oui { background: #fff; color: var(--encre); box-shadow: inset 0 0 0 2px var(--c); }
+.lien { display: inline-block; padding: 9px 0; font-weight: 700; }
+#nav { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--trait); display: -webkit-flex; display: flex; padding: 8px 10px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 5; }
+#nav button { -webkit-flex: 1; flex: 1; min-height: 48px; font-weight: 700; border-radius: 24px; }
+#nav button[disabled] { opacity: .3; }
+.liste { list-style: none; margin-top: 8px; }
+.liste button { width: 100%; text-align: left; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; min-height: 52px; border-bottom: 1px solid var(--trait); padding: 6px 0; font-weight: 600; }
+.liste i, .achat i { font-style: normal; -webkit-flex: none; flex: none; width: 28px; height: 28px; line-height: 24px; border-radius: 50%; border: 2px solid var(--trait); text-align: center; margin-right: 13px; font-size: 14px; font-weight: 800; }
+.oui i { background: var(--c); border-color: var(--c); color: var(--sur); }
+.couleurs { display: -webkit-flex; display: flex; margin: 12px -5px 0; }
+.couleurs button { width: 48px; height: 48px; border-radius: 50%; margin: 0 5px; border: 4px solid var(--fond); }
+.couleurs .choisi { box-shadow: 0 0 0 3px var(--encre); }
+.achat { display: -webkit-flex; display: flex; padding: 15px 0; border-bottom: 1px solid var(--trait); }
+.achat > button { -webkit-flex: none; flex: none; width: 48px; height: 48px; margin: -9px 0 0 -10px; }
+.achat > button i { display: block; margin: 0 auto; background-clip: padding-box; }
+.achat > div { -webkit-flex: 1; flex: 1; min-width: 0; padding-left: 5px; }
+.achat h3 { font-size: 17px; display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; line-height: 1.35; }
+.achat h3 span { white-space: nowrap; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.achat p { font-size: 15px; color: var(--doux); margin-top: 3px; }
+.achat a { font-size: 15px; }
+.total { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; font-weight: 800; font-size: 20px; padding: 16px 0 4px; }
+details { border-bottom: 1px solid var(--trait); }
+summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
+details p { padding-bottom: 15px; color: var(--doux); }
+.sources a { display: block; padding: 7px 0; font-size: 15px; }
+.fleche { -webkit-animation: pousse 1.5s ease-in-out infinite; animation: pousse 1.5s ease-in-out infinite; }
+@-webkit-keyframes pousse { 50% { -webkit-transform: translateY(7px); } }
+@keyframes pousse { 50% { transform: translateY(7px); } }
+@media (prefers-reduced-motion: reduce) { .fleche { -webkit-animation: none; animation: none; } }
+@media (min-width: 900px) {
+  #page { display: -webkit-flex; display: flex; min-height: 100vh; padding-bottom: 0; }
+  .scene { width: 50%; height: 100vh; position: -webkit-sticky; position: sticky; top: 0; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 20px 20px 80px; }
+  .texte { width: 50%; padding: 44px 40px 120px; margin: 0; }
+}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<nav id="nav" aria-label="Navigation du livret"><button id="avant">Précédent</button><button id="somm">Sommaire</button><button id="apres">Suivant</button></nav>
+<script>
+(function () {
+'use strict';
+var CLE = 'livret-gba-1', etat = { fait: {}, achat: {}, couleur: 'violet' };
+try { var lu = JSON.parse(localStorage.getItem(CLE)); if (lu && lu.fait && lu.achat) etat = lu; } catch (e) {}
+function garder() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
+
+/* Teintes vendues sans la mention « bientôt disponible » le 27 décembre 2026 */
+var COULEURS = { violet: ['#6b59c9', '#fff'], rouge: ['#d23a40', '#fff'], vert: ['#2f8a55', '#fff'], jaune: ['#f2b91c', '#1d1a33'], orange: ['#f28a3a', '#1d1a33'] };
+function teindre() {
+  var c = COULEURS[etat.couleur] || COULEURS.violet;
+  document.documentElement.style.setProperty('--c', c[0]);
+  document.documentElement.style.setProperty('--sur', c[1]);
+}
+
+/* ---------- Dessins (schémas de principe, 400 x 260) ---------- */
+var CORPS = 'M74 46H326Q358 46 363 92Q368 150 350 188Q340 212 304 212H96Q60 212 50 188Q32 150 37 92Q42 46 74 46Z';
+function svg(d, titre) { return '<svg viewBox="0 0 400 260" role="img" aria-label="' + titre + '">' + d + '</svg>'; }
+function g(d, t) { return '<g transform="' + t + '">' + d + '</g>'; }
+function r(x, y, w, h, rx, f, plus) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + f + '" ' + (plus || '') + '/>'; }
+function o(x, y, ray, f, plus) { return '<circle cx="' + x + '" cy="' + y + '" r="' + ray + '" fill="' + f + '" ' + (plus || '') + '/>'; }
+function mot(x, y, t, a) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (a || 'middle') + '">' + t + '</text>'; }
+function trait(x1, y1, x2, y2) { return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="#fff" stroke-width="1.5" fill="none"/>' + o(x2, y2, 3, '#fff'); }
+function fleche(x, y, rot) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ')"><path class="fleche" d="M0 -20V6M-9 -3L0 7L9 -3" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>'; }
+var VIDE = 'fill="none" stroke="#8f8bb3" stroke-width="2" stroke-dasharray="5 5"';
+function coque(plein) { return plein === false ? '<path d="' + CORPS + '" ' + VIDE + '/>' : '<path d="' + CORPS + '" fill="var(--c)"/><path d="M62 92Q64 60 88 58H312Q336 60 338 92" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>'; }
+function croix(f) { return r(70, 88, 16, 46, 4, f) + r(55, 103, 46, 16, 4, f); }
+function boutons(f) { return croix(f) + o(334, 100, 13, f) + o(305, 116, 13, f) + o(82, 160, 5, f) + o(82, 177, 5, f); }
+function trous() { return boutons('#1d1a33'); }
+function hp(f) { var s = '', i; for (i = 0; i < 6; i++) s += o(308 + (i % 3) * 12, 164 + (i > 2 ? 12 : 0), 2.6, f || '#1d1a33'); return s; }
+function ecran(m) { /* m : 0 trou, 1 éteint, 2 allumé */
+  var s = r(116, 62, 168, 122, 9, m ? '#0c0b16' : '#1d1a33');
+  if (m) s += r(134, 74, 132, 88, 2, m === 2 ? '#bfe8d2' : '#2a2740');
+  return s; }
+function port(f) { return r(182, 38, 36, 12, 3, f || '#9aa0b8') + r(188, 41, 24, 5, 1, '#1d1a33'); }
+function carte() {
+  return '<g transform="translate(16 10) scale(.92)"><path d="' + CORPS + '" fill="#1f7a6d"/>' +
+    r(140, 74, 120, 11, 2, '#e8e3d0') + r(132, 72, 10, 15, 2, '#8d93a8') + r(258, 72, 10, 15, 2, '#8d93a8') +
+    r(168, 108, 44, 44, 3, '#12312d') + r(226, 114, 36, 24, 3, '#12312d') + o(322, 170, 23, '#c9cdd9') + o(322, 170, 9, '#8d93a8') +
+    r(66, 90, 26, 42, 4, '#d9b64a') + o(334, 100, 11, '#d9b64a') + o(305, 116, 11, '#d9b64a') + '</g>' + port(); }
+function carteDos() { /* carte vue de l'arrière : gauche et droite sont inversées */
+  return '<g transform="translate(16 10) scale(.92)"><path d="' + CORPS + '" fill="#1f7a6d"/>' +
+    r(140, 74, 120, 11, 2, '#e8e3d0') + r(132, 72, 10, 15, 2, '#8d93a8') + r(258, 72, 10, 15, 2, '#8d93a8') +
+    r(188, 108, 44, 44, 3, '#12312d') + r(138, 114, 36, 24, 3, '#12312d') + o(78, 166, 21, 'none', 'stroke="#c9cdd9" stroke-width="3" stroke-dasharray="5 4"') + '</g>' + port(); }
+function vis(x, y, y3) {
+  var t = y3 ? 'M0 0V-5M0 0L4.5 3M0 0L-4.5 3' : 'M0 -5V5M-5 0H5';
+  return g(o(0, 0, 9, y3 ? '#ffd23f' : '#ff7d5c') + '<path d="' + t + '" stroke="#1d1a33" stroke-width="2.4" stroke-linecap="round"/>', 'translate(' + x + ' ' + y + ')'); }
+function dos(pile) {
+  return coque() + r(118, 40, 164, 30, 5, '#1d1a33', 'fill-opacity=".45"') + r(112, 118, 176, 74, 8, '#1d1a33', 'fill-opacity=".8"') + (pile || ''); }
+function cable(x) { return '<path d="M' + x + ' 34V22" stroke="#cfd3e6" stroke-width="6"/>' + r(x - 16, 26, 32, 13, 3, '#cfd3e6'); }
+function usb(x, y) { return r(x - 9, y, 18, 15, 3, '#cfd3e6') + '<path d="M' + x + ' ' + (y + 15) + 'V262" stroke="#cfd3e6" stroke-width="5"/>'; }
+
+function console_(n) { /* couverture : ce qui est monté apparaît en plein */
+  var f = etat.fait, e = f.ecran, b = f.boutons, a = f.demarrage, s = '';
+  if (f.link) s += '<path d="M200 34V20Q200 10 220 10H400" fill="none" stroke="#cfd3e6" stroke-width="5"/>' + cable(200);
+  s += f.gachettes ? r(52, 38, 62, 22, 9, '#cfd3e6') + r(286, 38, 62, 22, 9, '#cfd3e6') : r(52, 38, 62, 22, 9, 'none', VIDE.replace('fill="none"', '')) + r(286, 38, 62, 22, 9, 'none', VIDE.replace('fill="none"', ''));
+  s += port(f.carte ? '#9aa0b8' : '#4a4668');
+  s += coque(!!e);
+  s += e ? ecran(a ? 2 : 1) : r(116, 62, 168, 122, 9, 'none', VIDE.replace('fill="none"', ''));
+  s += b ? boutons('#f3f3fa') : (e ? trous() : '');
+  if (e) s += hp();
+  if (f.batterie) s += r(150, 204, 100, 16, 6, '#7de0a6') + '<text x="200" y="216" text-anchor="middle" style="fill:#1d1a33;font-size:12px">USB-C</text>';
+  s += '<text x="200" y="' + (e ? 124 : 122) + '" text-anchor="middle" style="font-size:27px;fill:' + (a ? '#1d1a33' : '#fff') + '">' + n + ' / ' + ETAPES.length + '</text>';
+  return svg(s, 'La console en cours de montage : ' + n + ' étapes faites sur ' + ETAPES.length);
+}
+
+var DESSINS = {
+  test: function () { return dos(r(122, 126, 156, 58, 5, '#3a3658') + r(214, 130, 58, 22, 4, '#1f7a6d') + '<text x="243" y="146" text-anchor="middle" style="font-size:14px">10 1-1</text>') + trait(300, 236, 262, 154) + mot(200, 250, 'Le numéro se lit dans la petite ouverture') + '<g fill="none" stroke="#ffd23f" stroke-width="4">' + o(243, 141, 34, 'none') + '</g>'; },
+  ouvrir: function () { return dos(vis(200, 178, false)) + vis(66, 66, true) + vis(334, 66, true) + vis(56, 142, true) + vis(344, 142, true) + vis(88, 196, true) + vis(312, 196, true) + vis(74, 240, true) + mot(90, 245, '6 vis en Y', 'start') + vis(224, 240, false) + mot(240, 245, '1 cruciforme', 'start'); },
+  liberer: function () { return carteDos() + fleche(118, 72, 180) + fleche(282, 72, 180) + '<g>' + vis(120, 190, false) + vis(280, 190, false) + vis(200, 172, false) + '</g>' + mot(200, 232, 'Languettes grises vers le haut') + mot(200, 250, 'puis les 3 petites vis'); },
+  nettoyer: function () { return carte() + g(r(-5, -62, 10, 66, 5, '#e9dcc0') + '<ellipse cx="0" cy="10" rx="10" ry="15" fill="#fff"/>', 'translate(236 40) rotate(38)') + trait(120, 24, 186, 42) + mot(112, 24, 'Port link', 'end') + mot(200, 238, 'Alcool, coton-tige, patience'); },
+  blanc: function () { return g(carte(), 'translate(-6 76) scale(.62)') + g(r(0, 0, 150, 108, 8, '#0c0b16') + r(14, 11, 122, 80, 2, '#bfe8d2'), 'translate(226 24)') + '<path d="M118 126C118 40 190 70 226 70" fill="none" stroke="#e0a24a" stroke-width="13"/>' + mot(148, 34, 'Nappe', 'middle') + mot(300, 162, 'Une image ?') + mot(300, 181, 'On continue.'); },
+  ecran: function () { return coque() + ecran(0) + trous() + hp() + g(ecran(1), 'translate(22 -22) rotate(-7 116 120)') + fleche(296, 40, 0) + trait(76, 236, 124, 150) + mot(78, 252, 'Ce bord en premier'); },
+  boutons: function () { return coque() + ecran(1) + boutons('#f3f3fa') + hp() + o(334, 100, 19, 'none', 'stroke="#ffd23f" stroke-width="3"') + o(305, 116, 19, 'none', 'stroke="#ffd23f" stroke-width="3"') + o(78, 111, 33, 'none', 'stroke="#ffd23f" stroke-width="3"') + mot(200, 240, 'Boutons, puis membranes par-dessus'); },
+  carte: function () { return coque() + carteDos() + '<path d="M152 84V60Q152 54 160 54H240Q248 54 248 60V84Z" fill="#e0a24a"/>' + vis(120, 190, false) + vis(280, 190, false) + vis(200, 172, false) + trait(80, 236, 88, 164) + mot(70, 252, 'Haut-parleur dans son logement', 'start'); },
+  gachettes: function () { return r(52, 34, 62, 26, 9, '#f3f3fa') + r(286, 34, 62, 26, 9, '#f3f3fa') + coque() + carteDos() + fleche(82, 26, 0) + fleche(318, 26, 0) + r(274, 206, 30, 12, 3, '#f3f3fa') + trait(250, 240, 288, 214) + mot(244, 245, 'Interrupteur', 'end'); },
+  fermer: function () { return dos(vis(200, 178, false)) + vis(66, 66, true) + vis(334, 66, true) + vis(56, 142, true) + vis(344, 142, true) + vis(88, 196, true) + vis(312, 196, true) + mot(200, 98, 'Serrer du bout des doigts') + mot(200, 245, 'La plus courte au milieu'); },
+  batterie: function () { return dos(r(120, 126, 160, 58, 5, '#7de0a6') + r(178, 166, 44, 16, 2, '#1f7a6d') + '<text x="200" y="152" text-anchor="middle" style="fill:#1d1a33;font-size:16px">1800 mAh</text>') + usb(200, 196) + mot(216, 238, 'Le câble centre le pack', 'start'); },
+  demarrage: function () { return r(52, 38, 62, 22, 9, '#cfd3e6') + r(286, 38, 62, 22, 9, '#cfd3e6') + port() + coque() + ecran(2) + boutons('#f3f3fa') + hp() + '<path d="M162 118L190 140L240 96" fill="none" stroke="#1f7a6d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>' + mot(200, 244, 'Elle vit.'); },
+  link: function () { var c = port() + coque() + ecran(2) + boutons('#f3f3fa') + hp(); return '<path d="M96 104V62Q96 40 118 40H282Q304 40 304 62V104" fill="none" stroke="#cfd3e6" stroke-width="6"/>' + r(184, 31, 32, 18, 5, '#cfd3e6') + g(c, 'translate(2 78) scale(.47)') + g(c.replace(/var\(--c\)/g, '#8d93a8'), 'translate(210 78) scale(.47)') + o(96, 138, 8, '#d23a40') + o(304, 138, 8, '#3f8fe0') + mot(96, 212, 'Vous') + mot(304, 212, 'Un ami'); },
+  choix: function () { return port() + coque() + ecran(1) + boutons('#f3f3fa') + hp() + trait(286, 20, 214, 40) + mot(292, 24, 'Link d’origine', 'start') + r(182, 206, 36, 11, 5, '#7de0a6') + trait(258, 240, 212, 214) + mot(264, 245, 'USB-C au dos', 'start'); },
+  courses: function () { return g(coque() + ecran(0) + trous(), 'translate(6 8) scale(.44)') + g(r(0, 0, 118, 84, 8, '#0c0b16') + r(10, 9, 98, 64, 2, '#bfe8d2'), 'translate(238 22)') + r(38, 154, 112, 58, 8, '#7de0a6') + r(76, 206, 36, 12, 3, '#1f7a6d') + g(r(0, 0, 16, 56, 6, 'var(--c)') + r(5, 56, 6, 34, 1, '#cfd3e6'), 'translate(204 142) rotate(8)') + '<path d="M262 200C262 130 352 130 352 200" fill="none" stroke="#cfd3e6" stroke-width="6"/>' + r(248, 196, 28, 16, 3, '#cfd3e6') + r(338, 196, 28, 16, 3, '#cfd3e6') + mot(94, 126, 'Coque') + mot(297, 128, 'Écran') + mot(94, 242, 'Batterie') + mot(200, 252, 'Tournevis') + mot(307, 236, 'Câble link'); },
+  panne: function () { return coque() + ecran(1) + boutons('#f3f3fa') + hp() + '<text x="200" y="138" text-anchor="middle" style="font-size:56px">?</text>'; }
+};
+
+/* ---------- Contenu ---------- */
+var SM = 'https://www.silentmodding.com/fr/';
+var ACHATS = [
+  { id: 'console', nom: 'GBA d’occasion', bas: 30, haut: 80, prix: '30 à 80 €', txt: 'Le seul élément d’époque. Écran rayé ou mort et coque affreuse conviennent : on remplace tout. La carte mère et le port link doivent être sains.', url: 'https://www.leboncoin.fr/ck/consoles/gba', ou: 'Voir sur Leboncoin' },
+  { id: 'ecran', nom: 'Écran IPS V5 Laminated', bas: 69.99, haut: 69.99, prix: '69,99 €', txt: 'Marque Hispeedido. Prenez bien le V5, pas le V5+ prévu pour une autre coque. La vitre est déjà collée.', url: SM + 'game-boy-advance-ips-v5-laminated-ips-kit.html', ou: 'Voir chez SilentModding' },
+  { id: 'coque', nom: 'Coque Hispeedido USB-C', bas: 15.99, haut: 15.99, prix: '15,99 €', txt: 'Boutons, membranes, vis et cache batterie percé pour l’USB-C compris. Aucune découpe avec cet écran.', url: SM + 'kits-coques-usb-c-hispeedido-quality-game-boy-advance.html', ou: 'Voir chez SilentModding' },
+  { id: 'batterie', nom: 'Batterie USB-C 1800 mAh', bas: 26.99, haut: 26.99, prix: '26,99 €', txt: 'Marque Hispeedido, version sans cache : le bon cache est livré avec la coque.', url: SM + 'pack-batterie-hispeedido-usb-c-1800-mah-game-boy-advance.html', ou: 'Voir chez SilentModding' },
+  { id: 'tournevis', nom: 'Tournevis 10 en 1', bas: 9.99, haut: 9.99, prix: '9,99 €', txt: 'Contient l’embout en Y et le petit cruciforme.', url: SM + 'jeu-tournevis-10-en-1-consoles-nintendo-xbox-sega.html', ou: 'Voir chez SilentModding' },
+  { id: 'port', nom: 'Livraison vers la France', bas: 9.95, haut: 19.9, prix: '10 à 20 €', txt: 'Une seule commande, donc un seul port. Le montant exact s’affiche dans le panier.' },
+  { id: 'cable', nom: 'Câble link GBA', bas: 5, haut: 15, prix: '5 à 15 €', txt: 'Demandez un câble pour GBA et GBA SP. Un câble de Game Boy Color ne gère pas les jeux GBA.', url: 'https://www.ebay.fr/sch/i.html?_nkw=cable+link+game+boy+advance+sp', ou: 'Chercher sur eBay' },
+  { id: 'alcool', nom: 'Alcool isopropylique, cotons-tiges', bas: 5, haut: 5, prix: '≈ 5 €', txt: 'Alcool à 90 % ou plus, en pharmacie ou au rayon bricolage. Prix estimé.' }
+];
+var MESSAGE = 'Bonjour, votre Game Boy Advance m’intéresse pour une restauration. Pouvez-vous me dire si elle s’allume (voyant ou son) et m’envoyer deux photos : le compartiment à piles ouvert, et le port link sur le dessus ? Merci !';
+
+var ETAPES = [
+  { id: 'test', t: 'Tester la console et lire son numéro', duree: '10 min', but: 'Savoir ce qui marche avant d’y toucher, et quelle nappe utiliser.',
+    g: ['Mettez deux piles AA et un jeu, puis allumez. Vérifiez le son, le voyant et les boutons, même si l’écran est mort.', 'Retirez les piles. Dans le compartiment, une petite ouverture laisse voir un numéro imprimé sur la carte.', 'Il commence par 1 : vous utiliserez la nappe 32 broches. Il commence par 0 : la nappe 40 broches. Notez-le.'],
+    n: 'Si vous avez le choix entre deux annonces, prenez un numéro commençant par 1. Pour les cartes 40 broches, un vendeur demande de dessouder un composant (C54), alors que SilentModding ne le demande pas pour cet écran.' },
+  { id: 'ouvrir', t: 'Ouvrir la coque', duree: '10 min', but: 'Sept vis, deux tournevis.',
+    g: ['Vérifiez que les piles et le jeu sont retirés.', 'Dévissez les 6 vis en Y au dos.', 'Dévissez la petite vis cruciforme, dans le compartiment à piles.', 'Soulevez le dos bien droit, sans tirer sur la carte.'],
+    a: 'Appuyez fort et tournez lentement. Ces vis s’abîment vite si l’embout glisse.', n: 'Une boîte à œufs fait un excellent range-vis : une alvéole par étape.' },
+  { id: 'liberer', t: 'Libérer la carte mère', duree: '15 min', but: 'C’est la pièce précieuse. Tout le reste est remplaçable.',
+    g: ['Retirez les gâchettes L et R, les bandes latérales et le capuchon gris de l’interrupteur.', 'Repérez le connecteur de l’écran. Poussez ses deux languettes grises vers le haut de la carte, du bout de l’ongle.', 'La nappe sort alors presque toute seule.', 'Retirez les petites vis cruciformes, 3 en général, parfois 2. Soulevez la carte.'],
+    a: 'Si la nappe résiste, les languettes ne sont pas ouvertes. Ne tirez pas.', n: 'Prenez une photo avant chaque pièce retirée. Gardez l’ancienne coque : son dos resservira pour le test.' },
+  { id: 'nettoyer', t: 'Nettoyer la carte et le port link', duree: '20 min', but: 'Des contacts propres, c’est la base d’un échange qui marche.',
+    g: ['Humidifiez un coton-tige d’alcool, sans le tremper.', 'Frottez les contacts du port link, du lecteur de jeu et des boutons.', 'Actionnez l’interrupteur une dizaine de fois.', 'Laissez sécher 15 minutes à l’air libre.'],
+    a: 'L’alcool isopropylique est inflammable. Aérez la pièce et restez loin de toute flamme.', n: 'Les contacts du port link doivent être droits et brillants. Un port de rechange existe, mais il se soude.' },
+  { id: 'blanc', t: 'Tester le nouvel écran à blanc', duree: '15 min', but: 'Avant de coller quoi que ce soit : un écran installé n’est plus repris.',
+    g: ['Branchez la bonne nappe sur l’écran, puis sur la carte. Suivez le sens et le pli dessinés sur la notice du kit.', 'Refermez les languettes des deux côtés. La nappe doit être droite.', 'Posez la carte dans l’ancien dos de coque, avec deux piles AA.', 'Écran posé à côté sur un chiffon, allumez avec un jeu.', 'Une image ? Éteignez, retirez les piles, débranchez la nappe.'],
+    a: 'Éteignez et retirez les piles avant de brancher ou débrancher une nappe.' },
+  { id: 'ecran', t: 'Poser l’écran', duree: '15 min', but: 'Un seul essai : une fois collé, il ne bouge plus.',
+    g: ['Dépoussiérez l’avant de la nouvelle coque.', 'Présentez l’écran sans décoller l’adhésif, pour répéter le geste.', 'Retirez le film de l’adhésif. Entrez d’abord le bord gauche, vu comme sur la notice, puis rabattez comme une porte.', 'Appuyez sur le pourtour uniquement.', 'Collez les deux capteurs tactiles à l’intérieur, là où la notice les place.'],
+    a: 'N’appuyez jamais au dos de la dalle. Laissez le film de protection de la vitre jusqu’à la fin.', n: 'Les trois fils fournis servent au menu avancé et se soudent. Laissez-les de côté : la luminosité se règle au doigt.' },
+  { id: 'boutons', t: 'Placer les boutons', duree: '10 min', but: 'La partie la plus agréable.',
+    g: ['Coque face contre table, déposez la croix, A et B dans leurs trous. Chaque bouton a un détrompeur.', 'Ajoutez le petit diffuseur du voyant.', 'Posez les membranes par-dessus, sur leurs ergots. Start et Select font partie de la leur.', 'Appuyez par devant : chaque bouton doit remonter seul.'] },
+  { id: 'carte', t: 'Installer la carte mère', duree: '15 min', but: 'Le moment délicat, à faire reposé.',
+    g: ['Insérez la nappe jusqu’au bout dans la carte, bien droite, dans le même sens qu’au test.', 'Rabattez complètement les deux languettes.', 'Couchez la carte sur la coque. Le haut-parleur entre dans son logement rond.', 'Vérifiez qu’aucun fil ne passe sur un trou de vis.', 'Remettez les petites vis, sans forcer.'],
+    a: 'Ne marquez pas de pli net sur la nappe, sauf celui prévu par la notice en 32 broches.' },
+  { id: 'gachettes', t: 'Remettre les gâchettes et retester', duree: '10 min', but: 'Dernière occasion de corriger sans tout rouvrir.',
+    g: ['Placez les gâchettes L et R, puis les bandes latérales.', 'Remettez le capuchon sur l’interrupteur.', 'Tenez l’ancien dos contre la carte, avec deux piles AA, et allumez.', 'Vérifiez l’image, le son et tous les boutons.', 'Éteignez et retirez les piles.'] },
+  { id: 'fermer', t: 'Fermer la coque', duree: '10 min', but: 'Doucement : le plastique neuf n’aime pas les gros bras.',
+    g: ['N’installez pas les contacts métalliques pour piles AA livrés avec la coque : la batterie les remplace.', 'Posez le nouveau dos. Il doit se fermer sans forcer.', 'Mettez les 6 vis longues, un peu chacune, en alternant les côtés.', 'La vis plus courte va dans le compartiment à piles.'],
+    a: 'Une vis longue à la place de la courte peut fendre la coque. Avec une coque transparente, utilisez les vis neuves du kit.', n: 'Ne touchez pas aux deux contacts fixés sur la carte mère : ils reçoivent le courant de la batterie.' },
+  { id: 'batterie', t: 'Installer la batterie USB-C', duree: '10 min', but: 'Aucune soudure : le pack se pose comme des piles.',
+    g: ['Placez le pack, circuit visible vers vous, bien à plat.', 'Posez le cache sans le fermer complètement.', 'Branchez un câble USB-C à travers l’ouverture : il centre le pack.', 'Appuyez pour fermer le cache, puis débranchez.', 'Rebranchez : un voyant bleu signale la charge.'],
+    a: 'Ne pliez, percez ou comprimez jamais la batterie. Si elle gonfle, chauffe fort ou sent, débranchez-la et ne l’utilisez plus. Restez à côté pendant la première charge.', n: 'Jouer pendant la charge est possible, mais use la batterie plus vite.' },
+  { id: 'demarrage', t: 'Premier démarrage', duree: '5 min', but: 'Le film de protection peut enfin partir.',
+    g: ['Insérez un jeu et allumez.', 'Appuyez un peu longuement sur le capteur du bas : la luminosité change. Celui du haut change les couleurs.', 'Testez tous les boutons, le volume et la prise casque.', 'Retirez le film de l’écran. Savourez.'] },
+  { id: 'link', t: 'Relier deux consoles et échanger', duree: '10 min', but: 'Le port link est celui d’origine, donc les échanges marchent comme en 2003.',
+    g: ['Il faut deux consoles, deux jeux et un câble link GBA. Votre GBA se relie à une autre GBA ou à une GBA SP.', 'Consoles éteintes, branchez le câble sur le port du dessus. Sur le câble officiel, la prise violette est celle du joueur 1.', 'Allumez les deux consoles et sauvegardez.', 'Dans Pokémon, montez à l’étage d’un Centre Pokémon et parlez à l’hôtesse des échanges.', 'Ne touchez ni au câble ni à l’interrupteur pendant l’échange.'],
+    n: 'Émeraude échange avec Rubis et Saphir. Avec Rouge Feu et Vert Feuille, il faut le Pokédex National côté Émeraude, et la quête du Rubis et du Saphir pour Célio terminée de l’autre côté.',
+    a: 'Une Nintendo DS lit les jeux GBA mais n’a pas de port link : elle ne peut pas servir de deuxième console.' }
+];
+var PANNES = [
+  ['Rien ne s’allume', 'Vérifiez que la batterie est chargée et bien à plat, puis rouvrez le cache et recentrez-la avec le câble. Essayez ensuite avec l’ancien dos et deux piles AA. Si la console marche ainsi, le problème vient du pack.'],
+  ['Du son, mais écran noir ou blanc', 'Commencez par la nappe. Coupez l’alimentation, ressortez-la, remettez-la droite et jusqu’au fond, puis refermez les languettes. Vérifiez aussi que c’est la bonne : 32 ou 40 broches.'],
+  ['Le jeu n’est pas reconnu', 'Nettoyez les contacts de la cartouche, puis ceux du lecteur. Laissez sécher avant de réessayer.'],
+  ['Un bouton répond mal', 'La membrane est décalée ou la carte est sale à cet endroit. Rouvrez, nettoyez et replacez la membrane sur ses ergots.'],
+  ['Taches ou auréoles sur l’écran', 'Quelque chose appuie au dos de la dalle. Desserrez un peu les vis et cherchez un fil coincé.'],
+  ['L’échange échoue', 'Vérifiez que le câble est bien un câble GBA, rebranchez-le à fond, puis nettoyez les deux ports. Essayez avec un autre câble avant de soupçonner la console.'],
+  ['Le câble USB-C entre mal', 'Le pack n’est pas centré. Ouvrez le cache, branchez le câble à travers l’ouverture, puis refermez.']
+];
+var SOURCES = [
+  ['Pose de l’écran V5, SilentModding', 'https://www.silentmodding.com/en/wiki/gba-ips-v5-kit-by-hispeedid/'],
+  ['Pose de la batterie USB-C, SilentModding', 'https://www.silentmodding.com/en/wiki/hispeedido-usb-c-akkupack/'],
+  ['32 ou 40 broches, SilentModding', 'https://www.silentmodding.com/en/wiki/gba-32-pin-oder-40-pin/'],
+  ['Démontage de la GBA en photos, SilentModding', 'https://www.silentmodding.com/en/wiki/gba-gehause-zerlegen/'],
+  ['Démontage de la GBA, iFixit (PDF)', 'https://documents.cdn.ifixit.com/pdf/ifixit/guide_2014_en.pdf'],
+  ['Montage du V5 en 17 étapes, God of Gaming', 'https://godofgamingshop.com/blogs/tutorials/game-boy-advance-v5-ips-installation-guide']
+];
+
+/* ---------- Pages ---------- */
+var ORDRE = ['accueil', 'choix', 'courses'], i;
+for (i = 0; i < ETAPES.length; i++) ORDRE.push(ETAPES[i].id);
+ORDRE.push('panne');
+function $(id) { return document.getElementById(id); }
+function faits() { var n = 0, k; for (k = 0; k < ETAPES.length; k++) if (etat.fait[ETAPES[k].id]) n++; return n; }
+function lien(u, t) { return '<a class="lien" href="' + u + '" target="_blank" rel="noopener">' + t + '</a>'; }
+function euro(n) { return Math.round(n) + ' €'; }
+function bloc(scene, texte) { return '<div class="scene">' + scene + '</div><div class="texte">' + texte + '</div>'; }
+
+function accueil() {
+  var n = faits(), h, k, e, suite = 'choix';
+  for (k = 0; k < ETAPES.length; k++) if (!etat.fait[ETAPES[k].id]) { suite = ETAPES[k].id; break; }
+  if (n === 0) suite = 'choix'; if (n === ETAPES.length) suite = 'link';
+  h = '<h1>Monter ma Game Boy Advance</h1><p class="but">Écran neuf, batterie USB-C, port link d’origine. Aucune soudure, environ 2 h 30 de montage. La console dessinée ici se complète à mesure que vous validez les étapes.</p>';
+  h += '<button class="fait" data-va="' + suite + '">' + (n === 0 ? 'Commencer' : n === ETAPES.length ? 'Revoir les échanges' : 'Reprendre à l’étape ' + (k + 1)) + '</button>';
+  h += '<h2>La couleur de votre coque</h2><div class="couleurs">';
+  for (k in COULEURS) h += '<button data-couleur="' + k + '" aria-label="' + k + '" aria-pressed="' + (k === etat.couleur) + '" class="' + (k === etat.couleur ? 'choisi' : '') + '" style="background:' + COULEURS[k][0] + '"></button>';
+  h += '</div><h2>Avant le montage</h2><ul class="liste"><li><button data-va="choix">Pourquoi ce modèle</button></li><li><button data-va="courses">La liste de courses</button></li></ul>';
+  h += '<h2>Le montage</h2><ul class="liste">';
+  for (k = 0; k < ETAPES.length; k++) { e = ETAPES[k]; h += '<li><button data-va="' + e.id + '" class="' + (etat.fait[e.id] ? 'oui' : '') + '"><i>' + (etat.fait[e.id] ? '✓' : k + 1) + '</i>' + e.t + '</button></li>'; }
+  h += '</ul><h2>En cas de pépin</h2><ul class="liste"><li><button data-va="panne">Pannes et guides en photos</button></li></ul>';
+  return bloc(console_(n), h);
+}
+function choix() {
+  return bloc(svg(DESSINS.choix(), 'Une GBA avec son port link sur le dessus et l’USB-C au dos'),
+    '<h1>Pourquoi la GBA classique</h1><p class="but">Vous vouliez surtout pouvoir relier votre console à d’autres. C’est ce qui a guidé le choix.</p>' +
+    '<h2>Les échanges</h2><p>On garde la carte mère Nintendo et son port link. Rien n’est modifié de ce côté : la console se relie aux autres GBA et aux GBA SP avec un câble link ordinaire.</p>' +
+    '<h2>L’USB-C</h2><p>Sur la GBA classique, un pack batterie prend la place des piles, sans soudure. Sur une GBA SP, il faut dessouder le connecteur de charge puis en souder un autre : mauvais premier projet.</p>' +
+    '<h2>Ce qu’on y perd</h2><p>Elle ne se plie pas comme une SP, donc l’écran n’est pas protégé dans un sac. Une petite housse règle la question.</p>');
+}
+function courses() {
+  var bas = 0, haut = 0, h, k, a;
+  h = '<h1>La liste de courses</h1><p class="but">Achetez d’abord la console et testez-la. Commandez le reste ensuite, en une fois.</p>';
+  for (k = 0; k < ACHATS.length; k++) { a = ACHATS[k]; bas += a.bas; haut += a.haut;
+    h += '<div class="achat ' + (etat.achat[a.id] ? 'oui' : '') + '"><button data-achat="' + a.id + '" aria-pressed="' + !!etat.achat[a.id] + '" aria-label="Acheté : ' + a.nom + '"><i>' + (etat.achat[a.id] ? '✓' : '') + '</i></button><div><h3>' + a.nom + '<span>' + a.prix + '</span></h3><p>' + a.txt + '</p>' + (a.url ? lien(a.url, a.ou) : '') + '</div></div>'; }
+  h += '<div class="total"><span>Total</span><span>' + euro(bas) + ' à ' + euro(haut) + '</span></div><p class="but">Prix relevés le 27 décembre 2026. Vérifiez le stock de la couleur choisie avant de payer.</p>';
+  h += '<h2>Le message au vendeur</h2><div class="note" id="msg">' + MESSAGE + '</div><button class="fait" data-copie="1">Copier le message</button>';
+  h += '<h2>Version économique</h2><p>Des vendeurs eBay en Chine proposent écran V5, coque et batterie dans un seul lot, vu à 68,62 €. C’est environ 45 € de moins, avec un délai plus long, des frais d’import possibles et un retour moins simple.</p>' + lien('https://www.ebay.de/itm/156740853364', 'Voir ce lot sur eBay');
+  return bloc(svg(DESSINS.courses(), 'Les pièces à acheter : coque, écran, batterie, tournevis, câble link'), h);
+}
+function etape(e, n) {
+  var h = '<p class="rang">Étape ' + n + ' sur ' + ETAPES.length + ', ' + e.duree + '</p><h1>' + e.t + '</h1><p class="but">' + e.but + '</p>', k, ok = etat.fait[e.id];
+  if (e.a) h += '<div class="note alerte"><b>Attention</b>' + e.a + '</div>';
+  h += '<ol class="gestes">';
+  for (k = 0; k < e.g.length; k++) h += '<li>' + e.g[k] + '</li>';
+  h += '</ol>';
+  if (e.n) h += '<div class="note"><b>Bon à savoir</b>' + e.n + '</div>';
+  h += '<button class="fait ' + (ok ? 'oui' : '') + '" data-fait="' + e.id + '">' + (ok ? 'Étape faite. Annuler' : n === ETAPES.length ? 'Échange réussi' : 'C’est fait, étape suivante') + '</button>';
+  return bloc(svg(DESSINS[e.id](), 'Schéma : ' + e.t), h);
+}
+function panne() {
+  var h = '<h1>En cas de pépin</h1><p class="but">Premier suspect : une nappe mal enfoncée.</p>', k;
+  for (k = 0; k < PANNES.length; k++) h += '<details><summary>' + PANNES[k][0] + '</summary><p>' + PANNES[k][1] + '</p></details>';
+  h += '<h2>Les guides en photos</h2><p>Les dessins de ce livret sont des schémas. Gardez ces guides ouverts pour voir les vraies pièces. En cas de différence, suivez la notice du kit.</p><div class="sources" style="margin-top:10px">';
+  for (k = 0; k < SOURCES.length; k++) h += '<a href="' + SOURCES[k][1] + '" target="_blank" rel="noopener">' + SOURCES[k][0] + '</a>';
+  return bloc(svg(DESSINS.panne(), 'Une console éteinte avec un point d’interrogation'), h + '</div>');
+}
+
+function ici() { var h = location.hash.slice(1); return ORDRE.indexOf(h) < 0 ? 'accueil' : h; }
+function va(p) { if (ici() === p) { peindre(true); } else { location.hash = p; } }
+function peindre(haut) {
+  var p = ici(), rang = ORDRE.indexOf(p), k, h = '';
+  teindre();
+  if (p === 'accueil') h = accueil(); else if (p === 'choix') h = choix(); else if (p === 'courses') h = courses(); else if (p === 'panne') h = panne();
+  else for (k = 0; k < ETAPES.length; k++) if (ETAPES[k].id === p) h = etape(ETAPES[k], k + 1);
+  $('page').innerHTML = h;
+  $('avant').disabled = rang === 0; $('apres').disabled = rang === ORDRE.length - 1; $('somm').disabled = p === 'accueil';
+  if (haut) window.scrollTo(0, 0);
+}
+function copier(b) {
+  var z = document.createElement('textarea'), ok = false;
+  z.value = MESSAGE; z.style.position = 'fixed'; z.style.opacity = '0'; z.setAttribute('readonly', ''); document.body.appendChild(z);
+  z.focus(); z.setSelectionRange(0, MESSAGE.length);
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(z); b.textContent = ok ? 'Message copié' : 'Copie impossible : sélectionnez le texte';
+}
+$('page').addEventListener('click', function (ev) {
+  var b = ev.target, id;
+  while (b && b !== this && b.nodeName.toLowerCase() !== 'button') b = b.parentNode;
+  if (!b || b === this) return;
+  if ((id = b.getAttribute('data-va'))) va(id);
+  else if ((id = b.getAttribute('data-couleur'))) { etat.couleur = id; garder(); peindre(); }
+  else if ((id = b.getAttribute('data-achat'))) { etat.achat[id] = !etat.achat[id]; garder(); peindre(); }
+  else if (b.getAttribute('data-copie')) copier(b);
+  else if ((id = b.getAttribute('data-fait'))) {
+    etat.fait[id] = !etat.fait[id]; garder();
+    if (!etat.fait[id]) peindre(); else va(id === 'link' ? 'accueil' : ORDRE[ORDRE.indexOf(id) + 1]);
+  }
+});
+$('avant').onclick = function () { va(ORDRE[Math.max(0, ORDRE.indexOf(ici()) - 1)]); };
+$('apres').onclick = function () { va(ORDRE[Math.min(ORDRE.length - 1, ORDRE.indexOf(ici()) + 1)]); };
+$('somm').onclick = function () { va('accueil'); };
+window.addEventListener('hashchange', function () { peindre(true); });
+peindre();
+})();
+</script>
+</body>
+</html>
