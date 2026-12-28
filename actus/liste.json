@@ -148,6 +148,22 @@
  ],
  "local": [
   {
+   "t": "Janvier au régime culture pour démarrer 2027 à Bordeaux",
+   "d": "Percussions à l’Opéra, fin du monde au MADD, fait divers criminel au TNBA, le dernier Trente Trente de Jean-Luc Terrade… Voici une sélection de rendez-vous pour commencer la nouvelle année en faisant le plein d'art et de création. The post Janvier au régime culture pour démarrer 2027 à Bordeaux appeared first on Rue89Bordeaux .",
+   "date": "2026-12-28T05:00:00.000Z",
+   "l": "https://rue89bordeaux.com/2026/12/janvier-au-regime-culture-pour-demarrer-2027-a-bordeaux/",
+   "img": "https://rue89bordeaux.com/wp-content/uploads/2026/12/culture-janvier.jpg__rs?x=50&y=50",
+   "src": "Rue89 Bordeaux"
+  },
+  {
+   "t": "\"C'est une tendance à laquelle Bordeaux doit répondre\" : Le Crémant est une des solutions à la crise viticole",
+   "d": "Depuis plusieurs années le Crémant de Bordeaux trouve sa place sur les tables des Français les soirs de fête. Plus de 15 millions de bouteilles ont été vendues cette année. Un essor qui pourrait être une des solutions à la crise viticole qui touche la région.",
+   "date": "2026-12-27T18:55:57.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/c-est-une-tendance-a-laquelle-bordeaux-doit-repondre-le-cremant-est-une-des-solutions-a-la-crise-viticole-3472169.html",
+   "img": "https://france3-regions.franceinfo.fr/image/UHYgmCQKRdR9zUpDNPPVCwKkSTQ/930x620/regions/2026/12/27/6b3157e63fc75662050547.jpg",
+   "src": "France 3"
+  },
+  {
    "t": "Au lendemain des fêtes : le boom de la revente des cadeaux de Noël",
    "d": "Noël est à peine terminé que déjà, de nombreux clients se ruent dans les grandes enseignes pour échanger ou se faire rembourser leurs cadeaux. Même si les magasins profitent d'un boom d'après Noël, les sites de revente sur Internet occupent une place de plus en plus importante dans ce secteur d'activité.",
    "date": "2026-12-27T11:01:25.000Z",
@@ -220,14 +236,6 @@
    "src": "France 3"
   },
   {
-   "t": "Un homme retrouvé mort à Bordeaux : la femme interpellée reconnaît l'avoir poignardé après une violente dispute",
-   "d": "Une femme interpellée après le meurtre d'un quinquagénaire lundi à Bordeaux a reconnu en garde à vue l'avoir poignardé \"après une violente dispute\", a annoncé mercredi le parquet, qui a finalement écarté la circonstance aggravante d'homicide sur conjoint.",
-   "date": "2026-12-23T18:10:12.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/un-homme-retrouve-mort-a-bordeaux-la-femme-interpellee-reconnat-l-avoir-poignarde-apres-une-violente-dispute-3470939.html",
-   "img": "https://france3-regions.franceinfo.fr/image/IhbHMxSI7y2CYvFJbHm4Q6XG3lI/930x620/regions/2026/12/22/6b2a54802aedd117447133.jpg",
-   "src": "France 3"
-  },
-  {
    "t": "« Barbey », un livre retrace les soixante ans de musique, de liberté et de culture populaire d’une salle mythique à Bordeaux",
    "d": "De ses premières représentations théâtrales aux concerts punk, rock, rap et électro qui ont forgé sa réputation, Barbey est bien davantage qu’une salle de spectacle. Dans un ouvrage richement documenté et illustré, Denis Fouquet et Jacky Picard retracent six décennies d’une aventure culturelle bordelaise, jalonnée de découvertes musicales, d’engagements militants et de transmission. Une mémoire précieuse à l’heure…",
    "date": "2026-12-23T15:07:10.000Z",
@@ -250,40 +258,36 @@
    "l": "https://rue89bordeaux.com/2026/12/prison-de-gradignan-14-parlementaires-girondins-demandent-a-letat-de-tenir-ses-engagements-et-de-fermer-le-batiment-a/",
    "img": "https://rue89bordeaux.com/wp-content/uploads/2022/03/fenetre_cellule_gradignan.jpeg__rs?x=50&y=50",
    "src": "Rue89 Bordeaux"
-  },
-  {
-   "t": "Réclamant plus de temps de parole et de place sur les réseaux sociaux, l’opposition attaque le règlement intérieur de la mairie de Bordeaux",
-   "d": "Trois élus municipaux contestent devant le tribunal administratif les règles de fonctionnement du conseil municipal bordelais : délais incertains pour déposer des questions, temps de parole restreint et absence d’espace dédié sur les réseaux sociaux que la Ville développe depuis la nouvelle mandature. The post Réclamant plus de temps de parole et de place sur les réseaux sociaux, l’opposition attaque le règlement…",
-   "date": "2026-12-22T05:00:00.000Z",
-   "l": "https://rue89bordeaux.com/2026/12/reclamant-plus-de-temps-de-parole-et-de-place-sur-les-reseaux-sociaux-lopposition-attaque-le-reglement-interieur-de-la-mairie-de-bordeaux/",
-   "img": "https://rue89bordeaux.com/wp-content/uploads/2026/12/cazenave-conseilmuni.jpg__rs?x=50&y=50",
-   "src": "Rue89 Bordeaux"
   }
  ],
  "franceinfo": {
-  "https://www.franceinfo.fr/culture/arts-expos/je-suis-tres-inquiet-a-nice-le-president-du-musee-national-du-sport-vincent-duluc-ne-cache-pas-son-anxiete-concernant-l-avenir-de-l-etablissement_8342948.html": 1,
   "https://www.franceinfo.fr/culture/musique/rap/au-moins-neuf-morts-au-cameroun-dans-une-bousculade-avant-un-concert-du-rappeur-tiakola_8345810.html": 1,
-  "https://www.franceinfo.fr/culture/series/valerie-lemercier-prepare-une-nouvelle-serie-pour-netflix_8346143.html": 1,
+  "https://www.franceinfo.fr/economie/transports/les-opposants-a-l-autoroute-a154-en-eure-et-loir-promettent-d-intensifier-leurs-actions-apres-la-signature-du-contrat-avec-vinci_8346740.html": 1,
   "https://www.franceinfo.fr/elections/jean-luc-melenchon-denonce-la-preparation-d-une-invasion-violente-et-destructrice-de-cuba-par-les-etats-unis_8346146.html": 1,
-  "https://www.franceinfo.fr/elections/raphael-glucksmann-met-en-garde-contre-les-candidats-qui-veulent-soumettre-la-france-a-poutine-apres-les-violations-presumees-de-l-espace-aerien-finlandais_8346086.html": 1,
+  "https://www.franceinfo.fr/environnement/biodiversite/animaux/une-jeune-baleine-morte-s-est-echouee-sur-la-plage-de-bidart-dans-les-pyrenees-atlantiques_8346596.html": 1,
   "https://www.franceinfo.fr/environnement/meteo/de-la-neige-s-apparentant-a-des-giboulees-quelles-regions-pourront-etre-concernees-par-des-chutes-de-neige-autour-du-nouvel-an_8345984.html": 1,
-  "https://www.franceinfo.fr/environnement/reportage-il-faut-plusieurs-semaines-pour-eloigner-le-nuage-d-oiseaux-a-rome-l-arrivee-de-centaines-de-milliers-d-etourneaux-pour-l-hiver-exaspere-les-habitants_8345840.html": 1,
-  "https://www.franceinfo.fr/faits-divers/dans-la-somme-un-jeune-homme-de-17-ans-tue-par-un-tir-de-fusil-lors-d-une-partie-de-chasse-en-famille_8345930.html": 1,
   "https://www.franceinfo.fr/faits-divers/elle-etait-heureuse-pas-depressive-qui-est-joy-valentin-la-lyceenne-de-15-ans-disparue-en-meurthe-et-moselle-la-veille-de-noel_8346071.html": 1,
-  "https://www.franceinfo.fr/faits-divers/le-maire-de-la-grande-motte-evoque-une-ville-sous-le-choc-apres-la-mort-d-une-fillette-de-7-ans-suite-a-une-chute-sur-un-manege_8346284.html": 1,
-  "https://www.franceinfo.fr/faits-divers/on-sait-que-ce-n-est-pas-une-fugue-affirme-le-pere-de-joy-valentin-l-adolescente-disparue-en-pleine-nuit-en-meurthe-et-moselle_8345906.html": 1,
-  "https://www.franceinfo.fr/faits-divers/tiakola-profondement-bouleverse-par-la-bousculade-meurtriere-avant-son-concert-au-cameroun-annonce-l-annulation-de-sa-tournee-en-afrique_8346185.html": 1,
-  "https://www.franceinfo.fr/faits-divers/un-homme-en-garde-a-vue-a-lisieux-pour-avoir-fait-des-saluts-nazis-et-profere-des-menaces-d-attentat_8346116.html": 1,
-  "https://www.franceinfo.fr/faits-divers/une-enfant-de-6-ans-meurt-dans-un-accident-de-manege-au-marche-de-noel-de-la-grande-motte_8346212.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/mistral-ai-confirme-avoir-ete-victime-d-une-cyberattaque-avec-des-intrusions-dans-certains-de-ses-espaces-de-travail_8346209.html": 1,
+  "https://www.franceinfo.fr/faits-divers/enquete-ouverte-battue-organisee-trottinette-retrouvee-ce-que-l-on-sait-de-la-disparition-de-joy-une-adolescente-de-15-ans-en-meurthe-et-moselle_8345102.html": 1,
+  "https://www.franceinfo.fr/faits-divers/l-operation-de-vidange-d-un-canal-en-meurthe-et-moselle-se-poursuit-pour-retrouver-joy-valentin-une-adolescente-disparue_8346713.html": 1,
+  "https://www.franceinfo.fr/faits-divers/quatre-jeunes-agresses-a-coups-de-couteau-et-de-barres-de-fer-a-pfastatt-dans-le-haut-rhin-deux-d-entre-eux-hospitalises-en-urgence-absolue_8346629.html": 1,
+  "https://www.franceinfo.fr/internet/nvidia/l-entreprise-megaspeed-inculpee-d-infractions-financieres-a-singapour_8346620.html": 1,
+  "https://www.franceinfo.fr/monde/afrique/cameroun/faux-billets-argent-reclame-par-des-militaires-charges-de-la-securite-les-premiers-elements-de-l-enquete-apres-la-bousculade-mortelle-au-concert-de-tiakola-au-cameroun_8346686.html": 1,
   "https://www.franceinfo.fr/monde/coree-du-nord/kim-jong-un-et-sa-fille-inaugurent-une-nouvelle-station-de-ski-en-coree-du-nord_8345267.html": 0,
+  "https://www.franceinfo.fr/monde/cuba/apres-de-nouvelles-menaces-de-donald-trump-cuba-assure-qu-une-intervention-americaine-serait-depourvue-de-legitimite-et-de-legalite_8346578.html": 1,
+  "https://www.franceinfo.fr/monde/cuba/les-etats-unis-ont-lance-une-frappe-de-precision-contre-cuba-annonce-donald-trump_8346746.html": 1,
+  "https://www.franceinfo.fr/monde/europe/allemagne/un-immeuble-s-effondre-en-allemagne-onze-personnes-portees-disparues_8346791.html": 1,
   "https://www.franceinfo.fr/monde/europe/le-mouvement-etudiant-revendique-la-victoire-de-son-candidat-radomir-saicic-a-la-presidentielle-serbe_8346332.html": 1,
+  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/en-ukraine-trois-morts-dans-une-frappe-russe-a-zaporijjia_8346758.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/l-engin-volant-abattu-en-finlande-etait-bien-un-missile-russe-kh-101-confirme-l-enquete-technique_8346299.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/trois-drones-detectes-en-moldavie-une-partie-de-l-espace-aerien-brievement-ferme_8345939.html": 1,
   "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/volodymyr-zelensky-affirme-que-l-ukraine-a-frappe-une-usine-en-russie-pour-la-premiere-fois-avec-son-missile-balistique-fp-7_8346053.html": 1,
-  "https://www.franceinfo.fr/monde/proche-orient/liban/au-liban-le-hezbollah-jure-de-poursuivre-le-combat-apres-la-mort-de-son-commandant-tue-par-une-frappe-israelienne_8346281.html": 1,
-  "https://www.franceinfo.fr/sante/hopital/ca-reste-tres-tendu-dans-les-hopitaux-constate-samu-urgences-de-france-qui-attend-toujours-des-mesures-de-la-part-du-gouvernement_8345873.html": 1,
-  "https://www.franceinfo.fr/sciences/espace/nouvelle-sortie-spatiale-de-deux-astronautes-de-l-iss-pour-effectuer-une-reparation-du-systeme-de-refroidissement_8346047.html": 1,
+  "https://www.franceinfo.fr/monde/japon/le-japon-execute-par-pendaison-deux-condamnes-a-mort_8346638.html": 1,
+  "https://www.franceinfo.fr/monde/la-capture-de-nicolas-maduro-les-incendies-dans-le-sud-ouest-les-concerts-de-celine-dion-le-choc-du-17-octobre-les-26-evenements-marquants-de-2026-en-images_8339969.html": 1,
+  "https://www.franceinfo.fr/monde/proche-orient/liban/une-ligne-peu-eloignee-de-celle-de-benyamin-netanyahou-quelle-est-la-politique-militaire-de-gadi-eisenkot-au-liban-apres-la-mort-du-chef-militaire-du-hezbollah_8345843.html": 1,
+  "https://www.franceinfo.fr/sante/drogue-addictions/lutte-contre-le-tabagisme/la-france-doit-prendre-exemple-sur-le-royaume-uni-pour-creer-une-generation-sans-tabac-plaide-l-association-contre-feu_8346707.html": 1,
+  "https://www.franceinfo.fr/sante/medicament/c-est-une-bonne-nouvelle-qu-on-reproduise-en-france-le-paracetamol-reagit-le-ministre-delegue-charge-de-l-industrie-apres-un-accord-entre-les-laboratoires-et-un-fabricant-francais_8346761.html": 1,
+  "https://www.franceinfo.fr/sante/medicament/info-franceinfo-d-ici-a-2028-80-du-paracetamol-vendu-en-france-contiendra-un-principe-actif-francais_8346338.html": 1,
+  "https://www.franceinfo.fr/societe/securite-routiere/c-est-le-pieton-qui-est-victime-a-lyon-ces-places-de-stationnement-trop-proches-des-passages-pietons-vont-bientot-devenir-illegales_8346149.html": 1,
+  "https://www.franceinfo.fr/societe/si-on-ne-peut-donner-que-5-euros-la-tradition-des-etrennes-est-elle-en-train-de-se-perdre_8346068.html": 1,
   "https://www.franceinfo.fr/sports/basket/nba/lebron-james-devient-le-premier-pere-a-jouer-contre-son-fils-en-nba-lors-de-la-victoire-des-sixers-contre-les-lakers_8345048.html": 1,
   "https://www.franceinfo.fr/sports/basket/nba/les-spurs-annoncent-que-victor-wembanyama-souffre-d-une-entorse-de-la-cheville_8345861.html": 1,
   "https://www.franceinfo.fr/sports/basket/nba/les-spurs-de-victor-wembanyama-s-imposent-face-aux-new-york-knicks-dans-le-remake-des-finales-nba_8344646.html": 1,
@@ -297,7 +301,6 @@
   "https://www.franceinfo.fr/sports/judo/teddy-riner/en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8346110.html": 0,
   "https://www.franceinfo.fr/sports/judo/teddy-riner/je-veux-une-france-qui-n-oublie-aucun-de-ses-territoires-en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8345795.html": 1,
   "https://www.franceinfo.fr/sports/judo/teddy-riner/teddy-riner-s-interpose-dans-une-bagarre-a-saint-ouen_8345378.html": 0,
-  "https://www.franceinfo.fr/sports/les-elus-de-banlieue-denoncent-un-tour-de-passe-passe-budgetaire-concernant-le-pass-sport_8343104.html": 1,
   "https://www.franceinfo.fr/sports/rugby/racing-92/le-racing-92-va-dire-au-revoir-a-une-enceinte-fabuleuse-pour-son-dernier-match-de-top-14-a-la-plenitude-arena_8345438.html": 1,
   "https://www.franceinfo.fr/sports/seixas-monumental-le-duo-fournier-beaudry-cizeron-envoutant-le-xv-de-france-en-roi-du-suspense-les-10-moments-de-sport-les-plus-marquants-de-2026_8327886.html": 1
  }
