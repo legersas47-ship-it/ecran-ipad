@@ -281,8 +281,9 @@
       messages.push({ role: 'user', content: u || '(dessin)' }, { role: 'assistant', content: '<lecture>' + (f.lu || f.dit) + '</lecture><reponse>' + f.texte + '</reponse>' });
     });
     messages.push({ role: 'user', content: contenu });
-    envoi = { ia: qui, dit: dit, mini: mini, doc: doc ? doc.nom : '', le: Date.now() }; traits = []; joint = null; mots.value = ''; hauteur(); // le clavier reste ouvert
+    envoi = { ia: qui, dit: dit, mini: mini, doc: doc ? doc.nom : '', le: Date.now() }; traits = []; joint = null; mots.value = ''; hauteur();
     montrerVolet('dessin', false); boutons(); dire(''); afficher();
+    mots.blur(); // le message est parti : le clavier se ferme pour laisser voir la réponse
     demander(consigne(qui), true, messages, 2, '', function (t, lu) {
       qui.fil.push({ le: envoi.le, mini: mini, doc: envoi.doc, dit: dit, lu: lu, texte: t }); qui.fil = qui.fil.slice(-GARDES);
       envoi = null; boutons(); afficher();
