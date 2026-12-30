@@ -315,7 +315,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .diapo.la { opacity: 1; }
 .fondimg { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-size: cover; background-position: center; }
 .diapo.la .zoom { -webkit-animation: zoomlent 14s linear both; animation: zoomlent 14s linear both; }
-.immobile .zoom, .immobile .f-r { -webkit-animation-play-state: paused !important; animation-play-state: paused !important; }
+.immobile .zoom, .immobile .f-r, .immobile .sp-ondes i { -webkit-animation-play-state: paused !important; animation-play-state: paused !important; }
 @-webkit-keyframes zoomlent { from { -webkit-transform: scale(1); } to { -webkit-transform: scale(1.12); } }
 @keyframes zoomlent { from { transform: scale(1); } to { transform: scale(1.12); } }
 .ombre { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(14,7,3,0.94) 0%, rgba(14,7,3,0.55) 40%, rgba(14,7,3,0) 72%); }
@@ -392,15 +392,28 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .pg-l .h { width: 48px; -webkit-flex: none; flex: none; color: #c9ad97; font-size: 13px; }
 .pg-l .t { -webkit-flex: 1; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Spotify */
-.sp-j { display: -webkit-flex; display: flex; }
-.sp-j img { width: 280px; height: 280px; border-radius: 8px; -webkit-flex: none; flex: none; margin-right: 22px; background: #1d110a; }
-.sp-x { -webkit-flex: 1; flex: 1; min-width: 0; -webkit-align-self: flex-end; align-self: flex-end; padding-bottom: 6px; }
-.sp-x b { display: block; font-size: 28px; font-weight: 600; line-height: 1.2; } .sp-x span { display: block; margin-top: 8px; font-size: 17px; color: #e7cdb7; } .sp-x small { display: block; margin-top: 12px; font-size: 13px; color: #c9ad97; }
-.sp-barre { height: 5px; margin: 22px 0 6px; border-radius: 3px; background: rgba(255,255,255,0.14); overflow: hidden; } .sp-barre i { display: block; height: 100%; width: 0; background: #ff8a3c; }
+.sp-j { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; }
+.sp-j img { width: 480px; height: 480px; width: calc(100vh - 262px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); height: calc(100vh - 262px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-width: calc(100vw - 508px); max-height: calc(100vw - 508px); border-radius: 8px; -webkit-flex: none; flex: none; background: #1d110a; }
+.sp-v { width: 86px; -webkit-flex: none; flex: none; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; }
+.sp-v button { width: 46px; height: 46px; margin: 12px auto 0; -webkit-flex: none; flex: none; border-radius: 50%; color: #a98f7b; border: 1px solid rgba(255,168,100,0.25); }
+.sp-v button svg { width: 22px; height: 22px; fill: currentColor; vertical-align: middle; } .sp-v.on button { color: #fff; background: rgba(255,138,60,0.28); }
+.sp-ondes { -webkit-flex: 1; flex: 1; min-height: 0; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-justify-content: space-between; justify-content: space-between; visibility: hidden; }
+.sp-v.on .sp-ondes { visibility: visible; }
+.sp-ondes i { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #e2581c, #ffb347); -webkit-transform: scaleX(0.12); transform: scaleX(0.12); }
+.sp-v.on.joue .sp-ondes i { -webkit-animation: onde 1s ease-in-out infinite alternate; animation: onde 1s ease-in-out infinite alternate; }
+@-webkit-keyframes onde { 0% { -webkit-transform: scaleX(0.14); } 35% { -webkit-transform: scaleX(0.7); } 60% { -webkit-transform: scaleX(0.34); } 100% { -webkit-transform: scaleX(1); } }
+@keyframes onde { 0% { transform: scaleX(0.14); } 35% { transform: scaleX(0.7); } 60% { transform: scaleX(0.34); } 100% { transform: scaleX(1); } }
+.sp-bas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 6px; }
+.sp-x { -webkit-flex: 1; flex: 1; min-width: 0; }
+.sp-x b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 21px; font-weight: 600; line-height: 1.15; } .sp-x span, .sp-x small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-x span { margin-top: 3px; font-size: 15px; color: #e7cdb7; } .sp-x small { margin-top: 3px; font-size: 12px; color: #c9ad97; }
+.sp-x.tout b { display: block; } .sp-x.tout span { white-space: normal; }
+.sp-barre { height: 5px; margin: 14px 0 6px; border-radius: 3px; background: rgba(255,255,255,0.14); overflow: hidden; } .sp-barre i { display: block; height: 100%; width: 0; background: #ff8a3c; }
 .sp-t { display: -webkit-flex; display: flex; -webkit-justify-content: space-between; justify-content: space-between; font-size: 12px; color: #c9ad97; }
-.sp-c { text-align: center; margin-top: 10px; } .sp-c button { width: 62px; height: 62px; margin: 0 10px; border-radius: 50%; color: #f2e2d2; vertical-align: middle; }
+.sp-c { -webkit-flex: none; flex: none; margin-left: 12px; white-space: nowrap; } .sp-c button { width: 54px; height: 54px; margin: 0 3px; border-radius: 50%; color: #f2e2d2; vertical-align: middle; }
 .sp-c svg { width: 28px; height: 28px; fill: currentColor; vertical-align: middle; } .sp-c .gros { width: 76px; height: 76px; color: #fff; background: linear-gradient(135deg, #ff9440, #e2581c); }
-.sp-c .vol { width: 50px; height: 50px; font-size: 24px; border: 1px solid rgba(255,168,100,0.25); }
+.sp-c .vol { width: 42px; height: 42px; font-size: 22px; border: 1px solid rgba(255,168,100,0.25); }
 .sp-m { height: 100%; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; -webkit-justify-content: center; justify-content: center; text-align: center; font-size: 17px; line-height: 1.5; color: #e7cdb7; }
 .sp-m p { max-width: 440px; margin: 0 0 18px; } .sp-b { padding: 12px 20px; border-radius: 22px; font-size: 15px; font-weight: 600; color: #fff; background: linear-gradient(135deg, #ff9440, #e2581c); }
 .sp-adr { display: block; margin: 8px 0 18px; color: #ffb37a; font-size: 19px; } .sp-code { display: block; margin: 6px 0 18px; font-size: 52px; letter-spacing: 5px; color: #fff; } .sp-ici { margin-top: 20px; font-size: 14px; color: #c9ad97; }
@@ -408,10 +421,12 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .sp-pl { width: 38px; height: 38px; border-radius: 4px; margin-right: 11px; -webkit-flex: none; flex: none; background: #1d110a; }
 #v-spotify .liste { top: 92px; } #v-spotify .liste.cherche { top: 142px; }
 .sp-ong { position: absolute; left: 12px; right: 12px; top: 48px; display: -webkit-flex; display: flex; background: rgba(0,0,0,0.25); border-radius: 18px; z-index: 3; }
-.sp-ong button { -webkit-flex: 1; flex: 1; height: 36px; border-radius: 18px; font-size: 13px; color: #c9ad97; } .sp-ong .on { background: rgba(255,138,60,0.28); color: #fff; }
+.sp-ong button { -webkit-flex: 1; flex: 1; height: 36px; padding: 0; border-radius: 18px; font-size: 12px; color: #c9ad97; } .sp-ong .on { background: rgba(255,138,60,0.28); color: #fff; }
 #sp-form { position: absolute; left: 12px; right: 12px; top: 94px; margin: 0; z-index: 3; }
 #sp-q { width: 100%; height: 40px; box-sizing: border-box; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,168,100,0.25); background: #1d110a; color: #fff; font-family: inherit; font-size: 16px; -webkit-appearance: none; -webkit-user-select: text; user-select: text; }
 .station .sp-plus { width: 40px; height: 40px; margin: -4px -6px -4px 4px; -webkit-flex: none; flex: none; font-size: 24px; color: #ffb37a; } .sp-note { padding: 12px 10px; font-size: 13px; line-height: 1.45; color: #c9ad97; }
+.sp-par p { margin: 0; padding: 8px 10px; font-size: 20px; font-weight: 600; line-height: 1.3; color: rgba(242,226,210,0.42); transition: color 0.25s; } .sp-par p.ici { color: #fff; } .sp-par p.passe { color: rgba(242,226,210,0.62); }
+.sp-par.libre p { font-size: 17px; font-weight: 400; padding: 3px 10px; min-height: 12px; color: #e7cdb7; } .sp-par.cale { padding: 150px 0 260px; }
 #v-spotify .tl-d { width: 310px; } #v-spotify .nm { white-space: normal; }
 .t-tete .lien2 { font-size: 12px; color: #ffb37a; padding: 6px 0 6px 12px; }
 
@@ -453,7 +468,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   .tele { display: block; height: auto; }
   .tl-g { margin: 0 0 14px; }
   .tl-d, #v-spotify .tl-d { width: auto; height: 480px; }
-  .sp-j img { width: 130px; height: 130px; margin-right: 14px; } .sp-x b { font-size: 20px; } .sp-c button { margin: 0 3px; }
+  .sp-j img { width: calc(100vw - 180px); height: calc(100vw - 180px); max-width: 560px; max-height: 560px; }
   .l-img { width: 100%; height: 260px; }
   .l-txt, .l-txt.seul { padding: 20px 20px 28px; }
   .paris { height: calc(100vh - 140px); min-height: 520px; }
@@ -463,6 +478,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   #citation { white-space: normal; }
 }
 @media (max-width: 480px) {
+  .sp-j { display: block; } .sp-j img { width: calc(100vw - 24px); height: calc(100vw - 24px); } .sp-v { display: none; } .sp-bas { display: block; } .sp-c { margin: 10px 0 0; text-align: center; }
   .a-grille { grid-template-columns: minmax(0, 1fr); }
   .grille > .tuile { height: 270px; }
   .e-heure { font-size: 38px; }
@@ -583,7 +599,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
     <div class="vue cache" id="v-spotify">
       <div class="tele">
         <div class="tl-g" id="sp-g"></div>
-        <section class="tuile tl-d"><div class="t-tete"><svg class="sp-logo" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify<a class="droite lien2" href="spotify:">OUVRIR SPOTIFY</a></div><div class="sp-ong cache" id="sp-ong"><button type="button">Playlists</button><button type="button">Recherche</button><button type="button">À suivre</button></div>
+        <section class="tuile tl-d"><div class="t-tete"><svg class="sp-logo" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>Spotify<a class="droite lien2" href="spotify:">OUVRIR SPOTIFY</a></div><div class="sp-ong cache" id="sp-ong"><button type="button">Playlists</button><button type="button">Recherche</button><button type="button">À suivre</button><button type="button">Paroles</button></div>
           <form class="cache" id="sp-form" action="#"><input id="sp-q" type="search" placeholder="Titre, artiste, album…" autocomplete="off" autocorrect="off" spellcheck="false"></form>
           <div class="liste" id="sp-liste"></div></section>
       </div>
@@ -2066,9 +2082,9 @@ function spJouerListe(p) { spJouer({ context_uri: p.uri }); }
 function spJouerTitre(t) { spJouer(t.album && t.album.uri ? { context_uri: t.album.uri, offset: { uri: t.uri } } : { uris: [t.uri] }); }
 
 /* Recherche et file d'attente. Spotify permet de lire la file et d'y ajouter, pas de retirer ni de déplacer. */
-var spVolet = 0, spTrouve = null, spCherche = '', spNumero = 0, spAttend = null, spSuite = null, spFileQuand = 0, spSaute = false;
-function spChoisirVolet(n) { spVolet = n; $('sp-liste').scrollTop = 0; dessinerListeSp(); if (n === 2) { spLireFile(); } }
-[0, 1, 2].forEach(function (n) { $('sp-ong').children[n].onclick = function () { $('sp-q').blur(); spChoisirVolet(n); }; });
+var spVolet = lsGet('spotify-paroles', false) ? 3 : 0, spTrouve = null, spCherche = '', spNumero = 0, spAttend = null, spSuite = null, spFileQuand = 0, spSaute = false;
+function spChoisirVolet(n) { spVolet = n; lsSet('spotify-paroles', n === 3); spToucheParoles = 0; $('sp-liste').scrollTop = 0; dessinerListeSp(); if (n === 2) { spLireFile(); } }
+[0, 1, 2, 3].forEach(function (n) { $('sp-ong').children[n].onclick = function () { $('sp-q').blur(); spChoisirVolet(n); }; });
 function spChercher() {
   var q = $('sp-q').value.replace(/^\s+|\s+$/g, ''), n; clearTimeout(spAttend);
   if (q === spCherche) { return; }
@@ -2156,33 +2172,121 @@ function dessinerSpotify() {
   }
   vider(z);
   im = (t.album && t.album.images) || t.images || []; art = t.artists ? t.artists.map(function (r) { return r.name; }).join(', ') : (t.show && t.show.name) || '';
-  j = el('div', 'sp-j'); j.appendChild(image(im.length ? (im[1] || im[0]).url : '', null));
-  x = el('div', 'sp-x'); x.appendChild(el('b', null, t.name)); x.appendChild(el('span', null, art));
-  x.appendChild(el('small', null, (spLu.is_playing ? 'En lecture sur ' : 'En pause sur ') + (a ? a.name : 'Spotify'))); j.appendChild(x); z.appendChild(j);
+  im = im.slice().sort(function (p, q) { return (q.width || 0) - (p.width || 0); }); // la plus grande : 640 px
+  j = el('div', 'sp-j'); j.appendChild(image(im.length ? im[0].url : '', null)); j.appendChild(spOndes()); z.appendChild(j);
   b = el('div', 'sp-barre'); x = el('i'); x.id = 'sp-av'; b.appendChild(x); z.appendChild(b);
   c = el('div', 'sp-t'); x = el('span'); x.id = 'sp-ici'; c.appendChild(x); c.appendChild(el('span', null, spDuree(t.duration_ms || 0))); z.appendChild(c);
+  j = el('div', 'sp-bas'); x = el('div', 'sp-x'); x.appendChild(el('b', null, t.name)); x.appendChild(el('span', null, art));
+  x.appendChild(el('small', null, (spLu.is_playing ? 'En lecture sur ' : 'En pause sur ') + (a ? a.name : 'Spotify'))); j.appendChild(x);
+  x.onclick = function () { this.className = this.className === 'sp-x' ? 'sp-x tout' : 'sp-x'; }; // titre coupé : le voir en entier
   c = el('div', 'sp-c');
   if (a && a.supports_volume) { x = el('button', 'vol', '−'); x.type = 'button'; x.onclick = function () { spVolume(-10); }; c.appendChild(x); }
   c.appendChild(spBouton(SP_AVANT, 'Précédent', '', function () { spOrdre('POST', '/previous'); }));
   c.appendChild(spBouton(spLu.is_playing ? SP_PAUSE : SP_LECTURE, 'Lecture ou pause', 'gros', spBasculer));
   c.appendChild(spBouton(SP_APRES, 'Suivant', '', function () { spOrdre('POST', '/next'); }));
   if (a && a.supports_volume) { x = el('button', 'vol', '+'); x.type = 'button'; x.onclick = function () { spVolume(10); }; c.appendChild(x); }
-  z.appendChild(c); avancerSpotify();
+  j.appendChild(c); z.appendChild(j); avancerSpotify();
 }
+function spPosition() { return Math.min(spLu.item.duration_ms || 1, (spLu.progress_ms || 0) + (spLu.is_playing ? new Date().getTime() - spQuand : 0)); }
+// Visualiseur décoratif : Spotify ne donne pas accès au son, les barres bougent seulement quand la musique joue. CSS pur, léger pour l'iPad.
+function spOndes() {
+  var v = el('div'), o = el('div', 'sp-ondes'), i, b, d;
+  function poser() { v.className = 'sp-v' + (lsGet('spotify-visu', false) ? ' on' : '') + (spLu && spLu.is_playing ? ' joue' : ''); }
+  for (i = 0; i < 22; i++) {
+    b = el('i'); d = (0.55 + (i * 7 % 11) * 0.07).toFixed(2) + 's'; b.style.webkitAnimationDuration = b.style.animationDuration = d;
+    b.style.webkitAnimationDelay = b.style.animationDelay = '-' + ((i * 5 % 13) * 0.17).toFixed(2) + 's'; o.appendChild(b);
+  }
+  v.appendChild(o); v.appendChild(spBouton('M3 10h2v4H3zM7 6h2v12H7zM11 3h2v18h-2zM15 7h2v10h-2zM19 10h2v4h-2z', 'Visualiseur', '', function () { lsSet('spotify-visu', !lsGet('spotify-visu', false)); poser(); }));
+  poser(); return v;
+}
+
+/* Paroles (LRCLIB, base libre et gratuite). Rien n'est demandé tant que l'onglet Paroles n'est pas ouvert. */
+var spParoles = { uri: '', etat: '' }, spToucheParoles = 0, spLigneIci = -1;
+function spLireParoles() {
+  var t = spLu && spLu.item, uri = t && t.uri, p = spParoles, base, duree, art, titre;
+  if (!t || (p.uri === uri && !(p.etat === 'panne' && new Date().getTime() > p.quand + 30000))) { return; }
+  p = spParoles = { uri: uri, etat: 'attente', lignes: [] }; spToucheParoles = 0;
+  if (!t.artists || !t.artists.length) { p.etat = 'rien'; return; } // podcast
+  function finir(etat) { p.etat = etat; if (spParoles === p) { dessinerListeSp(); } }
+  function panne() { p.quand = new Date().getTime(); finir('panne'); }
+  function lire(d) {
+    if (d.instrumental) { finir('instrumental'); return true; }
+    p.lignes = spLireLrc(d.syncedLyrics || ''); if (p.lignes.length) { finir('cale'); return true; }
+    if (d.plainLyrics) { p.lignes = d.plainLyrics.split(/\r?\n/).map(function (l) { return { t: 0, x: l }; }); finir('libre'); return true; }
+    return false;
+  }
+  duree = Math.round((t.duration_ms || 0) / 1000); art = t.artists[0].name; base = 'https://lrclib.net/api/';
+  titre = t.name.replace(/\s*[(\[](feat|ft|with|avec)\b[^)\]]*[)\]]/i, '').replace(/\s+-\s+[^-]*(remaster|version|edit|mono|stereo)[^-]*$/i, '');
+  spDemanderParoles(base + 'get?' + spForm({ track_name: t.name, artist_name: art, album_name: (t.album && t.album.name) || '', duration: duree }), function (d) {
+    if (d && lire(d)) { return; }
+    spDemanderParoles(base + 'search?' + spForm({ track_name: titre, artist_name: art }), function (l) {
+      // même durée à 3 s près, sinon c'est une autre version et les paroles seraient décalées ; de préférence synchronisées
+      l = (l || []).filter(function (o) { return Math.abs(o.duration - duree) <= 3; });
+      l.sort(function (a, b) { return (b.syncedLyrics ? 1 : 0) - (a.syncedLyrics ? 1 : 0) || Math.abs(a.duration - duree) - Math.abs(b.duration - duree); });
+      if (!l.length || !lire(l[0])) { finir('rien'); }
+    }, panne);
+  }, panne);
+}
+function spDemanderParoles(url, ok, ko) { // 404 = titre inconnu, pas une panne
+  var x = new XMLHttpRequest(); x.open('GET', url, true); x.timeout = 20000;
+  x.onreadystatechange = function () {
+    var d = null; if (x.readyState !== 4) { return; }
+    if (x.status !== 200 && x.status !== 404) { ko(); return; }
+    if (x.status === 200) { try { d = JSON.parse(x.responseText); } catch (e) { ko(); return; } }
+    ok(d);
+  };
+  x.send();
+}
+function spLireLrc(texte) { // « [01:23.45] paroles », parfois plusieurs temps pour une même ligne
+  var l = [], dec = /\[offset:\s*([+-]?\d+)\]/i.exec(texte); dec = dec ? parseInt(dec[1], 10) : 0;
+  texte.split(/\r?\n/).forEach(function (s) {
+    var re = /\[(\d+):(\d+(?:\.\d+)?)\]/g, m, x = s.replace(/\[[^\]]*\]/g, '').replace(/<\d+:[\d.]+>/g, '').replace(/^\s+|\s+$/g, '');
+    while ((m = re.exec(s))) { l.push({ t: Math.max(0, (parseInt(m[1], 10) * 60 + parseFloat(m[2])) * 1000 - dec), x: x || '♪' }); }
+  });
+  return l.sort(function (a, b) { return a.t - b.t; });
+}
+function spDessinerParoles(z) {
+  var e = spParoles.etat, m, c; spLigneIci = -1; z.scrollTop = 0;
+  if (!spLu || !spLu.item) { z.appendChild(el('div', 'sp-note', 'Lance un titre pour voir ses paroles.')); return; }
+  m = e === 'attente' ? 'Recherche des paroles…' : e === 'instrumental' ? 'Titre instrumental, sans paroles.' : e === 'panne' ? 'Le site des paroles ne répond pas. Nouvel essai dans un instant.' : e === 'rien' ? 'Pas de paroles trouvées pour ce titre.' : '';
+  if (m) { z.appendChild(el('div', 'sp-note', m)); return; }
+  if (e === 'libre') { z.appendChild(el('div', 'sp-note', 'Paroles non synchronisées : fais défiler.')); }
+  c = el('div', 'sp-par ' + e); spParoles.lignes.forEach(function (l) { c.appendChild(el('p', null, l.x)); }); z.appendChild(c);
+  spSuivreParoles();
+}
+function spSuivreParoles() {
+  var z = $('sp-liste'), c, l = spParoles.lignes, n = -1, i, p;
+  if (spVolet !== 3 || spParoles.etat !== 'cale' || !spLu || !spLu.item || spLu.item.uri !== spParoles.uri || !visible('v-spotify')) { return; }
+  c = z.querySelector('.sp-par'); if (!c) { return; }
+  p = spPosition() + 250; while (n + 1 < l.length && l[n + 1].t <= p) { n++; } // un peu d'avance : le temps de lire
+  if (n === spLigneIci) { return; }
+  spLigneIci = n;
+  for (i = 0; i < l.length; i++) { c.children[i].className = i === n ? 'ici' : i < n ? 'passe' : ''; }
+  if (new Date().getTime() - spToucheParoles > 5000) { spGlisser(z, n < 0 ? 0 : c.children[n].offsetTop - z.clientHeight * 0.38); }
+}
+function spGlisser(z, but) { // iOS 12 ne connaît pas le défilement doux
+  var de = z.scrollTop, n = 0; but = Math.max(0, but); clearInterval(spGlisser.h);
+  spGlisser.h = setInterval(function () { n++; if (spVolet !== 3 || n > 15) { clearInterval(spGlisser.h); return; } var k = n / 15; z.scrollTop = de + (but - de) * k * (2 - k); }, 20);
+}
+// Le doigt garde la main : le défilement automatique attend 5 s
+['touchstart', 'touchmove', 'wheel'].forEach(function (n) { $('sp-liste').addEventListener(n, function () { spToucheParoles = new Date().getTime(); clearInterval(spGlisser.h); }, false); });
+
 function avancerSpotify() {
   if (!spLu || !spLu.item || !$('sp-av')) { return; }
-  var d = spLu.item.duration_ms || 1, p = Math.min(d, (spLu.progress_ms || 0) + (spLu.is_playing ? new Date().getTime() - spQuand : 0));
+  var d = spLu.item.duration_ms || 1, p = spPosition();
   $('sp-av').style.width = (p / d * 100) + '%'; $('sp-ici').textContent = spDuree(p);
 }
 var spListeClef = '';
 function dessinerListeSp() {
+  if (spVolet === 3) { spLireParoles(); }
   var z = $('sp-liste'), actif = spLu && spLu.device && spLu.device.id, ctx = spLu && spLu.context && spLu.context.uri, haut = z.scrollTop, b;
-  var relie = !!(SP_ID && spJeton()), i, clef = JSON.stringify([relie, spVolet, spVolet ? spLu && spLu.item && spLu.item.uri : '', spVolet === 1 && spTrouve ? spNumero : !!spTrouve, spVolet === 2 && spSuite ? spSuite.map(function (t) { return t.uri; }) : !!spSuite, actif, ctx, spAppareils, spListes.map(function (p) { return p.uri; })]);
+  var relie = !!(SP_ID && spJeton()), i, clef = JSON.stringify([relie, spVolet, spVolet ? spLu && spLu.item && spLu.item.uri : '', spVolet === 1 && spTrouve ? spNumero : !!spTrouve, spVolet === 2 && spSuite ? spSuite.map(function (t) { return t.uri; }) : !!spSuite, spVolet === 3 && spParoles.etat, actif, ctx, spAppareils, spListes.map(function (p) { return p.uri; })]);
   if (clef === spListeClef) { return; }
   spListeClef = clef; vider(z);
   $('sp-ong').className = relie ? 'sp-ong' : 'sp-ong cache'; $('sp-form').className = relie && spVolet === 1 ? '' : 'cache'; z.className = spVolet === 1 ? 'liste cherche' : 'liste';
-  for (i = 0; i < 3; i++) { $('sp-ong').children[i].className = i === spVolet ? 'on' : ''; }
+  for (i = 0; i < 4; i++) { $('sp-ong').children[i].className = i === spVolet ? 'on' : ''; }
   if (!relie) { return; }
+  if (spVolet === 3) { spDessinerParoles(z); return; }
   if (spVolet) { if (spVolet === 1) { spDessinerRecherche(z); } else { spDessinerFile(z); } z.scrollTop = haut; return; }
   z.appendChild(el('div', 'groupe', 'Appareils'));
   if (!spAppareils.length) { z.appendChild(el('div', 'station', 'Aucun appareil visible')); }
@@ -2259,6 +2363,7 @@ setInterval(regler, 10 * 60000);
 rechargerChaqueNuit();
 setInterval(lireSpotify, 5000);
 setInterval(avancerSpotify, 1000);
+setInterval(spSuivreParoles, 250);
 retourSpotify();
 </script>
 </body>
