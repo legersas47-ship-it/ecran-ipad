@@ -135,7 +135,16 @@
   }
 
   /* --- Texte --- */
-  function recaler() { window.scrollTo(0, 0); } // iOS laisse la page remontée après le clavier
+  function champActif() { var a = document.activeElement; return a && /^(TEXTAREA|INPUT)$/.test(a.tagName) && racine.contains(a) ? a : null; }
+  function recaler() { setTimeout(function () { if (!champActif()) { window.scrollTo(0, 0); } }, 50); } // iOS laisse la page remontée après le clavier
+  // Clavier ouvert, iOS le ferme et déplace la page avant de transmettre l'appui, qui se perd : le bouton répond donc dès que le doigt se lève
+  var appui = null;
+  racine.addEventListener('touchstart', function (e) { var t = e.touches[0]; appui = e.touches.length === 1 ? [t.clientX, t.clientY] : null; }, { passive: true });
+  racine.addEventListener('touchend', function (e) {
+    var b = e.target.closest && e.target.closest('button'), t = e.changedTouches[0], a = appui; appui = null;
+    if (!b || !a || !champActif() || Math.abs(t.clientX - a[0]) > 12 || Math.abs(t.clientY - a[1]) > 12) { return; } // glissement : on laisse défiler
+    e.preventDefault(); b.click();
+  }, { passive: false });
   function hauteur() { mots.style.height = '52px'; mots.style.height = Math.min(130, Math.max(52, mots.scrollHeight + 2)) + 'px'; }
   mots.oninput = function () { hauteur(); boutons(); };
   mots.onblur = $('nom').onblur = $('role').onblur = recaler;
@@ -272,8 +281,9 @@
       messages.push({ role: 'user', content: u || '(dessin)' }, { role: 'assistant', content: '<lecture>' + (f.lu || f.dit) + '</lecture><reponse>' + f.texte + '</reponse>' });
     });
     messages.push({ role: 'user', content: contenu });
-    envoi = { ia: qui, dit: dit, mini: mini, doc: doc ? doc.nom : '', le: Date.now() }; traits = []; joint = null; mots.value = ''; mots.blur(); hauteur();
+    envoi = { ia: qui, dit: dit, mini: mini, doc: doc ? doc.nom : '', le: Date.now() }; traits = []; joint = null; mots.value = ''; hauteur();
     montrerVolet('dessin', false); boutons(); dire(''); afficher();
+    mots.blur(); // le message est parti : le clavier se ferme pour laisser voir la réponse
     demander(consigne(qui), true, messages, 2, '', function (t, lu) {
       qui.fil.push({ le: envoi.le, mini: mini, doc: envoi.doc, dit: dit, lu: lu, texte: t }); qui.fil = qui.fil.slice(-GARDES);
       envoi = null; boutons(); afficher();
