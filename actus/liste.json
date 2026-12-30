@@ -1,6 +1,87 @@
 {
  "idees": [
   {
+   "id": "298906",
+   "t": "Les bébés humains apprennent (toujours) mieux le langage que les modèles d’IA",
+   "d": "Un modèle d’IA ordinaire doit entendre 50 000 fois plus de mots pour apprendre une langue qu’un bébé.",
+   "date": "2026-12-30T15:18:33.000Z",
+   "l": "https://theconversation.com/les-bebes-humains-apprennent-toujours-mieux-le-langage-que-les-modeles-dia-298906",
+   "aut": [
+    "Joshua K Hartshorne, Associate Professor of Psychology, University of Sydney"
+   ],
+   "img": ""
+  },
+  {
+   "id": "298794",
+   "t": "Les aurores boréales de la planète Mercure… en rayons X",
+   "d": "En cette saison de guirlandes et d’illuminations, Mercure offre un spectacle lumineux d’un genre particulier, invisible à nos yeux.",
+   "date": "2026-12-30T15:16:40.000Z",
+   "l": "https://theconversation.com/les-aurores-boreales-de-la-planete-mercure-en-rayons-x-298794",
+   "aut": [
+    "Pierre Henri, Astrophysicien au CNRS, laboratoires Lagrange (Nice) et LPC2E (Orléans), Centre national de la recherche scientifique (CNRS); Université Côte d’Azur"
+   ],
+   "img": "https://images.theconversation.com/files/780279/original/file-20261228-62-fe6iah.jpg?ixlib=rb-4.1.1&rect=150%2C0%2C1620%2C1080&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
+   "id": "293999",
+   "t": "Suit-on plus volontiers les conseils des personnes plus riches ?",
+   "d": "Selon une expérience, quand quelqu’un dispose de plus d’argent que nous, son conseil peut peser davantage dans nos décisions, même si cet écart n’a rien à voir avec sa compétence.",
+   "date": "2026-12-30T15:16:02.000Z",
+   "l": "https://theconversation.com/suit-on-plus-volontiers-les-conseils-des-personnes-plus-riches-293999",
+   "aut": [
+    "Andrea Martinangeli, Maître de conférences en économie politique comportementale, Université Paris 2 Panthéon-Assas, Université Paris-Panthéon-Assas",
+    "Simona Cicognani, Assistant Professor of Economics, Leiden University"
+   ],
+   "img": "https://images.theconversation.com/files/767274/original/file-20261020-50-83ugjc.jpg?ixlib=rb-4.1.1&rect=0%2C0%2C2400%2C1600&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
+   "id": "297861",
+   "t": "Maroc : les stéréotypes sexistes, un obstacle aux droits des femmes à l’heure de la réforme du Code de la famille",
+   "d": "Au Maroc, les avancées législatives ne suffisent pas à garantir l’égalité femmes-hommes, freinée par des stéréotypes sexistes encore très ancrés dans la société.",
+   "date": "2026-12-30T15:15:34.000Z",
+   "l": "https://theconversation.com/maroc-les-stereotypes-sexistes-un-obstacle-aux-droits-des-femmes-a-lheure-de-la-reforme-du-code-de-la-famille-297861",
+   "aut": [
+    "Abdeslam Marfouk, Expert en migrations internationales, Université de Liège",
+    "Kenza Oumlil, Dean of the School of Social Sciences, Arts, and Humanities (SSAH), Al Akhawayn University"
+   ],
+   "img": ""
+  },
+  {
+   "id": "297590",
+   "t": "Vivons-nous vraiment la « Grande accélération » des activités humaines ?",
+   "d": "La période ouverte en 1950 est souvent décrite comme une « Grande Accélération ». Pourtant, dans de nombreux domaines, la croissance a ralenti.",
+   "date": "2026-12-30T15:14:55.000Z",
+   "l": "https://theconversation.com/vivons-nous-vraiment-la-grande-acceleration-des-activites-humaines-297590",
+   "aut": [
+    "Alexandre Rigal, Chercheur, Cerema",
+    "Pierre-André Horth, Chercheur, Cerema",
+    "Richard Grimal, Chercheur - Analyse des mobilités et économie des transports, Cerema"
+   ],
+   "img": ""
+  },
+  {
+   "id": "298900",
+   "t": "Quand l’État durcit les règles climatiques, les ONG intensifient leur pression sur les entreprises",
+   "d": "La montée en puissance de la régulation publique rend-elle la vigilance des ONG moins nécessaire ? Ou chaque nouvelle politique climatique s’accompagne-t-elle d’une hausse des campagnes d’ONG ?",
+   "date": "2026-12-30T15:13:51.000Z",
+   "l": "https://theconversation.com/quand-letat-durcit-les-regles-climatiques-les-ong-intensifient-leur-pression-sur-les-entreprises-298900",
+   "aut": [
+    "Jordan Loper, Maître de Conférences en Sciences Economiques, Université Clermont Auvergne (UCA)"
+   ],
+   "img": ""
+  },
+  {
+   "id": "296659",
+   "t": "Patrons, prophètes, entraîneurs et rois : que vaut le livre de Jared Diamond sur le leadership ?",
+   "d": "Un dirigeant peut-il à lui seul changer le cours de l’histoire ? Dans son nouvel essai sur le leadership, Jared Diamond répond oui, sous conditions. Une historienne salue un livre captivant, mais pointe les failles de sa méthode.",
+   "date": "2026-12-30T15:12:40.000Z",
+   "l": "https://theconversation.com/patrons-prophetes-entraineurs-et-rois-que-vaut-le-livre-de-jared-diamond-sur-le-leadership-296659",
+   "aut": [
+    "Claire Wright, Senior Lecturer and Business Historian, School of Management, University of Technology Sydney"
+   ],
+   "img": "https://images.theconversation.com/files/778128/original/file-20261212-62-cwb2ux.jpg?ixlib=rb-4.1.1&rect=0%2C205%2C1782%2C1188&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
    "id": "298810",
    "t": "Notre cerveau ne mesure pas le temps avec une seule horloge interne, mais grâce à l’activité collective de milliers de neurones",
    "d": "Chez les souris, des neurones qui semblaient anticiper l’avenir mesuraient en réalité le temps écoulé depuis le stimulus précédent.",
@@ -55,86 +136,33 @@
     "Laureline Dalaut, Post-doctorante en écologie marine, Institut de recherche pour le développement (IRD)"
    ],
    "img": ""
-  },
-  {
-   "id": "298918",
-   "t": "Chagall et le cirque : derrière les couleurs vives, une histoire de deuil et d'exil",
-   "d": "Les personnages oniriques de Chagall, appartenant souvent à l'univers du cirque symbolisaient à ses yeux la mémoire et l'exil.",
-   "date": "2026-12-29T15:19:31.000Z",
-   "l": "https://theconversation.com/chagall-et-le-cirque-derriere-les-couleurs-vives-une-histoire-de-deuil-et-dexil-298918",
-   "aut": [
-    "Lauren Warner-Treloar, PhD Candidate, Art and Design History, Kingston University"
-   ],
-   "img": ""
-  },
-  {
-   "id": "299022",
-   "t": "Comment un anticapitaliste atteint de nanisme et vivant dans une grotte a aidé à rejeter l’esclavage aux États-Unis",
-   "d": "Aux États-Unis, Benjamin Lay, quaker atteint de nanisme vivait dans une grotte près de Philadelphie et boycottait les produits du travail servile. Deux siècles après sa mort, les quakers le réhabilitent.",
-   "date": "2026-12-29T09:51:29.000Z",
-   "l": "https://theconversation.com/comment-un-anticapitaliste-atteint-de-nanisme-et-vivant-dans-une-grotte-a-aide-a-rejeter-lesclavage-aux-etats-unis-299022",
-   "aut": [
-    "Marcus Rediker, Professor of History, University of Pittsburgh"
-   ],
-   "img": "https://images.theconversation.com/files/777990/original/file-20261130-62-q1jcom.jpg?ixlib=rb-4.1.1&rect=0%2C216%2C3726%2C2484&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "295674",
-   "t": "Pourquoi le loup-garou du Moyen Âge, victime digne de pitié, est devenu un tueur au service du diable",
-   "d": "Le film « Werwulf », de Robert Eggers, se déroule dans l’Angleterre de 1305, où rôdaient encore des loups. L’histoire réelle montre comment le loup-garou, victime à plaindre au Moyen Âge, est devenu un tueur diabolique.",
-   "date": "2026-12-29T09:50:45.000Z",
-   "l": "https://theconversation.com/pourquoi-le-loup-garou-du-moyen-age-victime-digne-de-pitie-est-devenu-un-tueur-au-service-du-diable-295674",
-   "aut": [
-    "Aleks Pluskowski, Professor of Medieval Archaeology, University of Reading"
-   ],
-   "img": "https://images.theconversation.com/files/765653/original/file-20261012-50-62jw7x.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=754&fit=clip"
-  },
-  {
-   "id": "297921",
-   "t": "Lu You, le lettré chinois du XIIe siècle qui interrogeait la vie intérieure de son chat",
-   "d": "Au XIIe siècle, en Chine, le poète Lu You adresse des poèmes à son chat. Ces vers révèlent une compréhension très actuelle du lien entre humains et animaux.",
-   "date": "2026-12-29T09:47:20.000Z",
-   "l": "https://theconversation.com/lu-you-le-lettre-chinois-du-xiie-siecle-qui-interrogeait-la-vie-interieure-de-son-chat-297921",
-   "aut": [
-    "Jack W. Chen, Professor of Chinese Literature, University of Virginia"
-   ],
-   "img": "https://images.theconversation.com/files/775067/original/file-20261110-78-hgeau4.png?ixlib=rb-4.1.1&rect=0%2C0%2C1964%2C1309&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "297885",
-   "t": "Universités contre riverains : de l’Oxford médiéval à Columbia, une querelle séculaire",
-   "d": "À New York, l’université Columbia garde son campus fermé à ses voisins depuis 2024. Ce conflit entre ville et université s’inscrit dans une histoire qui remonte à l’Europe médiévale…",
-   "date": "2026-12-29T09:47:00.000Z",
-   "l": "https://theconversation.com/universites-contre-riverains-de-loxford-medieval-a-columbia-une-querelle-seculaire-297885",
-   "aut": [
-    "Austin Sarat, William Nelson Cromwell Professor of Jurisprudence and Political Science, Amherst College"
-   ],
-   "img": ""
-  },
-  {
-   "id": "298033",
-   "t": "Comment un millionnaire oublié de l’« Âge doré » a-t-il fait reculer la mortalité infantile aux États-Unis ?",
-   "d": "À New York, au début des années 1890, le lait cru faisait chaque année des milliers de victimes parmi les jeunes enfants. Nathan Straus, magnat du commerce, répandit la pasteurisation en vendant du lait sain à bas prix.",
-   "date": "2026-12-29T09:46:42.000Z",
-   "l": "https://theconversation.com/comment-un-millionnaire-oublie-de-l-age-dore-a-t-il-fait-reculer-la-mortalite-infantile-aux-etats-unis-298033",
-   "aut": [
-    "Leslie Lenkowsky, Professor Emeritus of Public affairs and Philanthropic Studies, Indiana University"
-   ],
-   "img": ""
-  },
-  {
-   "id": "299024",
-   "t": "L’histoire secrète des îles stratégiques que Donald Trump refuse d’abandonner",
-   "d": "Au centre de l’océan Indien, l’archipel des Chagos abrite la base de Diego Garcia, pièce maîtresse de la stratégie états-unienne. Son avenir reste incertain.",
-   "date": "2026-12-29T09:46:23.000Z",
-   "l": "https://theconversation.com/lhistoire-secrete-des-iles-strategiques-que-donald-trump-refuse-dabandonner-299024",
-   "aut": [
-    "Samuel Bashfield, Research Fellow, Global Security, La Trobe University"
-   ],
-   "img": "https://images.theconversation.com/files/777995/original/file-20261211-76-ohxt81.jpg?ixlib=rb-4.1.1&rect=0%2C699%2C3999%2C2666&q=45&auto=format&w=1050&h=700&fit=crop"
   }
  ],
  "local": [
+  {
+   "t": "Un \"nouveau scandale\" : La Poste accusée d'utiliser l'intelligence artificielle pour fabriquer un faux document et tenter de licencier une salariée",
+   "d": "Accusée par un syndicat d'avoir produit un faux certificat médical grâce à une intelligence artificielle pour tenter de licencier une employée à Cestas, La Poste est au cœur d'une vive polémique en Gironde. Si la procédure a finalement été abandonnée, le syndicat dénonce un préjudice moral et partage son inquiétude.",
+   "date": "2026-12-30T17:23:47.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/un-nouveau-scandale-la-poste-accusee-d-utiliser-l-intelligence-artificielle-pour-fabriquer-un-faux-document-et-tenter-de-licencier-une-salariee-3473264.html",
+   "img": "https://france3-regions.franceinfo.fr/image/67FHSm6YFbzL2i7r_Hkpd5uoV0Y/930x620/regions/2026/12/30/6b34f92179bf9315408454.jpg",
+   "src": "France 3"
+  },
+  {
+   "t": "“On pensait qu’ils n’allaient pas oser !” : le gouvernement coupe dans les formations en soins infirmiers",
+   "d": "Depuis la pandémie de Covid, l’État soutenait les régions pour le financement des écoles de soins infirmiers. Ce financement disparaît dans le nouveau budget et entraîne en Nouvelle-Aquitaine la fermeture de 300 places. Le secteur a pourtant des besoins en constante augmentation.",
+   "date": "2026-12-30T14:49:38.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/haute-vienne/limoges/on-pensait-qu-ils-n-allaient-pas-oser-le-gouvernement-coupe-dans-les-formations-en-soins-infirmiers-3473387.html",
+   "img": "https://france3-regions.franceinfo.fr/image/fwbb67tAwykJwZI2yj-z3v_9UJk/930x620/regions/2026/12/30/6b3515a6cae98463810257.jpg",
+   "src": "France 3"
+  },
+  {
+   "t": "\"Aucune blessure apparente\" : un homme meurt après une violente altercation à Bordeaux, un adolescent de 17 ans en garde à vue",
+   "d": "Un homme âgé d'une trentaine d'années a perdu la vie, ce mardi 29 décembre 2026, au centre d'accueil d'urgence de la Croix Rouge, à Bordeaux, après une violente dispute. Un mineur de 17 ans a été interpellé. Il a été placé en garde à vue pour meurtre.",
+   "date": "2026-12-30T13:02:05.000Z",
+   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/aucune-blessure-apparente-un-homme-meurt-apres-une-violente-altercation-a-bordeaux-un-adolescent-de-17-ans-en-garde-a-vue-3473267.html",
+   "img": "https://france3-regions.franceinfo.fr/image/WWMbR81rTO-cPzXfV8riWVk3ry0/930x620/regions/2026/12/30/6b34dd97f20ff924874128.jpg",
+   "src": "France 3"
+  },
   {
    "t": "Menacée de démolition, la plus vieille maison de Guîtres proposée à un euro symbolique à qui pourra la restaurer",
    "d": "À Guîtres, une maison présentée comme la plus ancienne du bourg est promise à la démolition. Le maire invoque un risque d’effondrement, mais ce bien sans maître est identifié comme patrimoine protégé dans le PLUi. Un avocat bordelais tente de mobiliser les institutions pour empêcher sa disparition. L’élu, qui a engagé une procédure de récupération du bien, se dit toutefois prêt à le céder pour un euro symbolique, à…",
@@ -208,22 +236,6 @@
    "src": "France 3"
   },
   {
-   "t": "Au lendemain des fêtes : le boom de la revente des cadeaux de Noël",
-   "d": "Noël est à peine terminé que déjà, de nombreux clients se ruent dans les grandes enseignes pour échanger ou se faire rembourser leurs cadeaux. Même si les magasins profitent d'un boom d'après Noël, les sites de revente sur Internet occupent une place de plus en plus importante dans ce secteur d'activité.",
-   "date": "2026-12-27T11:01:25.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/au-lendemain-des-fetes-le-boom-de-la-revente-des-cadeaux-de-noel-3471989.html",
-   "img": "https://france3-regions.franceinfo.fr/image/7CIwaN4fa_EV6-1-Fu4xAlTrRJA/930x620/regions/2026/12/27/6b30dbd5ded6b777664965.jpg",
-   "src": "France 3"
-  },
-  {
-   "t": "Acrobaties, lancer de couteaux et funambules: le Cirque Infernal s'installe à Bègles en Gironde pour les vacances",
-   "d": "La compagnie du Cirque Infernal s'installe dans la ville de Bègles en Gironde jusqu'au 3 janvier. Ce cirque à l'ancienne plonge ses spectateurs dans un univers rétro pour enchanter petits et grands.",
-   "date": "2026-12-26T14:29:15.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/acrobaties-lancer-de-couteaux-et-funambules-le-cirque-infernal-s-installe-a-begles-en-gironde-pour-les-vacances-3471758.html",
-   "img": "https://france3-regions.franceinfo.fr/image/nMScc55fcHEOWB0kOPNDMXhs4CI/930x620/regions/2026/12/26/6b2f9237916b6342061015.jpg",
-   "src": "France 3"
-  },
-  {
    "t": "Hébergement d’urgence en Gironde : une association alerte sur les nouvelles règles du 115",
    "d": "Depuis le 14 décembre 2026, les demandes au 115 en Gironde restent valables sept jours, sans qu’il soit nécessaire de rappeler quotidiennement. Une nouvelle règle que le Collectif d’action des sans-abri de Gironde (CASA 33), porteur de l’initiative Bigup en faveur d’un logement pérenne, dénonce dans une lettre ouverte. L’association réclame davantage de relogements et une politique permettant aux personnes sans…",
    "date": "2026-12-26T05:00:00.000Z",
@@ -238,61 +250,52 @@
    "l": "https://rue89bordeaux.com/2026/12/tchernoblaye-manifestera-contre-le-projet-epr2-au-blayais-27-ans-apres-linondation-de-1999/",
    "img": "https://rue89bordeaux.com/wp-content/uploads/2023/02/blayais.jpg__rs?x=50&y=50",
    "src": "Rue89 Bordeaux"
-  },
-  {
-   "t": "10 000 euros pour racheter une prothèse de course après son accident: Nicolas Lacambre alias l'homme de fer lance sa cagnotte",
-   "d": "Nicolas Lacambre, para-athlète, a brisé la lame de la prothèse qui lui permet de courir lors de sa dernière compétition. Le 14 décembre, il a lancé une cagnotte pour espérer se racheter une nouvelle prothèse et soutenir financièrement les autres para-sportifs pour l'achat de matériel adapté",
-   "date": "2026-12-25T16:02:47.000Z",
-   "l": "https://france3-regions.franceinfo.fr/nouvelle-aquitaine/gironde/bordeaux/10-000-euros-pour-racheter-une-prothese-de-course-apres-son-accident-nicolas-lacambre-alias-l-homme-de-fer-lance-sa-cagnotte-3471536.html",
-   "img": "https://france3-regions.franceinfo.fr/image/1QNrebUplQZqugmOpCMn8jLza8Q/930x620/regions/2026/12/25/6b2e591672224995460683.jpg",
-   "src": "France 3"
   }
  ],
  "franceinfo": {
-  "https://www.franceinfo.fr/culture/cinema/cinema-pres-de-190-millions-d-entrees-vendues-en-2026-en-france-meilleure-annee-depuis-2019_8349533.html": 1,
-  "https://www.franceinfo.fr/culture/musique/la-production-musicale-francaise-confirme-son-ancrage-en-2026-avec-huit-albums-tricolores-parmi-les-dix-les-plus-ecoutes_8349071.html": 1,
-  "https://www.franceinfo.fr/culture/series/re-voir-la-serie-the-dropout-avant-ou-apres-you-can-see-everything-deux-elizabeth-holmes-qui-n-ont-rien-a-voir_8347460.html": 1,
-  "https://www.franceinfo.fr/culture/tv/cyril-hanouna-devient-la-personnalite-tele-preferee-des-francais-selon-le-classement-du-figaro-tv-magazine_8349512.html": 1,
-  "https://www.franceinfo.fr/economie/l-economiste-paul-jorion-qui-avait-anticipe-la-crise-de-2008-est-mort_8349059.html": 1,
-  "https://www.franceinfo.fr/economie/pouvoir-achat/thermostat-obligatoire-dans-les-logements-neufs-hausse-du-prix-du-gaz-revalorisation-des-pensions-de-retraite-ce-qui-change-en-janvier_8338436.html": 1,
+  "https://www.franceinfo.fr/culture/cinema/cinq-choses-a-savoir-sur-letterboxd-le-reseau-social-plebiscite-par-les-jeunes-cinephiles_8347142.html": 1,
+  "https://www.franceinfo.fr/culture/cinema/les-salles-sont-une-forme-de-refuge-comment-expliquer-le-succes-du-cinema-en-france-en-2026_8350067.html": 1,
+  "https://www.franceinfo.fr/culture/livres/une-rentree-litteraire-d-hiver-a-l-offre-eclectique-entre-best-sellers-et-experimentations-avec-l-ia_8349659.html": 1,
+  "https://www.franceinfo.fr/culture/mode/je-suis-alle-trop-loin-luca-de-meo-le-directeur-general-du-groupe-de-luxe-kering-presente-ses-excuses-dans-une-video_8350115.html": 1,
+  "https://www.franceinfo.fr/culture/tv/alain-jerome-figure-emblematique-de-l-emission-mythique-les-dossiers-de-l-ecran-est-mort-a-90-ans_8349986.html": 1,
+  "https://www.franceinfo.fr/economie/livret-a-lep-ldds-a-quelle-date-toucherez-vous-les-interets-de-vos-comptes-d-epargne_8349674.html": 1,
   "https://www.franceinfo.fr/elections/la-course-a-la-presidentielle-des-petits-candidats_8347433.html": 0,
-  "https://www.franceinfo.fr/environnement/catastrophes-naturelles/eruptions-volcaniques/les-images-spectaculaires-de-la-derniere-eruption-du-volcan-kilauea-a-hawai_8349110.html": 0,
+  "https://www.franceinfo.fr/environnement/c-est-une-vraie-avancee-la-loi-contre-la-deforestation-importee-dans-l-ue-est-saluee-par-les-ong-meme-si-elle-reste-incomplete_8349635.html": 1,
   "https://www.franceinfo.fr/faits-divers/des-consequences-importantes-a-plusieurs-niveaux-dans-l-ain-des-4x4-saccagent-des-pistes-de-ski-de-fond-en-pleine-nuit_8347220.html": 1,
   "https://www.franceinfo.fr/faits-divers/evasions/un-narcotrafiquant-introuvable-apres-avoir-ete-mis-sous-bracelet-electronique-par-erreur_8349032.html": 0,
-  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/on-ne-se-sait-pas-ce-qui-sera-verse-un-an-apres-l-incendie-de-crans-montana-le-casse-tete-de-l-indemnisation-des-victimes_8335173.html": 1,
-  "https://www.franceinfo.fr/faits-divers/mort-d-une-fillette-sur-un-manege-a-la-grande-motte-trois-personnes-mises-en-examen-pour-homicide-involontaire_8348990.html": 1,
-  "https://www.franceinfo.fr/internet/bunker-reservoirs-d-eau-groupes-electrogenes-les-travaux-dans-la-villa-de-sam-altman-alimentent-les-fantasmes-sur-une-apocalypse-liee-a-l-ia_8348612.html": 1,
-  "https://www.franceinfo.fr/internet/google/google-annonce-qu-un-pirate-a-copie-des-secrets-de-fabrication-de-son-ia_8349113.html": 1,
+  "https://www.franceinfo.fr/faits-divers/justice-proces/l-ex-maire-de-saint-etienne-gael-perdriau-condamne-a-quatre-ans-de-prison-ferme-pour-chantage-a-la-sextape-remis-en-liberte-sous-controle-judiciaire_8350040.html": 1,
+  "https://www.franceinfo.fr/faits-divers/police/il-a-le-profil-parfait-pour-cette-fonction-l-ancien-prefet-de-police-de-paris-didier-lallement-nomme-a-la-commission-de-qualification-des-emeutes_8350076.html": 1,
+  "https://www.franceinfo.fr/faits-divers/qui-etait-joseph-menconi-visage-du-grand-banditisme-corse-assassine-a-cannes_8349569.html": 1,
+  "https://www.franceinfo.fr/faits-divers/un-corps-calcine-decouvert-dans-le-11e-arrondissement-de-marseille-une-enquete-ouverte-pour-assassinat_8350166.html": 1,
+  "https://www.franceinfo.fr/france/pays-de-loire/vendee/en-vendee-d-importants-moyens-deployes-pour-secourir-un-cargo-en-panne-pres-d-un-parc-eolien-en-mer_8350139.html": 1,
+  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/ca-nous-preoccupe-il-ne-faut-pas-relacher-l-effort-sur-la-detection-des-cyberattaques-reconnait-la-ministre-deleguee-aux-armees_8350028.html": 1,
   "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-cout-d-une-attaque-a-drastiquement-diminue-pourquoi-les-cyberattaques-se-multiplient-en-cette-fin-d-annee_8348294.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-jeu-video-de-navigation-virtual-regatta-victime-d-une-cyberattaque-des-donnees-personnelles-des-joueurs-derobees_8349047.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-sites-de-l-assemblee-nationale-et-des-elections-legislatives-pirates_8349425.html": 1,
+  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-de-telepaiement-des-contraventions-de-nouveau-accessible-quelques-jours-apres-une-suspicion-de-cyberattaque_8349647.html": 1,
+  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/les-reseaux-de-salles-de-sport-keepcool-et-neoness-vises-par-une-cyberattaque-des-coordonnees-bancaires-derobees_8350256.html": 1,
+  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/une-cyberattaque-generalement-anodine-mais-qui-peut-en-cacher-d-autres-qu-est-ce-qu-un-defacage-le-piratage-qui-a-touche-le-site-de-l-assemblee-nationale_8349947.html": 1,
   "https://www.franceinfo.fr/monde/chine/la-chine-part-a-la-conquete-des-sports-d-hiver_8349077.html": 1,
-  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/avant-apres-attaque-americaine-contre-cuba-des-images-satellites-montrent-les-degats-de-la-frappe-limitee_8348480.html": 1,
-  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/cuba-n-occupe-plus-la-place-qu-elle-occupait-autrefois-quels-sont-les-liens-entre-la-russie-la-chine-et-l-ile-visee-par-des-frappes-americaines_8348630.html": 1,
-  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/frappes-americaines-sur-cuba-a-l-onu-les-etats-unis-sont-exhortes-a-s-abstenir-de-toute-nouvelle-attaque_8348966.html": 1,
-  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/menteur-vous-ne-pouvez-pas-me-reduire-au-silence-un-vif-echange-a-l-onu-refait-surface-apres-les-frappes-americaines-a-cuba_8348642.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/des-frappes-russes-causent-une-panne-d-electricite-totale-dans-le-centre-de-l-ukraine-223-mineurs-sont-bloques-sous-terre_8349470.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/guerre-en-ukraine-volodymyr-zelensky-alerte-sur-une-attaque-massive-russe-avant-la-treve-du-nouvel-an_8349107.html": 1,
-  "https://www.franceinfo.fr/monde/israel/en-israel-benyamin-netanyahou-refuse-de-quitter-la-residence-officielle-du-premier-ministre-invoquant-des-travaux-de-securisation-de-sa-maison-privee_8348333.html": 1,
+  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/apres-les-frappes-americaines-sur-cuba-de-nombreuses-incertitudes-sur-les-discussions-entre-washington-et-la-havane_8349917.html": 1,
+  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/des-metaux-essentiels-le-nickel-et-cobalt-les-autres-motivations-de-donald-trump-pour-cibler-cuba_8348705.html": 1,
+  "https://www.franceinfo.fr/monde/espagne/a-montauban-le-premier-ministre-espagnol-sortant-pedro-sanchez-se-recueille-sur-la-tombe-du-dernier-president-republicain-espagnol_8350253.html": 1,
   "https://www.franceinfo.fr/monde/la-capture-de-nicolas-maduro-les-incendies-dans-le-sud-ouest-les-concerts-de-celine-dion-le-choc-du-17-octobre-les-26-evenements-marquants-de-2026-en-images_8339969.html": 1,
-  "https://www.franceinfo.fr/monde/nouvel-an-2026/les-resolutions-du-nouvel-an-marchent-plus-souvent-qu-on-ne-le-croit-selon-une-etude_8348936.html": 1,
-  "https://www.franceinfo.fr/sante/alimentation/des-huitres-plus-petites-et-moins-abrares-frappes-par-la-secheresse-et-la-baisse-du-pouvoir-d-achat-les-ostreiculteurs-craignent-la-double-peine_8348804.html": 1,
-  "https://www.franceinfo.fr/sante/cancer/cancer-du-sein-l-arrete-concernant-la-prise-en-charge-de-la-dermopigmentation-reparatrice-paru-au-journal-officiel_8349434.html": 1,
+  "https://www.franceinfo.fr/sante/cancer/prix-disponibilite-esperance-de-vie-quatre-questions-sur-le-rasonque-ce-traitement-contre-le-cancer-du-pancreas-qui-vient-d-obtenir-le-feu-vert-de-la-haute-autorite-de-sante_8349677.html": 1,
   "https://www.franceinfo.fr/societe/drogue/c-etait-inevitable-pourquoi-ces-policiers-redoutaient-la-cavale-du-narcotrafiquant-mouez-kattoursi_8349506.html": 1,
-  "https://www.franceinfo.fr/societe/harcelement-sexuel/le-navigateur-kevin-escoffier-condamne-pour-agressions-sexuelles-renonce-a-faire-appel_8349056.html": 1,
+  "https://www.franceinfo.fr/societe/drogue/l-inspection-generale-de-la-justice-saisie-apres-la-remise-en-liberte-par-erreur-d-un-narcotrafiquant-annonce-le-garde-des-sceaux-gerald-darmanin_8350268.html": 1,
+  "https://www.franceinfo.fr/societe/education/blocage-des-lycees/reportage-ils-ont-pris-du-retard-on-essaie-de-le-pallier-face-aux-blocages-dans-les-lycees-des-professeurs-proposent-des-cours-de-soutien-scolaire-sur-la-base-du-volontariat_8349521.html": 1,
+  "https://www.franceinfo.fr/societe/justice/meurtre-de-marie-therese-bonfanti-le-parquet-de-grenoble-requiert-un-non-lieu-malgre-les-aveux-du-suspect_8350181.html": 1,
   "https://www.franceinfo.fr/sports/basket/la-basketteuse-francaise-gabby-williams-icone-de-la-communaute-lgbt_8346815.html": 0,
-  "https://www.franceinfo.fr/sports/basket/nba/les-spurs-annoncent-que-victor-wembanyama-souffre-d-une-entorse-de-la-cheville_8345861.html": 1,
   "https://www.franceinfo.fr/sports/basket/un-match-de-basket-feminin-degenere-en-turquie_8347172.html": 0,
   "https://www.franceinfo.fr/sports/cyclisme/le-coureur-de-la-groupama-fdj-united-kevin-geniets-violemment-agresse-par-un-automobiliste-lors-d-une-sortie-sur-route_8345987.html": 1,
   "https://www.franceinfo.fr/sports/cyclisme/mondial-de-foot-feminin-coupe-du-monde-masculine-de-rugby-tour-de-france-les-evenements-sportifs-a-ne-pas-louper-en-2027_8331786.html": 1,
   "https://www.franceinfo.fr/sports/cyclisme/remco-evenepoel/il-faut-bien-gerer-la-pression-avec-lui-remco-evenepoel-admiratif-de-la-saison-de-paul-seixas-et-de-son-talent_8346857.html": 0,
+  "https://www.franceinfo.fr/sports/foot/le-football-bresilien-est-en-deuil-les-reactions-du-monde-du-ballon-rond-apres-la-mort-du-gardien-de-santos-diogenes_8350019.html": 1,
+  "https://www.franceinfo.fr/sports/foot/le-gardien-bresilien-de-santos-diogenes-porte-disparu-en-mer-dans-un-accident-de-bateau-ayant-fait-trois-morts_8349683.html": 1,
   "https://www.franceinfo.fr/sports/foot/premier-league/mon-message-etait-mauvais-mais-je-n-ai-jamais-voulu-manquer-de-respect-au-club-pourquoi-wesley-fofana-est-pris-en-grippe-par-les-supporters-de-chelsea_8348720.html": 1,
-  "https://www.franceinfo.fr/sports/foot/premier-league/pas-toujours-exemplaire-dans-les-buts-critique-par-la-presse-anglaise-gianluigi-donnarumma-dans-la-tourmente-avec-manchester-city_8345909.html": 1,
+  "https://www.franceinfo.fr/sports/foot/psg/en-ligue-1-le-deplacement-des-supporters-du-psg-a-lens-autorise-sous-conditions-strictes_8350172.html": 1,
   "https://www.franceinfo.fr/sports/foot/psg/le-domicile-du-capitaine-du-psg-marquinhos-dans-les-yvelines-victime-d-un-cambriolage_8348504.html": 1,
   "https://www.franceinfo.fr/sports/judo/teddy-riner/en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8346110.html": 0,
-  "https://www.franceinfo.fr/sports/judo/teddy-riner/je-veux-une-france-qui-n-oublie-aucun-de-ses-territoires-en-guadeloupe-teddy-riner-defend-sa-candidature-lors-de-son-premier-meeting_8345795.html": 1,
   "https://www.franceinfo.fr/sports/pauline-van-baarle-victor-wembanyama-felix-lebrun-les-10-sportifs-francais-les-plus-attendus-en-2027_8334894.html": 1,
-  "https://www.franceinfo.fr/sports/rugby/racing-92/le-racing-92-va-dire-au-revoir-a-une-enceinte-fabuleuse-pour-son-dernier-match-de-top-14-a-la-plenitude-arena_8345438.html": 1,
+  "https://www.franceinfo.fr/sports/reportage-je-me-donnerais-les-moyens-a-200-le-champion-mondial-de-gymnastique-samir-ait-said-a-la-recherche-de-nouveaux-sponsors_8349815.html": 1,
   "https://www.franceinfo.fr/sports/seixas-malonga-fils-wembanyama-2026-annee-de-prise-de-pouvoir-de-jeunes-francais-a-la-precocite-inedite_8348573.html": 0
  }
 }
