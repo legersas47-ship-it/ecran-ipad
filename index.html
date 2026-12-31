@@ -283,6 +283,8 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .tl-g { -webkit-flex: 1; flex: 1; min-width: 0; margin-right: 14px; }
 .tl-ecran { position: relative; width: 100%; padding-top: 56.25%; border-radius: 22px; overflow: hidden; background: #000; border: 1px solid rgba(255,168,100,0.13); }
 .tl-ecran video, .tl-ecran iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
+/* Safari iOS 12 agrandit les cadres à la taille de leur contenu : width 1px + min-width les tient à la bonne largeur */
+.tl-ecran iframe { width: 1px; min-width: 100%; max-width: 100%; }
 .tl-msg { position: absolute; left: 24px; right: 24px; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); text-align: center; font-size: 16px; line-height: 1.4; color: #c9ad97; pointer-events: none; }
 .tl-bas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 8px 0; }
 .tl-bas b { -webkit-flex: 1; flex: 1; min-width: 0; font-size: 22px; font-weight: 600; }
@@ -677,6 +679,13 @@ var CHAINES = [
   { g: 'En français', nom: 'Arte', c: '#d9441e', url: 'https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8' },
   { g: 'En français', nom: 'TV5MONDE Info', c: '#2a63b8', url: 'https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8' },
   { g: 'En français', nom: 'Africanews', c: '#8a5a1c', url: 'https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8' },
+  { g: 'Films', nom: 'My Digital Channel', l: 'MD', c: '#c62828', sous: 'YouTube, en français, avec pub', page: 'https://www.youtube.com/embed/videoseries?playsinline=1&rel=0&list=UUZFGH22U_Iv6C5_zNdsxLXQ' },
+  { g: 'Films', nom: 'My Feel Good Channel', l: 'FG', c: '#d6336c', sous: 'YouTube, en français, avec pub', page: 'https://www.youtube.com/embed/videoseries?playsinline=1&rel=0&list=UUHzYUiTAwxF5QRSw-gG1cOQ' },
+  { g: 'Films', nom: 'La Nuit des morts-vivants', l: 'NM', c: '#6b1f1f', sous: '1968, horreur, en anglais', url: 'https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_720p.mp4' },
+  { g: 'Films', nom: 'La Nuit de tous les mystères', l: 'NT', c: '#4a2a6b', sous: '1959, horreur, en anglais', url: 'https://archive.org/download/The_House_On_Haunted_Hill/The_House_On_Haunted_Hill.mp4' },
+  { g: 'Films', nom: 'Carnival of Souls', l: 'CS', c: '#2f4f4f', sous: '1962, fantastique, en anglais', url: 'https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4' },
+  { g: 'Films', nom: 'La Petite Boutique des horreurs', l: 'PB', c: '#2e6b3a', sous: '1960, comédie noire, en anglais', url: 'https://archive.org/download/The_Little_Shop_of_Horrors.mpeg/The_Little_Shop_of_Horrors.mp4' },
+  { g: 'Films', nom: 'La Dame du vendredi', l: 'DV', c: '#8a5a1c', sous: '1940, comédie, en anglais', url: 'https://archive.org/download/his_girl_friday/his_girl_friday.mp4' },
   { g: 'En anglais', nom: 'GB News', c: '#1d2f6f', url: 'https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8' },
   { g: 'En anglais', nom: 'Al Jazeera', c: '#b97a14', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
   { g: 'En anglais', nom: 'Bloomberg', c: '#444444', url: 'https://bloomberg.com/media-manifest/streams/eu.m3u8' },
@@ -1075,7 +1084,7 @@ function lancerTele(n) {
   if (enLecture) { arreter(); }
   viderTele(); numTele = n; enPanneTele = false;
   if (c.page) {
-    cadre = el('iframe'); cadre.setAttribute('allow', 'autoplay; encrypted-media; fullscreen'); cadre.setAttribute('allowfullscreen', '');
+    cadre = el('iframe'); cadre.setAttribute('allow', 'autoplay; encrypted-media; fullscreen'); cadre.setAttribute('allowfullscreen', ''); cadre.setAttribute('scrolling', 'no');
     cadre.src = c.page; $('tl-lecteur').appendChild(cadre);
     dessinerTele(); $('tl-msg').textContent = '';
     return;
@@ -1085,12 +1094,12 @@ function lancerTele(n) {
   var panne = function () {
     if (videoTele !== v) { return; }
     viderTele(); enPanneTele = true; dessinerTele();
-    $('tl-msg').textContent = c.nom + ' ne répond pas. Appuie de nouveau sur la chaîne pour réessayer.';
+    $('tl-msg').textContent = c.nom + ' ne répond pas. Appuie de nouveau dessus pour réessayer.';
   };
   v.addEventListener('error', panne);
   v.addEventListener('timeupdate', function () { if (videoTele === v && v.currentTime > 0) { clearTimeout(minuterieTele); $('tl-msg').textContent = ''; } });
   v.src = c.url; $('tl-lecteur').appendChild(v);
-  minuterieTele = setTimeout(panne, 25000);
+  minuterieTele = setTimeout(panne, 45000);
   pr = v.play();
   if (pr && pr['catch']) {
     pr['catch'](function (e) { if (videoTele === v && e && e.name === 'NotAllowedError') { clearTimeout(minuterieTele); $('tl-msg').textContent = ''; } });
