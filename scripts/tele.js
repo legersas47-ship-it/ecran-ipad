@@ -72,4 +72,4 @@ async function principal() {
   console.log(soirs.map(function (s) { return s.jour + ' : ' + s.chaines.length + ' chaînes'; }).join(', '));
 }
 if (require.main === module) { principal().catch(function (e) { console.error(e.message); process.exit(1); }); }
-module.exports = { extraire: extraire };
+module.exports = { extraire: extraire, champ: champ, attribut: attribut, instant: instant, couper: couper };

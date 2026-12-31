@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - 'scripts/tele.js'
+      - 'scripts/encours.js'
       - '.github/workflows/tele.yml'
 
 permissions:
@@ -27,8 +28,11 @@ jobs:
           node-version: 20
       - name: Récupérer le programme du soir
         run: node scripts/tele.js
+      - name: Récupérer les programmes en cours
+        if: always()
+        run: node scripts/encours.js
       - name: Publier si changé
-        if: github.ref == 'refs/heads/main'
+        if: always() && github.ref == 'refs/heads/main'
         run: |
           if [ -n "$(git status --porcelain tele)" ]; then
             git config user.name "github-actions[bot]"
