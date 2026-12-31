@@ -1175,7 +1175,9 @@ var favorisTele = lsGet('favoris-tele', []);
 function basculerFavoriTele(n) {
   var f = favorisTele.filter(function (x) { return x !== n; });
   if (f.length === favorisTele.length) { f.push(n); toast('★ ' + n + ' ajoutée aux favoris'); }
+  var z = $('tl-liste'), haut = z.scrollTop, h = z.scrollHeight;
   favorisTele = f; lsSet('favoris-tele', f); dessinerTele();
+  if (haut > 0) { z.scrollTop = haut + z.scrollHeight - h; } // la liste s'allonge par le haut : garder la chaîne sous le doigt
 }
 // Résultats de l'essai fait sur l'iPad (page tele-essai, retirée depuis) : les chaînes en échec vont en bas de liste
 var essaiTele = lsGet('tele-essai-resultats', {}) || {};
@@ -1221,7 +1223,6 @@ function dessinerTele() {
     for (i = 0; i < CHAINES.length; i++) { if (fav(CHAINES[i].nom)) { ligne(i); } }
   }
   for (i = 0; i < CHAINES.length; i++) {
-    if (fav(CHAINES[i].nom)) { continue; }
     if (enPanneAvant(CHAINES[i].nom)) { rates.push(i); continue; }
     if (CHAINES[i].g !== g) { g = CHAINES[i].g; z.appendChild(el('div', 'groupe', g)); }
     ligne(i);
