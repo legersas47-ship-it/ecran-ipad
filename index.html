@@ -496,6 +496,8 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
   .tk-gain { margin-top: 8px; }
 }
 </style>
+<script>// Nouvel An : rien de tout cela n'est chargé après le 1er janvier 2027, 15 h
+if (new Date() < new Date(2027, 0, 1, 15)) { document.write('<link rel="stylesheet" href="nouvelan/espace.css?v=1"><link rel="stylesheet" href="nouvelan/fete.css?v=1">'); }</script>
 </head>
 <body>
 <div class="app">
@@ -821,7 +823,7 @@ try { if (sessionStorage.getItem('nuit')) { sessionStorage.removeItem('nuit'); d
 function entre(h, a, b) { return a > b ? (h >= a || h < b) : (h >= a && h < b); }
 function majVeille() {
   var t = new Date(), h = t.getHours(), calme = (t.getTime() - dernierAppui) / 60000, v = '';
-  if (!teleJoue()) {
+  if (!teleJoue() && !(window.fete && window.fete.eveille())) {
     if (entre(h, NUIT_DEBUT, NUIT_FIN)) { v = calme >= NUIT_APRES ? 'nuit' : ''; }
     else if (entre(h, SOIR_DEBUT, NUIT_DEBUT)) { v = calme >= SOIR_APRES ? 'soir' : ''; }
   }
@@ -963,7 +965,7 @@ glisser($('t-tm'), function (sens) { montrerVolet(sens > 0 ? 1 : 0); });
 var passages = [], ecartTBM = 0, tbmQuand = 0;
 function chargerTBM() {
   var t = new Date().getTime();
-  if (!volet || !visible('v-accueil') || t - tbmQuand < 20000) { return; }
+  if (!volet || window.fete || !visible('v-accueil') || t - tbmQuand < 20000) { return; }
   tbmQuand = t; TRAJETS.forEach(chargerTrajet);
 }
 function chargerTrajet(T, n) {
@@ -1318,7 +1320,7 @@ function chargerAgenda() {
     for (i = 0; i < liste.length; i++) {
       var e = liste[i], quand = lireDateLocale(e.date, e.heure);
       if (!quand) { continue; }
-      var limite = e.heure ? new Date(quand.getTime() + 3600000) : new Date(quand.getFullYear(), quand.getMonth(), quand.getDate(), 23, 59);
+      var limite = lireLocal(e.fin) || (e.heure ? new Date(quand.getTime() + 3600000) : new Date(quand.getFullYear(), quand.getMonth(), quand.getDate(), 23, 59));
       if (limite >= maintenant) { aVenir.push({ quand: quand, e: e }); }
     }
     aVenir.sort(function (a, b) { return a.quand - b.quand; });
@@ -2432,8 +2434,8 @@ function dessinerListeSp() {
 function rechargerChaqueNuit() {
   var d = new Date(), c = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 4, 0, 0);
   if (c <= d) { c = new Date(c.getTime() + 864e5); }
-  // si la télé est allumée, attendre qu'elle soit éteinte
-  var recharger = function () { if (teleJoue()) { setTimeout(recharger, 10 * 60000); } else { try { sessionStorage.setItem('nuit', '1'); } catch (e) {} window.location.reload(); } };
+  // si la télé est allumée ou la fête en cours, attendre
+  var recharger = function () { if (teleJoue() || (window.fete && window.fete.occupe())) { setTimeout(recharger, 10 * 60000); } else { try { sessionStorage.setItem('nuit', '1'); } catch (e) {} window.location.reload(); } };
   setTimeout(recharger, c - d);
 }
 
@@ -2467,7 +2469,7 @@ setInterval(chargerActus, 60 * 60000);
 // Défilement de l'accueil : actus, puis résultats et paris en décalé, pour qu'il se passe toujours quelque chose
 var battement = 0;
 setInterval(function () {
-  if (!visible('v-accueil')) { return; }
+  if (!visible('v-accueil') || window.fete) { return; }
   battement++;
   if (battement % DEFILE === 0 && new Date().getTime() - uneQuand > DEFILE * 1000) { uneSuivante(1); }
   if (battement % 9 === 4) { resultatSuivant(1); }
@@ -2490,6 +2492,7 @@ setInterval(lireSpotify, 5000);
 setInterval(avancerSpotify, 1000);
 setInterval(spSuivreParoles, 250);
 retourSpotify();
+if (new Date() < new Date(2027, 0, 1, 15)) { document.write('<script src="nouvelan/carte.js?v=1"><\/script><script src="nouvelan/fete.js?v=1"><\/script>'); }
 </script>
 </body>
 </html>

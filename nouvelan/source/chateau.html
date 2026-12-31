@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><body style="margin:0;background:transparent"><svg id="s" xmlns="http://www.w3.org/2000/svg" width="900" height="860" viewBox="0 0 900 860">
+<defs>
+<radialGradient id="aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b9fff0" stop-opacity=".95"/><stop offset=".25" stop-color="#4fd8d0" stop-opacity=".6"/><stop offset=".6" stop-color="#1c6fc0" stop-opacity=".25"/><stop offset="1" stop-color="#0a2a80" stop-opacity="0"/></radialGradient>
+<linearGradient id="mur" x1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f63b8"/><stop offset=".55" stop-color="#22398a"/><stop offset="1" stop-color="#141f5c"/></linearGradient>
+<linearGradient id="tour" x1="0" x2="1"><stop offset="0" stop-color="#5a86d8"/><stop offset=".35" stop-color="#2f4fa6"/><stop offset="1" stop-color="#111a50"/></linearGradient>
+<linearGradient id="toit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a74d4"/><stop offset=".45" stop-color="#1e2f7c"/><stop offset="1" stop-color="#0b1240"/></linearGradient>
+<linearGradient id="roc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#2c4a9c"/><stop offset=".5" stop-color="#14215c"/><stop offset="1" stop-color="#060a2a"/></linearGradient>
+<linearGradient id="lum" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset="1" stop-color="#ffb84a"/></linearGradient>
+<filter id="flou" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="9"/></filter><filter id="flou2" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<ellipse cx="480" cy="330" rx="420" ry="330" fill="url(#aura)"/>
+<g opacity=".5" filter="url(#flou)" fill="#bffcff" id="rais"></g>
+<!-- rocher -->
+<g id="rocher"></g>
+<!-- tourelle arrière -->
+<rect x="556" y="196" width="46" height="110" fill="url(#tour)"/><path d="M546 200L579 96l33 104z" fill="url(#toit)"/><rect x="572" y="222" width="14" height="24" rx="7" fill="url(#lum)"/>
+<!-- corps -->
+<path d="M352 250h340v218H352z" fill="url(#mur)"/>
+<path d="M336 256L384 172h276l48 84z" fill="url(#toit)"/><path d="M336 256h372v9H336z" fill="#6f98ea"/>
+<g fill="#1a2a72"><rect x="420" y="138" width="26" height="60"/><rect x="622" y="132" width="26" height="66"/></g><g fill="#6f98ea"><rect x="416" y="134" width="34" height="7"/><rect x="618" y="128" width="34" height="7"/></g>
+<path d="M352 356h340v5H352z" fill="#5f88dc" opacity=".7"/>
+<g id="lucarnes"></g>
+<!-- véranda -->
+<path d="M692 360h122v108H692z" fill="#1b2d78"/><path d="M684 362L706 330h94l26 32z" fill="url(#toit)"/><g id="veranda"></g>
+<!-- tour -->
+<path d="M246 214h118v258H246z" fill="url(#tour)"/><path d="M238 210h134v12H238z" fill="#7ea6f2"/><path d="M228 214L305 8l77 206z" fill="url(#toit)"/><path d="M228 214L305 8l10 206z" fill="#6d9af0" opacity=".45"/>
+<path d="M305 12V-10" stroke="#cfe6ff" stroke-width="3"/><circle cx="305" cy="10" r="5" fill="#e8fbff"/>
+<g stroke="#0c143f" stroke-opacity=".35" stroke-width="2" id="pierres"></g>
+<g id="fen"></g>
+<!-- porte -->
+<path d="M500 468v-62a22 22 0 0 1 44 0v62z" fill="#0b1242"/><path d="M506 468v-60a16 16 0 0 1 32 0v60z" fill="url(#lum)" opacity=".9"/>
+<g fill="#0d1a52" id="arbres"></g><g id="herbe"></g>
+</svg><script>
+var N='http://www.w3.org/2000/svg',s=9;function R(){s=(s*16807)%2147483647;return s/2147483647}
+function a(p,t,o){var e=document.createElementNS(N,t);for(var k in o)e.setAttribute(k,o[k]);document.getElementById(p).appendChild(e)}
+var i;
+// rocher : facettes entre le bord d'herbe et la pointe
+var haut=[],bas=[],n=13;for(i=0;i<=n;i++){var u=i/n,X=110+u*740;haut.push([X,470+Math.sin(u*3.14)*14]);var pr=Math.pow(Math.sin(u*3.14),.75);bas.push([X+(470-X)*.32,480+pr*(270+R()*70)])}
+var d='M'+haut.map(p=>p.join(' ')).join('L')+'L'+bas.slice().reverse().map(p=>p.join(' ')).join('L')+'z';a('rocher','path',{d:d,fill:'url(#roc)'});
+for(i=0;i<n;i++){var m=[(haut[i][0]+bas[i][0])/2+R()*20,(haut[i][1]+bas[i][1])/2+R()*30];
+a('rocher','path',{d:'M'+haut[i]+'L'+haut[i+1]+'L'+m+'z',fill:i<5?'#5d8ae4':'#2a479e',opacity:.2+R()*.35});a('rocher','path',{d:'M'+haut[i+1]+'L'+bas[i+1]+'L'+m+'z',fill:'#050a30',opacity:.15+R()*.4});a('rocher','path',{d:'M'+m+'L'+bas[i]+'L'+bas[i+1]+'z',fill:i<6?'#3f69c8':'#101c58',opacity:.15+R()*.35})}
+for(i=0;i<9;i++){var rx=250+R()*440,ry=760+R()*80,t=6+R()*13;a('rocher','path',{d:'M'+rx+' '+ry+'l'+t+' '+(-t*.6)+'l'+t+' '+t*.7+'l'+(-t*.7)+' '+t+'z',fill:'#1c2f7a'})}
+function F(x,y,w,h,r){a('fen','rect',{x:x-9,y:y-9,width:w+18,height:h+18,fill:'#ffb84a',opacity:.32,filter:'url(#flou)'});a('fen','rect',{x:x,y:y,width:w,height:h,rx:r||2,fill:'url(#lum)'});a('fen','path',{d:'M'+(x+w/2)+' '+y+'v'+h+'M'+x+' '+(y+h/2)+'h'+w,stroke:'#7a4a18','stroke-width':2.2,fill:'none'})}
+[388,440,492,556,612,656].forEach(x=>F(x,284,24,46));[388,440,580,640].forEach(x=>F(x,386,26,54));F(292,250,26,40,13);F(296,340,22,38,11);F(292,414,26,34,3);
+[430,500,570].forEach(x=>{a('lucarnes','path',{d:'M'+(x-20)+' 236v-28l20-22 20 22v28z',fill:'#2a438f'});a('lucarnes','rect',{x:x-8,y:208,width:16,height:24,fill:'url(#lum)'})});
+for(i=0;i<5;i++){a('veranda','rect',{x:700+i*22.500,y:374,width:18,height:84,fill:'url(#lum)'});}
+a('veranda','rect',{x:690,y:366,width:126,height:100,fill:'#ffb84a',opacity:.35,filter:'url(#flou)'});a('veranda','path',{d:'M696 402h114',stroke:'#22357f','stroke-width':4});
+for(i=0;i<46;i++){var px=250+R()*430,py=232+R()*220;a('pierres','path',{d:'M'+px+' '+py+'h'+(8+R()*12)})}
+[[168,476,34,120],[204,478,26,84],[846,480,24,70],[822,478,20,50]].forEach(q=>a('arbres','path',{d:'M'+(q[0]-q[2]/2)+' '+q[1]+'q'+q[2]*.1+' '+(-q[3]*.7)+' '+q[2]/2+' '+(-q[3])+'q'+q[2]*.4+' '+q[3]*.3+' '+q[2]/2+' '+q[3]+'z'}));
+var g='M96 474';for(var x=96;x<864;x+=7){g+='L'+(x+3)+' '+(462+R()*8-Math.abs(x-480)*.004)+'L'+(x+7)+' '+(480+R()*18)}g+='L864 480Q480 512 96 480z';a('herbe','path',{d:g,fill:'#1d3f8f'});a('herbe','path',{d:g,fill:'#5fd0d8',opacity:.22,transform:'translate(0 -4)'});
+</script></body></html>
