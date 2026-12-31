@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Essai des chaînes</title>
+<style>
+body { margin: 0; background: #14161b; color: #eceef2; font: 17px -apple-system, Helvetica, Arial, sans-serif; }
+#haut { position: -webkit-sticky; position: sticky; top: 0; z-index: 2; background: #1d2027; padding: 12px 16px; overflow: hidden; }
+#v { float: left; width: 288px; height: 162px; background: #000; margin-right: 16px; }
+h1 { font-size: 21px; margin: 0 0 6px; }
+#etat { margin: 0 0 12px; color: #b9bec9; line-height: 1.35; }
+button { font: inherit; color: #fff; background: #3a6ff0; border: 0; border-radius: 10px; padding: 12px 18px; margin: 0 8px 8px 0; }
+button.gris { background: #3a3f4b; }
+#liste { padding: 4px 16px 40px; }
+h2 { font-size: 17px; margin: 22px 0 8px; color: #b9bec9; }
+.l { overflow: hidden; padding: 11px 12px; margin-bottom: 6px; background: #1d2027; border-radius: 10px; }
+.l small { color: #969caa; margin-left: 8px; }
+.l b { float: right; font-weight: 600; color: #969caa; }
+.l.ok b { color: #58d68d; } .l.non b { color: #ff8a80; } .l.test { background: #2a3350; }
+</style>
+</head>
+<body>
+<div id="haut">
+<video id="v" playsinline webkit-playsinline controls></video>
+<h1>Essai des chaînes</h1>
+<p id="etat"></p>
+<button id="go" type="button">Tester tout</button><button id="stop" type="button" class="gris">Arrêter</button>
+</div>
+<div id="liste"></div>
+<script>
+/* Page d'essai temporaire : chaque flux est lancé sans le son, puis noté selon que l'image avance ou non. */
+var CHAINES = [
+  {"g": "Séries et films, en français", "nom": "Un Village Français", "sous": "série", "url": "https://amg00654-itv-amg00654c32-rakuten-fr-6134.playouts.now.amagi.tv/playlist/amg00654-itvstudiosfast-unvillagesfrancais-rakutenfr/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "Les Routes du Paradis", "sous": "série", "url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883083"},
+  {"g": "Séries et films, en français", "nom": "Z Nation", "sous": "série, zombies", "url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883103"},
+  {"g": "Séries et films, en français", "nom": "FilmRise Séries", "sous": "séries", "url": "https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883033"},
+  {"g": "Séries et films, en français", "nom": "Sony One Action", "sous": "séries et films", "url": "https://d1tvu4639eiqii.cloudfront.net/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "Sony One Comédie", "sous": "séries et films", "url": "https://d3nvxupr08boay.cloudfront.net/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "Sony One Favoris", "sous": "séries", "url": "https://d21fkiqbljd83t.cloudfront.net/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "Blacklist", "sous": "série", "url": "https://d1x87j1jmcypab.cloudfront.net/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "Ciné Western", "sous": "films", "url": "https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "Ciné Nanar", "sous": "films", "url": "https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "ScreamIN", "sous": "films d'horreur", "url": "https://rakutenaa-zylo-screamin-rakuten-p11ej.amagi.tv/playlist/rakutenAA-zylo-screamin-rakuten/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "MyTime Movies", "sous": "téléfilms", "url": "https://mytimemoviefrance-rakuten.amagi.tv/playlist.m3u8"},
+  {"g": "Séries et films, en français", "nom": "Fréquence Novelas", "sous": "telenovelas", "url": "https://d20oth1416y9a1.cloudfront.net/playlist/amg00711-zylofast-frequencenovelas-rakutenus/playlist.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "L'Équipe", "sous": "sport, nouvelle adresse", "url": "https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "RMC Découverte", "sous": "documentaires", "url": "https://d16zzycxcd0m0r.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hixvx5kymecr9/RMC_Decouverte_FR.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "RMC Story", "sous": "séries et magazines", "url": "https://d15aro46bnpfm8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-fqkqiax1078up/RMC_Story_FR.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "RMC Life", "sous": "magazines", "url": "https://d3dcdjv6dx07iz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-eaaww2dyp3iih/RMC_Life_FR.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "Top Gear", "sous": "voitures", "url": "https://amg00793-amg00793c45-rakuten-fr-5539.playouts.now.amagi.tv/playlist.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "Nature Time", "sous": "animaux", "url": "https://bamusa-naturetime-emea-fra-rakuten.amagi.tv/playlist.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "Les Secrets de nos régions", "sous": "découverte", "url": "https://amg02393-awpg-amg02393c6-rakuten-uk-2460.playouts.now.amagi.tv/playlist/amg02393-awpg-lessecretsdenosregions-rakutenuk/playlist.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "TV5MONDE Chefs", "sous": "cuisine", "url": "https://tvf-tv5ch.otteravision.com/tvf/tv5ch/tv5ch.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "Travelxp", "sous": "voyages", "url": "https://travelxp-travelxp-4-fr.rakuten.wurl.tv/playlist.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "Homicide", "sous": "faits divers", "url": "https://rakutenaa-fastmedia-homicide-rakuten-pw6g3.amagi.tv/playlist/rakutenAA-fastmedia-homicide-rakuten/playlist.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "Enquêtes de Choc", "sous": "faits divers", "url": "https://fastmedia-enquetesdechoc-rakuten.amagi.tv/playlist.m3u8"},
+  {"g": "Documentaires et loisirs, en français", "nom": "FIFA+", "sous": "football", "url": "https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "Mr Bean animé", "sous": "dessin animé", "url": "https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "Le Meilleur d'Arthur", "sous": "divertissement", "url": "https://amg02393-awpg-amg02393c2-rakuten-uk-2464.playouts.now.amagi.tv/playlist/amg02393-awpg-lemeilleurdarthur-rakutenuk/playlist.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "INA Ardivision", "sous": "archives télé", "url": "https://fast-rakuten.okast.tv/fa2e8c4385712f9a3b579747e448699c/channels/34d82f76-b51f-4bf5-9b35-769fb5904e79/a4226699-b685-4f5d-9cb6-2a6cac14c377/media_.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "Qui veut gagner des millions", "sous": "jeu", "url": "https://amg02393-awpg-amg02393c1-rakuten-uk-2461.playouts.now.amagi.tv/playlist/amg02393-awpg-quiveutgagnerdesmillions-rakutenuk/playlist.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "Motus", "sous": "jeu", "url": "https://rakutenaa-fastmedia-motuslachaine-rakuten-547u3.amagi.tv/playlist/rakutenAA-fastmedia-motuslachaine-rakuten/playlist.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "Beyblade", "sous": "dessin animé", "url": "https://amg01796-amg01796c6-rakuten-fr-5334.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-beybladefr-rakutenfr/playlist.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "Wasabi", "sous": "animés japonais", "url": "https://amg01796-amg01796c3-rakuten-uk-2555.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-wasabii-rakutenuk/playlist.m3u8"},
+  {"g": "Humour, jeux et dessins animés, en français", "nom": "ADN TV+", "sous": "animés japonais", "url": "https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8"},
+  {"g": "Royaume-Uni", "nom": "Mr Bean", "sous": "la série", "url": "https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8"},
+  {"g": "Royaume-Uni", "nom": "The Graham Norton Show", "sous": "talk-show", "url": "https://amg00654-itv-amg00654c35-rakuten-gb-7598.playouts.now.amagi.tv/playlist.m3u8"},
+  {"g": "Royaume-Uni", "nom": "GREAT! movies", "sous": "films", "url": "https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8"},
+  {"g": "Royaume-Uni", "nom": "GREAT! romance", "sous": "films", "url": "https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8"},
+  {"g": "États-Unis", "nom": "Documentary+", "sous": "documentaires", "url": "https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8"},
+  {"g": "États-Unis", "nom": "Bloomberg Originals", "sous": "documentaires", "url": "https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8"},
+  {"g": "États-Unis", "nom": "Classic Arts Showcase", "sous": "concerts, opéra, danse", "url": "https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8"},
+  {"g": "États-Unis", "nom": "SNL Vault", "sous": "humour", "url": "https://xumo-xumoent-vc-103-d3uqt.fast.nbcuni.com/live/master.m3u8"},
+  {"g": "États-Unis", "nom": "Dateline 24/7", "sous": "enquêtes", "url": "https://dz59iptwz5rxs.cloudfront.net/live/master.m3u8"},
+  {"g": "États-Unis", "nom": "Charge!", "sous": "films et séries d'action", "url": "https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8"},
+  {"g": "États-Unis", "nom": "Comet", "sous": "science-fiction", "url": "https://fast-channels.sinclairstoryline.com/COMET/index.m3u8"},
+  {"g": "États-Unis", "nom": "FilmRise Classic TV", "sous": "vieilles séries", "url": "https://d2tv4k5moji5m7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lu4pzh9l4b57p/master.m3u8"},
+  {"g": "États-Unis", "nom": "Just for Laughs Gags", "sous": "caméras cachées", "url": "https://streams2.sofast.tv/ptnr-yupptv/title-JUST_FOR_LAUGHS_GAGS_YUPPTV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2790d143-5874-4146-bf91-9063c52b2f15/manifest.m3u8"},
+  {"g": "États-Unis", "nom": "PBS Create", "sous": "cuisine et bricolage", "url": "https://create.lls.pbs.org/index.m3u8"},
+  {"g": "Espagne", "nom": "La 2", "sous": "culture et documentaires", "url": "https://rtvelivestream.rtve.es/rtvesec/la2/la2_main.m3u8"},
+  {"g": "Espagne", "nom": "TVE Star", "sous": "séries et divertissement", "url": "https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_576.m3u8"},
+  {"g": "Espagne", "nom": "Canal Sur Andalucía", "sous": "généraliste", "url": "https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8"},
+  {"g": "Espagne", "nom": "Televisión Canaria", "sous": "généraliste", "url": "https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8"},
+  {"g": "Espagne", "nom": "Galicia TV Europa", "sous": "généraliste", "url": "https://crtvg-europa.flumotion.cloud/playlist.m3u8"},
+  {"g": "Espagne", "nom": "ETB 2", "sous": "Pays basque", "url": "https://cdn1.etbon.eus/etb2on/index.m3u8"},
+  {"g": "Espagne", "nom": "Squirrel", "sous": "films", "url": "https://squirrel.cdn.plenitas.pro/squirrel-es/hls/master.m3u8"},
+  {"g": "Espagne", "nom": "Squirrel 2", "sous": "films", "url": "https://squirrel.cdn.plenitas.pro/squirreldos/hls/master.m3u8"},
+  {"g": "Espagne", "nom": "Bom Cine", "sous": "films", "url": "https://squirrel.cdn.plenitas.pro/bomcine/hls/master.m3u8"},
+  {"g": "Espagne", "nom": "Plats Bruts", "sous": "série comique catalane", "url": "https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8"}
+];
+var DELAI = 20000, CLE = 'tele-essai-resultats';
+var v = document.getElementById('v'), etat = document.getElementById('etat');
+var lignes = [], res = {}, auto = false, courant = -1, minuterie = null, horloge = null;
+try { res = JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { res = {}; }
+
+function bilan() {
+  var ok = 0, non = 0;
+  CHAINES.forEach(function (c) { if (res[c.nom] === 'ok') { ok++; } else if (res[c.nom]) { non++; } });
+  return ok + ' marchent, ' + non + ' ne marchent pas, ' + (CHAINES.length - ok - non) + ' à tester.';
+}
+function dire(t) { etat.textContent = t; }
+function peindre(n) {
+  var r = res[CHAINES[n].nom], l = lignes[n];
+  l.className = 'l' + (r === 'ok' ? ' ok' : r ? ' non' : '') + (n === courant ? ' test' : '');
+  l.firstChild.textContent = n === courant && !r ? 'essai…' : r === 'ok' ? '✓ marche' : r ? '✗ ' + r : '';
+}
+function noter(n, r) {
+  res[CHAINES[n].nom] = r;
+  try { localStorage.setItem(CLE, JSON.stringify(res)); } catch (e) {}
+}
+function nettoyer() { clearTimeout(minuterie); clearInterval(horloge); }
+function vider() { nettoyer(); v.pause(); v.removeAttribute('src'); v.load(); }
+function essayer(n, muet, fini) {
+  var avant = courant, depart = null, clos = false;
+  nettoyer();
+  courant = n;
+  if (avant >= 0) { peindre(avant); }
+  delete res[CHAINES[n].nom];
+  peindre(n);
+  function finir(r) {
+    if (clos) { return; }
+    clos = true; nettoyer(); noter(n, r); peindre(n); fini(r);
+  }
+  v.muted = muet;
+  v.src = CHAINES[n].url;
+  var p = v.play();
+  if (p && p['catch']) { p['catch'](function () {}); }
+  horloge = setInterval(function () {
+    if (v.error) { finir('refusée (' + v.error.code + ')'); return; }
+    if (v.readyState < 2 || v.paused) { return; }
+    if (depart === null) { depart = v.currentTime; return; }
+    if (v.currentTime - depart > 1.5) { finir(v.videoWidth ? 'ok' : 'son seul'); }
+  }, 250);
+  minuterie = setTimeout(function () { finir('rien au bout de 20 s'); }, DELAI);
+}
+function suivant(n) {
+  if (!auto) { return; }
+  if (n >= CHAINES.length) { auto = false; courant = -1; peindre(CHAINES.length - 1); vider(); dire('Terminé : ' + bilan()); return; }
+  dire('Essai ' + (n + 1) + ' sur ' + CHAINES.length + ' : ' + CHAINES[n].nom + '. ' + bilan());
+  essayer(n, true, function () { setTimeout(function () { suivant(n + 1); }, 300); });
+}
+function arreter() {
+  var a = courant;
+  auto = false; courant = -1; vider();
+  if (a >= 0) { peindre(a); }
+  dire(bilan());
+}
+document.getElementById('go').onclick = function () { if (auto) { return; } auto = true; suivant(0); };
+document.getElementById('stop').onclick = arreter;
+(function () {
+  var liste = document.getElementById('liste'), g = '';
+  CHAINES.forEach(function (c, n) {
+    if (c.g !== g) { g = c.g; var h = document.createElement('h2'); h.textContent = g; liste.appendChild(h); }
+    var l = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
+    s.textContent = c.sous;
+    l.appendChild(b); l.appendChild(document.createTextNode(c.nom)); l.appendChild(s);
+    l.onclick = function () {
+      auto = false;
+      dire('Lecture de ' + c.nom + ', avec le son.');
+      essayer(n, false, function (r) { dire(c.nom + (r === 'ok' ? ' marche.' : ' : ' + r + '.')); });
+    };
+    liste.appendChild(l); lignes.push(l); peindre(n);
+  });
+  dire('Appuie sur « Tester tout » et laisse l\'iPad ouvert : 5 à 15 minutes. Appuie sur une chaîne pour la regarder. ' + bilan());
+}());
+</script>
+</body>
+</html>
