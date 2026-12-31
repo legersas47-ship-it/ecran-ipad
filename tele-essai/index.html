@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="robots" content="noindex">
 <title>Essai des chaînes</title>
 <style>
@@ -26,7 +28,7 @@ h2 { font-size: 17px; margin: 22px 0 8px; color: #b9bec9; }
 <video id="v" playsinline webkit-playsinline controls></video>
 <h1>Essai des chaînes</h1>
 <p id="etat"></p>
-<button id="go" type="button">Tester tout</button><button id="stop" type="button" class="gris">Arrêter</button>
+<button id="retour" type="button" class="gris">&lsaquo; Retour à l'appli</button><button id="go" type="button">Tester tout</button><button id="stop" type="button" class="gris">Arrêter</button>
 </div>
 <div id="liste"></div>
 <script>
@@ -149,6 +151,7 @@ function arreter() {
 }
 document.getElementById('go').onclick = function () { if (auto) { return; } auto = true; suivant(0); };
 document.getElementById('stop').onclick = arreter;
+document.getElementById('retour').onclick = function () { arreter(); window.location.href = '../#tele'; };
 (function () {
   var liste = document.getElementById('liste'), g = '';
   CHAINES.forEach(function (c, n) {

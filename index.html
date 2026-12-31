@@ -289,6 +289,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .tl-bas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 8px 0; }
 .tl-bas b { -webkit-flex: 1; flex: 1; min-width: 0; font-size: 22px; font-weight: 600; }
 .tl-bas button { padding: 9px 15px; border-radius: 19px; font-size: 14px; border: 1px solid rgba(255,168,100,0.25); color: #f2e2d2; }
+.tl-bas button + button { margin-left: 10px; }
 .tl-min { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 124px; margin-top: 14px; padding: 0 18px; }
 .tl-min.cache { display: none; }
 .m-g { width: 186px; -webkit-flex: none; flex: none; }
@@ -587,7 +588,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
       <div class="tele">
         <div class="tl-g">
           <div class="tl-ecran"><div id="tl-lecteur"></div><div class="tl-msg" id="tl-msg"></div></div>
-          <div class="tl-bas"><b id="tl-nom">Télé</b><button class="cache" id="tl-stop" type="button">Arrêter</button></div>
+          <div class="tl-bas"><b id="tl-nom">Télé</b><button id="tl-essai" type="button">Essayer 57 chaînes &rsaquo;</button><button class="cache" id="tl-stop" type="button">Arrêter</button></div>
           <div class="tuile tl-min cache" id="tl-min">
             <div class="m-g"><small id="m-titre"></small><b id="m-reste"></b><small id="m-sous"></small></div>
             <div class="m-d"><div class="m-roue" id="m-roue"><div class="m-long" id="m-long"><div class="m-bande" id="m-bande"></div></div></div></div>
@@ -1123,6 +1124,7 @@ function dessinerTele() {
   suivreMinuteur();
 }
 $('tl-stop').onclick = arreterTele;
+$('tl-essai').onclick = function () { arreterTele(); window.location.href = 'tele-essai/'; };
 
 /* Minuteur : une molette que l'on fait glisser sous un repère fixe. À la fin, la télé s'arrête et l'accueil revient.
    Il continue quand on change de chaîne, et la molette avance avec le temps qui reste. */
@@ -2374,6 +2376,8 @@ setInterval(lireSpotify, 5000);
 setInterval(avancerSpotify, 1000);
 setInterval(spSuivreParoles, 250);
 retourSpotify();
+// Retour de la page d'essai des chaînes : rouvrir l'onglet Télé
+if (window.location.hash === '#tele') { window.history.replaceState(null, '', window.location.pathname); montrer('tele'); }
 </script>
 </body>
 </html>
