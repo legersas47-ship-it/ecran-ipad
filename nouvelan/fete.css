@@ -1,0 +1,176 @@
+/* Nouvel An 2027 : habillage du 31 décembre et thème Space Castle (ES5 / iOS 12, iPad mini 2).
+   Chargé seulement jusqu'au 1er janvier 2027, 15 h (voir fete.js). */
+@font-face { font-family: Michroma; src: url(michroma.woff2) format('woff2'); font-display: swap; }
+html.fete #n-actus, html.fete #n-paris, html.fete #t-actu, html.fete #sport, html.fete #t-tm { display: none; }
+html.fete .app { position: relative; z-index: 1; }
+html.fete .nav { padding-top: 14px; }
+.f-decor { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+
+/* Bouton du thème, en haut à droite */
+#f-theme { position: relative; z-index: 5; -webkit-flex: none; flex: none; width: 62px; height: 62px; margin: 6px 4px 0 14px; border-radius: 20px; background: linear-gradient(150deg, #1c6fc0, #0a1550 70%); border: 1px solid rgba(140,225,255,0.55); box-shadow: 0 0 22px rgba(60,190,255,0.45); }
+#f-theme svg { width: 40px; height: 40px; vertical-align: middle; }
+#f-theme .retour { display: none; }
+html.espace #f-theme { background: linear-gradient(150deg, #ffb347, #b8441a 75%); border-color: rgba(255,215,150,0.6); box-shadow: 0 0 22px rgba(255,160,60,0.4); }
+html.espace #f-theme .retour { display: inline; } html.espace #f-theme .aller { display: none; }
+
+/* Guirlande et poussière d'or */
+#f-guirlande { position: absolute; left: 0; top: 0; width: 100%; height: 58px; }
+#f-guirlande path { fill: none; stroke: #6b4a2c; stroke-width: 1.5; }
+#f-guirlande circle { -webkit-animation: lampe 2.8s ease-in-out infinite alternate; animation: lampe 2.8s ease-in-out infinite alternate; }
+@-webkit-keyframes lampe { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes lampe { from { opacity: 0.35; } to { opacity: 1; } }
+.f-or { position: absolute; top: -12px; border-radius: 50%; background: #ffcf70; -webkit-animation: or 18s linear infinite; animation: or 18s linear infinite; }
+@-webkit-keyframes or { 0% { -webkit-transform: translate3d(0,0,0); opacity: 0; } 10% { opacity: 0.8; } 50% { -webkit-transform: translate3d(26px,390px,0); } 90% { opacity: 0.5; } 100% { -webkit-transform: translate3d(-14px,790px,0); opacity: 0; } }
+@keyframes or { 0% { transform: translate3d(0,0,0); opacity: 0; } 10% { opacity: 0.8; } 50% { transform: translate3d(26px,390px,0); } 90% { opacity: 0.5; } 100% { transform: translate3d(-14px,790px,0); opacity: 0; } }
+html.espace #f-guirlande, html.espace .f-or { display: none; }
+
+/* Accueil du 31 */
+html.fete .grille { grid-template-columns: 1.32fr 1.05fr 0.85fr; grid-template-rows: 1.16fr 1fr 74px; }
+html.espace .grille { display: none; }
+html.fete .t-radio { grid-column: 3; grid-row: 1; }
+#f-ciel { grid-column: 1 / 3; grid-row: 1; cursor: pointer; }
+#f-monde { grid-column: 1; grid-row: 2; }
+html.fete #event { grid-column: 2; grid-row: 2; }
+#f-boite { grid-column: 3; grid-row: 2; cursor: pointer; }
+#f-son { grid-column: 1 / 4; grid-row: 3; }
+html.fete .tuile { border-color: rgba(255,205,120,0.26); }
+
+#f-ciel canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.c-fond { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(180deg, #070b26 0%, #1b1c4d 48%, #5a2f58 78%, #a5553f 100%); }
+.aube .c-fond { background: linear-gradient(180deg, #27305f 0%, #7a5b86 45%, #e88f6a 78%, #ffd08a 100%); }
+.jour .c-fond { background: linear-gradient(180deg, #2f6fae 0%, #79abd0 50%, #cfd9d6 82%, #f3dfb8 100%); }
+.dore .c-fond { background: linear-gradient(180deg, #2f3f78 0%, #a45d72 45%, #f08a4b 76%, #ffc56e 100%); }
+.c-ville { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 47%; }
+.c-ville .bati { fill: #0d0a1f; } .aube .bati, .dore .bati { fill: #2a1a38; } .jour .bati { fill: #33465f; }
+.c-ville .eau { fill: #141437; } .aube .eau, .dore .eau { fill: #6a3f56; } .jour .eau { fill: #5d8199; }
+.c-ville .vitres { fill: #ffd27a; } .jour .vitres { display: none; }
+.c-ville .reflet { fill: #ffcf80; opacity: 0.4; } .jour .reflet { fill: #fff; opacity: 0.25; }
+.c-ombre { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(10,6,20,0.62) 0%, rgba(10,6,20,0.18) 58%, rgba(10,6,20,0) 100%); }
+.c-txt { position: absolute; left: 22px; top: 15px; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,0.55); pointer-events: none; }
+.c-txt .l { font-size: 17px; font-weight: 500; color: #ffe2b0; }
+.c-txt .n { margin: 2px 0 3px; font-size: 62px; font-weight: 200; letter-spacing: -2px; line-height: 1.05; color: #fff; white-space: nowrap; }
+.c-txt .n small { font-size: 22px; font-weight: 400; letter-spacing: 0; margin: 0 12px 0 3px; color: #ffcf86; }
+.c-txt .p { width: 330px; font-size: 14px; line-height: 1.35; color: #f6e6d6; }
+.c-an { position: absolute; right: 24px; top: 8px; z-index: 2; font-family: Georgia, serif; font-size: 104px; line-height: 1.1; letter-spacing: -3px; color: #ffe0a3; text-shadow: 0 3px 16px rgba(0,0,0,0.45); pointer-events: none; }
+.c-an .d { position: relative; display: inline-block; width: 60px; height: 114px; vertical-align: top; }
+.c-an .d span { position: absolute; left: 0; width: 100%; overflow: hidden; }
+.c-an .six { top: 0; color: #e9d9cf; } .c-an .sept { bottom: 0; color: #ffc04d; } .c-an .sept i { position: absolute; left: 0; bottom: 0; font-style: normal; }
+.c-an .d b { position: absolute; left: -4px; right: -4px; height: 2px; background: #ffc04d; box-shadow: 0 0 10px #ffc04d; }
+.c-met { position: absolute; left: 20px; bottom: 13px; z-index: 2; font-size: 13px; pointer-events: none; }
+.c-met span { display: inline-block; margin-right: 7px; padding: 5px 11px; border-radius: 14px; background: rgba(12,7,20,0.66); color: #fdeedd; }
+.c-met b { font-weight: 600; color: #ffcf86; margin-right: 5px; }
+.c-rep { position: absolute; right: 24px; top: 130px; z-index: 3; height: 38px; padding: 0 15px; border-radius: 19px; font-size: 13px; background: rgba(12,7,20,0.66); border: 1px solid rgba(255,207,134,0.5); color: #ffe2b0; }
+
+#f-monde canvas { position: absolute; left: 14px; right: 14px; top: 42px; }
+.m-pied { position: absolute; left: 16px; right: 14px; bottom: 10px; font-size: 13px; color: #d9c2ae; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-pied b { display: block; font-size: 16px; font-weight: 600; color: #ffcf86; }
+
+/* Agenda, dans une tuile plus basse */
+html.fete #event .ag-haut { height: 100%; } html.fete #event .semaine { display: none; }
+html.fete #event .voile2 { background: linear-gradient(90deg, rgba(8,12,38,0.86) 0%, rgba(8,12,38,0.35) 75%, rgba(8,12,38,0.1) 100%), linear-gradient(180deg, rgba(8,12,38,0) 45%, rgba(8,12,38,0.92) 85%); }
+html.fete #event .ag-ico { background: linear-gradient(135deg, #2f8fe0, #17256e); box-shadow: 0 0 20px rgba(70,190,255,0.45); }
+html.fete #event .ag-liste { top: auto; max-height: 58px; }
+html.fete #event .ag-puces { white-space: normal; } html.fete #event .ag-puce { margin-bottom: 4px; }
+html.fete #event .ag-puce.or { background: #7fdcff; color: #071238; }
+
+/* Boîte à surprises */
+#f-boite .carte-s { position: absolute; left: 14px; right: 14px; top: 44px; bottom: 38px; border-radius: 16px; padding: 13px 14px; background: linear-gradient(150deg, #ffd58a, #f0954a); color: #3a1804; overflow: hidden; }
+#f-boite .carte-s.tire { -webkit-animation: tire 0.5s ease-out; animation: tire 0.5s ease-out; }
+@-webkit-keyframes tire { from { -webkit-transform: translate3d(0,40px,0) rotate(-5deg) scale(0.8); opacity: 0; } to { -webkit-transform: none; opacity: 1; } }
+@keyframes tire { from { transform: translate3d(0,40px,0) rotate(-5deg) scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+#f-boite small { display: block; font-size: 12px; font-weight: 700; color: #8a3a0c; margin-bottom: 5px; }
+#f-boite p { font-size: 16px; font-weight: 600; line-height: 1.27; }
+#f-boite .bas { position: absolute; left: 0; right: 0; bottom: 11px; text-align: center; font-size: 13px; color: #ffcf86; }
+
+/* Bande-son */
+#f-son { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 0 10px 0 16px; }
+#f-son .nom { -webkit-flex: none; flex: none; width: 92px; font-size: 14px; line-height: 1.25; font-weight: 600; color: #ffcf86; }
+#f-son .nom small { display: block; font-size: 11px; font-weight: 400; color: #c9ad97; }
+#f-son button { -webkit-flex: 1; flex: 1; min-width: 0; height: 52px; margin-left: 7px; border-radius: 15px; background: rgba(255,190,110,0.1); border: 1px solid rgba(255,190,110,0.2); font-size: 14px; line-height: 1.2; color: #ffeeda; }
+#f-son button small { display: block; font-size: 11px; color: #c9ad97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; }
+#f-son button.ici { background: linear-gradient(135deg, #ffb347, #e2621f); border-color: transparent; color: #2b1002; font-weight: 600; } #f-son button.ici small { color: #5a2708; font-weight: 400; }
+
+/* ---------- Thème Space Castle ---------- */
+.e-etoiles { position: absolute; left: 0; top: 0; width: 1100px; height: 100%; display: none; }
+html.espace .e-etoiles { display: block; -webkit-animation: derive 60s ease-in-out infinite alternate; animation: derive 60s ease-in-out infinite alternate; }
+html.espace .e-etoiles.b { -webkit-animation-duration: 34s; animation-duration: 34s; }
+@-webkit-keyframes derive { from { -webkit-transform: translate3d(-60px,0,0); } to { -webkit-transform: translate3d(0,-14px,0); } }
+@keyframes derive { from { transform: translate3d(-60px,0,0); } to { transform: translate3d(0,-14px,0); } }
+.e-filante { position: absolute; width: 130px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, rgba(255,220,150,0), #ffe7b0); opacity: 0; display: none; }
+html.espace .e-filante { display: block; -webkit-animation: filante 11s linear infinite; animation: filante 11s linear infinite; }
+@-webkit-keyframes filante { 0%, 88% { -webkit-transform: translate3d(0,0,0) rotate(24deg); opacity: 0; } 90% { opacity: 1; } 97%, 100% { -webkit-transform: translate3d(420px,187px,0) rotate(24deg); opacity: 0; } }
+@keyframes filante { 0%, 88% { transform: translate3d(0,0,0) rotate(24deg); opacity: 0; } 90% { opacity: 1; } 97%, 100% { transform: translate3d(420px,187px,0) rotate(24deg); opacity: 0; } }
+html.espace #heure { font-family: Michroma, sans-serif; font-size: 58px; letter-spacing: -2px; text-shadow: 0 0 22px rgba(90,200,255,0.7); }
+html.espace #v-accueil { position: relative; }
+#f-esp { display: none; }
+html.espace #f-esp { display: grid; height: 100%; grid-template-columns: minmax(0, 1fr) 292px; grid-template-rows: 252px minmax(0, 1fr) 84px; grid-gap: 14px; }
+.e-scene { position: relative; grid-column: 1; grid-row: 1 / 3; min-height: 0; }
+.e-scene:before { content: ""; position: absolute; right: -60px; top: 50%; width: 560px; height: 560px; margin-top: -330px; border-radius: 50%; background: radial-gradient(circle, rgba(120,255,235,0.5) 0%, rgba(50,170,225,0.3) 32%, rgba(30,90,200,0) 68%); -webkit-animation: lampe 5s ease-in-out infinite alternate; animation: lampe 5s ease-in-out infinite alternate; }
+.e-chateau { position: absolute; right: -12px; top: 50%; width: 432px; height: 413px; margin-top: -214px; background: url(chateau.png) center / contain no-repeat; -webkit-animation: flotte 7s ease-in-out infinite alternate; animation: flotte 7s ease-in-out infinite alternate; }
+@-webkit-keyframes flotte { from { -webkit-transform: translate3d(0,-9px,0) rotate(-0.6deg); } to { -webkit-transform: translate3d(0,11px,0) rotate(0.8deg); } }
+@keyframes flotte { from { transform: translate3d(0,-9px,0) rotate(-0.6deg); } to { transform: translate3d(0,11px,0) rotate(0.8deg); } }
+.e-titre { position: absolute; left: 6px; top: 0; z-index: 2; font-family: Michroma, sans-serif; font-size: 40px; line-height: 1.16; color: #fff; -webkit-transform: skewX(-9deg); transform: skewX(-9deg); -webkit-transform-origin: 0 100%; transform-origin: 0 100%; text-shadow: 0 0 6px #8fe6ff, 0 0 22px #1f8fff; }
+.e-dates { position: absolute; left: 6px; top: 101px; z-index: 2; font-family: Michroma, sans-serif; font-size: 12px; color: #cfefff; }
+.e-noms { position: absolute; left: 0; top: 128px; z-index: 2; }
+.e-noms button { display: block; height: 32px; padding: 0 8px; font-family: Michroma, sans-serif; font-size: 14px; text-align: left; color: #e8f8ff; text-shadow: 0 0 9px #2a9dff; -webkit-animation: nom 8.4s ease-in-out infinite; animation: nom 8.4s ease-in-out infinite; }
+.e-noms button i { font-style: normal; font-family: -apple-system, Helvetica, sans-serif; margin-left: 9px; color: #7fe3ff; }
+@-webkit-keyframes nom { 0%, 24%, 100% { opacity: 0.66; } 8% { opacity: 1; } }
+@keyframes nom { 0%, 24%, 100% { opacity: 0.66; } 8% { opacity: 1; } }
+.e-cpt { position: absolute; left: 6px; bottom: 2px; z-index: 2; }
+.e-cpt small { display: block; font-size: 15px; color: #a9d8f5; }
+.e-cpt b { display: block; margin-top: 3px; font-family: Michroma, sans-serif; font-weight: 400; font-size: 33px; color: #fff; text-shadow: 0 0 18px #1f8fff; white-space: nowrap; }
+.e-hub { position: absolute; right: 8px; bottom: 4px; z-index: 3; height: 50px; padding: 0 21px; border-radius: 25px; font-size: 16px; font-weight: 600; color: #04122e; background: linear-gradient(135deg, #a8f4ff, #35b4ff); box-shadow: 0 0 24px rgba(60,190,255,0.6); }
+#f-esp .e-nav { grid-column: 2; grid-row: 1; } #f-esp .e-prep { grid-column: 2; grid-row: 2; } #f-esp .e-tra { grid-column: 1 / 3; grid-row: 3; }
+.e-gros { position: absolute; left: 16px; right: 12px; top: 40px; font-size: 13px; color: #a9c9e8; }
+.e-gros b { font-family: Michroma, sans-serif; font-weight: 400; font-size: 27px; color: #fff; margin-right: 9px; }
+.e-hor { position: absolute; left: 12px; right: 8px; top: 78px; }
+.e-hor em { display: block; font-style: normal; font-size: 12px; color: #a9c9e8; margin: 2px 0 3px 4px; }
+.e-hor span { display: inline-block; margin: 0 4px 4px 0; padding: 3px 7px; border-radius: 9px; font-size: 13px; background: rgba(110,190,255,0.13); color: #e6f4ff; }
+.e-hor span.passe { opacity: 0.35; text-decoration: line-through; } .e-hor span.ici { background: #7fe3ff; color: #06163a; font-weight: 700; }
+.e-pied { position: absolute; left: 16px; right: 10px; bottom: 9px; font-size: 11px; line-height: 1.35; color: #8fb2d6; }
+.e-prep .cases { position: absolute; left: 8px; right: 8px; top: 38px; bottom: 4px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.e-prep .case { display: block; width: 100%; padding: 7px 8px; text-align: left; font-size: 14px; color: #e6f4ff; }
+.e-prep .case i { display: inline-block; width: 19px; height: 19px; margin-right: 10px; border-radius: 6px; border: 2px solid #5fb9ee; vertical-align: -4px; font-style: normal; font-size: 13px; line-height: 15px; text-align: center; color: #06163a; }
+.e-prep .case.ok { opacity: 0.55; color: #e6f4ff; } .e-prep .case.ok i { background: #7fe3ff; }
+.e-tra { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 0 10px; }
+.e-tra:before { content: ""; position: absolute; left: 60px; right: 60px; top: 28px; height: 2px; background: linear-gradient(90deg, #7fe3ff, #4a7dff, #b45cff, #ff4fa0); opacity: 0.6; }
+.e-tra button { position: relative; -webkit-flex: 1; flex: 1; min-width: 0; height: 74px; font-size: 13px; font-weight: 600; color: #e6f4ff; }
+.e-tra button i { display: block; width: 32px; height: 32px; margin: 0 auto 6px; border-radius: 50%; box-shadow: inset -7px -5px 10px rgba(0,0,20,0.55); }
+
+/* Plein écran : hublot et minuit */
+.f-plein { position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; background: #02040f; overflow: hidden; }
+.f-plein canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.h-ch { position: absolute; left: 50%; top: 50%; width: 450px; height: 430px; margin: -250px 0 0 -225px; background: url(chateau.png) center / contain no-repeat; }
+.h-mot { position: absolute; left: 0; right: 0; bottom: 118px; text-align: center; font-family: Michroma, sans-serif; font-size: 34px; color: #fff; text-shadow: 0 0 8px #8fe6ff, 0 0 26px #1f8fff; pointer-events: none; transition: opacity 0.6s; }
+.h-bas { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; white-space: nowrap; transition: opacity 0.6s; }
+.h-bas button { height: 48px; padding: 0 15px; margin: 0 3px; border-radius: 24px; font-size: 14px; color: #dff3ff; background: rgba(30,70,150,0.45); border: 1px solid rgba(120,210,255,0.3); } .h-bas button.on { background: #7fe3ff; color: #06163a; font-weight: 700; }
+.f-x { position: absolute; right: 22px; top: 30px; z-index: 4; width: 52px; height: 52px; border-radius: 50%; font-size: 21px; color: #fff; background: rgba(255,255,255,0.14); }
+.seul .h-bas, .seul .f-x { opacity: 0; }
+#f-minuit { background: #0b0612; text-align: center; z-index: 70; } html.espace #f-minuit { background: #030718; }
+#f-minuit .sur { position: absolute; left: 0; right: 0; top: 19%; font-size: 27px; font-weight: 300; color: #ffcf86; }
+#f-minuit .num { position: absolute; left: 0; right: 0; top: 50%; margin-top: -190px; font-size: 330px; line-height: 380px; font-weight: 100; letter-spacing: -12px; color: #fff; }
+#f-minuit .num.bat { -webkit-animation: bat 0.9s ease-out; animation: bat 0.9s ease-out; }
+@-webkit-keyframes bat { from { -webkit-transform: scale(1.22); opacity: 0.2; } to { -webkit-transform: scale(1); opacity: 1; } }
+@keyframes bat { from { transform: scale(1.22); opacity: 0.2; } to { transform: scale(1); opacity: 1; } }
+#f-minuit .fin { position: absolute; left: 0; right: 0; bottom: 17%; font-size: 36px; font-weight: 300; line-height: 1.35; color: #ffe2b0; }
+#f-minuit.an .num { font-family: Georgia, serif; font-size: 260px; letter-spacing: -8px; color: #ffcf70; text-shadow: 0 0 40px rgba(255,170,60,0.6); }
+html.espace #f-minuit .sur, html.espace #f-minuit .fin { color: #a8f0ff; } html.espace #f-minuit .num, html.espace #f-minuit.an .num { font-family: Michroma, sans-serif; font-size: 220px; color: #fff; letter-spacing: -8px; text-shadow: 0 0 30px #2a9dff; }
+
+/* Annonce d'un minuit ailleurs */
+#f-annonce { position: fixed; left: 50%; top: 18px; z-index: 55; width: 520px; margin-left: -260px; padding: 13px 20px; border-radius: 20px; text-align: center; font-size: 15px; color: #3a1804; background: linear-gradient(135deg, #ffe0a3, #ffb14d); box-shadow: 0 12px 34px rgba(0,0,0,0.5); -webkit-transform: translate3d(0,-150px,0); transform: translate3d(0,-150px,0); transition: -webkit-transform 0.6s ease-out; transition: transform 0.6s ease-out; pointer-events: none; }
+#f-annonce.la { -webkit-transform: none; transform: none; } #f-annonce b { display: block; font-size: 20px; }
+html.espace #f-annonce { background: linear-gradient(135deg, #c9f7ff, #58bcff); color: #06163a; }
+
+@media (orientation: portrait), (max-width: 760px) {
+  #f-guirlande { height: 40px; }
+  html.fete .grille > .tuile { height: 290px; } html.fete #f-son { height: auto; -webkit-flex-wrap: wrap; flex-wrap: wrap; padding: 12px; }
+  #f-son .nom { width: 100%; margin-bottom: 8px; } #f-son button { -webkit-flex: none; flex: none; width: 46%; margin: 0 0 7px 7px; }
+  .c-an { top: 70px; right: 14px; -webkit-transform: scale(0.55); transform: scale(0.55); -webkit-transform-origin: 100% 0; transform-origin: 100% 0; } .c-txt .n { font-size: 40px; } .c-txt .n small { font-size: 15px; margin-right: 6px; } .c-txt .p { width: 230px; }
+  .c-rep { top: auto; bottom: 10px; right: 14px; } .c-met { right: 14px; bottom: 54px; } .c-met span { margin-bottom: 5px; }
+  html.espace #f-esp { display: block; height: auto; } #f-esp .tuile { height: 260px; margin-bottom: 12px; } .e-scene { height: 760px; margin-bottom: 12px; } .e-chateau { right: 50%; margin-right: -175px; top: auto; bottom: 70px; width: 350px; height: 334px; }
+  .e-cpt { bottom: -4px; } .e-cpt b { font-size: 24px; } .e-hub { bottom: 74px; }
+  #f-esp .e-tra { height: auto; -webkit-flex-wrap: wrap; flex-wrap: wrap; } .e-tra:before { display: none; } .e-tra button { -webkit-flex: none; flex: none; width: 33%; margin: 8px 0; }
+  html.espace #heure { font-size: 40px; }
+  #f-annonce { width: 320px; margin-left: -160px; } .h-bas { white-space: normal; } .h-bas button { margin-bottom: 6px; } .h-ch { width: 320px; height: 306px; margin: -220px 0 0 -160px; } .h-mot { bottom: 230px; font-size: 22px; }
+  #f-minuit .num, html.espace #f-minuit .num, html.espace #f-minuit.an .num, #f-minuit.an .num { font-size: 120px; }
+}
