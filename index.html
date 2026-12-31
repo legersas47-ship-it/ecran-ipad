@@ -287,7 +287,13 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
 .tl-ecran iframe { width: 1px; min-width: 100%; max-width: 100%; }
 .tl-msg { position: absolute; left: 24px; right: 24px; top: 50%; -webkit-transform: translateY(-50%); transform: translateY(-50%); text-align: center; font-size: 16px; line-height: 1.4; color: #c9ad97; pointer-events: none; }
 .tl-bas { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 8px 0; }
-.tl-bas b { -webkit-flex: 1; flex: 1; min-width: 0; font-size: 22px; font-weight: 600; }
+.tl-info { -webkit-flex: 1; flex: 1; min-width: 0; margin-right: 12px; }
+.tl-bas b { display: block; font-size: 22px; font-weight: 600; }
+.tl-bas button { -webkit-flex: none; flex: none; }
+#tl-cours div { margin-top: 3px; font-size: 14px; color: #c9ad97; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tl-cours .titre { font-size: 17px; color: #ffb37a; }
+#tl-cours .barre { height: 4px; margin: 7px 0 5px; border-radius: 2px; background: rgba(255,168,100,0.18); }
+#tl-cours .barre i { display: block; height: 4px; border-radius: 2px; background: #ff8a3c; }
 .tl-bas button { padding: 9px 15px; border-radius: 19px; font-size: 14px; border: 1px solid rgba(255,168,100,0.25); color: #f2e2d2; }
 .tl-bas button + button { margin-left: 10px; }
 .tl-min { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; height: 124px; margin-top: 14px; padding: 0 18px; }
@@ -588,7 +594,7 @@ button { -webkit-appearance: none; appearance: none; font: inherit; color: inher
       <div class="tele">
         <div class="tl-g">
           <div class="tl-ecran"><div id="tl-lecteur"></div><div class="tl-msg" id="tl-msg"></div></div>
-          <div class="tl-bas"><b id="tl-nom">Télé</b><button id="tl-essai" type="button">Essayer 57 chaînes &rsaquo;</button><button class="cache" id="tl-stop" type="button">Arrêter</button></div>
+          <div class="tl-bas"><div class="tl-info"><b id="tl-nom">Télé</b><div id="tl-cours"></div></div><button class="cache" id="tl-fav" type="button"></button><button class="cache" id="tl-stop" type="button">Arrêter</button></div>
           <div class="tuile tl-min cache" id="tl-min">
             <div class="m-g"><small id="m-titre"></small><b id="m-reste"></b><small id="m-sous"></small></div>
             <div class="m-d"><div class="m-roue" id="m-roue"><div class="m-long" id="m-long"><div class="m-bande" id="m-bande"></div></div></div></div>
@@ -674,23 +680,80 @@ var RADIOS = [
 ];
 /* Télé en direct. flux : lu directement par l'iPad ; page : lecteur officiel de la chaîne dans un cadre. */
 var CHAINES = [
-  { g: 'En français', nom: 'France 24', l: '24', c: '#0a8fc4', url: 'https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_900.m3u8' },
-  { g: 'En français', nom: 'franceinfo', c: '#c98a00', page: 'https://www.youtube.com/embed/live_stream?channel=UCO6K_kkdP-lnSCiO3tPx7WA&playsinline=1&rel=0', sous: 'par YouTube, pub possible' },
-  { g: 'En français', nom: 'Euronews', c: '#1f4e9c', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8' },
-  { g: 'En français', nom: 'Arte', c: '#d9441e', url: 'https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8' },
-  { g: 'En français', nom: 'TV5MONDE Info', c: '#2a63b8', url: 'https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8' },
-  { g: 'En français', nom: 'Africanews', c: '#8a5a1c', url: 'https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8' },
-  { g: 'Films', nom: 'My Digital Channel', l: 'MD', c: '#c62828', sous: 'YouTube, en français, avec pub', page: 'https://www.youtube.com/embed/videoseries?playsinline=1&rel=0&list=UUZFGH22U_Iv6C5_zNdsxLXQ' },
-  { g: 'Films', nom: 'My Feel Good Channel', l: 'FG', c: '#d6336c', sous: 'YouTube, en français, avec pub', page: 'https://www.youtube.com/embed/videoseries?playsinline=1&rel=0&list=UUHzYUiTAwxF5QRSw-gG1cOQ' },
-  { g: 'Films', nom: 'La Nuit des morts-vivants', l: 'NM', c: '#6b1f1f', sous: '1968, horreur, en anglais', url: 'https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_720p.mp4' },
-  { g: 'Films', nom: 'La Nuit de tous les mystères', l: 'NT', c: '#4a2a6b', sous: '1959, horreur, en anglais', url: 'https://archive.org/download/The_House_On_Haunted_Hill/The_House_On_Haunted_Hill.mp4' },
-  { g: 'Films', nom: 'Carnival of Souls', l: 'CS', c: '#2f4f4f', sous: '1962, fantastique, en anglais', url: 'https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4' },
-  { g: 'Films', nom: 'La Petite Boutique des horreurs', l: 'PB', c: '#2e6b3a', sous: '1960, comédie noire, en anglais', url: 'https://archive.org/download/The_Little_Shop_of_Horrors.mpeg/The_Little_Shop_of_Horrors.mp4' },
-  { g: 'Films', nom: 'La Dame du vendredi', l: 'DV', c: '#8a5a1c', sous: '1940, comédie, en anglais', url: 'https://archive.org/download/his_girl_friday/his_girl_friday.mp4' },
-  { g: 'En anglais', nom: 'GB News', c: '#1d2f6f', url: 'https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8' },
-  { g: 'En anglais', nom: 'Al Jazeera', c: '#b97a14', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
-  { g: 'En anglais', nom: 'Bloomberg', c: '#444444', url: 'https://bloomberg.com/media-manifest/streams/eu.m3u8' },
-  { g: 'En anglais', nom: 'DW', c: '#0f6fae', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' },
+  { g: 'Films et séries', nom: 'Un Village Français', c: '#8a3b2e', sous: 'série', url: 'https://amg00654-itv-amg00654c32-rakuten-fr-6134.playouts.now.amagi.tv/playlist/amg00654-itvstudiosfast-unvillagesfrancais-rakutenfr/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'Les Routes du Paradis', c: '#2a63b8', sous: 'série', url: 'https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883083' },
+  { g: 'Films et séries', nom: 'Z Nation', c: '#2e6b3a', sous: 'série, zombies', url: 'https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883103' },
+  { g: 'Films et séries', nom: 'FilmRise Séries', c: '#7a3cc9', sous: 'séries', url: 'https://d39g1vxj2ef6in.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-rakuten-stitched/master.m3u8?ads.xumo_channelId=88883033' },
+  { g: 'Films et séries', nom: 'Sony One Action', c: '#8a5a1c', sous: 'séries et films', url: 'https://d1tvu4639eiqii.cloudfront.net/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'Sony One Comédie', c: '#0f6f7a', sous: 'séries et films', url: 'https://d3nvxupr08boay.cloudfront.net/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'Sony One Favoris', c: '#a02f5f', sous: 'séries', url: 'https://d21fkiqbljd83t.cloudfront.net/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'Blacklist', c: '#4a4a8c', sous: 'série', url: 'https://d1x87j1jmcypab.cloudfront.net/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'Ciné Western', c: '#8a3b2e', sous: 'films', url: 'https://amg00711-zylo-amg00711c8-rakuten-uk-2686.playouts.now.amagi.tv/playlist/amg00711-zylofast-cinewestern-rakutenuk/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'Ciné Nanar', c: '#2a63b8', sous: 'films', url: 'https://zylo-cinenanar-rakuten.amagi.tv/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'ScreamIN', c: '#2e6b3a', sous: 'films d\'horreur', url: 'https://rakutenaa-zylo-screamin-rakuten-p11ej.amagi.tv/playlist/rakutenAA-zylo-screamin-rakuten/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'MyTime Movies', c: '#7a3cc9', sous: 'téléfilms', url: 'https://mytimemoviefrance-rakuten.amagi.tv/playlist.m3u8' },
+  { g: 'Films et séries', nom: 'Fréquence Novelas', c: '#8a5a1c', sous: 'telenovelas', url: 'https://d20oth1416y9a1.cloudfront.net/playlist/amg00711-zylofast-frequencenovelas-rakutenus/playlist.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'Arte', c: '#d9441e', url: 'https://artesimulcast.akamaized.net/hls/live/2031003/artelive_fr/index.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'L\'Équipe', c: '#0f6f7a', sous: 'sport', url: 'https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'RMC Découverte', c: '#a02f5f', sous: 'documentaires', url: 'https://d16zzycxcd0m0r.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hixvx5kymecr9/RMC_Decouverte_FR.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'RMC Story', c: '#4a4a8c', sous: 'séries et magazines', url: 'https://d15aro46bnpfm8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-fqkqiax1078up/RMC_Story_FR.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'RMC Life', c: '#8a3b2e', sous: 'magazines', url: 'https://d3dcdjv6dx07iz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-eaaww2dyp3iih/RMC_Life_FR.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'Top Gear', c: '#2a63b8', sous: 'voitures', url: 'https://amg00793-amg00793c45-rakuten-fr-5539.playouts.now.amagi.tv/playlist.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'Nature Time', c: '#2e6b3a', sous: 'animaux', url: 'https://bamusa-naturetime-emea-fra-rakuten.amagi.tv/playlist.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'Les Secrets de nos régions', c: '#7a3cc9', sous: 'découverte', url: 'https://amg02393-awpg-amg02393c6-rakuten-uk-2460.playouts.now.amagi.tv/playlist/amg02393-awpg-lessecretsdenosregions-rakutenuk/playlist.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'TV5MONDE Chefs', c: '#8a5a1c', sous: 'cuisine', url: 'https://tvf-tv5ch.otteravision.com/tvf/tv5ch/tv5ch.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'Travelxp', c: '#0f6f7a', sous: 'voyages', url: 'https://travelxp-travelxp-4-fr.rakuten.wurl.tv/playlist.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'Homicide', c: '#a02f5f', sous: 'faits divers', url: 'https://rakutenaa-fastmedia-homicide-rakuten-pw6g3.amagi.tv/playlist/rakutenAA-fastmedia-homicide-rakuten/playlist.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'Enquêtes de Choc', c: '#4a4a8c', sous: 'faits divers', url: 'https://fastmedia-enquetesdechoc-rakuten.amagi.tv/playlist.m3u8' },
+  { g: 'Documentaires et loisirs', nom: 'FIFA+', c: '#8a3b2e', sous: 'football', url: 'https://37b4c228.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWZyX0ZJRkFQbHVzRnJlbmNoX0hMUw/playlist.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'Mr Bean animé', c: '#2a63b8', sous: 'dessin animé', url: 'https://amg00627-amg00627c31-rakuten-fr-3991.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanfrcc-rakutenfr/playlist.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'Le Meilleur d\'Arthur', c: '#2e6b3a', sous: 'divertissement', url: 'https://amg02393-awpg-amg02393c2-rakuten-uk-2464.playouts.now.amagi.tv/playlist/amg02393-awpg-lemeilleurdarthur-rakutenuk/playlist.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'INA Ardivision', c: '#7a3cc9', sous: 'archives télé', url: 'https://fast-rakuten.okast.tv/fa2e8c4385712f9a3b579747e448699c/channels/34d82f76-b51f-4bf5-9b35-769fb5904e79/a4226699-b685-4f5d-9cb6-2a6cac14c377/media_.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'Qui veut gagner des millions', c: '#8a5a1c', sous: 'jeu', url: 'https://amg02393-awpg-amg02393c1-rakuten-uk-2461.playouts.now.amagi.tv/playlist/amg02393-awpg-quiveutgagnerdesmillions-rakutenuk/playlist.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'Motus', c: '#0f6f7a', sous: 'jeu', url: 'https://rakutenaa-fastmedia-motuslachaine-rakuten-547u3.amagi.tv/playlist/rakutenAA-fastmedia-motuslachaine-rakuten/playlist.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'Beyblade', c: '#a02f5f', sous: 'dessin animé', url: 'https://amg01796-amg01796c6-rakuten-fr-5334.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-beybladefr-rakutenfr/playlist.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'Wasabi', c: '#4a4a8c', sous: 'animés japonais', url: 'https://amg01796-amg01796c3-rakuten-uk-2555.playouts.now.amagi.tv/playlist/amg01796-fastmediafast-wasabii-rakutenuk/playlist.m3u8' },
+  { g: 'Humour, jeux et animés', nom: 'ADN TV+', c: '#8a3b2e', sous: 'animés japonais', url: 'https://d3b73b34o7cvkq.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gz2sgqzp076kf/adn.m3u8' },
+  { g: 'Royaume-Uni', nom: 'Mr Bean', c: '#2a63b8', sous: 'la série', url: 'https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8' },
+  { g: 'Royaume-Uni', nom: 'The Graham Norton Show', c: '#2e6b3a', sous: 'talk-show', url: 'https://amg00654-itv-amg00654c35-rakuten-gb-7598.playouts.now.amagi.tv/playlist.m3u8' },
+  { g: 'Royaume-Uni', nom: 'GREAT! movies', c: '#7a3cc9', sous: 'films', url: 'https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8' },
+  { g: 'Royaume-Uni', nom: 'GREAT! romance', c: '#8a5a1c', sous: 'films', url: 'https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8' },
+  { g: 'États-Unis', nom: 'Documentary+', c: '#0f6f7a', sous: 'documentaires', url: 'https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8' },
+  { g: 'États-Unis', nom: 'Bloomberg Originals', c: '#a02f5f', sous: 'documentaires', url: 'https://86fdc85a.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfQmxvb21iZXJnT3JpZ2luYWxzX0hMUw/playlist.m3u8' },
+  { g: 'États-Unis', nom: 'Classic Arts Showcase', c: '#4a4a8c', sous: 'concerts, opéra, danse', url: 'https://classicarts.akamaized.net/hls/live/1024257/CAS/master.m3u8' },
+  { g: 'États-Unis', nom: 'SNL Vault', c: '#8a3b2e', sous: 'humour', url: 'https://xumo-xumoent-vc-103-d3uqt.fast.nbcuni.com/live/master.m3u8' },
+  { g: 'États-Unis', nom: 'Dateline 24/7', c: '#2a63b8', sous: 'enquêtes', url: 'https://dz59iptwz5rxs.cloudfront.net/live/master.m3u8' },
+  { g: 'États-Unis', nom: 'Charge!', c: '#2e6b3a', sous: 'films et séries d\'action', url: 'https://fast-channels.sinclairstoryline.com/CHARGE/index.m3u8' },
+  { g: 'États-Unis', nom: 'Comet', c: '#7a3cc9', sous: 'science-fiction', url: 'https://fast-channels.sinclairstoryline.com/COMET/index.m3u8' },
+  { g: 'États-Unis', nom: 'FilmRise Classic TV', c: '#8a5a1c', sous: 'vieilles séries', url: 'https://d2tv4k5moji5m7.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-lu4pzh9l4b57p/master.m3u8' },
+  { g: 'États-Unis', nom: 'Just for Laughs Gags', c: '#0f6f7a', sous: 'caméras cachées', url: 'https://streams2.sofast.tv/ptnr-yupptv/title-JUST_FOR_LAUGHS_GAGS_YUPPTV/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2790d143-5874-4146-bf91-9063c52b2f15/manifest.m3u8' },
+  { g: 'États-Unis', nom: 'PBS Create', c: '#a02f5f', sous: 'cuisine et bricolage', url: 'https://create.lls.pbs.org/index.m3u8' },
+  { g: 'Espagne', nom: 'La 2', c: '#4a4a8c', sous: 'culture et documentaires', url: 'https://rtvelivestream.rtve.es/rtvesec/la2/la2_main.m3u8' },
+  { g: 'Espagne', nom: 'TVE Star', c: '#8a3b2e', sous: 'séries et divertissement', url: 'https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_576.m3u8' },
+  { g: 'Espagne', nom: 'Canal Sur Andalucía', c: '#2a63b8', sous: 'généraliste', url: 'https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8' },
+  { g: 'Espagne', nom: 'Televisión Canaria', c: '#2e6b3a', sous: 'généraliste', url: 'https://rtvclive.flumotion.cloud/rtvc1live/smil:channel1PRG.smil/playlist.m3u8' },
+  { g: 'Espagne', nom: 'Galicia TV Europa', c: '#7a3cc9', sous: 'généraliste', url: 'https://crtvg-europa.flumotion.cloud/playlist.m3u8' },
+  { g: 'Espagne', nom: 'ETB 2', c: '#8a5a1c', sous: 'Pays basque', url: 'https://cdn1.etbon.eus/etb2on/index.m3u8' },
+  { g: 'Espagne', nom: 'Squirrel', c: '#0f6f7a', sous: 'films', url: 'https://squirrel.cdn.plenitas.pro/squirrel-es/hls/master.m3u8' },
+  { g: 'Espagne', nom: 'Squirrel 2', c: '#a02f5f', sous: 'films', url: 'https://squirrel.cdn.plenitas.pro/squirreldos/hls/master.m3u8' },
+  { g: 'Espagne', nom: 'Bom Cine', c: '#4a4a8c', sous: 'films', url: 'https://squirrel.cdn.plenitas.pro/bomcine/hls/master.m3u8' },
+  { g: 'Espagne', nom: 'Plats Bruts', c: '#8a3b2e', sous: 'série comique catalane', url: 'https://fast-tailor.3catdirectes.cat/v1/channel/ccma-channel2/hls.m3u8' },
+  { g: 'Films à la demande', nom: 'My Digital Channel', l: 'MD', c: '#c62828', sous: 'YouTube, en français, avec pub', page: 'https://www.youtube.com/embed/videoseries?playsinline=1&rel=0&list=UUZFGH22U_Iv6C5_zNdsxLXQ' },
+  { g: 'Films à la demande', nom: 'My Feel Good Channel', l: 'FG', c: '#d6336c', sous: 'YouTube, en français, avec pub', page: 'https://www.youtube.com/embed/videoseries?playsinline=1&rel=0&list=UUHzYUiTAwxF5QRSw-gG1cOQ' },
+  { g: 'Films à la demande', nom: 'La Nuit des morts-vivants', l: 'NM', c: '#6b1f1f', sous: '1968, horreur, en anglais', url: 'https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_720p.mp4' },
+  { g: 'Films à la demande', nom: 'La Nuit de tous les mystères', l: 'NT', c: '#4a2a6b', sous: '1959, horreur, en anglais', url: 'https://archive.org/download/The_House_On_Haunted_Hill/The_House_On_Haunted_Hill.mp4' },
+  { g: 'Films à la demande', nom: 'Carnival of Souls', l: 'CS', c: '#2f4f4f', sous: '1962, fantastique, en anglais', url: 'https://archive.org/download/CarnivalofSouls/CarnivalOfSouls.mp4' },
+  { g: 'Films à la demande', nom: 'La Petite Boutique des horreurs', l: 'PB', c: '#2e6b3a', sous: '1960, comédie noire, en anglais', url: 'https://archive.org/download/The_Little_Shop_of_Horrors.mpeg/The_Little_Shop_of_Horrors.mp4' },
+  { g: 'Films à la demande', nom: 'La Dame du vendredi', l: 'DV', c: '#8a5a1c', sous: '1940, comédie, en anglais', url: 'https://archive.org/download/his_girl_friday/his_girl_friday.mp4' },
+  { g: 'Infos en français', nom: 'France 24', l: '24', c: '#0a8fc4', url: 'https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_900.m3u8' },
+  { g: 'Infos en français', nom: 'franceinfo', c: '#c98a00', page: 'https://www.youtube.com/embed/live_stream?channel=UCO6K_kkdP-lnSCiO3tPx7WA&playsinline=1&rel=0', sous: 'par YouTube, pub possible' },
+  { g: 'Infos en français', nom: 'Euronews', c: '#1f4e9c', url: 'https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8' },
+  { g: 'Infos en français', nom: 'TV5MONDE Info', c: '#2a63b8', url: 'https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8' },
+  { g: 'Infos en français', nom: 'Africanews', c: '#8a5a1c', url: 'https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8' },
+  { g: 'Infos en anglais', nom: 'GB News', c: '#1d2f6f', url: 'https://live-gbnews.simplestreamcdn.com/live5/gbnews/bitrate1.isml/manifest.m3u8' },
+  { g: 'Infos en anglais', nom: 'Al Jazeera', c: '#b97a14', url: 'https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8' },
+  { g: 'Infos en anglais', nom: 'Bloomberg', c: '#444444', url: 'https://bloomberg.com/media-manifest/streams/eu.m3u8' },
+  { g: 'Infos en anglais', nom: 'DW', c: '#0f6fae', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8' },
   { g: 'Clips et musique', nom: 'Deluxe Music', c: '#7a3cc9', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/13456/13456_264_live.m3u8' },
   { g: 'Clips et musique', nom: 'Deluxe Dance', c: '#a02fa8', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/64733/64733_264_live.m3u8' },
   { g: 'Clips et musique', nom: 'Deluxe Rap', c: '#4a3a8c', url: 'https://sdn-global-live-streaming-packager-cache.3qsdn.com/65183/65183_264_live.m3u8' },
@@ -1037,9 +1100,9 @@ function ligneStation(nom, couleur, actif, fn, lettres, sous, avecEtoile) {
   var b = el('div', 'station' + (actif ? ' actif' : ''));
   var lg = el('span', 'lg', lettres); lg.style.background = couleur; b.appendChild(lg);
   var nm = el('span', 'nm', nom); if (sous) { nm.appendChild(el('small', null, sous)); } b.appendChild(nm);
-  if (avecEtoile) {
-    var et = el('button', 'etoile' + (estFavori(nom) ? ' on' : ''), estFavori(nom) ? '★' : '☆'); et.type = 'button';
-    et.onclick = function (e) { e.stopPropagation(); basculerFavori(nom); }; b.appendChild(et);
+  if (avecEtoile) { // true pour les radios, { on, fn } pour la télé
+    var on = avecEtoile === true ? estFavori(nom) : avecEtoile.on, et = el('button', 'etoile' + (on ? ' on' : ''), on ? '★' : '☆'); et.type = 'button';
+    et.onclick = function (e) { e.stopPropagation(); if (avecEtoile === true) { basculerFavori(nom); } else { avecEtoile.fn(); } }; b.appendChild(et);
   }
   b.appendChild(el('span', 'et', actif ? (enLecture ? '❚❚' : '▶') : ''));
   b.onclick = fn; return b;
@@ -1098,7 +1161,7 @@ function lancerTele(n) {
     $('tl-msg').textContent = c.nom + ' ne répond pas. Appuie de nouveau dessus pour réessayer.';
   };
   v.addEventListener('error', panne);
-  v.addEventListener('timeupdate', function () { if (videoTele === v && v.currentTime > 0) { clearTimeout(minuterieTele); $('tl-msg').textContent = ''; } });
+  v.addEventListener('timeupdate', function () { if (videoTele === v && v.currentTime > 0) { clearTimeout(minuterieTele); $('tl-msg').textContent = ''; if (enPanneAvant(c.nom)) { delete essaiTele[c.nom]; lsSet('tele-essai-resultats', essaiTele); dessinerTele(); } } });
   v.src = c.url; $('tl-lecteur').appendChild(v);
   minuterieTele = setTimeout(panne, 45000);
   pr = v.play();
@@ -1107,24 +1170,74 @@ function lancerTele(n) {
   }
   dessinerTele(); $('tl-msg').textContent = 'Chargement de ' + c.nom + '…';
 }
-function dessinerTele() {
-  var z = $('tl-liste'), haut = z.scrollTop, g = '', i, c, b; vider(z);
-  var clic = function (k) { return function () { if (k === numTele && !enPanneTele) { arreterTele(); } else { lancerTele(k); } }; };
-  for (i = 0; i < CHAINES.length; i++) {
-    c = CHAINES[i];
-    if (c.g !== g) { g = c.g; z.appendChild(el('div', 'groupe', g)); }
-    b = ligneStation(c.nom, c.c, i === numTele, clic(i), c.l || initiales(c.nom), c.sous, false);
-    b.lastChild.textContent = i === numTele ? '●' : ''; z.appendChild(b);
+// Favoris de la télé, gardés sur l'iPad comme ceux de la radio
+var favorisTele = lsGet('favoris-tele', []);
+function basculerFavoriTele(n) {
+  var f = favorisTele.filter(function (x) { return x !== n; });
+  if (f.length === favorisTele.length) { f.push(n); toast('★ ' + n + ' ajoutée aux favoris'); }
+  favorisTele = f; lsSet('favoris-tele', f); dessinerTele();
+}
+// Résultats de l'essai fait sur l'iPad (page tele-essai, retirée depuis) : les chaînes en échec vont en bas de liste
+var essaiTele = lsGet('tele-essai-resultats', {}) || {};
+function enPanneAvant(n) { return !!essaiTele[n] && essaiTele[n] !== 'ok'; }
+// Programme en cours (tele/encours.json, préparé par GitHub Actions) : { chaîne: [[début en minutes depuis 1970, durée, titre, sous-titre]] }
+var grilleTele = {}, grilleQuand = 0;
+function chargerGrille() {
+  var t = new Date().getTime(); if (t - grilleQuand < 60 * 60000) { return; }
+  grilleQuand = t;
+  getJSON(antiCache('tele/encours.json'), function (d) { grilleTele = (d && d.chaines) || {}; if (visible('v-tele')) { dessinerTele(); } }, function () { grilleQuand = 0; });
+}
+function enCours(nom) { // [programme en cours, suivant]
+  var l = grilleTele[nom] || [], m = new Date().getTime() / 60000, i;
+  for (i = 0; i < l.length; i++) { if (l[i][0] + l[i][1] > m) { return l[i][0] <= m ? [l[i], l[i + 1]] : [null, l[i]]; } }
+  return [null, null];
+}
+function heureGrille(m) { return hhmm(new Date(m * 60000)); }
+function dessinerEnCours() {
+  var z = $('tl-cours'), p, e, b, m; vider(z);
+  if (numTele < 0) { return; }
+  p = enCours(CHAINES[numTele].nom); m = new Date().getTime() / 60000;
+  if (p[0]) {
+    z.appendChild(el('div', 'titre', p[0][2] + (p[0][3] ? ' · ' + p[0][3] : '')));
+    e = el('div', 'barre'); b = el('i'); b.style.width = Math.round((m - p[0][0]) / p[0][1] * 100) + '%'; e.appendChild(b); z.appendChild(e);
   }
+  e = p[0] ? heureGrille(p[0][0]) + ' à ' + heureGrille(p[0][0] + p[0][1]) : '';
+  if (p[1]) { e += (e ? ' · ensuite : ' : 'À ' + heureGrille(p[1][0]) + ' : ') + p[1][2]; }
+  z.appendChild(el('div', null, e || CHAINES[numTele].sous || ''));
+}
+setInterval(function () { if (visible('v-tele')) { chargerGrille(); dessinerEnCours(); } }, 60000);
+function dessinerTele() {
+  var z = $('tl-liste'), haut = z.scrollTop, g = '', i, rates = []; vider(z);
+  var clic = function (k) { return function () { if (k === numTele && !enPanneTele) { arreterTele(); } else { lancerTele(k); } }; };
+  var fav = function (n) { return favorisTele.indexOf(n) >= 0; };
+  var ligne = function (k) {
+    var c = CHAINES[k], p = enCours(c.nom)[0];
+    var b = ligneStation(c.nom, c.c, k === numTele, clic(k), c.l || initiales(c.nom), p ? p[2] : c.sous, { on: fav(c.nom), fn: function () { basculerFavoriTele(c.nom); } });
+    b.lastChild.textContent = k === numTele ? '●' : ''; z.appendChild(b);
+  };
+  chargerGrille();
+  if (favorisTele.length) {
+    z.appendChild(el('div', 'groupe', '★ Favoris'));
+    for (i = 0; i < CHAINES.length; i++) { if (fav(CHAINES[i].nom)) { ligne(i); } }
+  }
+  for (i = 0; i < CHAINES.length; i++) {
+    if (fav(CHAINES[i].nom)) { continue; }
+    if (enPanneAvant(CHAINES[i].nom)) { rates.push(i); continue; }
+    if (CHAINES[i].g !== g) { g = CHAINES[i].g; z.appendChild(el('div', 'groupe', g)); }
+    ligne(i);
+  }
+  if (rates.length) { z.appendChild(el('div', 'groupe', 'En échec pendant ton essai')); rates.forEach(ligne); }
   z.scrollTop = haut;
   $('tl-nom').textContent = numTele < 0 ? 'Télé' : CHAINES[numTele].nom;
   $('tl-stop').className = numTele < 0 ? 'cache' : '';
+  $('tl-fav').className = numTele < 0 ? 'cache' : '';
+  $('tl-fav').textContent = numTele >= 0 && fav(CHAINES[numTele].nom) ? '★ Favori' : '☆ Favori';
   $('tl-min').className = numTele < 0 ? 'tuile tl-min cache' : 'tuile tl-min';
   if (numTele < 0) { $('tl-msg').textContent = 'Choisis une chaîne dans la liste.'; }
-  suivreMinuteur();
+  dessinerEnCours(); suivreMinuteur();
 }
 $('tl-stop').onclick = arreterTele;
-$('tl-essai').onclick = function () { arreterTele(); window.location.href = 'tele-essai/'; };
+$('tl-fav').onclick = function () { if (numTele >= 0) { basculerFavoriTele(CHAINES[numTele].nom); } };
 
 /* Minuteur : une molette que l'on fait glisser sous un repère fixe. À la fin, la télé s'arrête et l'accueil revient.
    Il continue quand on change de chaîne, et la molette avance avec le temps qui reste. */
@@ -2376,8 +2489,6 @@ setInterval(lireSpotify, 5000);
 setInterval(avancerSpotify, 1000);
 setInterval(spSuivreParoles, 250);
 retourSpotify();
-// Retour de la page d'essai des chaînes : rouvrir l'onglet Télé
-if (window.location.hash === '#tele') { window.history.replaceState(null, '', window.location.pathname); montrer('tele'); }
 </script>
 </body>
 </html>
