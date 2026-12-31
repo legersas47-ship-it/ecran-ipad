@@ -116,6 +116,13 @@ html.espace #f-esp { display: grid; height: 100%; grid-template-columns: minmax(
 .e-noms button i { font-style: normal; font-family: -apple-system, Helvetica, sans-serif; margin-left: 9px; color: #7fe3ff; }
 @-webkit-keyframes nom { 0%, 24%, 100% { opacity: 0.66; } 8% { opacity: 1; } }
 @keyframes nom { 0%, 24%, 100% { opacity: 0.66; } 8% { opacity: 1; } }
+.e-noms button.choisi { -webkit-animation: none; animation: none; color: #7fe3ff; }
+#f-esp .e-dj { position: absolute; left: 296px; right: 4px; top: 0; bottom: 66px; z-index: 4; background: #0b1437; }
+.e-dj .t-tete { font-family: Michroma, sans-serif; font-size: 14px; }
+.e-dj iframe { position: absolute; left: 12px; top: 54px; width: 1px; min-width: calc(100% - 24px); max-width: calc(100% - 24px); height: calc(100% - 118px); border: 0; border-radius: 12px; background: #14204f; }
+.e-dj .e-lien { position: relative; display: inline-block; height: 40px; line-height: 40px; padding: 0 16px; margin: 0 0 0 12px; border-radius: 20px; font-size: 14px; text-decoration: none; color: #06163a; background: #7fe3ff; top: calc(100% - 52px); }
+.e-dj .e-lien + .e-lien { margin-left: 8px; color: #e6f4ff; background: rgba(110,190,255,0.2); }
+.e-dj .e-ferme { position: absolute; right: 6px; top: 4px; z-index: 5; width: 44px; height: 44px; font-size: 18px; color: #e6f4ff; }
 .e-cpt { position: absolute; left: 6px; bottom: 2px; z-index: 2; }
 .e-cpt small { display: block; font-size: 15px; color: #a9d8f5; }
 .e-cpt b { display: block; margin-top: 3px; font-family: Michroma, sans-serif; font-weight: 400; font-size: 33px; color: #fff; text-shadow: 0 0 18px #1f8fff; white-space: nowrap; }
@@ -168,7 +175,7 @@ html.espace #f-annonce { background: linear-gradient(135deg, #c9f7ff, #58bcff); 
   .c-an { top: 70px; right: 14px; -webkit-transform: scale(0.55); transform: scale(0.55); -webkit-transform-origin: 100% 0; transform-origin: 100% 0; } .c-txt .n { font-size: 40px; } .c-txt .n small { font-size: 15px; margin-right: 6px; } .c-txt .p { width: 230px; }
   .c-rep { top: auto; bottom: 10px; right: 14px; } .c-met { right: 14px; bottom: 54px; } .c-met span { margin-bottom: 5px; }
   html.espace #f-esp { display: block; height: auto; } #f-esp .tuile { height: 260px; margin-bottom: 12px; } .e-scene { height: 760px; margin-bottom: 12px; } .e-chateau { right: 50%; margin-right: -175px; top: auto; bottom: 70px; width: 350px; height: 334px; }
-  .e-cpt { bottom: -4px; } .e-cpt b { font-size: 24px; } .e-hub { bottom: 74px; }
+  #f-esp .e-dj { left: 0; top: 370px; height: 380px; } .e-cpt { bottom: -4px; } .e-cpt b { font-size: 24px; } .e-hub { bottom: 74px; }
   #f-esp .e-tra { height: auto; -webkit-flex-wrap: wrap; flex-wrap: wrap; } .e-tra:before { display: none; } .e-tra button { -webkit-flex: none; flex: none; width: 33%; margin: 8px 0; }
   html.espace #heure { font-size: 40px; }
   #f-annonce { width: 320px; margin-left: -160px; } .h-bas { white-space: normal; } .h-bas button { margin-bottom: 6px; } .h-ch { width: 320px; height: 306px; margin: -220px 0 0 -160px; } .h-mot { bottom: 230px; font-size: 22px; }

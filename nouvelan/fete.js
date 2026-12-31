@@ -45,6 +45,7 @@ function Feux(toile, l, h) {
 
 /* ---------- Musique : playlists Spotify publiques, lancées sur l'appareil déjà choisi ---------- */
 function spotify(uri, nom) {
+  fermerDJ(); // pas deux musiques à la fois
   montrer('spotify');
   if (!spJeton()) { toast('Relie d’abord Spotify'); return; }
   var lancer2 = function () { toast(nom); spJouer({ context_uri: uri }); };
@@ -68,7 +69,9 @@ var GENRES = [
   ['Tech house', P + '37i9dQZF1EIdYGLEcJ1MOg', 128, '#7fe3ff'], ['Bounce', P + '7en7TrXwMEWeDeSFKt6CsX', 150, '#58a6ff'], ['Trance', P + '37i9dQZF1DXbtYAdenGE9U', 138, '#6b7dff'],
   ['Hard trance', P + '37i9dQZF1EIeQvoRLAWmfq', 145, '#9a6bff'], ['Hard techno', P + '37i9dQZF1DWXCzcvFxzeno', 155, '#d05cff'], ['Frenchcore', P + '37i9dQZF1EIh2LoMooAkWI', 200, '#ff4fa0']
 ];
-var DJS = [['DJ Koyla', 'spotify:artist:6RDYyQIHkcXKkipUYZgXxl'], ['Wolverave', 'spotify:artist:52tkAziCrKk8awyPXo7TnD'], ['Enola'], ['Mastercore'], ['Bertrance', 'spotify:artist:6hKbHd1Tg0vbXVbnA4icLi'], ['Egredouce'], ['Trance Armstrong']];
+// nom, compte SoundCloud, artiste Spotify : liens pris sur leurs pages d'artiste Shotgun
+var DJS = [['DJ Koyla', 'dj_koyla', '6RDYyQIHkcXKkipUYZgXxl'], ['Wolverave', 'wolverave', '52tkAziCrKk8awyPXo7TnD'], ['Enola', 'user-710705829'], ['Mastercore', 'mastercore', '43zRgdhsz07pgVLxX0tHKI'],
+  ['Bertrance', 'bertrancemusic', '6hKbHd1Tg0vbXVbnA4icLi'], ['Egredouce', 'egredouce'], ['Trance Armstrong', 'antoine-le-berre-1']];
 
 /* ---------- Le tour du monde de minuit ---------- */
 // [décalage en minutes, lieu avec sa préposition, bonne année dans la langue]
@@ -161,15 +164,26 @@ function construireEspace() {
   esp = el('div'); esp.id = 'f-esp';
   x = el('div', 'e-scene'); x.innerHTML = '<div class="e-chateau"></div><div class="e-titre">SPACE<br>CASTLE 2</div><div class="e-dates">31/12 &#9656; 21H-6H</div>';
   z = el('div', 'e-noms');
-  DJS.forEach(function (d, i) { var b = el('button', null, d[0].toUpperCase()); b.type = 'button'; b.style.webkitAnimationDelay = b.style.animationDelay = i * 1.2 + 's'; if (d[1]) { b.appendChild(el('i', null, '♫')); b.onclick = function () { spotify(d[1], d[0]); }; } z.appendChild(b); }); x.appendChild(z);
+  DJS.forEach(function (d, i) { var b = el('button', null, d[0].toUpperCase()); b.type = 'button'; b.style.webkitAnimationDelay = b.style.animationDelay = i * 1.2 + 's'; b.appendChild(el('i', null, '♫')); b.onclick = function () { ouvrirDJ(d, b); }; z.appendChild(b); }); x.appendChild(z);
   x.appendChild(html('e-cpt', null, '<small id="e-l"></small><b id="e-n"></b>'));
-  z = el('button', 'e-hub', 'Décollage'); z.type = 'button'; z.onclick = ouvrirHublot; x.appendChild(z); x.querySelector('.e-chateau').onclick = ouvrirHublot; esp.appendChild(x);
+  z = el('button', 'e-hub', 'Visuel plein écran'); z.type = 'button'; z.onclick = ouvrirHublot; x.appendChild(z); x.querySelector('.e-chateau').onclick = ouvrirHublot; esp.appendChild(x);
   x = el('section', 'tuile e-nav'); x.innerHTML = '<div class="t-tete"><span class="ico">🚌</span>Navettes</div><div class="e-gros" id="e-proch"></div><div class="e-hor" id="e-hor"></div><div class="e-pied">Quinconces, allées de Bristol. Réservation obligatoire, être là 5 min avant.</div>'; esp.appendChild(x);
   x = el('section', 'tuile e-prep'); x.innerHTML = '<div class="t-tete">Avant d’embarquer<span class="droite" id="e-reste"></span></div><div class="cases" id="e-cases"></div>'; esp.appendChild(x);
   x = el('section', 'tuile e-tra');
   GENRES.forEach(function (g) { var b = el('button'), i = el('i'); b.type = 'button'; i.style.background = g[3]; b.appendChild(i); b.appendChild(document.createTextNode(g[0])); b.onclick = function () { spotify(g[1], g[0]); }; x.appendChild(b); }); esp.appendChild(x);
   poser($('v-accueil'), esp); dessinerCases();
 }
+// Lecteur SoundCloud de l'artiste à la place du château ; le bouton du bas ouvre sa page si le lecteur ne marche pas sur l'iPad
+function ouvrirDJ(d, bouton) {
+  var scene = esp.querySelector('.e-scene'), x = el('div', 'tuile e-dj'), c = document.createElement('iframe'), b, page = 'https://soundcloud.com/' + d[1];
+  fermerDJ(); spSilence(); bouton.className = 'choisi';
+  x.appendChild(el('div', 't-tete', d[0]));
+  c.title = 'SoundCloud de ' + d[0]; c.setAttribute('allow', 'autoplay'); c.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(page) + '&color=%2335b4ff&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&visual=false'; x.appendChild(c);
+  b = el('a', 'e-lien', 'Ouvrir SoundCloud'); b.href = page; b.target = '_blank'; b.rel = 'noopener'; x.appendChild(b);
+  if (d[2]) { b = el('button', 'e-lien', 'Spotify'); b.type = 'button'; b.onclick = function () { fermerDJ(); spotify('spotify:artist:' + d[2], d[0]); }; x.appendChild(b); }
+  b = el('button', 'e-ferme', '✕'); b.type = 'button'; b.title = 'Fermer'; b.onclick = fermerDJ; x.appendChild(b); scene.appendChild(x);
+}
+function fermerDJ() { var x = esp.querySelector('.e-dj'), b = esp.querySelector('.e-noms .choisi'); if (x) { x.parentNode.removeChild(x); } if (b) { b.className = ''; } }
 function dessinerCases() {
   var z = $('e-cases'), f = lsGet('fete-liste', {}) || {}, n = 0; vider(z);
   AFAIRE.forEach(function (t, k) { var b = el('button', 'case' + (f[k] ? ' ok' : '')); b.type = 'button'; b.appendChild(el('i', null, f[k] ? '✓' : '')); b.appendChild(document.createTextNode(t)); if (!f[k]) { n++; } b.onclick = function () { f[k] = !f[k]; lsSet('fete-liste', f); dessinerCases(); }; z.appendChild(b); });
@@ -297,7 +311,7 @@ function ouvrirHublot() { // voyage dans les étoiles au tempo choisi ; le chât
 }
 
 /* ---------- Thème et fin ---------- */
-function changer(v) { espace = v; lsSet('fete-theme', v ? 'espace' : ''); racine.className = v ? 'fete espace' : 'fete'; momentVu = navVu = ''; mondeVu = -1; montrer('accueil'); battre(); }
+function changer(v) { espace = v; fermerDJ(); lsSet('fete-theme', v ? 'espace' : ''); racine.className = v ? 'fete espace' : 'fete'; momentVu = navVu = ''; mondeVu = -1; montrer('accueil'); battre(); }
 function finir() {
   fermerPlein(); minuteries.forEach(clearInterval); racine.className = '';
   poses.forEach(function (e) { if (e.parentNode) { e.parentNode.removeChild(e); } });
