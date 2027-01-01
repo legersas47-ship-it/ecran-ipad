@@ -1,6 +1,53 @@
 {
  "idees": [
   {
+   "id": "299703",
+   "t": "Un des requins les plus rares du monde redécouvert sur YouTube après 100 ans de mystère",
+   "d": "Les scientifiques n’avaient jamais vu vivant un requin à pointes noires à dents lisses. Jusqu’à ce qu’il apparaisse dans des vidéos filmées par des pêcheurs de loisir et des plongeurs.",
+   "date": "2027-01-01T12:40:32.000Z",
+   "l": "https://theconversation.com/un-des-requins-les-plus-rares-du-monde-redecouvert-sur-youtube-apres-100-ans-de-mystere-299703",
+   "aut": [
+    "Alec Moore, Lecturer in Marine Top Predator Conservation, Bangor University"
+   ],
+   "img": "https://images.theconversation.com/files/780495/original/file-20261216-62-wkjt86.jpeg?ixlib=rb-4.1.1&rect=543%2C152%2C2533%2C1688&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
+   "id": "299685",
+   "t": "L’histoire méconnue de la guerre bactériologique contre les lapins d’Australie, qui s’est retournée contre la France",
+   "d": "La myxomatose a décimé les lapins sauvages d’Australie. Mais elle a entraîné de nombreuses conséquences imprévues pour la nature et pour les humains.",
+   "date": "2027-01-01T12:39:59.000Z",
+   "l": "https://theconversation.com/lhistoire-meconnue-de-la-guerre-bacteriologique-contre-les-lapins-daustralie-qui-sest-retournee-contre-la-france-299685",
+   "aut": [
+    "Justine M. Philip, Honorary Research Fellow in History, University of Birmingham"
+   ],
+   "img": "https://images.theconversation.com/files/778931/original/file-20261216-62-fm3e1c.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=237&fit=clip"
+  },
+  {
+   "id": "299640",
+   "t": "10 000 mercenaires grecs perdus au cœur de l’Empire perse : le récit de Xénophon cartographié",
+   "d": "L’Anabase de Xénophon est l’un des premiers journaux de guerre jamais écrits, mais, étonnamment, cette histoire épique n’a jamais été portée au grand écran.",
+   "date": "2027-01-01T12:39:29.000Z",
+   "l": "https://theconversation.com/10-000-mercenaires-grecs-perdus-au-coeur-de-lempire-perse-le-recit-de-xenophon-cartographie-299640",
+   "aut": [
+    "Chiara Palladino, Assistant Professor in Digital Humanities and the Ancient World, Durham University"
+   ],
+   "img": "https://images.theconversation.com/files/780269/original/file-20261216-62-7m962i.jpg?ixlib=rb-4.1.1&rect=154%2C0%2C1566%2C1044&q=45&auto=format&w=1050&h=700&fit=crop"
+  },
+  {
+   "id": "299642",
+   "t": "Il y a 100 000 ans, des humains gagnaient l’Arabie, avant de s’y éteindre",
+   "d": "Une étude révèle qu’il y a environ 110 000 ans, des groupes d’Homo sapiens avaient déjà quitté l’Afrique pour gagner l’Arabie. Mais le changement climatique aurait condamné ces premières populations à disparaître…",
+   "date": "2027-01-01T12:38:58.000Z",
+   "l": "https://theconversation.com/il-y-a-100-000-ans-des-humains-gagnaient-larabie-avant-de-sy-eteindre-299642",
+   "aut": [
+    "Lee Arnold, Associate professor, Adelaide University",
+    "Alan Cooper, Affiliate Professor, Institute of Nuclear Physics, Czech Academy of Sciences",
+    "Jeffrey I. Rose, Endowed Chair in Arabian Palaeolithic Archaeology, ICArEHB, Universidad del Algarve",
+    "Roman Garba, Researcher, Nuclear Physics Institute, Czech Academy of Sciences"
+   ],
+   "img": ""
+  },
+  {
    "id": "299683",
    "t": "Seconde main, amis, houmous et lettre au député : quatre résolutions réalistes et bonnes pour le climat",
    "d": "Quatre résolutions climatiques qui peuvent tenir toute l’année, et trois qui échouent presque à coup sûr : le secret n’est pas d’être plus vertueux, mais plus stratégique.",
@@ -91,51 +138,6 @@
    "l": "https://theconversation.com/quand-letat-durcit-les-regles-climatiques-les-ong-intensifient-leur-pression-sur-les-entreprises-298900",
    "aut": [
     "Jordan Loper, Maître de Conférences en Sciences Economiques, Université Clermont Auvergne (UCA)"
-   ],
-   "img": ""
-  },
-  {
-   "id": "296659",
-   "t": "Patrons, prophètes, entraîneurs et rois : que vaut le livre de Jared Diamond sur le leadership ?",
-   "d": "Un dirigeant peut-il à lui seul changer le cours de l’histoire ? Dans son nouvel essai sur le leadership, Jared Diamond répond oui, sous conditions. Une historienne salue un livre captivant, mais pointe les failles de sa méthode.",
-   "date": "2026-12-30T15:12:40.000Z",
-   "l": "https://theconversation.com/patrons-prophetes-entraineurs-et-rois-que-vaut-le-livre-de-jared-diamond-sur-le-leadership-296659",
-   "aut": [
-    "Claire Wright, Senior Lecturer and Business Historian, School of Management, University of Technology Sydney"
-   ],
-   "img": "https://images.theconversation.com/files/778128/original/file-20261212-62-cwb2ux.jpg?ixlib=rb-4.1.1&rect=0%2C205%2C1782%2C1188&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "298810",
-   "t": "Notre cerveau ne mesure pas le temps avec une seule horloge interne, mais grâce à l’activité collective de milliers de neurones",
-   "d": "Chez les souris, des neurones qui semblaient anticiper l’avenir mesuraient en réalité le temps écoulé depuis le stimulus précédent.",
-   "date": "2026-12-29T15:24:10.000Z",
-   "l": "https://theconversation.com/notre-cerveau-ne-mesure-pas-le-temps-avec-une-seule-horloge-interne-mais-grace-a-lactivite-collective-de-milliers-de-neurones-298810",
-   "aut": [
-    "Farzaneh Najafi, Assistant Professor of Biological Sciences, Georgia Institute of Technology"
-   ],
-   "img": "https://images.theconversation.com/files/777427/original/file-20261209-90-7z3etn.jpg?ixlib=rb-4.1.1&rect=0%2C0%2C4000%2C2666&q=45&auto=format&w=1050&h=700&fit=crop"
-  },
-  {
-   "id": "290355",
-   "t": "Ventes d’œufs, de rouge à lèvres, de caleçons : ces indicateurs loufoques qui décrivent l’état du monde",
-   "d": "Les objets du quotidien racontent le monde avant les statistiques officielles. L’évolution de leur consommation est scrutée avec des conclusions inattendues.",
-   "date": "2026-12-29T15:23:23.000Z",
-   "l": "https://theconversation.com/ventes-doeufs-de-rouge-a-levres-de-calecons-ces-indicateurs-loufoques-qui-decrivent-letat-du-monde-290355",
-   "aut": [
-    "Nicolas Minvielle, Docteur en économie, spécialiste des questions d’innovation et de défense, Audencia",
-    "Florent Parmentier, Secrétaire général du CEVIPOF. Enseignant, Sciences Po"
-   ],
-   "img": ""
-  },
-  {
-   "id": "299458",
-   "t": "Poutine pourrait-il frapper un pays de l’OTAN d’ici à 2030 ?",
-   "d": "Une attaque russe contre un pays de l’OTAN reste peu probable, mais les divisions entre alliés et les incertitudes sur la réaction américaine pourraient fragiliser la dissuasion.",
-   "date": "2026-12-29T15:22:47.000Z",
-   "l": "https://theconversation.com/poutine-pourrait-il-frapper-un-pays-de-lotan-dici-a-2030-299458",
-   "aut": [
-    "Laurent Vilaine, Docteur en sciences de gestion, ancien officier, enseignant en géopolitique à ESDES Business School, ESDES - UCLy (Lyon Catholic University)"
    ],
    "img": ""
   }
@@ -255,42 +257,42 @@
   }
  ],
  "franceinfo": {
-  "https://www.franceinfo.fr/culture/musique/classique/ce-qu-il-faut-savoir-sur-le-concert-du-nouvel-an-de-vienne-2027-a-suivre-en-direct-sur-france-2-et-france-musique_8351465.html": 1,
-  "https://www.franceinfo.fr/culture/noel-fetes-de-fin-annees/en-images-australie-thailande-inde-le-monde-bascule-peu-a-peu-en-2027_8351408.html": 1,
+  "https://www.franceinfo.fr/culture/musique/le-groupe-britannique-the-who-annonce-la-sortie-d-un-album-en-2027_8352707.html": 1,
+  "https://www.franceinfo.fr/culture/musique/louie-perez-cofondateur-du-groupe-los-lobos-et-artisan-du-succes-de-la-bamba-est-mort-a-73-ans_8352629.html": 1,
+  "https://www.franceinfo.fr/culture/musique/un-chef-russe-un-ballet-dans-l-academie-des-sciences-les-petites-chanteuses-de-vienne-voici-dix-instantanes-marquants-du-prestigieux-concert-du-nouvel-an-2027-a-vienne_8352389.html": 1,
   "https://www.franceinfo.fr/culture/noel-fetes-de-fin-annees/je-pense-qu-on-peut-etre-fier-les-bonnes-resolutions-de-debut-d-annee-sont-generalement-respectees-selon-une-etude_8351783.html": 1,
-  "https://www.franceinfo.fr/culture/tournee-oasis-nouveau-star-wars-exposition-billie-holiday-dix-evenements-culturels-attendus-en-2027_8341667.html": 1,
-  "https://www.franceinfo.fr/culture/video-visionnez-le-traditionnel-feu-d-artifice-du-nouvel-an-sur-les-champs-elysees-a-paris_8352233.html": 1,
-  "https://www.franceinfo.fr/economie/immobilier/immobilier-indigne/grace-a-un-nouveau-calcul-du-dpe-environ-300-000-logements-ne-sont-plus-consideres-comme-des-passoires-energetiques-a-partir-du-1er-janvier_8351684.html": 1,
-  "https://www.franceinfo.fr/elections/il-est-possible-que-le-pire-quinquennat-de-la-ve-republique-soit-le-prochain-depuis-la-guyane-sebastien-lecornu-defend-le-bilan-d-emmanuel-macron_8352197.html": 1,
-  "https://www.franceinfo.fr/elections/presidentielle/portraits-qui-sont-les-candidats-declares-a-l-election-presidentielle-de-2027_8208032.html": 1,
-  "https://www.franceinfo.fr/elections/sondages/sondages-presidentielle-2027-suivez-les-intentions-de-vote-au-premier-et-au-second-tour-jour-apres-jour_8314005.html": 1,
-  "https://www.franceinfo.fr/enquetes-franceinfo/enquete-aviation-et-climat-dans-les-coulisses-d-une-industrie-qui-ne-veut-pas-renoncer-a-sa-croissance_8335398.html": 1,
-  "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/vents-violents-transports-perturbes-deplacements-deconseilles-a-quoi-faut-il-s-attendre-au-passage-de-la-tempete-eric-le-1er-janvier_8351105.html": 1,
-  "https://www.franceinfo.fr/faits-divers/accident/un-double-carambolage-fait-une-trentaine-de-blesses-dont-10-graves-sur-l-a64-dans-les-pyrenees-atlantiques_8351747.html": 1,
-  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/incendie-a-crans-montana-un-an-apres/un-des-avocats-de-familles-de-victimes-de-crans-montana-denonce-l-insincerite-la-dissimulation-et-du-maquillage-de-la-part-des-epoux-moretti-apres-un-an-d-enquete_8352128.html": 1,
-  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/on-ne-peut-plus-rien-nous-rendre-un-an-apres-la-mort-de-leo-dans-l-incendie-de-crans-montana-l-impossible-deuil-de-ses-parents_8331675.html": 1,
+  "https://www.franceinfo.fr/economie/le-marche-automobile-francais-a-rebondi-en-2026-porte-par-l-envolee-des-ventes-de-voitures-electrique_8352542.html": 1,
+  "https://www.franceinfo.fr/elections/entre-critiques-d-emmanuel-macron-ambitions-et-promesses-de-renouveau-les-candidats-a-l-election-presidentielle-adressent-leurs-v-ux-pour-2027_8352263.html": 1,
+  "https://www.franceinfo.fr/environnement/evenements-meteorologiques-extremes/tempetes/avec-la-tempete-eric-les-risques-d-inondation-sont-d-autant-plus-importants-que-notre-foret-a-brule-souligne-le-maire-de-lege-cap-ferret_8352494.html": 1,
+  "https://www.franceinfo.fr/environnement/meteo/les-departements-des-landes-et-de-la-gironde-places-en-vigilance-rouge-pour-pluie-inondation-a-partir-de-18-heures-en-raison-du-passage-de-la-tempete-eric_8352362.html": 1,
+  "https://www.franceinfo.fr/faits-divers/a-marseille-le-corps-calcine-decouvert-mercredi-est-celui-d-un-adolescent-de-15-ans-qui-a-recu-quatre-coups-de-couteau_8352551.html": 1,
+  "https://www.franceinfo.fr/faits-divers/accident/reportage-on-aurait-dit-une-bombe-dans-l-oise-les-habitants-de-montataire-choques-apres-l-explosion-durant-un-traditionnel-feu-du-nouvel-an_8352413.html": 1,
+  "https://www.franceinfo.fr/faits-divers/explosion-lors-d-un-feu-de-joie-pour-le-nouvel-an-dans-l-oise-aucune-piste-n-est-ecartee-apres-un-effet-blast_8352422.html": 1,
   "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/reportage-ca-nous-paraitrait-etrange-d-aller-en-boite-de-nuit-a-crans-montana-un-reveillon-entre-festivites-et-recueillement-un-an-apres-l-incendie-meurtrier_8351915.html": 1,
+  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/reportage-faites-vivre-la-memoire-de-ces-41-etoiles-a-crans-montana-une-emotion-intacte-un-an-apres-l-incendie-du-constellation_8352476.html": 1,
+  "https://www.franceinfo.fr/faits-divers/incendie-dans-un-bar-de-crans-montana-en-suisse/video-aujourd-hui-j-ai-peur-du-noir-d-une-foule-d-une-simple-bougie-temoigne-charlotte-rescapee-de-l-incendie-de-crans-montana-lors-d-une-ceremonie-de-commemoration-en-suisse_8352335.html": 1,
   "https://www.franceinfo.fr/faits-divers/plus-de-vingt-personnes-blessees-dont-six-grievement-dans-une-explosion-lors-d-un-feu-de-joie-pour-le-nouvel-an-dans-l-oise_8352194.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html": 1,
-  "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/sebastien-lecornu-presidera-une-cellule-interministerielle-de-crise-sur-les-cyberattaques-lundi-matin_8352227.html": 1,
+  "https://www.franceinfo.fr/france/grand-est/bas-rhin/strasbourg/un-homme-interpelle-apres-avoir-crie-allah-akbar-dans-la-cathedrale-de-strasbourg_8351510.html": 1,
+  "https://www.franceinfo.fr/internet/reseaux-sociaux/nous-allons-voir-si-c-est-efficace-la-grece-devient-le-premier-pays-europeen-a-interdire-les-reseaux-sociaux-au-moins-de-15-ans_8352503.html": 1,
   "https://www.franceinfo.fr/monde/chine/la-chine-part-a-la-conquete-des-sports-d-hiver_8349077.html": 1,
   "https://www.franceinfo.fr/monde/coree-du-nord/kim-jong-un/kim-jong-un-pose-entoure-de-milliers-de-soldats_8351426.html": 0,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/au-moins-trois-personnes-tuees-lors-de-violations-par-moscou-de-la-treve-de-nouvel-an-selon-kiev_8352242.html": 1,
-  "https://www.franceinfo.fr/monde/europe/manifestations-en-ukraine/guerre-en-ukraine-un-enfant-tue-dans-des-frappes-de-drones-russes-a-kharkiv-pendant-la-treve_8351393.html": 1,
-  "https://www.franceinfo.fr/monde/nouvel-an-2026/reportage-c-est-magique-le-nouvel-an-sur-les-champs-elysees-etape-obligee-pour-de-nombreux-touristes-et-parisiens_8352134.html": 1,
+  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/cuba-reconnait-la-fabrication-de-drones-defensifs-sur-les-installations-bombardees-par-les-etats-unis_8352701.html": 1,
+  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/frappes-americaines-a-cuba-quelle-est-cette-loi-anticommuniste-datant-de-la-guerre-froide-et-ressuscitee-par-donald-trump_8352383.html": 1,
+  "https://www.franceinfo.fr/monde/cuba/frappes-americaines-sur-cuba/l-iran-dement-avoir-fourni-des-armes-a-cuba-apres-des-accusations-americaines_8352536.html": 1,
+  "https://www.franceinfo.fr/monde/proche-orient/israel-palestine/a-gaza-des-frappes-israeliennes-font-15-morts-dont-deux-enfants_8352491.html": 1,
+  "https://www.franceinfo.fr/monde/royaume-uni/en-grande-bretagne-des-rassemblements-masculinistes-inspires-des-battles-d-aura-inquietent-les-autorites_8351429.html": 1,
   "https://www.franceinfo.fr/monde/royaume-uni/une-legende-des-flechettes-vend-aux-encheres-son-orteil-ampute-conserve-dans-de-la-vodka_8351345.html": 1,
-  "https://www.franceinfo.fr/politique/emmanuel-macron/bilan-appel-a-l-unite-soutien-a-l-ukraine-ce-qu-il-faut-retenir-des-derniers-v-ux-du-nouvel-an-d-emmanuel-macron_8351798.html": 1,
-  "https://www.franceinfo.fr/sante/medicament/vogalene-tiorfan-spasfon-les-medicaments-dont-l-efficacite-est-jugee-moderee-ou-faibles-seront-moins-bien-rembourses-en-2027_8351591.html": 1,
-  "https://www.franceinfo.fr/societe/education/blocage-des-lycees/des-enquetes-ouvertes-apres-des-menaces-de-mort-contre-un-leader-du-mouvement-lyceen_8351570.html": 1,
+  "https://www.franceinfo.fr/monde/usa/blocage-des-financements-commissions-d-enquete-comment-les-democrates-comptent-entraver-l-action-de-donald-trump-au-congres_8352557.html": 1,
+  "https://www.franceinfo.fr/societe/education/blocage-des-lycees/face-a-la-persistance-de-debordements-et-de-blocages-la-prefecture-de-police-de-paris-interdit-les-rassemblements-pres-de-lycees-et-sites-universitaires-des-lundi_8352614.html": 1,
   "https://www.franceinfo.fr/societe/election-presidentielle-coupe-du-monde-de-rugby-eclipse-solaire-les-vingt-sept-evenements-qui-rythmeront-l-annee-2027_8333631.html": 1,
+  "https://www.franceinfo.fr/sports/apres-le-doublement-de-la-tva-sur-les-abonnements-aux-chaines-payantes-a-partir-du-1er-janvier-les-tarifs-de-ligue-1-et-dazn-revises-a-la-hausse_8352692.html": 1,
   "https://www.franceinfo.fr/sports/basket/nadir-hifi-l-autre-star-du-basket-francais_8351249.html": 0,
+  "https://www.franceinfo.fr/sports/basket/victor-wembanyama/wemby-bat-un-nouveau-record-en-nba-et-fait-briller-les-spurs-face-aux-hornets-pour-le-nouvel-an_8352296.html": 1,
   "https://www.franceinfo.fr/sports/cyclisme/mondial-de-foot-feminin-coupe-du-monde-masculine-de-rugby-tour-de-france-les-evenements-sportifs-a-ne-pas-louper-en-2027_8331786.html": 1,
   "https://www.franceinfo.fr/sports/foot/le-football-bresilien-est-en-deuil-les-reactions-du-monde-du-ballon-rond-apres-la-mort-du-gardien-de-santos-diogenes_8350019.html": 1,
   "https://www.franceinfo.fr/sports/foot/le-gardien-bresilien-de-santos-diogenes-porte-disparu-en-mer-dans-un-accident-de-bateau-ayant-fait-trois-morts_8349683.html": 1,
   "https://www.franceinfo.fr/sports/foot/ligue-1/un-nouvel-ailier-pour-le-psg-le-cas-lucas-chevalier-quels-mouvements-pour-les-candidats-a-l-europe-quatre-questions-sur-le-mercato-d-hiver-en-ligue-1_8348699.html": 1,
-  "https://www.franceinfo.fr/sports/foot/premier-league/mon-message-etait-mauvais-mais-je-n-ai-jamais-voulu-manquer-de-respect-au-club-pourquoi-wesley-fofana-est-pris-en-grippe-par-les-supporters-de-chelsea_8348720.html": 1,
   "https://www.franceinfo.fr/sports/foot/psg/en-ligue-1-le-deplacement-des-supporters-du-psg-a-lens-autorise-sous-conditions-strictes_8350172.html": 1,
-  "https://www.franceinfo.fr/sports/foot/psg/le-domicile-du-capitaine-du-psg-marquinhos-dans-les-yvelines-victime-d-un-cambriolage_8348504.html": 1,
   "https://www.franceinfo.fr/sports/judo/teddy-riner/teddy-riner-fait-une-chute-spectaculaire-dans-le-classement-des-personnalites-preferees-des-francais-selon-le-directeur-general-de-l-ifop_8350460.html": 1,
   "https://www.franceinfo.fr/sports/le-transfert-du-budget-alloue-au-pass-sport-est-une-erreur-grave-juge-amelie-oudea-castera-presidente-du-comite-national-olympique_8350973.html": 1,
   "https://www.franceinfo.fr/sports/reportage-je-me-donnerais-les-moyens-a-200-le-champion-mondial-de-gymnastique-samir-ait-said-a-la-recherche-de-nouveaux-sponsors_8349815.html": 1,
